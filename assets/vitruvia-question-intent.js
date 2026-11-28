@@ -67,7 +67,8 @@ const answers={
  fr:'Le Corbusier (1887–1965) est un candidat majeur si l’on retient l’influence historique et la reconnaissance dans les manuels d’architecture. Il n’existe pas de mesure universelle de la célébrité. L’étude de David W. Galenson fondée sur des manuels le place en tête, devant Frank Lloyd Wright et Ludwig Mies van der Rohe [1]. L’UNESCO reconnaît également l’influence internationale de son œuvre sur le Mouvement moderne [2].'
 };
 function reviewedAnswer(query,lang){const q=norm(query);const locale=/^(?:cual|quien|que)\b/.test(q)?'es':/^(?:who|what|which)\b/.test(q)?'en':/^(?:quel|qui)\b/.test(q)?'fr':lang;return plan(query)?.reviewed==='architects20'?{text:answers[locale]||answers.en,sources}:null}
-root.VitruviaQuestionIntent={plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation};
+function isBroadQuestion(query){const kind=plan(query)?.kind;return kind==='evaluation'||kind==='comparison'}
+root.VitruviaQuestionIntent={plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion};
 if(typeof document==='undefined')return;
 let panel,request=null,renderId=0;
 function render(q){
