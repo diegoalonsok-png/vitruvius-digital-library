@@ -1467,7 +1467,7 @@ function display(rows,query,phase){
  const userAsksBusiness=/\b(?:pizzeria|pizza|restaurante|restaurant|hotel|bar|cafe|cafeteria|tienda|comercio)\b/i.test(norm(query));
  const commercialTitle=/\b(?:pizzeria|pizzaria|pizza|restaurante|restaurant|hotel|hostal|hostel|cafeteria|cafe|bar|tienda|boutique)\b/i;
  const relevantRows=contextualRows.filter(row=>(window.VitruviaSourceModel?.acceptsBook(row)??!["googlebook","openlibrary"].includes(row?.type))&&verifiedPersonEvidence(row,query,S.identifiedSubject)&&
-  (!historySuggestion||userAsksBusiness||!commercialTitle.test(norm(row.title||""))));
+  (window.VitruviaEntityResolver?.academicCandidate?.(query,row)??true)&&(!historySuggestion||userAsksBusiness||!commercialTitle.test(norm(row.title||""))));
  const scored=relevantRows.filter(r=>r&&r.title&&(
   !["wikipedia","wikidata"].includes(r.type)||r.preferredWiki||r.preferredAuthority||
   queryTokens(query).length<2||entityEvidence(r,query)
@@ -2217,6 +2217,7 @@ function setupAutocomplete(){
  let index=-1,options=[],remote={entities:[],completions:[]},remoteFor="",timer=0,serial=0,previewId="";
  const U=()=>window.VitruviaUnderstand;
  const canonical=[
+  ["Don Quijote de la Mancha · Miguel de Cervantes","Don Quijote de la Mancha",["quijote","el quijote","don quijote de la mancha"],"Novela · Cervantes"],
   ["Codex H · Harley MS 2767","Codex H",["harleianus","harlesianus","harley","codex h","2767","harl"] , "Manuscrito"],
   ["Codex H · doble hoja","Codex H doble folio",["codex h","harleianus","doble hoja","doble folio"],"Lector"],
   ["Códices de Vitruvio","códices de Vitruvio",["vitruvius","vitruvio","codice","codex","manuscrito","testigos"],"Catálogo"],
@@ -2296,17 +2297,18 @@ function setupAutocomplete(){
    hit.dataset.historical=person.id;
    hit.addEventListener("pointerenter",()=>previewHistorical(person));list.append(hit);
   }
-  const remoteEntities=[...rem.entities].filter(e=>!matchedHistorical.has(norm(e.label)));
+  const academicGuard=window.VitruviaEntityResolver?.academicCandidate||(()=>true);
+  const remoteEntities=[...rem.entities].filter(e=>academicGuard(raw,e)&&!matchedHistorical.has(norm(e.label)));
   for(const e of remoteEntities){
    const row=option("is-entity",[node("span","sg-main",e.label),node("small",null,e.description)],()=>choose(e.label),e);
    list.append(row);
   }
-  for(const c of rem.completions){
+  for(const c of rem.completions){if(!academicGuard(raw,{title:c}))continue;
    const strong=node("span","sg-main");const low=c.toLowerCase(),pre=raw.toLowerCase();
    if(low.startsWith(pre)){strong.append(c.slice(0,raw.length));strong.append(node("b",null,c.slice(raw.length)))}else strong.append(node("b",null,c));
    list.append(option("is-completion",[node("span","sg-icon","⌕"),strong],()=>choose(c)));
   }
-  const loc=local(q);
+  const loc=local(q).filter(x=>academicGuard(raw,{title:x.label}));
   if(loc.length){list.append(node("div","search-suggestions-title",T3("En la biblioteca · libros, códices y ediciones","In the library · works, manuscripts and editions","Dans la bibliothèque · œuvres, manuscrits et éditions")));
    for(const hit of loc)list.append(option("is-local",[node("span","sg-main",hit.label),node("small",null,hit.subtitle)],()=>choose(hit.value)))}
   if(!options.length&&remoteFor!==raw){list.append(node("div","search-suggestions-title",T3("Buscando sugerencias…","Looking for suggestions…","Recherche de suggestions…")))}
