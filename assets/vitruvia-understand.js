@@ -208,6 +208,8 @@ async function suggest(text,lang){
   const w2=await j("https://www.wikidata.org/w/api.php?"+p2,3500).catch(()=>null);ents=(w2?.search||[]).filter(x=>x.description&&!/desambiguaci|disambiguation|homonymie|Wikimedia/i.test(x.description))}
  // Homónimos: se priorizan coincidencias exactas del nombre y descripciones de personas, grupos u obras;
  // los usos religiosos o genéricos («Madonna» como advocación mariana) quedan después.
+ const guard=window.VitruviaEntityResolver?.academicCandidate||(()=>true);
+ ents=ents.filter(x=>guard(q,x));
  const qf=fold(q),rank=x=>{
   const d=fold(x.description),label=fold(x.label);
   const exact=label===qf?80:label.startsWith(qf+" ")?22:0;
@@ -215,7 +217,8 @@ async function suggest(text,lang){
   const ancient=/antigu|ancient|grec|grieg|roman|romano|hellen|helen|classical|clasico|siracus|syracus/.test(d);
   const known=/poeta|poet|escritor|writer|cantante|music|singer|actriz|actor|arquitect|architect|pintor|painter|compositor/.test(d);
   const generic=/advocaci|virgen|iconograf|representaci|titulo|apellido|nombre de pila|given name|family name|researcher|investigador/.test(d);
-  return exact+(intellectual?32:0)+(ancient?25:0)+(known?12:0)-(generic?35:0);
+  const literary=/\b(?:novela|novel|literary work|obra literaria|roman de|poema|poem|tratado|treatise)\b/.test(d);
+  return exact+(literary?110:0)+(intellectual?32:0)+(ancient?25:0)+(known?12:0)-(generic?35:0);
  };
  ents=ents.map((x,i)=>({x,s:rank(x)-i})).sort((a,b)=>b.s-a.s).map(o=>o.x);
  const entities=ents.slice(0,3).map(x=>({id:x.id,label:x.label,description:x.description}));
@@ -229,7 +232,7 @@ async function suggest(text,lang){
    /futbol|football|copa|torneo|campeonato|tournament|championship/.test(d)?["ganador","final","resultados","sede"]:
    /ciudad|city|país|country|capital|municipio|provincia/.test(d)?["historia","mapa","arquitectura","monumentos"]:["historia","significado","origen"];
   for(const x of extra){const v=base+" "+x;if(!seen.has(fold(v))){seen.add(fold(v));completions.push(v)}}}
- for(const t of fz){if(!seen.has(fold(t))){seen.add(fold(t));completions.push(t.toLowerCase())}}
+ for(const t of fz){if(guard(q,{title:t})&&!seen.has(fold(t))){seen.add(fold(t));completions.push(t.toLowerCase())}}
  return{entities,completions:completions.slice(0,8)};
 }
 /* Consulta completa: pregunta, corrección, entidad y respuesta directa si existe. */
@@ -250,7 +253,7 @@ async function resolve(text,lang){
  const ref=forced?{qid:forced,title}:authority?.wikidataId?{qid:authority.wikidataId,title}:await qidFor(title,lang);const f=ref?.qid?await facts(ref.qid,lang):null;
  // Otras acepciones del mismo nombre (homónimos), para ofrecerlas aparte sin mezclarlas.
  let senses=[];try{const p2=new URLSearchParams({action:"wbsearchentities",search:parsed.subject,language:lang,uselang:lang,type:"item",limit:"8",format:"json",origin:"*"});
-  const w=await j("https://www.wikidata.org/w/api.php?"+p2,3500);senses=(w?.search||[]).filter(x=>x.id!==f?.qid&&x.description&&!/desambiguaci|disambiguation|homonymie|Wikimedia|categor/i.test(x.description)&&fold(x.label).includes(fold(parsed.subject).split(" ")[0])).slice(0,4).map(x=>({id:x.id,label:x.label,description:x.description}))}catch{}
+  const w=await j("https://www.wikidata.org/w/api.php?"+p2,3500);senses=(w?.search||[]).filter(x=>(window.VitruviaEntityResolver?.academicCandidate?.(text,x)??true)&&x.id!==f?.qid&&x.description&&!/desambiguaci|disambiguation|homonymie|Wikimedia|categor/i.test(x.description)&&fold(x.label).includes(fold(parsed.subject).split(" ")[0])).slice(0,4).map(x=>({id:x.id,label:x.label,description:x.description}))}catch{}
  let answer=null;
  if(f&&parsed.prop){
   const map={P1346:f.winner,P84:f.architect,P50:f.author,P36:f.capital,P19:f.birthPlace?[f.birthPlace]:[],P569:f.birth?[{label:f.birth.iso}]:[],P570:f.death?[{label:f.death.iso}]:[]};
