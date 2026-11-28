@@ -3,6 +3,25 @@
  */
 (()=>{"use strict";
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+
+const commercialTypes=/\b(?:restaurant(?:e|s|es)?|pizzeria|cafeteria|coffee shop|hotel|hostel|hostal|retail store|tienda|boutique|nightclub|discoteca|shopping mall|centro comercial|fast food|commercial business)\b/;
+function commercialIntent(query){return commercialTypes.test(norm(query))||/\b(?:donde comer|where to eat|reservar mesa|book a table|menu del dia)\b/.test(norm(query))}
+function academicCandidate(query,candidate){
+ if(commercialIntent(query))return true;
+ const title=String(candidate?.label||candidate?.canonical||candidate?.title||candidate||'');
+ const description=norm(candidate?.authorityDescription||candidate?.description||'');
+ const qualifier=norm(title.match(/\(([^()]*)\)\s*$/)?.[1]||'');
+ const type=Array.isArray(candidate?.instanceOf)?candidate.instanceOf:[];
+ if(type.some(x=>['Q11707','Q27686','Q30022'].includes(x)))return false;
+ if(commercialTypes.test(qualifier))return false;
+ if(/^(?:(?:un|una|a|an|the|el|la|ancien|ancienne|former|cadena de|chain of|historical|historic|historico|historica) +)*(?:restaurant(?:e|s|es)?|pizzeria|cafeteria|coffee shop|hotel|hostel|hostal|retail store|tienda|boutique|nightclub|discoteca|shopping mall|centro comercial|fast food|commercial business)\b/.test(description))return false;
+ return true;
+}
+function canonicalLiteraryTitle(query){
+ const q=norm(query);
+ return /^(?:el |don )?quijote(?: de la mancha)?$/.test(q)?'Don Quijote de la Mancha':null;
+}
+
 // Bounded spelling tolerance for whole names, including adjacent transpositions.
 // A page merely mentioning the words is never enough to identify the subject.
 function distance(a,b){
@@ -273,6 +292,7 @@ async function authorityCandidates(q,lang,intent="",originalQuery=""){
   // Prefer an exact primary name over an alias of a different, equally prominent entity.
   // Coverage can still disambiguate a little-known namesake from a major historical figure.
   const occupation=entity.descriptions?.[lang]?.value||entity.descriptions?.es?.value||entity.descriptions?.en?.value||"";
+  if(!academicCandidate(originalQuery||q,{title:site.title,description:occupation,instanceOf:entityMetadata(entity).instanceOf}))return null;
   // El tipo Wikidata P31=Q5 permite separar a una persona de colegios,
   // edificios, calles y organizaciones bautizados con su nombre.
   const human=(entity.claims?.P31||[]).some(c=>c.rank!=="deprecated"&&c.mainsnak?.datavalue?.value?.id==="Q5");
@@ -368,6 +388,7 @@ async function resolve(query,preferredLang="es"){
  const q=clean(query);
  if(!q||q.length>130)return null;
  const lang=["es","en","fr"].includes(preferredLang)?preferredLang:"es";
+ const literary=canonicalLiteraryTitle(query);if(literary){try{const work=await lookupTitle(literary,"es");if(work&&academicCandidate(query,work))return await localize(work,lang)}catch{}}
  // Consultas sobre una persona histórica: el sujeto y el atributo se separan.
  // La provincia, el liceo o el municipio homónimo no son respuestas a "político/militar".
  const personRole=/\b(politic[oa]|politician|militar|general|libertador|liberator|estadista|statesman|emperador|emperor|revolucionario|revolutionary|santo|saint|presidente|president)\b/i.test(norm(query));
@@ -404,11 +425,11 @@ async function resolve(query,preferredLang="es"){
  for(const language of langs){
   try{
    const exact=await lookupTitle(q,language);
-   if(exact&&(!personRole||((await completeIdentity(exact)).kind==="person"))&&(norm(exact.canonical)===norm(q)||exact.aliases.some(x=>norm(x)===norm(q))))
+   if(exact&&academicCandidate(query,exact)&&(!personRole||((await completeIdentity(exact)).kind==="person"))&&(norm(exact.canonical)===norm(q)||exact.aliases.some(x=>norm(x)===norm(q))))
     return await localize(exact,lang);
   }catch{}
   // Search the preferred language BEFORE accepting an exact English homonym.
-  try{const hit=await searchTitle(q,language);if(hit)return await localize(hit,lang)}catch{}
+  try{const hit=await searchTitle(q,language);if(hit&&academicCandidate(query,hit))return await localize(hit,lang)}catch{}
  }
  return null;
 }
@@ -430,16 +451,16 @@ function resolveFast(query,preferredLang="es"){
  if(!fastCache.has(key)){
   // Exact titles and documented redirects need one text-only request. The full
   // authority/disambiguation pipeline remains in the explicit expanded search.
-  const task=lookupTitle(q,lang).catch(()=>null);
+  const literary=canonicalLiteraryTitle(query);const task=lookupTitle(literary||q,literary?'es':lang).then(x=>x&&academicCandidate(query,x)?x:null).catch(()=>null);
   fastCache.set(key,task);if(fastCache.size>80)fastCache.delete(fastCache.keys().next().value);
  }
  return fastCache.get(key);
 }
-window.VitruviaEntityResolver={subject:clean,resolveFast,resolve(q,lang="es"){
+window.VitruviaEntityResolver={subject:clean,academicCandidate,canonicalLiteraryTitle,resolveFast,resolve(q,lang="es"){
  // The same name with a requested discipline can denote a different entity.
  const key=norm(q)+":"+lang;
  if(!cache.has(key)){
-  const pending=resolve(q,lang).then(completeIdentity).then(value=>{if(value&&!value.spellingMatch&&norm(clean(q))!==norm(value.canonical)&&nameSimilarity(clean(q),value.canonical)>0)value={...value,spellingMatch:clean(q)};if(!value&&cache.get(key)===pending)cache.delete(key);return value},error=>{if(cache.get(key)===pending)cache.delete(key);throw error});
+  const pending=resolve(q,lang).then(completeIdentity).then(value=>{if(value&&!academicCandidate(q,value))value=null;if(value&&!value.spellingMatch&&norm(clean(q))!==norm(value.canonical)&&nameSimilarity(clean(q),value.canonical)>0)value={...value,spellingMatch:clean(q)};if(!value&&cache.get(key)===pending)cache.delete(key);return value},error=>{if(cache.get(key)===pending)cache.delete(key);throw error});
   cache.set(key,pending);
  }
  return cache.get(key);
