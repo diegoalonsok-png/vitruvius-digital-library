@@ -1775,7 +1775,8 @@ async function search(){
  // Ordinary searches include books, primary texts and cultural works again.
  // Load their tools in parallel with the first identity; do not restart the query.
  const expanded=S.expandedFor===q||["all","external","ai","concept"].includes(S.mode);
- const researchReady=expanded?window.VitruviaFeatures?.load("research").catch(()=>{}):null;
+ const broadQuestion=window.VitruviaQuestionIntent?.isBroadQuestion(q)===true;
+ const researchReady=expanded?window.VitruviaFeatures?.load(broadQuestion?"research-core":"research").catch(()=>{}):null;
  const expandedButton=$("expand-search-sources");
  if(expandedButton){expandedButton.hidden=expanded;expandedButton.disabled=false;}
  // Mostrar la ficha inicial sin esperar bibliotecas extensas ni APIs secundarias.
