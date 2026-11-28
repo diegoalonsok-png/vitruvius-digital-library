@@ -83154,6 +83154,1046 @@
     "bytes": 117643,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0029-tlg004-grc-a53c48344d99c86d.json"
    }
+  },
+  {
+   "id": "cts-tlg0057-tlg043",
+   "author": "Galeno",
+   "title": "De symptomatum differentiis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg043&lang=grc&edition=fffa2a77ff174f4e",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg043.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg043.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg043-grc-fffa2a77ff174f4e.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg043-grc-fffa2a77ff174f4e.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg043.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg043&lang=grc&edition=fffa2a77ff174f4e",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg043.1st1K-grc1"
+     ],
+     "sha256": "fffa2a77ff174f4ebdcd2e1072f3af60c07671b89ec409fa5aadc66cfb4f03c1"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De symptomatum differentiis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 7 42-84 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg043.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg043/tlg0057.tlg043.1st1K-grc1.xml",
+      "sourceSha256": "c5d1d59029c971cbd2ad6b3d3098c0eb3aa81017e16d5e9ab46ada5dfb8a4864",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=54"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c5d1d59029c971cbd2ad6b3d3098c0eb3aa81017e16d5e9ab46ada5dfb8a4864.xml"
+     }
+    ],
+    "sha256": "fffa2a77ff174f4ebdcd2e1072f3af60c07671b89ec409fa5aadc66cfb4f03c1",
+    "passages": 7,
+    "characters": 40881,
+    "bytes": 85073,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg043-grc-fffa2a77ff174f4e.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg041",
+   "author": "Galeno",
+   "title": "De morborum differentiis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg041&lang=grc&edition=24c287b8c550a276",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg041.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg041.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg041-grc-24c287b8c550a276.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg041-grc-24c287b8c550a276.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg041.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg041&lang=grc&edition=24c287b8c550a276",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg041.1st1K-grc1"
+     ],
+     "sha256": "24c287b8c550a276954a2f37fdeddf3b2fa8c1dcf8723bdc779d5e34b1a283fc"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De morborum differentiis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 6 836-880 1823 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg041.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg041/tlg0057.tlg041.1st1K-grc1.xml",
+      "sourceSha256": "99c93f5b07afa3b5c5e7060714d2483c29abcf46f9c2d0d06acfc904b17b81c3",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8m?urlappend=%3Bseq=846%3Bownerid=27021597764275073-836"
+      ],
+      "publicationYear": "1823",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/99c93f5b07afa3b5c5e7060714d2483c29abcf46f9c2d0d06acfc904b17b81c3.xml"
+     }
+    ],
+    "sha256": "24c287b8c550a276954a2f37fdeddf3b2fa8c1dcf8723bdc779d5e34b1a283fc",
+    "passages": 16,
+    "characters": 40954,
+    "bytes": 86625,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg041-grc-24c287b8c550a276.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg044",
+   "author": "Galeno",
+   "title": "De symptomatum causis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg044&lang=grc&edition=1205c00ee936742a",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg044.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg044.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg044-grc-1205c00ee936742a.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg044-grc-1205c00ee936742a.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg044.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg044&lang=grc&edition=1205c00ee936742a",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg044.1st1K-grc1"
+     ],
+     "sha256": "1205c00ee936742af8eb48aadbd922bbb16ba9e73d8041c5acda8f4f4e024f17"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De symptomatum causis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 7 85-272 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg044.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg044/tlg0057.tlg044.1st1K-grc1.xml",
+      "sourceSha256": "2a0ce6e8426e8ca400a63448d9691f8aba6f9dbee1796e08d258b2c48d529381",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=97%3Bownerid=27021597764275116-99"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2a0ce6e8426e8ca400a63448d9691f8aba6f9dbee1796e08d258b2c48d529381.xml"
+     }
+    ],
+    "sha256": "1205c00ee936742af8eb48aadbd922bbb16ba9e73d8041c5acda8f4f4e024f17",
+    "passages": 30,
+    "characters": 183568,
+    "bytes": 376037,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg044-grc-1205c00ee936742a.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg042",
+   "author": "Galeno",
+   "title": "De causis morborum",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg042&lang=grc&edition=09f14a79fd0160c5",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg042.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg042.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg042-grc-09f14a79fd0160c5.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg042-grc-09f14a79fd0160c5.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg042.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg042&lang=grc&edition=09f14a79fd0160c5",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg042.1st1K-grc1"
+     ],
+     "sha256": "09f14a79fd0160c56100ef4a17b0224b0840362a78939711641d501c00ea2ba8"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De causis morborum",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 7 1-41 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg042.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg042/tlg0057.tlg042.1st1K-grc1.xml",
+      "sourceSha256": "a3fca8db73b000833dbe2d69765ad768fd0386332ac590d513d81bf64007ceef",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=13%3Bownerid=27021597764275116-17"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a3fca8db73b000833dbe2d69765ad768fd0386332ac590d513d81bf64007ceef.xml"
+     }
+    ],
+    "sha256": "09f14a79fd0160c56100ef4a17b0224b0840362a78939711641d501c00ea2ba8",
+    "passages": 12,
+    "characters": 38025,
+    "bytes": 80133,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg042-grc-09f14a79fd0160c5.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg046",
+   "author": "Galeno",
+   "title": "De morborum temporibus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg046&lang=grc&edition=0343405864d89cb6",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg046.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg046.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg046-grc-0343405864d89cb6.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg046-grc-0343405864d89cb6.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg046.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg046&lang=grc&edition=0343405864d89cb6",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg046.1st1K-grc1"
+     ],
+     "sha256": "0343405864d89cb67b6fedba3f40ba5af74e09c3ee0261a3f0a3e29549db6387"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De morborum temporibus",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 7 406-439 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg046.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg046/tlg0057.tlg046.1st1K-grc1.xml",
+      "sourceSha256": "656cd7182319a2268adf4a390dd53405b5b1a9a6b54a8676aa95663f3481c998",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=418"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/656cd7182319a2268adf4a390dd53405b5b1a9a6b54a8676aa95663f3481c998.xml"
+     }
+    ],
+    "sha256": "0343405864d89cb67b6fedba3f40ba5af74e09c3ee0261a3f0a3e29549db6387",
+    "passages": 10,
+    "characters": 33369,
+    "bytes": 70620,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg046-grc-0343405864d89cb6.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg045",
+   "author": "Galeno",
+   "title": "De differentiis febrium",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg045&lang=grc&edition=410ccc311d7e9529",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg045.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg045.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg045-grc-410ccc311d7e9529.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg045-grc-410ccc311d7e9529.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg045.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg045&lang=grc&edition=410ccc311d7e9529",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg045.1st1K-grc1"
+     ],
+     "sha256": "410ccc311d7e95292017fe9e85e07dc109fbbdcc725f13a314a5f201f4516fc7"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De differentiis febrium",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 7 273-405 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg045.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg045/tlg0057.tlg045.1st1K-grc1.xml",
+      "sourceSha256": "a793bf8caf32a631c22d6b4efa7b84d1ca110d11ddbb43334a74ef304852aa23",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=287%3Bownerid=27021597764275116-279"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a793bf8caf32a631c22d6b4efa7b84d1ca110d11ddbb43334a74ef304852aa23.xml"
+     }
+    ],
+    "sha256": "410ccc311d7e95292017fe9e85e07dc109fbbdcc725f13a314a5f201f4516fc7",
+    "passages": 34,
+    "characters": 132286,
+    "bytes": 273499,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg045-grc-410ccc311d7e9529.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg047",
+   "author": "Galeno",
+   "title": "De totius morbi temporibus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg047&lang=grc&edition=11f67769a44cc762",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg047.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg047.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg047-grc-11f67769a44cc762.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg047-grc-11f67769a44cc762.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg047.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg047&lang=grc&edition=11f67769a44cc762",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg047.1st1K-grc1"
+     ],
+     "sha256": "11f67769a44cc76283dc37d9ef5e40346b103d3ad44fae16154eee76da9d8e42"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De totius morbi temporibus",
+      "titleLanguage": "und",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Lipsiae 7 440-462 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg047.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg047/tlg0057.tlg047.1st1K-grc1.xml",
+      "sourceSha256": "1660b564a725d5e1cf494fcb6ba7719bcd54dd81cafff4f79cd8ffbd25b80f2c",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=452"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Lipsiae",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1660b564a725d5e1cf494fcb6ba7719bcd54dd81cafff4f79cd8ffbd25b80f2c.xml"
+     }
+    ],
+    "sha256": "11f67769a44cc76283dc37d9ef5e40346b103d3ad44fae16154eee76da9d8e42",
+    "passages": 9,
+    "characters": 21847,
+    "bytes": 47222,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg047-grc-11f67769a44cc762.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg048",
+   "author": "Galeno",
+   "title": "De typis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg048&lang=grc&edition=0757dd23652f76fe",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg048.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg048.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg048-grc-0757dd23652f76fe.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg048-grc-0757dd23652f76fe.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg048.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg048&lang=grc&edition=0757dd23652f76fe",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg048.1st1K-grc1"
+     ],
+     "sha256": "0757dd23652f76fea0cea4b1fe78140920f588e87833c85340d0686fe17c31e0"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De typis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Lipsiae 7 463-474 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg048.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg048/tlg0057.tlg048.1st1K-grc1.xml",
+      "sourceSha256": "ae205e1c1e58f4f00ed3851948dff3364a5e7a2d7149f7547594433ddbd61555",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=474"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Lipsiae",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ae205e1c1e58f4f00ed3851948dff3364a5e7a2d7149f7547594433ddbd61555.xml"
+     }
+    ],
+    "sha256": "0757dd23652f76fea0cea4b1fe78140920f588e87833c85340d0686fe17c31e0",
+    "passages": 6,
+    "characters": 10293,
+    "bytes": 23435,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg048-grc-0757dd23652f76fe.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg055",
+   "author": "Galeno",
+   "title": "De inaequali intemperie",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg055&lang=grc&edition=41de66aa7f53bd1f",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg055.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg055.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg055-grc-41de66aa7f53bd1f.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg055-grc-41de66aa7f53bd1f.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg055.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg055&lang=grc&edition=41de66aa7f53bd1f",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg055.1st1K-grc1"
+     ],
+     "sha256": "41de66aa7f53bd1fbc99553a1712e5e168267ab577297a44458813dd1ae0ae11"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De inaequali intemperie",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 7 733-752 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg055.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg055/tlg0057.tlg055.1st1K-grc1.xml",
+      "sourceSha256": "8ce55b7525b215de1d187881544eed94439c2037084399713e8fc1685a06292f",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=745"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8ce55b7525b215de1d187881544eed94439c2037084399713e8fc1685a06292f.xml"
+     }
+    ],
+    "sha256": "41de66aa7f53bd1fbc99553a1712e5e168267ab577297a44458813dd1ae0ae11",
+    "passages": 10,
+    "characters": 19598,
+    "bytes": 42802,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg055-grc-41de66aa7f53bd1f.json"
+   }
+  },
+  {
+   "id": "cts-tlg0030-tlg002",
+   "author": "Hiperides",
+   "title": "Against Philippides",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "389–322 a. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0030-tlg002&lang=grc&edition=06663eab417d4f94",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0030.tlg002.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0030.tlg002.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg002-grc-06663eab417d4f94.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg002-grc-06663eab417d4f94.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0030.tlg002.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0030-tlg002&lang=grc&edition=06663eab417d4f94",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0030.tlg002.perseus-grc2"
+     ],
+     "sha256": "06663eab417d4f94c129420d090232aa06d0f3a5c4cd3cafe380051003fe858d"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Κατὰ Φιλιππίδου",
+      "titleLanguage": "grc",
+      "author": "Hyperides",
+      "editors": [
+       "J. O. Burtt"
+      ],
+      "bibliography": "Hyperides Minor Attic Orators J. O. Burtt London William Heinemann, Ltd. Cambridge, MA Harvard University Press 1954 1962 2 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0030.tlg002.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0030/tlg002/tlg0030.tlg002.perseus-grc2.xml",
+      "sourceSha256": "31556b57bf3221acbb2abb8f12a1b85bd919256eb9f323d4e2031da314e8d05e",
+      "sourceReferences": [
+       "https://archive.org/details/minoratticorator02maiduoft/page/410/mode/2up"
+      ],
+      "publicationYear": "1954",
+      "publisher": "William Heinemann, Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/31556b57bf3221acbb2abb8f12a1b85bd919256eb9f323d4e2031da314e8d05e.xml"
+     }
+    ],
+    "sha256": "06663eab417d4f94c129420d090232aa06d0f3a5c4cd3cafe380051003fe858d",
+    "passages": 29,
+    "characters": 5938,
+    "bytes": 18102,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg002-grc-06663eab417d4f94.json"
+   }
+  },
+  {
+   "id": "cts-tlg0030-tlg003",
+   "author": "Hiperides",
+   "title": "Against Athenogenes",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "389–322 a. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0030-tlg003&lang=grc&edition=34b8497fa1018d70",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0030.tlg003.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0030.tlg003.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg003-grc-34b8497fa1018d70.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg003-grc-34b8497fa1018d70.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0030.tlg003.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0030-tlg003&lang=grc&edition=34b8497fa1018d70",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0030.tlg003.perseus-grc2"
+     ],
+     "sha256": "34b8497fa1018d70403659680e1c2c891d7018e705b3d5a34e5422dd7898c3e4"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Κατ᾽ Ἀθηνογένους",
+      "titleLanguage": "grc",
+      "author": "Hyperides",
+      "editors": [
+       "J. O. Burtt"
+      ],
+      "bibliography": "Hyperides Minor Attic Orators J. O. Burtt London William Heinemann, Ltd. Cambridge, MA Harvard University Press 1954 1962 2 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0030.tlg003.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0030/tlg003/tlg0030.tlg003.perseus-grc2.xml",
+      "sourceSha256": "eb11d59cb0057c58683aa834adb3e14269c8d98c75b52c2f5fc2eb39a6afd243",
+      "sourceReferences": [
+       "https://archive.org/details/minoratticorator02maiduoft/page/430/mode/2up"
+      ],
+      "publicationYear": "1954",
+      "publisher": "William Heinemann, Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/eb11d59cb0057c58683aa834adb3e14269c8d98c75b52c2f5fc2eb39a6afd243.xml"
+     }
+    ],
+    "sha256": "34b8497fa1018d70403659680e1c2c891d7018e705b3d5a34e5422dd7898c3e4",
+    "passages": 38,
+    "characters": 14846,
+    "bytes": 36741,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg003-grc-34b8497fa1018d70.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg056",
+   "author": "Galeno",
+   "title": "De difficultate respirationis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg056&lang=grc&edition=38f4883bca5d6148",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg056.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg056.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg056-grc-38f4883bca5d6148.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg056-grc-38f4883bca5d6148.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg056.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg056&lang=grc&edition=38f4883bca5d6148",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg056.1st1K-grc1"
+     ],
+     "sha256": "38f4883bca5d614836d60b742027878bb8e4ea1077fc3f235e69c1266c7072dd"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De difficultate respirationis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 7 753-960 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg056.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg056/tlg0057.tlg056.1st1K-grc1.xml",
+      "sourceSha256": "35bce2018fc816a196db9589940ccd39edce34b1a13a034485292db1e81a43ca",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8n?urlappend=%3Bseq=765%3Bownerid=27021597764275678-7674"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/35bce2018fc816a196db9589940ccd39edce34b1a13a034485292db1e81a43ca.xml"
+     }
+    ],
+    "sha256": "38f4883bca5d614836d60b742027878bb8e4ea1077fc3f235e69c1266c7072dd",
+    "passages": 54,
+    "characters": 201049,
+    "bytes": 415026,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg056-grc-38f4883bca5d6148.json"
+   }
+  },
+  {
+   "id": "cts-tlg0030-tlg004",
+   "author": "Hiperides",
+   "title": "In Defence of Euxenippus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "389–322 a. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0030-tlg004&lang=grc&edition=d6c09bc998350922",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0030.tlg004.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0030.tlg004.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg004-grc-d6c09bc998350922.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg004-grc-d6c09bc998350922.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0030.tlg004.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0030-tlg004&lang=grc&edition=d6c09bc998350922",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0030.tlg004.perseus-grc2"
+     ],
+     "sha256": "d6c09bc998350922fca14553c6b5c1028e7caed62974dab44fd2a1a3fb6ab436"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Ὑπὲρ Εὐξενίππου ἐισαγγελίας ἀπολογία πρὸς Πολύευκτον",
+      "titleLanguage": "grc",
+      "author": "Hyperides",
+      "editors": [
+       "J. O. Burtt"
+      ],
+      "bibliography": "Hyperides Minor Attic Orators J. O. Burtt London William Heinemann, Ltd. Cambridge, MA Harvard University Press 1954 1962 2 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0030.tlg004.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0030/tlg004/tlg0030.tlg004.perseus-grc2.xml",
+      "sourceSha256": "2e0e20f3f63e83ce7d7eee9f98766e6005176c2004acccd0a76bcb1f3b0ff575",
+      "sourceReferences": [
+       "https://archive.org/details/minoratticorator02maiduoft/page/466/mode/2up"
+      ],
+      "publicationYear": "1954",
+      "publisher": "William Heinemann, Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2e0e20f3f63e83ce7d7eee9f98766e6005176c2004acccd0a76bcb1f3b0ff575.xml"
+     }
+    ],
+    "sha256": "d6c09bc998350922fca14553c6b5c1028e7caed62974dab44fd2a1a3fb6ab436",
+    "passages": 41,
+    "characters": 16422,
+    "bytes": 40779,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg004-grc-d6c09bc998350922.json"
+   }
   }
  ],
  "pdfPolicy": {
