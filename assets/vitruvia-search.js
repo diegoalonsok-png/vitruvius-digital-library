@@ -1768,6 +1768,26 @@ async function search(){
  S.semanticRanks=null;
  let questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
  const aiStatus=$("ai-status");if(aiStatus){aiStatus.hidden=true;aiStatus.textContent="";}
+ // Reading is an explicit action. Do not send the command to 17 bibliographic providers.
+ document.body.classList.toggle("vr-direct-reading",questionPlan?.kind==="reading");
+ if(questionPlan?.kind==="reading"){
+  document.body.classList.add("vitruvia-reading");
+  $("clear-search").hidden=false;
+  $("expand-search-sources").hidden=true;
+  $("result-list").replaceChildren();
+  $("result-list").setAttribute("aria-busy","false");
+  $("source-links").replaceChildren();
+  $("answer").hidden=true;
+  window.VitruviaArticles?.begin?.(q);
+  $("results-heading").textContent=S.lang==="en"?"Read the work":S.lang==="fr"?"Lire l’œuvre":"Leer la obra";
+  $("result-state").textContent="";
+  S.searchComplete=true;
+  window.VitruviaSearchSnapshot={query:q,rows:[],complete:true,searchId:id};
+  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode}));
+  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q}}));
+  window.VitruviaQuestionIntent?.showReading?.(q);
+  return;
+ }
  /* Comprension de la consulta antes de preguntar a ninguna fuente: grafia,
     flexion, escritura cruzada, onomastica y citas. Si el modulo no estuviera
     disponible, el buscador sigue funcionando como antes. */
@@ -2379,7 +2399,7 @@ function clearSearch(options){
  window.VitruviaSearchSnapshot=null;
  const menu=$("search-suggestions");menu.hidden=true;menu.replaceChildren();
  searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant");
- document.body.classList.remove("vitruvia-reading");
+ document.body.classList.remove("vitruvia-reading","vr-direct-reading");
  window.dispatchEvent(new Event("vitruvia:clear"));
  if(!preserveUrl)history.replaceState(null,"","vitruvia.html");
  $("result-list").replaceChildren(node("div","empty",T().idle));
