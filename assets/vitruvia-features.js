@@ -49,6 +49,9 @@
   return false;
  }
  window.VitruviaSearchPreferences={textOnlyQuery};
+ window.addEventListener('vitruvia:search',event=>{
+  if(window.VitruviaQuestionIntent?.architecturalVisual(event.detail?.query))void load('images').catch(()=>{});
+ });
  window.addEventListener('vitruvia:results',event=>{
   if(!event.detail?.query||!event.detail?.rows?.length)return;
   if(textOnlyQuery(event.detail.query))return;
