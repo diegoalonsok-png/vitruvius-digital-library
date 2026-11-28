@@ -322,6 +322,102 @@ const cases=[
   [
     "¿Y qué es un agujero negro?",
     false
+  ],
+  [
+    "¿Qué aportó a la ciencia?",
+    true
+  ],
+  [
+    "¿Y su fecha de muerte?",
+    true
+  ],
+  [
+    "¿Y la obra de Gaudí?",
+    false
+  ],
+  [
+    "¿Y las obras de Miguel Ángel?",
+    false
+  ],
+  [
+    "¿Dónde vivió?",
+    true
+  ],
+  [
+    "¿Cómo murió?",
+    true
+  ],
+  [
+    "¿Quién lo sucedió?",
+    true
+  ],
+  [
+    "¿Qué descubrimientos hizo?",
+    true
+  ],
+  [
+    "¿Y su relación con Roma?",
+    true
+  ],
+  [
+    "¿Y el origen del universo?",
+    false
+  ],
+  [
+    "¿Y la historia de Japón?",
+    false
+  ],
+  [
+    "How was she educated?",
+    true
+  ],
+  [
+    "What were his influences?",
+    true
+  ],
+  [
+    "How old was he?",
+    true
+  ],
+  [
+    "What is the history of Rome?",
+    false
+  ],
+  [
+    "And his books on optics?",
+    true
+  ],
+  [
+    "And the books of Newton?",
+    false
+  ],
+  [
+    "His works of art",
+    true
+  ],
+  [
+    "Ses œuvres de jeunesse",
+    true
+  ],
+  [
+    "Où vivait-il ?",
+    true
+  ],
+  [
+    "Comment est-il mort ?",
+    true
+  ],
+  [
+    "Quel était son métier ?",
+    true
+  ],
+  [
+    "Et les œuvres de Monet ?",
+    false
+  ],
+  [
+    "Son architecture moderne",
+    true
   ]
 ];
 let pass=0;for(const [q,w] of cases){if(f(q)===w)pass++;else console.error('FAIL',q,w)}
