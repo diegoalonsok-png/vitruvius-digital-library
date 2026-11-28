@@ -84290,6 +84290,1052 @@
     "bytes": 40779,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0030-tlg004-grc-d6c09bc998350922.json"
    }
+  },
+  {
+   "id": "cts-tlg0057-tlg095",
+   "author": "Galeno",
+   "title": "In Hippocratis De articulis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg095&lang=grc&edition=9861041e50b32345",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg095.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg095.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg095-grc-9861041e50b32345.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg095-grc-9861041e50b32345.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg095.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg095&lang=grc&edition=9861041e50b32345",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg095.1st1K-grc1"
+     ],
+     "sha256": "9861041e50b32345d7a6063c0d1c432fbdcdd1bc39e5c7fd0b443801fb852a62"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "In Hippocratis De articulis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Lipsiae 18.1 300-345 423-767 1829 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg095.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg095/tlg0057.tlg095.1st1K-grc1.xml",
+      "sourceSha256": "fde912e1e63f65738e31b2c6961b77b04907e70fb96e04b7527ab025b1de760b",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8z?urlappend=%3Bseq=314"
+      ],
+      "publicationYear": "1829",
+      "publisher": "Knobloch",
+      "publicationPlace": "Lipsiae",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/fde912e1e63f65738e31b2c6961b77b04907e70fb96e04b7527ab025b1de760b.xml"
+     }
+    ],
+    "sha256": "9861041e50b32345d7a6063c0d1c432fbdcdd1bc39e5c7fd0b443801fb852a62",
+    "passages": 541,
+    "characters": 320695,
+    "bytes": 733761,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg095-grc-9861041e50b32345.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg057",
+   "author": "Galeno",
+   "title": "De locis affectis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg057&lang=grc&edition=87a2c137bae1d67c",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg057.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg057.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg057-grc-87a2c137bae1d67c.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg057-grc-87a2c137bae1d67c.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg057.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg057&lang=grc&edition=87a2c137bae1d67c",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg057.1st1K-grc1"
+     ],
+     "sha256": "87a2c137bae1d67c8579baddb9cb2572292471f347d7cf67d073e2b8991c45dc"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De locis affectis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 8 1-452 1824 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg057.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg057/tlg0057.tlg057.1st1K-grc1.xml",
+      "sourceSha256": "d94273afd74d2e26584d35fff86c036900cc9fb39fad8660a0b35cab57373b31",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8p?urlappend=%3Bseq=11"
+      ],
+      "publicationYear": "1824",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d94273afd74d2e26584d35fff86c036900cc9fb39fad8660a0b35cab57373b31.xml"
+     }
+    ],
+    "sha256": "87a2c137bae1d67c8579baddb9cb2572292471f347d7cf67d073e2b8991c45dc",
+    "passages": 69,
+    "characters": 444120,
+    "bytes": 906744,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg057-grc-87a2c137bae1d67c.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg096",
+   "author": "Galeno",
+   "title": "De Humero iis Modis Prolapso quos Hippocrates non Vidit",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg096&lang=grc&edition=b4e2c6766dc445ac",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg096.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg096.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg096-grc-b4e2c6766dc445ac.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg096-grc-b4e2c6766dc445ac.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg096.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg096&lang=grc&edition=b4e2c6766dc445ac",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg096.1st1K-grc1"
+     ],
+     "sha256": "b4e2c6766dc445ac9d2d578dbdf3966571a918299f9314b5f886fe7a966e0d1a"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De Humero iis Modis Prolapso quos Hippocrates non Vidit",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Lipsiae 18.1 346-422 1829 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg096.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg096/tlg0057.tlg096.1st1K-grc1.xml",
+      "sourceSha256": "f5b303c1210af071e38b9516ff733e17287d6238f1fabf7568a9899cdf13382b",
+      "sourceReferences": [
+       "https://catalog.hathitrust.org/Record/009723957"
+      ],
+      "publicationYear": "1829",
+      "publisher": "Knobloch",
+      "publicationPlace": "Lipsiae",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f5b303c1210af071e38b9516ff733e17287d6238f1fabf7568a9899cdf13382b.xml"
+     }
+    ],
+    "sha256": "b4e2c6766dc445ac9d2d578dbdf3966571a918299f9314b5f886fe7a966e0d1a",
+    "passages": 112,
+    "characters": 61295,
+    "bytes": 142964,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg096-grc-b4e2c6766dc445ac.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg085",
+   "author": "Galeno",
+   "title": "In Hippocratis De natura hominis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg085&lang=grc&edition=62dbd0561de4e573",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg085.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg085.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg085-grc-62dbd0561de4e573.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg085-grc-62dbd0561de4e573.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg085.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg085&lang=grc&edition=62dbd0561de4e573",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg085.1st1K-grc1"
+     ],
+     "sha256": "62dbd0561de4e573b69112a4bec68c4441dd298e596fb50d1ee111e7430cfe9a"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "In Hippocratis De natura hominis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 15 1-173 1828 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg085.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg085/tlg0057.tlg085.1st1K-grc1.xml",
+      "sourceSha256": "427a0273f7cb393278da9bc457e954ec33b9720f3eb68486302687d1b8d4fdcb",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp8x?urlappend=%3Bseq=17%3Bownerid=27021597764276554-21"
+      ],
+      "publicationYear": "1828",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/427a0273f7cb393278da9bc457e954ec33b9720f3eb68486302687d1b8d4fdcb.xml"
+     }
+    ],
+    "sha256": "62dbd0561de4e573b69112a4bec68c4441dd298e596fb50d1ee111e7430cfe9a",
+    "passages": 144,
+    "characters": 149352,
+    "bytes": 315655,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg085-grc-62dbd0561de4e573.json"
+   }
+  },
+  {
+   "id": "cts-tlg0062-tlg030",
+   "author": "Luciano de Samósata",
+   "title": "De parasito sive artem esse parasiticam",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "c. 125–c. 180 d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0062-tlg030&lang=grc&edition=bb6aaf28fbb5df20",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0062.tlg030.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0062.tlg030.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg030-grc-bb6aaf28fbb5df20.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg030-grc-bb6aaf28fbb5df20.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0062.tlg030.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg030&lang=grc&edition=bb6aaf28fbb5df20",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0062.tlg030.perseus-grc2"
+     ],
+     "sha256": "bb6aaf28fbb5df20759f9129dc6c65fe974b70533f64452fc3006a95bd63f828"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Περὶ τοῦ Παρασίτου ὅτι Τέχνη ἡ Παρασιτική",
+      "titleLanguage": "grc",
+      "author": "Lucian",
+      "editors": [
+       "Austin Morris Harmon"
+      ],
+      "bibliography": "Lucian Lucian Austin Morris Harmon London William Heinemann Ltd. Cambridge, MA Harvard University Press 1921 3 Loeb Classical Library Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0062.tlg030.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg030/tlg0062.tlg030.perseus-grc2.xml",
+      "sourceSha256": "4663189e2054639a47f05e4409d47aff5b862fa2ddd1c2bce954ee0dc29704eb",
+      "sourceReferences": [
+       "https://archive.org/details/lucianhar03luciuoft/page/236/mode/2up"
+      ],
+      "publicationYear": "1921",
+      "publisher": "William Heinemann Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4663189e2054639a47f05e4409d47aff5b862fa2ddd1c2bce954ee0dc29704eb.xml"
+     }
+    ],
+    "sha256": "bb6aaf28fbb5df20759f9129dc6c65fe974b70533f64452fc3006a95bd63f828",
+    "passages": 189,
+    "characters": 40336,
+    "bytes": 110470,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg030-grc-bb6aaf28fbb5df20.json"
+   }
+  },
+  {
+   "id": "cts-tlg0062-tlg031",
+   "author": "Luciano de Samósata",
+   "title": "Philopseudes sive incredulus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "c. 125–c. 180 d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0062-tlg031&lang=grc&edition=7bcd770c67b817c6",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0062.tlg031.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0062.tlg031.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg031-grc-7bcd770c67b817c6.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg031-grc-7bcd770c67b817c6.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0062.tlg031.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg031&lang=grc&edition=7bcd770c67b817c6",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0062.tlg031.perseus-grc2"
+     ],
+     "sha256": "7bcd770c67b817c6266d1145631cac3ab48a2ba6482f9fe04fd166da5e623ffb"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Φιλοψευδὴς ἢ Ἀπιστῶν",
+      "titleLanguage": "grc",
+      "author": "Lucian",
+      "editors": [
+       "Austin Morris Harmon"
+      ],
+      "bibliography": "Lucian Lucian Austin Morris Harmon London William Heinemann Ltd. Cambridge, MA Harvard University Press 1921 3 Loeb Classical Library Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0062.tlg031.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg031/tlg0062.tlg031.perseus-grc2.xml",
+      "sourceSha256": "c1c7a33b6bf7fcd9f2acae25f420bbe523d200b3006c9530daf056a3e2943e7d",
+      "sourceReferences": [
+       "https://archive.org/details/lucianhar03luciuoft/page/320/mode/2up"
+      ],
+      "publicationYear": "1921",
+      "publisher": "William Heinemann Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c1c7a33b6bf7fcd9f2acae25f420bbe523d200b3006c9530daf056a3e2943e7d.xml"
+     }
+    ],
+    "sha256": "7bcd770c67b817c6266d1145631cac3ab48a2ba6482f9fe04fd166da5e623ffb",
+    "passages": 49,
+    "characters": 38607,
+    "bytes": 85314,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg031-grc-7bcd770c67b817c6.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg099",
+   "author": "Galeno",
+   "title": "In Hippocratis Prognosticum",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg099&lang=grc&edition=1569ede7d5fed9f5",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg099.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg099.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg099-grc-1569ede7d5fed9f5.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg099-grc-1569ede7d5fed9f5.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg099.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg099&lang=grc&edition=1569ede7d5fed9f5",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg099.1st1K-grc1"
+     ],
+     "sha256": "1569ede7d5fed9f5e43084a19c5cf61ba7e885053ae6efe44369cf768bfdf2d7"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "In Hippocratis Prognosticum",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Lipsiae 18.2 1-317 1830 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg099.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg099/tlg0057.tlg099.1st1K-grc1.xml",
+      "sourceSha256": "ad0c63f6dd9d5afdfe8f2683014bed795d4505851d2980da4a629ad0eecfcc4d",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp91?urlappend=%3Bseq=15%3Bownerid=27021597764270376-29"
+      ],
+      "publicationYear": "1830",
+      "publisher": "Knobloch",
+      "publicationPlace": "Lipsiae",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ad0c63f6dd9d5afdfe8f2683014bed795d4505851d2980da4a629ad0eecfcc4d.xml"
+     }
+    ],
+    "sha256": "1569ede7d5fed9f5e43084a19c5cf61ba7e885053ae6efe44369cf768bfdf2d7",
+    "passages": 323,
+    "characters": 268068,
+    "bytes": 589249,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg099-grc-1569ede7d5fed9f5.json"
+   }
+  },
+  {
+   "id": "cts-tlg0057-tlg100",
+   "author": "Galeno",
+   "title": "In Hippocratis De fracturis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0057-tlg100&lang=grc&edition=b13b64070e74bf94",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0057.tlg100.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0057.tlg100.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg100-grc-b13b64070e74bf94.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg100-grc-b13b64070e74bf94.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0057.tlg100.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0057-tlg100&lang=grc&edition=b13b64070e74bf94",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0057.tlg100.1st1K-grc1"
+     ],
+     "sha256": "b13b64070e74bf947ae392ff23cf23ad87bc33c414afa06a14c524d6adc33ceb"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "In Hippocratis De fracturis",
+      "titleLanguage": "lat",
+      "author": "Galen",
+      "editors": [
+       "Karl Gottlob Kühn"
+      ],
+      "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 18.2 318-628 1830 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0057.tlg100.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg100/tlg0057.tlg100.1st1K-grc1.xml",
+      "sourceSha256": "d4338f438170750cb7f55f0e4d7dfc8f3bbb43b9bf523d2e1c7dd1063a41e09f",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/hvd.hxpp91?urlappend=%3Bseq=332"
+      ],
+      "publicationYear": "1830",
+      "publisher": "Knobloch",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d4338f438170750cb7f55f0e4d7dfc8f3bbb43b9bf523d2e1c7dd1063a41e09f.xml"
+     }
+    ],
+    "sha256": "b13b64070e74bf947ae392ff23cf23ad87bc33c414afa06a14c524d6adc33ceb",
+    "passages": 408,
+    "characters": 258802,
+    "bytes": 583739,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg100-grc-b13b64070e74bf94.json"
+   }
+  },
+  {
+   "id": "cts-tlg0062-tlg032",
+   "author": "Luciano de Samósata",
+   "title": "Dearum judicium",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "c. 125–c. 180 d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0062-tlg032&lang=grc&edition=1bf5c35e92405ce0",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0062.tlg032.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0062.tlg032.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg032-grc-1bf5c35e92405ce0.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg032-grc-1bf5c35e92405ce0.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0062.tlg032.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg032&lang=grc&edition=1bf5c35e92405ce0",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0062.tlg032.perseus-grc2"
+     ],
+     "sha256": "1bf5c35e92405ce0eeda68e7d741bd9009f51c8b72057a9a2156ac2ba5f21218"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Θεῶν Κρίσις",
+      "titleLanguage": "grc",
+      "author": "Lucian",
+      "editors": [
+       "Austin Morris Harmon"
+      ],
+      "bibliography": "Lucian Lucian Austin Morris Harmon London William Heinemann Ltd. Cambridge, MA Harvard University Press 1921 3 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0062.tlg032.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg032/tlg0062.tlg032.perseus-grc2.xml",
+      "sourceSha256": "03914a725e3e7be17da8a1805a9806660e2401f315f87b3d982ffa7c1c200be9",
+      "sourceReferences": [
+       "https://archive.org/details/lucianhar03luciuoft/page/384/mode/2up"
+      ],
+      "publicationYear": "1921",
+      "publisher": "William Heinemann Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/03914a725e3e7be17da8a1805a9806660e2401f315f87b3d982ffa7c1c200be9.xml"
+     }
+    ],
+    "sha256": "1bf5c35e92405ce0eeda68e7d741bd9009f51c8b72057a9a2156ac2ba5f21218",
+    "passages": 77,
+    "characters": 11913,
+    "bytes": 37302,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg032-grc-1bf5c35e92405ce0.json"
+   }
+  },
+  {
+   "id": "cts-tlg0062-tlg033",
+   "author": "Luciano de Samósata",
+   "title": "De mercede",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "c. 125–c. 180 d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0062-tlg033&lang=grc&edition=401672f7c2cd23d7",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0062.tlg033.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0062.tlg033.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0062.tlg033.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg033&lang=grc&edition=401672f7c2cd23d7",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0062.tlg033.perseus-grc2"
+     ],
+     "sha256": "401672f7c2cd23d7f3033f81fcc304fb515de6dad6ed947521f37eb895fe4868"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Περὶ τῶν ἐν Μισθῷ συνόντων",
+      "titleLanguage": "grc",
+      "author": "Lucian",
+      "editors": [
+       "Austin Morris Harmon"
+      ],
+      "bibliography": "Lucian Lucian Austin Morris Harmon London William Heinemann Ltd. Cambridge, MA Harvard University Press 1921 3 Loeb Classical Library Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg033/tlg0062.tlg033.perseus-grc2.xml",
+      "sourceSha256": "f4a1bc05989312aaa7e69f6aabcca14baf90e3b4d5514139472db6c2d2a4851c",
+      "sourceReferences": [
+       "https://archive.org/details/lucianhar03luciuoft/page/412/mode/2up"
+      ],
+      "publicationYear": "1921",
+      "publisher": "William Heinemann Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f4a1bc05989312aaa7e69f6aabcca14baf90e3b4d5514139472db6c2d2a4851c.xml"
+     }
+    ],
+    "sha256": "401672f7c2cd23d7f3033f81fcc304fb515de6dad6ed947521f37eb895fe4868",
+    "passages": 66,
+    "characters": 44441,
+    "bytes": 99671,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json"
+   }
+  },
+  {
+   "id": "cts-tlg0031-tlg003",
+   "author": "Nuevo Testamento",
+   "title": "Luke",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "s. I d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0031-tlg003&lang=grc&edition=ebf77ab7221d4ff0",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0031.tlg003.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0031.tlg003.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-grc-ebf77ab7221d4ff0.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-grc-ebf77ab7221d4ff0.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0031.tlg003.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg003&lang=grc&edition=ebf77ab7221d4ff0",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0031.tlg003.perseus-grc2"
+     ],
+     "sha256": "ebf77ab7221d4ff0c01f11a9a920bda0fec7840b9400e4cf7c18603145f7e45f"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Λουκᾶν",
+      "titleLanguage": "grc",
+      "author": "New Testament",
+      "editors": [
+       "Brooke Foss Westcott",
+       "Fenton John Anthony Hort"
+      ],
+      "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0031.tlg003.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg003/tlg0031.tlg003.perseus-grc2.xml",
+      "sourceSha256": "03dc2192cffaa9aa5097e65be232911d4e82137bda2d0aa3be52687f571a9279",
+      "sourceReferences": [
+       "https://archive.org/details/newtestamentinor00west_0/page/n119/mode/2up",
+       "https://archive.org/details/newtestamentino00west"
+      ],
+      "publicationYear": "1882-1892",
+      "publisher": "Harper and Brothers",
+      "publicationPlace": "New York",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/03dc2192cffaa9aa5097e65be232911d4e82137bda2d0aa3be52687f571a9279.xml"
+     }
+    ],
+    "sha256": "ebf77ab7221d4ff0c01f11a9a920bda0fec7840b9400e4cf7c18603145f7e45f",
+    "passages": 1150,
+    "characters": 116849,
+    "bytes": 417225,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-grc-ebf77ab7221d4ff0.json"
+   }
+  },
+  {
+   "id": "cts-tlg0031-tlg004",
+   "author": "Nuevo Testamento",
+   "title": "John",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "s. I d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0031-tlg004&lang=grc&edition=08f23210d27fad1e",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0031.tlg004.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0031.tlg004.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-grc-08f23210d27fad1e.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-grc-08f23210d27fad1e.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0031.tlg004.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg004&lang=grc&edition=08f23210d27fad1e",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0031.tlg004.perseus-grc2"
+     ],
+     "sha256": "08f23210d27fad1e87b89d3f6fffdd08f2462778f37f9f7844788d6d7f42385c"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Ἰωάννην",
+      "titleLanguage": "grc",
+      "author": "New Testament",
+      "editors": [
+       "Brooke Foss Westcott",
+       "Fenton John Anthony Hort"
+      ],
+      "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0031.tlg004.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg004/tlg0031.tlg004.perseus-grc2.xml",
+      "sourceSha256": "a0b143ada0e8ff7ae068a7f098032712cb92ba425ce9f8ce1d6be564fbadd896",
+      "sourceReferences": [
+       "https://archive.org/details/newtestamentinor00west_0/page/n191/mode/2up",
+       "https://archive.org/details/newtestamentino00west"
+      ],
+      "publicationYear": "1882-1892",
+      "publisher": "Harper and Brothers",
+      "publicationPlace": "New York",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a0b143ada0e8ff7ae068a7f098032712cb92ba425ce9f8ce1d6be564fbadd896.xml"
+     }
+    ],
+    "sha256": "08f23210d27fad1e87b89d3f6fffdd08f2462778f37f9f7844788d6d7f42385c",
+    "passages": 879,
+    "characters": 88239,
+    "bytes": 317214,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-grc-08f23210d27fad1e.json"
+   }
+  },
+  {
+   "id": "cts-tlg0031-tlg005",
+   "author": "Nuevo Testamento",
+   "title": "Acts",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "s. I d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0031-tlg005&lang=grc&edition=cb38df238cda032d",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0031.tlg005.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0031.tlg005.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0031.tlg005.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg005&lang=grc&edition=cb38df238cda032d",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0031.tlg005.perseus-grc2"
+     ],
+     "sha256": "cb38df238cda032d47139c073a783b5210fa5b80d05fdbb5b5abe36ecfa8f228"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Πράξεις",
+      "titleLanguage": "grc",
+      "author": "New Testament",
+      "editors": [
+       "Brooke Foss Westcott",
+       "Fenton John Anthony Hort"
+      ],
+      "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0031.tlg005.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg005/tlg0031.tlg005.perseus-grc2.xml",
+      "sourceSha256": "45e92bd021f6dd8222ba2f46b66a4b0e040e328e04cafd0bb488fdf1703336b1",
+      "sourceReferences": [
+       "https://archive.org/details/newtestamentinor00west_0/page/244/mode/2up",
+       "https://archive.org/details/newtestamentino00west"
+      ],
+      "publicationYear": "1882-1892",
+      "publisher": "Harper and Brothers",
+      "publicationPlace": "New York",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/45e92bd021f6dd8222ba2f46b66a4b0e040e328e04cafd0bb488fdf1703336b1.xml"
+     }
+    ],
+    "sha256": "cb38df238cda032d47139c073a783b5210fa5b80d05fdbb5b5abe36ecfa8f228",
+    "passages": 1008,
+    "characters": 115116,
+    "bytes": 390652,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json"
+   }
   }
  ],
  "pdfPolicy": {

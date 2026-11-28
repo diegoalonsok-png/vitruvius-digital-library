@@ -2,8 +2,8 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-11-28",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1222,
- "works": 909,
+ "count": 1235,
+ "works": 922,
  "entries": [
   {
    "workId": "aeneas-tacticus-poliorketika",
@@ -5092,6 +5092,45 @@
    "passages": 41
   },
   {
+   "workId": "cts-tlg0031-tlg003",
+   "author": "Nuevo Testamento",
+   "title": "Luke",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-grc-ebf77ab7221d4ff0.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg003&lang=grc&edition=ebf77ab7221d4ff0",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg003.perseus-grc2",
+   "sha256": "ebf77ab7221d4ff0c01f11a9a920bda0fec7840b9400e4cf7c18603145f7e45f",
+   "passages": 1150
+  },
+  {
+   "workId": "cts-tlg0031-tlg004",
+   "author": "Nuevo Testamento",
+   "title": "John",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-grc-08f23210d27fad1e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg004&lang=grc&edition=08f23210d27fad1e",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg004.perseus-grc2",
+   "sha256": "08f23210d27fad1e87b89d3f6fffdd08f2462778f37f9f7844788d6d7f42385c",
+   "passages": 879
+  },
+  {
+   "workId": "cts-tlg0031-tlg005",
+   "author": "Nuevo Testamento",
+   "title": "Acts",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg005&lang=grc&edition=cb38df238cda032d",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg005.perseus-grc2",
+   "sha256": "cb38df238cda032d47139c073a783b5210fa5b80d05fdbb5b5abe36ecfa8f228",
+   "passages": 1008
+  },
+  {
    "workId": "cts-tlg0032-tlg003",
    "author": "Jenofonte",
    "title": "Economics",
@@ -5638,6 +5677,19 @@
    "passages": 54
   },
   {
+   "workId": "cts-tlg0057-tlg057",
+   "author": "Galeno",
+   "title": "De locis affectis",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg057-grc-87a2c137bae1d67c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0057-tlg057&lang=grc&edition=87a2c137bae1d67c",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0057.tlg057.1st1K-grc1",
+   "sha256": "87a2c137bae1d67c8579baddb9cb2572292471f347d7cf67d073e2b8991c45dc",
+   "passages": 69
+  },
+  {
    "workId": "cts-tlg0057-tlg058",
    "author": "Galeno",
    "title": "De pulsibus ad tirones",
@@ -5976,6 +6028,19 @@
    "passages": 2
   },
   {
+   "workId": "cts-tlg0057-tlg085",
+   "author": "Galeno",
+   "title": "In Hippocratis De natura hominis",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg085-grc-62dbd0561de4e573.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0057-tlg085&lang=grc&edition=62dbd0561de4e573",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0057.tlg085.1st1K-grc1",
+   "sha256": "62dbd0561de4e573b69112a4bec68c4441dd298e596fb50d1ee111e7430cfe9a",
+   "passages": 144
+  },
+  {
    "workId": "cts-tlg0057-tlg086",
    "author": "Galeno",
    "title": "In Hippocratis vel Polybi Opus de Salubri Victus Ratione Privatorum Commentarius",
@@ -6052,6 +6117,58 @@
    "sourceUrn": "urn:cts:greekLit:tlg0057.tlg094.1st1K-grc1",
    "sha256": "28ca9ca5e3f3e6713c75e9b043e98940b42322787aa5c726d2400d7b372b8ebd",
    "passages": 9
+  },
+  {
+   "workId": "cts-tlg0057-tlg095",
+   "author": "Galeno",
+   "title": "In Hippocratis De articulis",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg095-grc-9861041e50b32345.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0057-tlg095&lang=grc&edition=9861041e50b32345",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0057.tlg095.1st1K-grc1",
+   "sha256": "9861041e50b32345d7a6063c0d1c432fbdcdd1bc39e5c7fd0b443801fb852a62",
+   "passages": 541
+  },
+  {
+   "workId": "cts-tlg0057-tlg096",
+   "author": "Galeno",
+   "title": "De Humero iis Modis Prolapso quos Hippocrates non Vidit",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg096-grc-b4e2c6766dc445ac.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0057-tlg096&lang=grc&edition=b4e2c6766dc445ac",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0057.tlg096.1st1K-grc1",
+   "sha256": "b4e2c6766dc445ac9d2d578dbdf3966571a918299f9314b5f886fe7a966e0d1a",
+   "passages": 112
+  },
+  {
+   "workId": "cts-tlg0057-tlg099",
+   "author": "Galeno",
+   "title": "In Hippocratis Prognosticum",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg099-grc-1569ede7d5fed9f5.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0057-tlg099&lang=grc&edition=1569ede7d5fed9f5",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0057.tlg099.1st1K-grc1",
+   "sha256": "1569ede7d5fed9f5e43084a19c5cf61ba7e885053ae6efe44369cf768bfdf2d7",
+   "passages": 323
+  },
+  {
+   "workId": "cts-tlg0057-tlg100",
+   "author": "Galeno",
+   "title": "In Hippocratis De fracturis",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg100-grc-b13b64070e74bf94.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0057-tlg100&lang=grc&edition=b13b64070e74bf94",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0057.tlg100.1st1K-grc1",
+   "sha256": "b13b64070e74bf947ae392ff23cf23ad87bc33c414afa06a14c524d6adc33ceb",
+   "passages": 408
   },
   {
    "workId": "cts-tlg0057-tlg101",
@@ -7155,6 +7272,58 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-grc2",
    "sha256": "faa86b3dcec6d59f582c71d88dcacfd90f4753e8ced8095d9656d6febc79ad28",
    "passages": 22
+  },
+  {
+   "workId": "cts-tlg0062-tlg030",
+   "author": "Luciano de Samósata",
+   "title": "De parasito sive artem esse parasiticam",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg030-grc-bb6aaf28fbb5df20.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg030&lang=grc&edition=bb6aaf28fbb5df20",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg030.perseus-grc2",
+   "sha256": "bb6aaf28fbb5df20759f9129dc6c65fe974b70533f64452fc3006a95bd63f828",
+   "passages": 189
+  },
+  {
+   "workId": "cts-tlg0062-tlg031",
+   "author": "Luciano de Samósata",
+   "title": "Philopseudes sive incredulus",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg031-grc-7bcd770c67b817c6.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg031&lang=grc&edition=7bcd770c67b817c6",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg031.perseus-grc2",
+   "sha256": "7bcd770c67b817c6266d1145631cac3ab48a2ba6482f9fe04fd166da5e623ffb",
+   "passages": 49
+  },
+  {
+   "workId": "cts-tlg0062-tlg032",
+   "author": "Luciano de Samósata",
+   "title": "Dearum judicium",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg032-grc-1bf5c35e92405ce0.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg032&lang=grc&edition=1bf5c35e92405ce0",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg032.perseus-grc2",
+   "sha256": "1bf5c35e92405ce0eeda68e7d741bd9009f51c8b72057a9a2156ac2ba5f21218",
+   "passages": 77
+  },
+  {
+   "workId": "cts-tlg0062-tlg033",
+   "author": "Luciano de Samósata",
+   "title": "De mercede",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg033&lang=grc&edition=401672f7c2cd23d7",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-grc2",
+   "sha256": "401672f7c2cd23d7f3033f81fcc304fb515de6dad6ed947521f37eb895fe4868",
+   "passages": 66
   },
   {
    "workId": "cts-tlg0062-tlg034",
