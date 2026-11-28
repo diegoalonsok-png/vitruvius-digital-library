@@ -13,7 +13,7 @@ panel.style.cssText='margin:18px 0;padding:16px;border:1px solid var(--line,#777
 const heading=el('h3'),notice=el('p'),button=el('button'),status=el('p'),answer=el('div'),refs=el('ol');
 button.type='button';button.className='tab';status.setAttribute('role','status');answer.style.whiteSpace='pre-wrap';answer.style.lineHeight='1.65';refs.style.overflowWrap='anywhere';
 panel.append(heading,notice,button,status,answer,refs);article.before(panel);
-let enginePromise=null,engine=null,enabled=false,working=false,pending=null,sequence=0,snapshot=null,lastKey='',timer=0;
+let enginePromise=null,engine=null,enabled=false,working=false,pending=null,sequence=0,snapshot=null,lastKey='',activeKey='',timer=0;
 function labels(){
  heading.textContent=L('AI research · experimental','Investigación con IA · experimental','Recherche IA · expérimentale');
  notice.textContent=L('Local language model. First use may download hundreds of MB or more. Requires compatible WebGPU. Generated text may be wrong; check the source records.','Modelo de lenguaje local. El primer uso puede descargar cientos de MB o más. Requiere WebGPU compatible. La síntesis puede contener errores; consultar las fuentes.','Modèle local. Premier usage : téléchargement potentiellement important. WebGPU compatible requis. Vérifier la synthèse dans les sources.');
@@ -83,14 +83,14 @@ async function generate(job){
 }
 async function pump(){
  if(working||!pending)return;
- working=true;const job=pending;pending=null;
- try{await generate(job)}finally{working=false;if(pending)void pump()}
+ working=true;const job=pending;pending=null;activeKey=job.key;
+ try{await generate(job)}finally{working=false;activeKey='';if(pending)void pump()}
 }
 function enqueue(s){
  if(!enabled||!s?.query)return;
  const sources=evidence(s);if(!sources.length)return;
  const key=JSON.stringify([s.query,lang(),sources.map(x=>[x.url,x.excerpt])]);
- if(key===lastKey||key===pending?.key)return;
+ if(key===lastKey||key===activeKey||key===pending?.key)return;
  pending={s,sources,key,token:sequence};void pump();
 }
 function receive(s){
