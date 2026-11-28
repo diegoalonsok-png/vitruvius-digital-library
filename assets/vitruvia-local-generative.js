@@ -25,7 +25,19 @@ labels();
 // queries: a new named entity is a new search unless explicitly anaphoric.
 function isFollowup(q){
  const v=String(q||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/^[¿¡]+/,'');
- return /^(?:and (?:his|her|its|their|what|when|where|why|how)|what about (?:his|her|its|their)|(?:his|her|its|their)\b|y (?:sus?|que|cuando|donde|como|por que|cual(?:es)?)\b|sus?\b|(?:et |qu.en est.il de )?(?:ses|son|sa)\b)/i.test(v);
+ // Restrict possessives to research vocabulary: "Son House", "Su Shi",
+ // "Sus scrofa", and titles are not conversational pronouns in isolation.
+ const esNoun='obras?|libros?|plantas?|planos?|cortes?|vistas?|proyectos?|tratados?|pinturas?|cuadros?|escritos?|vida|biografia|influencia|musica|discos?|albumes|canciones?|estilo|teoria|familia|fecha|autor|significado|origen';
+ const enNoun='works?|books?|plans?|drawings?|sections?|paintings?|writings?|life|biography|influence|music|albums?|songs?|style|theory|family|date|author|meaning|origin';
+ const frNoun='oeuvres?|œuvres?|livres?|plans?|dessins?|coupes?|tableaux|ecrits?|vie|biographie|influence|musique|albums?|chansons?|style|theorie|famille|date|auteur|sens|origine';
+ if(new RegExp('^(?:y )?(?:sus?|los|las) (?:'+esNoun+')\\b').test(v))return true;
+ if(new RegExp('^(?:(?:and |what about )?(?:his|her|its|their)|and what about the) (?:'+enNoun+')\\b').test(v))return true;
+ if(new RegExp('^(?:et )?(?:ses|son|sa) (?:'+frNoun+')\\b').test(v))return true;
+ if(/^(?:y )?(?:cuando nacio|donde murio|que escribio|que construyo|en que ano)(?:\s*[?!.]*)$/.test(v))return true;
+ if(/^(?:y )?(?:cual(?:es)? (?:fue|es|son|fueron) su[s]? |que relacion tiene con (?:el|ella|ellos)\b)/.test(v))return true;
+ if(/^(?:and )?(?:when|where|what|why|how) (?:was|were|is|are|did|does|do|has|have|had|could|would|can) (?:he|she|it|they)\b/.test(v))return true;
+ if(/^(?:quand|ou|comment|pourquoi) (?:est|a|etait|avait)-(?:il|elle|ils|elles)\b|^qu'a-t-(?:il|elle)\b/.test(v))return true;
+ return /^(?:and (?:what|when|where|why|how)|y (?:que|cuando|donde|como|por que|cual(?:es)?))\b/.test(v);
 }
 function contextualQuestion(q,prior){
  return prior&&isFollowup(q)?'Previous research question: '+String(prior).slice(0,240)+'\nFollow-up question: '+String(q).slice(0,240):String(q);
@@ -207,7 +219,7 @@ async function pump(){
 }
 function enqueue(s){
  if(!enabled||!s?.query)return;
- const sources=evidence(s);if(!sources.length&&(!isFollowup(s.query)||privateMode()))return;
+ const sources=evidence(s);if(!sources.length&&privateMode()){status.textContent=L('No local evidence available for private AI research.','No hay evidencia local para la investigación privada con IA.','Aucune preuve locale pour la recherche IA privée.');return;}
  const key=JSON.stringify([s.query,contextQuestion,lang(),sources.map(x=>[x.url,x.excerpt])]);
  if(key===lastKey||key===activeKey||key===pending?.key)return;
  pending={s,sources,key,token:sequence};void pump();
