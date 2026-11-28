@@ -10,9 +10,9 @@ const L=(en,es,fr)=>({en,es,fr})[lang()];
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
 const panel=el('section');panel.id='vr-local-ai';panel.hidden=true;
 panel.style.cssText='margin:18px 0;padding:16px;border:1px solid var(--line,#777);border-radius:9px;color:inherit';
-const heading=el('h3'),notice=el('p'),button=el('button'),status=el('p'),answer=el('div'),refs=el('ol');
+const heading=el('h3'),notice=el('p'),button=el('button'),status=el('p'),answer=el('div'),refs=el('ol'),trail=el('div');
 button.type='button';button.className='tab';status.setAttribute('role','status');answer.style.whiteSpace='pre-wrap';answer.style.lineHeight='1.65';refs.style.overflowWrap='anywhere';
-panel.append(heading,notice,button,status,answer,refs);article.before(panel);
+panel.append(heading,notice,button,trail,status,answer,refs);article.before(panel);
 let enginePromise=null,engine=null,enabled=false,working=false,pending=null,sequence=0,snapshot=null,lastKey='',activeKey='',timer=0;
 function labels(){
  heading.textContent=L('AI research · experimental','Investigación con IA · experimental','Recherche IA · expérimentale');
@@ -49,7 +49,8 @@ function isFollowup(q){
 function contextualQuestion(q,prior){
  return prior&&isFollowup(q)?'Previous research question: '+String(prior).slice(0,240)+'\nFollow-up question: '+String(q).slice(0,240):String(q);
 }
-let previousQuestion='',currentQuestion='',contextQuestion='';
+let previousQuestion='',currentQuestion='',contextQuestion='',lastTurn=null;
+function retrievalQuery(query,anchor,privateSearch=false){const q=String(query||'').trim();return !privateSearch&&anchor&&anchor!==q&&isFollowup(q)?String(anchor).slice(0,240)+' '+q.replace(/^[¿¡]+|[?!]+$/g,'').slice(0,240):q}
 function nextContext(query,anchor,privateSearch=false){
  const q=String(query||'').trim();
  if(privateSearch||!q)return {anchor:'',question:q};
@@ -63,9 +64,10 @@ function updateContext(query){
  previousQuestion=next.anchor;currentQuestion=q;contextQuestion=next.question;
 }
 
+window.VitruviaConversation={retrievalQuery:q=>retrievalQuery(q,previousQuestion,privateMode())};
 const text=x=>String(x??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 function evidence(s){
- const rows=s?.academicRows?.length?s.academicRows:s?.rows||[],seen=new Set(),out=[];
+ const rows=[...(s?.academicRows||[]),...(s?.rows||[])],seen=new Set(),out=[];
  for(const r of rows){
   const target=r.link||r.href||r.url;if(typeof target!=='string'||!target.trim())continue;
   let url;try{url=new URL(target,location.href);if(!['http:','https:'].includes(url.protocol))continue}catch{continue}
@@ -192,7 +194,8 @@ async function generate(job){
  try{
   const model=await init();if(!active())return;
   status.textContent=L('Planning research…','Planificando la investigación…','Planification de la recherche…');
-  const extra=await expandResearch(model,question,active);if(!active())return;
+  const needsPlan=!!window.VitruviaQuestionIntent?.plan(s.query)||isFollowup(s.query)||sources.length<4;
+  const extra=needsPlan?await expandResearch(model,question,active):[];if(!active())return;
   sources=mergeEvidence(sources,extra);
   if(!sources.length){lastKey=key;status.textContent=L('No usable sources retrieved.','No se recuperaron fuentes utilizables.','Aucune source exploitable.');return}
   showSources(sources);
@@ -225,6 +228,7 @@ async function generate(job){
   showSources(sources);lastKey=key;
   if(accepted){
    answer.textContent=raw;
+   if(!privacy)lastTurn={question:s.query,answer:raw};
    status.textContent=L('AI synthesis · automatic semantic review completed; independently verify claims.','Síntesis IA · revisión semántica automática completada; verificar las afirmaciones en sus fuentes.','Synthèse IA · révision sémantique automatique terminée ; vérifier les affirmations.');
   }else{
    answer.textContent='';
@@ -259,12 +263,12 @@ function receive(s){
 }
 button.addEventListener('click',()=>{
  enabled=!enabled;labels();
- if(enabled){enqueue(snapshot)}else{sequence++;pending=null;clearTimeout(timer);answer.textContent='';refs.replaceChildren();status.textContent='';lastKey='';}
+ if(enabled){enqueue(snapshot)}else{lastTurn=null;trail.replaceChildren();sequence++;pending=null;clearTimeout(timer);answer.textContent='';refs.replaceChildren();status.textContent='';lastKey='';}
 });
-window.addEventListener('vitruvia:search',e=>{const q=String(e.detail?.query||'');updateContext(q);sequence++;clearTimeout(timer);pending=null;lastKey='';snapshot=null;answer.textContent='';refs.replaceChildren();status.textContent='';panel.hidden=!e.detail?.query});
+window.addEventListener('vitruvia:search',e=>{const q=String(e.detail?.query||'');trail.replaceChildren();if(!privateMode()&&lastTurn&&isFollowup(q)&&previousQuestion){const p=el('p',lastTurn.question+' — '+lastTurn.answer);p.style.cssText='opacity:.75;white-space:pre-wrap;font-size:.92em';trail.append(p)}else lastTurn=null;updateContext(q);sequence++;clearTimeout(timer);pending=null;lastKey='';snapshot=null;answer.textContent='';refs.replaceChildren();status.textContent='';panel.hidden=!e.detail?.query});
 window.addEventListener('vitruvia:results',e=>receive(e.detail));
-$('search-privacy')?.addEventListener('click',()=>{sequence++;pending=null;clearTimeout(timer);previousQuestion='';currentQuestion='';contextQuestion='';lastKey='';answer.textContent='';refs.replaceChildren();status.textContent='';if(enabled&&snapshot){updateContext(snapshot.query);enqueue(snapshot)} });
-window.addEventListener('vitruvia:clear',()=>{previousQuestion='';currentQuestion='';contextQuestion='';sequence++;clearTimeout(timer);pending=null;snapshot=null;lastKey='';panel.hidden=true;answer.textContent='';refs.replaceChildren();status.textContent='';});
+$('search-privacy')?.addEventListener('click',()=>{sequence++;pending=null;clearTimeout(timer);previousQuestion='';currentQuestion='';contextQuestion='';lastTurn=null;trail.replaceChildren();lastKey='';answer.textContent='';refs.replaceChildren();status.textContent='';if(enabled&&snapshot){updateContext(snapshot.query);enqueue(snapshot)} });
+window.addEventListener('vitruvia:clear',()=>{previousQuestion='';currentQuestion='';contextQuestion='';lastTurn=null;trail.replaceChildren();sequence++;clearTimeout(timer);pending=null;snapshot=null;lastKey='';panel.hidden=true;answer.textContent='';refs.replaceChildren();status.textContent='';});
 document.addEventListener('vitruvius:language-changed',()=>{labels();if(enabled&&snapshot){sequence++;pending=null;lastKey='';answer.textContent='';refs.replaceChildren();enqueue(snapshot)}});
 if(window.VitruviaSearchSnapshot?.query)receive(window.VitruviaSearchSnapshot);
 })();
