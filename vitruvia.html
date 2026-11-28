@@ -1888,7 +1888,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  // Promote a tall catalogue to full width once per search, avoiding oscillation.
  let observedGrid=null,layoutObserver=null,layoutFrame=0;
  function needsWideContext(mainHeight,railHeight,viewportHeight){
-  return railHeight-mainHeight>Math.max(360,viewportHeight*.45);
+  const usable=Math.max(1,viewportHeight);
+  // A short article with a much longer dossier should not reserve an empty column.
+  return railHeight-mainHeight>Math.max(240,usable*.32)&&railHeight>mainHeight*1.25;
  }
  function reviewLayout(){
   layoutFrame=0;
@@ -2472,6 +2474,36 @@ html[data-theme=light] #vr-author-books .vr-ab-head p,html[data-theme=light] #vr
 .architecture-drawing-slot.architecture-drawing-unavailable{padding:5px 7px!important;min-height:0!important}
 .architecture-drawing-missing summary{cursor:pointer;font:12px/1.5 system-ui,sans-serif}
 .architecture-drawing-missing a{display:block;font:12px/1.5 system-ui,sans-serif;margin:5px 0}
+
+/* Reuse the full documentary area, without stretching text or reordering records. */
+@media screen and (min-width:1100px){
+ body.vitruvia-reading #vitruvia-article .article-grid.vr-wide-context > #article-aside,
+ body.vitruvia-reading #results .results-grid.has-context-rail.vr-wide-context > .sidebar{
+  grid-row:3!important;
+ }
+ body.vitruvia-reading #vitruvia-article .article-grid.vr-wide-context:has(> #vitruvia-context:not([hidden])) > #vitruvia-context,
+ body.vitruvia-reading #results .results-grid.has-context-rail.vr-wide-context > #vitruvia-context:not([hidden]){
+  grid-row:2!important;
+ }
+ body.vitruvia-reading .vr-wide-context #vitruvia-context :is(.context-bibliography-list,.context-source-ledger,.context-source-ledger-more,.web-dossier-stack,.cultural-work-stack){
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;
+  gap:12px 20px!important;align-items:start!important;
+ }
+ body.vitruvia-reading .vr-wide-context #vitruvia-context :is(.context-bibliography-list,.context-source-ledger,.context-source-ledger-more,.web-dossier-stack,.cultural-work-stack) > *{
+  min-width:0!important;max-width:none!important;width:100%!important;box-sizing:border-box!important;
+ }
+ body.vitruvia-reading .vr-wide-context #vitruvia-context .context-biblio-more{grid-column:1/-1!important;width:auto!important;justify-self:start}
+ body.vitruvia-reading .vr-wide-context #vitruvia-context .architecture-work-stack{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;gap:14px!important;
+ }
+ body.vitruvia-reading .vr-wide-context #vitruvia-context .architecture-work-photo-link{width:100%!important;max-width:none!important}
+ body.vitruvia-reading .vr-wide-context #vitruvia-context .architecture-work-photo{
+  display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:280px!important;object-fit:contain!important;object-position:left center!important
+ }
+ body.vitruvia-reading .vr-wide-context #vitruvia-context .architecture-drawing-slot{align-self:start!important}
+ body.vitruvia-reading .vr-wide-context #vitruvia-context .architecture-drawing-slot.architecture-drawing-unavailable{border:0!important;padding:2px 0!important}
+ body.vitruvia-reading .vr-wide-context #vitruvia-context .context-universities{display:flex!important;flex-wrap:wrap!important;gap:8px 18px!important}
+}
 </style>
 <footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
