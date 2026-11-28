@@ -174,7 +174,33 @@ function sourceIdentityOK(source,data){
  if(data.language&&source.language&&data.language!==source.language)return false;
  return true;
 }
-async function prepareCorpus(selection,registryError){
+
+// Query-aware passage selection. Preserve some distributed coverage for the
+// semantic reranker, but reserve most of the budget for lexical evidence.
+function selectPassages(passages,query,maxSamples=48){
+ if(passages.length<=maxSamples)return passages;
+ const q=normalize(query),wanted=[...new Set(terms(query))].slice(0,24);
+ const budget=Math.max(1,Math.floor(maxSamples));
+ const spread=Math.min(budget,Math.max(1,Math.floor(budget/4)));
+ const chosen=new Set();
+ for(let j=0;j<spread;j++)chosen.add(Math.floor(j*(passages.length-1)/Math.max(1,spread-1)));
+ if(wanted.length){
+  const scored=passages.map((p,i)=>{
+   const raw=[p?.latin,p?.original,p?.greek,p?.text,p?.translation].filter(Boolean).join(" ");
+   const normalized=normalize(raw), tokens=new Set(terms(raw));
+   const matched=wanted.reduce((n,t)=>n+Number(tokens.has(t)),0);
+   const exact=q.length>=3&&(" "+normalized+" ").includes(" "+q+" ");
+   return {i,score:matched+(exact?2+wanted.length:0)};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i);
+  for(const item of scored){if(chosen.size>=budget)break;chosen.add(item.i)}
+ }
+ // Fill unused slots across the entire edition without duplicates.
+ for(let j=0;j<budget&&chosen.size<budget;j++)chosen.add(Math.floor(j*(passages.length-1)/Math.max(1,budget-1)));
+ for(let j=0;j<passages.length&&chosen.size<budget;j++)chosen.add(j);
+ return [...chosen].sort((a,b)=>a-b).map(i=>passages[i]);
+}
+
+async function prepareCorpus(selection,registryError,query){
  const {sources,explicit,registryCount}=selection;
  const works=[],documents=[],unavailable=[],identityRejected=[];
  let sourcePassages=0,indexedPassages=0,sampledSources=0;
@@ -190,9 +216,7 @@ async function prepareCorpus(selection,registryError){
    const before=documents.length;
    // Representative loci from each edition: bounded memory, not exhaustive passage coverage.
    sourcePassages+=data.passages.length;
-   const maxSamples=explicit?Infinity:48,passages=data.passages.length>maxSamples
-    ?Array.from({length:maxSamples},(_,j)=>data.passages[Math.floor(j*(data.passages.length-1)/(maxSamples-1))])
-    :data.passages;
+   const passages=explicit?data.passages:selectPassages(data.passages,query,48);
    if(passages.length<data.passages.length)sampledSources++;
    for(const passage of passages){
     if(!passage||typeof passage.locus!=="string"||!passage.locus.trim())continue;
@@ -266,10 +290,10 @@ async function corpus(query,{targetedOnly=false}={}){
  if(targetedOnly&&!selection.explicit)return {data:null,selection};
  if(targetedOnly&&selection.sources.length>24)return {data:null,selection};
  selection=await narrowBroad(query,selection);
- const key=(selection.explicit?"directed:":"sample:")+selection.sources.map(s=>s.url).join("|");
+ const key=(selection.explicit?"directed:":"query-sample:"+normalize(query)+":")+selection.sources.map(s=>s.url).join("|");
  if(!corpusCache.has(key)){
   if(corpusCache.size>=3)corpusCache.delete(corpusCache.keys().next().value);
-  corpusCache.set(key,prepareCorpus(selection,registry.registryError).catch(e=>{corpusCache.delete(key);throw e}));
+  corpusCache.set(key,prepareCorpus(selection,registry.registryError,query).catch(e=>{corpusCache.delete(key);throw e}));
  }
  return {data:await corpusCache.get(key),selection};
 }
@@ -707,5 +731,5 @@ async function rank(query,docs,{limit=30,candidates=40}={}){
   notify("IA semántica activa en el visor.","success");return {mode:"neural",rows};
  }catch(e){return {mode:"bm25-fallback",rows:pool.slice(0,limit),warning:String(e.message||e)}}
 }
-window.VitruviaAI={search,rank,model:MODEL,version:"1.9.1-phrase-evidence",sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,normalizedPhrase,passagePhrase,literalPhrase};
+window.VitruviaAI={search,rank,model:MODEL,version:"1.10.0-query-aware-evidence",sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
 })();
