@@ -27,17 +27,19 @@ function isFollowup(q){
  const v=String(q||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/^[¿¡]+/,'');
  // Restrict possessives to research vocabulary: "Son House", "Su Shi",
  // "Sus scrofa", and titles are not conversational pronouns in isolation.
- const esNoun='obras?|libros?|plantas?|planos?|cortes?|vistas?|proyectos?|tratados?|pinturas?|cuadros?|escritos?|vida|biografia|influencia|musica|discos?|albumes|canciones?|estilo|teoria|familia|fecha|autor|significado|origen';
- const enNoun='works?|books?|plans?|drawings?|sections?|paintings?|writings?|life|biography|influence|music|albums?|songs?|style|theory|family|date|author|meaning|origin';
- const frNoun='oeuvres?|œuvres?|livres?|plans?|dessins?|coupes?|tableaux|ecrits?|vie|biographie|influence|musique|albums?|chansons?|style|theorie|famille|date|auteur|sens|origine';
- if(new RegExp('^(?:y )?(?:sus?|los|las) (?:'+esNoun+')\\b').test(v))return true;
+ const esNoun='obras?|libros?|plantas?|planos?|cortes?|vistas?|proyectos?|tratados?|pinturas?|cuadros?|escritos?|vida|biografia|influencia|musica|discos?|albumes|canciones?|estilo|teoria|familia|fecha|autor|significado|origen|discipulos?|maestr[oa]s?|bibliografia|fuentes?|teorias?|historia|filmografia|discografia';
+ const enNoun='works?|books?|plans?|drawings?|sections?|paintings?|writings?|life|biography|influence|music|albums?|songs?|style|theory|family|date|author|meaning|origin|students?|teachers?|history|discography|films?|bibliography|sources?';
+ const frNoun='oeuvres?|œuvres?|livres?|plans?|dessins?|coupes?|tableaux|ecrits?|vie|biographie|influence|musique|albums?|chansons?|style|theorie|famille|date|auteur|sens|origine|disciples?|maitres?|architecture|histoire|bibliographie|sources?';
+ if(new RegExp('^(?:(?:y )?sus?|y (?:el|la|los|las)) (?:'+esNoun+')\\b').test(v))return true;
  if(new RegExp('^(?:(?:and |what about )?(?:his|her|its|their)|and what about the) (?:'+enNoun+')\\b').test(v))return true;
  if(new RegExp('^(?:et )?(?:ses|son|sa) (?:'+frNoun+')\\b').test(v))return true;
- if(/^(?:y )?(?:cuando nacio|donde murio|que escribio|que construyo|en que ano)(?:\s*[?!.]*)$/.test(v))return true;
- if(/^(?:y )?(?:cual(?:es)? (?:fue|es|son|fueron) su[s]? |que relacion tiene con (?:el|ella|ellos)\b)/.test(v))return true;
+ if(/^(?:y )?(?:cuando nacio|donde murio|donde estudio|que edad tenia al morir|que escribio|que construyo|en que ano)(?:\s*[?!.]*)$/.test(v))return true;
+ if(/^(?:y )?(?:(?:cual(?:es)?|quien) (?:fue|es|son|fueron) su[s]? |que relacion tiene con (?:el|ella|ellos)\b)/.test(v))return true;
+ if(/^(?:who|what|when|where) (?:was|is|were|are) (?:his|her|its|their)\b/.test(v))return true;
  if(/^(?:and )?(?:when|where|what|why|how) (?:was|were|is|are|did|does|do|has|have|had|could|would|can) (?:he|she|it|they)\b/.test(v))return true;
- if(/^(?:quand|ou|comment|pourquoi) (?:est|a|etait|avait)-(?:il|elle|ils|elles)\b|^qu'a-t-(?:il|elle)\b/.test(v))return true;
- return /^(?:and (?:what|when|where|why|how)|y (?:que|cuando|donde|como|por que|cual(?:es)?))\b/.test(v);
+ if(/^qui (?:etait|est) (?:son|sa|ses)\b/.test(v))return true;
+ if(/^(?:quand|ou|comment|pourquoi) (?:est|a-t|a|etait|avait)-(?:il|elle|ils|elles)\b|^qu'a-t-(?:il|elle)\b/.test(v))return true;
+ return false;
 }
 function contextualQuestion(q,prior){
  return prior&&isFollowup(q)?'Previous research question: '+String(prior).slice(0,240)+'\nFollow-up question: '+String(q).slice(0,240):String(q);
