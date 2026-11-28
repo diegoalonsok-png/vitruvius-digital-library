@@ -11,6 +11,7 @@ if(!doc||!preview)return;
 const gallery=el('section','vitruvia-heritage-gallery');gallery.id='vitruvia-heritage-gallery';gallery.hidden=true;
 gallery.setAttribute('aria-label','Obras, códices, álbumes y distinciones documentadas');
 const imageGrid=get('vitruvia-image-grid');
+const articleBody=get('article-body');
 if(imageGrid)imageGrid.before(gallery);else preview.after(gallery);
 let sequence=0,query='',resultRows=[];
 const cached=new Map();
@@ -53,7 +54,7 @@ function block(root,title,records,note){
  const rows=el('div','vhg-cards');sec.append(rows);
  const architectural=records.some(r=>r.kind==='architecture');
  if(architectural){
-  const ordered=[...records.filter(r=>r.kind==='architecture'),...records.filter(r=>r.kind!=='architecture')];
+  const ordered=[...records.filter(r=>r.kind==='architecture').sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999'),undefined,{numeric:true})||a.title.localeCompare(b.title)),...records.filter(r=>r.kind!=='architecture')];
   let shown=0;const more=el('button','vhg-catalogue-link');more.type='button';
   const reveal=()=>{const end=Math.min(shown+6,ordered.length);for(;shown<end;shown++)card(rows,ordered[shown]);more.hidden=shown>=ordered.length;more.textContent=L('Mostrar más obras','Show more works','Afficher plus d’œuvres')+' · '+(ordered.length-shown)};
   more.addEventListener('click',reveal);reveal();sec.append(more);
@@ -230,6 +231,7 @@ async function authoredBooks(name){
  return {items:[...seen.values()].sort(sortChrono),complete:offset>=total,source:'https://openlibrary.org/authors/'+author.key+'/works'};
 }
 async function works(qid,kind){
+ if(!window.VitruviaCulturalWorks?.catalogue)await window.VitruviaFeatures?.load('research').catch(()=>{});
  if(!window.VitruviaCulturalWorks?.catalogue)return [];
  const data=await window.VitruviaCulturalWorks.catalogue({wikidataId:qid},kind).catch(()=>null);
  const records=(data?.works||[]).filter(w=>w.href);
@@ -246,6 +248,7 @@ function manuscripts(rows){
 async function render(name,entity,rows){
  const id=++sequence,container=el('div','vhg-content'),profile=classicalProfile(name)||classicalProfile(query),kind=profile?'architect':classify(name,entity?.description||entity?.authorityDescription||'');
  const qid=entity?.qid||entity?.wikidataId;
+ if(kind==='architect'&&articleBody){const anchor=articleBody.querySelector('.article-research-item')?.parentElement; if(anchor&&anchor.parentElement===articleBody)anchor.before(gallery);else {const grid=articleBody.closest('.article-grid');if(grid)grid.after(gallery);else articleBody.after(gallery);}}else if(imageGrid)imageGrid.before(gallery);
  gallery.replaceChildren();gallery.hidden=false;
  const title=el('div','vhg-header');title.append(el('h3','',L('Obras y testimonios documentados','Documented works and witnesses','Œuvres et témoins documentés')));
  title.append(el('p','vhg-caption',L('Imágenes de catálogos reales y vínculos a registros de origen. Las colecciones no se infieren por semejanza visual.',
