@@ -89,7 +89,7 @@ const readingKey=s=>norm(s).replace(/^(?:el|la|los|las|the|le|les|l) +/,'').repl
 function registeredReading(intent){
  const key=readingKey(intent.title);
  if(intent.language==='es'&&/^(?:(?:don )?quijote(?: de la mancha)?|el ingenioso hidalgo don quijote de la mancha)(?: de (?:miguel de )?cervantes(?: saavedra)?)?$/.test(key))
-  return [{id:2000,title:'Don Quijote',author:'Miguel de Cervantes Saavedra',language:'es',url:'https://www.gutenberg.org/files/2000/2000-h/2000-h.htm',record:'https://www.gutenberg.org/ebooks/2000'}];
+  return [{id:2000,title:'Don Quijote',author:'Miguel de Cervantes Saavedra',language:'es',url:'https://www.gutenberg.org/files/2000/2000-h/2000-h.htm',record:'https://www.gutenberg.org/ebooks/2000',reader:'classics-simple-parallel.html?work=gutenberg-2000&source=gutenberg'}];
  return [];
 }
 function publicReadingCandidates(data,intent){
@@ -160,7 +160,7 @@ async function renderReading(intent,token){
  const link=(label,url)=>{const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
  const status=node('p',labels[1]);status.setAttribute('role','status');panel.append(node('h3',labels[0]+' · '+intent.title),status);
  const cards=node('div');panel.append(cards);
- const show=rows=>{if(token!==renderId)return;cards.replaceChildren();status.textContent=rows.length?labels[6]:labels[4];for(const row of rows){const p=node('p');p.append(node('strong',row.title),document.createTextNode(' — '+row.author+' · '+row.language.toUpperCase()+' · '),link(labels[2],row.url),document.createTextNode(' · '),link(labels[3],row.record));cards.append(p)}};
+ const show=rows=>{if(token!==renderId)return;cards.replaceChildren();status.textContent=rows.length?labels[6]:labels[4];for(const row of rows){const p=node('p');p.append(node('strong',row.title),document.createTextNode(' — '+row.author+' · '+row.language.toUpperCase()+' · '),link(labels[2],row.reader||row.url),document.createTextNode(' · '),link(labels[3],row.record));cards.append(p)}};
  const known=registeredReading(intent);if(known.length){show(known);return}
  const privateSearch=()=>document.getElementById('search-privacy')?.getAttribute('aria-pressed')==='true';
  const more=node('p',labels[5]+': ');more.append(link('Project Gutenberg','https://www.gutenberg.org/ebooks/search/?'+new URLSearchParams({query:intent.title})),document.createTextNode(' · '),link('Wikisource','https://'+intent.language+'.wikisource.org/wiki/Special:Search?'+new URLSearchParams({search:intent.title})));panel.append(more);
