@@ -535,10 +535,35 @@ async function addJewishChristianContextImages(id,seen,topic){
  }
  return items.length;
 }
+async function architecturalDrawings(visual,id){
+ heading.textContent=locale("Documentación gráfica de arquitectura","Architectural drawings","Documentation graphique d’architecture");
+ status.textContent=locale("Buscando láminas documentadas…","Searching documented drawings…","Recherche de dessins documentés…");
+ for(const query of visual.queries.slice(0,3))external("Wikimedia Commons · "+query,"https://commons.wikimedia.org/wiki/Special:MediaSearch?"+new URLSearchParams({type:"image",search:query}));
+ const ctrl=new AbortController();controller=ctrl;const timer=setTimeout(()=>ctrl.abort(),10000);
+ const found=new Map();
+ try{
+  await Promise.allSettled(visual.queries.map(async query=>{
+   const data=await getJSON(imageParams({action:"query",generator:"search",gsrsearch:query,gsrnamespace:"6",gsrlimit:"12"}),ctrl.signal);
+   if(id!==active)return;
+   for(const p of Object.values(data?.query?.pages||{})){
+    const info=p.imageinfo?.[0],meta=info?.extmetadata||{},clean=x=>String(x||"").replace(/<[^>]*>/g," ").trim();
+    const name=String(p.title||"").replace(/^File:/,"").replace(/_/g," ");
+    if(!info?.thumburl||!/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl)||!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(info.descriptionurl||""))continue;
+    if(!window.VitruviaQuestionIntent.drawingEvidence(name,clean(meta.ImageDescription?.value),visual.kinds))continue;
+    const license=clean(meta.LicenseShortName?.value),creator=clean(meta.Artist?.value);
+    found.set(info.descriptionurl,{name,caption:name,preview:info.thumburl,original:safeLink(info.url)||info.thumburl,page:info.descriptionurl,license,credit:["Wikimedia Commons",creator,license].filter(Boolean).join(" · "),score:100,group:"technical"});
+   }
+   if(found.size&&id===active){displayGroups([...found.values()].slice(0,36),{kind:"topic",subject:visual.subject,aliases:[visual.topic]});status.textContent=locale("Láminas recuperadas por metadatos; verificar autoría y pertinencia en la ficha.","Drawings retrieved by metadata; verify attribution and relevance in the record.","Dessins retrouvés par métadonnées ; vérifier l’attribution et la pertinence dans la notice.");}
+  }));
+ }finally{clearTimeout(timer);if(id===active&&!found.size){section.hidden=false;status.textContent=locale("No se recuperaron láminas identificadas. Consulta los archivos enlazados.","No identified drawings returned. Consult the linked archives.","Aucun dessin identifié. Consulter les archives liées.");}}
+}
+
 async function searchImages(query){
  const q=String(query||"").trim();reset();currentImageQuery=q;if(!q)return;
  const earlyJewishChristianity=isEarlyJewishChristianity(q);
  const id=++active;section.hidden=false;
+ const visual=window.VitruviaQuestionIntent?.architecturalVisual(q);
+ if(visual){await architecturalDrawings(visual,id);return;}
  // Philological sense disambiguation: λόγος is not a corporate logo.
  // Do not send a bare Greek lexical headword to general image/entity search;
  // Wikimedia's generic "logos" matches unrelated company marks.
@@ -861,10 +886,10 @@ let stagedQuery="";
 function clearStage(){stagedQuery=""}
 function stageImages(snapshot){
  const q=String(snapshot?.query||"").trim();
- if(!q||!snapshot?.rows?.length||q!==document.getElementById("query")?.value?.trim()||stagedQuery===q)return;
+ if(!q||(!snapshot?.rows?.length&&!window.VitruviaQuestionIntent?.architecturalVisual(q))||q!==document.getElementById("query")?.value?.trim()||stagedQuery===q)return;
  stagedQuery=q;void searchImages(q);
 }
-window.addEventListener("vitruvia:search",()=>{clearStage();reset()});
+window.addEventListener("vitruvia:search",e=>{clearStage();reset();if(window.VitruviaQuestionIntent?.architecturalVisual(e.detail?.query))stageImages({query:e.detail.query,rows:[]})});
 window.addEventListener("vitruvia:clear",()=>{clearStage();reset()});
 window.addEventListener("vitruvia:results",event=>stageImages(event.detail));
 document.getElementById("search-images-button")?.addEventListener("click",()=>{
