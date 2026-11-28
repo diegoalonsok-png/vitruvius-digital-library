@@ -82,20 +82,21 @@ function drawingRecord(page,work){
 function makeDrawingSlots(target,work){
  target.replaceChildren();
  const slots={};
+ const pending=element('p','architecture-drawing-pending',localized('Buscando documentación…','Searching records…','Recherche documentaire…'));pending.setAttribute('role','status');target.append(pending);
  for(const [kind,config] of Object.entries(drawingKinds)){
-  const group=element('section','architecture-drawing-slot');group.dataset.drawingKind=kind;
+  const group=element('section','architecture-drawing-slot');group.dataset.drawingKind=kind;group.hidden=true;
   group.append(element('strong','architecture-drawing-label',localized(...config.label)));
   const results=element('div','architecture-drawing-results');
   const status=element('p','architecture-drawing-status',localized('Buscando documentación…','Searching records…','Recherche documentaire…'));
   group.append(results,status);target.append(group);slots[kind]={group,results,status};
  }
- return slots;
+ return {slots,pending};
 }
 let running=0;const queue=[];
 function queued(task){return new Promise((resolve,reject)=>{queue.push({task,resolve,reject});pump()})}
 function pump(){while(running<3&&queue.length){const entry=queue.shift();running++;Promise.resolve().then(entry.task).then(entry.resolve,entry.reject).finally(()=>{running--;pump()})}}
 async function drawings(target,work){
- const name=work.photoTitle||work.title,slots=makeDrawingSlots(target,work);
+ const name=work.photoTitle||work.title,{slots,pending}=makeDrawingSlots(target,work);
  const clean=name.replace(/["“”]/g,'');
  const source=Object.entries(institutional).find(([key])=>norm(work.title+' '+(work.photoTitle||'')).includes(key))?.[1]||work.url||work.href;
  const pages=await Promise.all(Object.entries(drawingKinds).map(async ([kind,config])=>{
@@ -105,6 +106,7 @@ async function drawings(target,work){
   return {kind,data,search};
  }));
  if(!target.isConnected)return;
+ pending.remove();
  const records=new Map();
  for(const {data} of pages)for(const page of Object.values(data?.query?.pages||{})){
   const record=drawingRecord(page,work);if(record)records.set(record.href,record);
@@ -121,18 +123,21 @@ async function drawings(target,work){
   for(const x of candidates)addPlate(x);
   const registered=kind==='plan'&&/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//.test(work.plan||'');
   if(registered){const plate=commonsPlate(target,work.plan,localized('Planta registrada · ','Registered floor plan · ','Plan enregistré · ')+work.title,'architecture-plan-link');slot.results.prepend(plate);}
+  slot.group.hidden=false;
+  slot.group.classList.toggle('architecture-drawing-unavailable',!candidates.length&&!registered);
   slot.status.hidden=candidates.length>0||registered;
   slot.status.textContent=data?localized('No se recuperó una lámina verificada de este tipo.','No verified drawing of this type returned.','Aucun dessin vérifié de ce type retrouvé.'):localized('Fuente temporalmente no disponible.','Source temporarily unavailable.','Source temporairement indisponible.');
   if(source&&/^https:\/\//.test(source))slot.group.append(a(localized('Consultar archivo de la obra ↗','Consult building record ↗','Consulter le dossier ↗'),source));
   slot.group.append(a(localized('Buscar láminas de este tipo ↗','Find drawings of this type ↗','Chercher ce type de dessin ↗'),'https://commons.wikimedia.org/wiki/Special:MediaSearch?'+new URLSearchParams({type:'image',search})));
+  if(!candidates.length&&!registered){const details=element('details','architecture-drawing-missing');const summary=element('summary',null,localized(...drawingKinds[kind].label));details.append(summary,slot.status,...slot.group.querySelectorAll(':scope > a'));slot.group.replaceChildren(details);}
  }
 }
 function attachDrawings(target,work){
  if(!target||!work?.title||target.dataset.drawingReady)return;
  target.dataset.drawingReady='true';target.classList.add('architecture-plate-stack');
- makeDrawingSlots(target,work);
+ const waiting=element('p','architecture-drawing-pending',localized('Documentación gráfica · carga al visualizar','Drawings · load when visible','Documents graphiques · chargement à la lecture'));target.replaceChildren(waiting);
  let started=false;
- const start=()=>{if(started||!target.isConnected)return;started=true;void drawings(target,work).catch(()=>{if(target.isConnected)for(const x of target.querySelectorAll('.architecture-drawing-status'))x.textContent=localized('Documentación temporalmente no disponible.','Documentation temporarily unavailable.','Documentation temporairement indisponible.')})};
+ const start=()=>{if(started||!target.isConnected)return;started=true;void drawings(target,work).catch(()=>{if(target.isConnected)for(const x of target.querySelectorAll('.architecture-drawing-pending'))x.textContent=localized('Documentación temporalmente no disponible.','Documentation temporarily unavailable.','Documentation temporairement indisponible.')})};
  if(typeof IntersectionObserver!=='undefined'){
   const observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)&&target.isConnected){observer.disconnect();start()}},{rootMargin:'180px'});
   observer.observe(target);
