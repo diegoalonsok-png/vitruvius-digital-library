@@ -43,9 +43,35 @@ function parseOccupation(data){
  return out.sort((a,b)=>b.links-a.links).slice(0,10);
 }
 
+function architecturalVisual(query){
+ const q=norm(query).replace(/\b(?:arquictura|arquitetura|arqitectura|arqutectura|arquitecura)\b/g,'arquitectura');
+ const kinds=[];
+ if(/\b(?:plantas?|planos?|floor plans?|ground plans?|grundriss|plans? d architecture|plans? architecturaux)\b/.test(q))kinds.push('plan');
+ if(/\b(?:cortes?|secciones?|sections?|coupes?|schnitt)\b/.test(q))kinds.push('section');
+ if(/\b(?:alzados?|fachadas?|elevations?|facades?|ansicht)\b/.test(q))kinds.push('elevation');
+ if(!kinds.length||/^(?:que es|que son|what is|what are|como (?:se|hacer|dibujar)|how to|pourquoi|por que)\b/.test(q))return null;
+ const arch=/\b(?:arquitectura|architecture|arquitectonic[oa]s?|architectural|edificios?|buildings?|bauhaus|corbusier|palladio|wright|mies|villa|casas?|houses?|templos?|temples?|catedral(?:es)?|cathedrals?)\b/.test(q);
+ if(!arch||/\b(?:plantas medicinales|plantas electricas|power plants|botanica|botany|cortes de pelo|haircuts)\b/.test(q))return null;
+ const modern=/\b(?:arquitectura moderna|modern architecture|architecture moderne|movimiento moderno|modern movement)\b/.test(q);
+ const subject=q.replace(/^(?:(?:por favor|please) )?(?:mostrar(?:me)?|mostra(?:me)?|buscar(?:me)?|busca(?:me)?|ver|quiero ver|show(?: me)?|find|display|montre(?: moi)?|afficher|rechercher) +/,'').trim();
+ const topic=subject.replace(/\b(?:plantas?|planos?|floor plans?|ground plans?|grundriss|cortes?|secciones?|sections?|coupes?|schnitt|alzados?|fachadas?|elevations?|facades?|ansicht)\b/g,' ').replace(/\b(?:de|del|la|las|el|los|of|the|and|y|et|des|du|d)\b/g,' ').replace(/\s+/g,' ').trim();
+ const broadModern=modern&&/^(?:arquitectura moderna|modern architecture|architecture moderne|movimiento moderno|modern movement)$/.test(topic);
+ const terms={plan:'"floor plan"',section:'"architectural section"',elevation:'"architectural elevation"'};
+ const queries=[];
+ for(const k of kinds){queries.push((modern?'"modern architecture"':topic)+' '+terms[k]);if(broadModern){for(const name of ['Bauhaus Dessau','Frank Lloyd Wright','Mies van der Rohe'])queries.push(name+' '+terms[k]);}}
+ return {kinds,subject,topic,modern:broadModern,queries:[...new Set(queries)].slice(0,6)};
+}
+function drawingEvidence(title,description,kinds){
+ const name=norm(title).replace(/_/g,' '),desc=norm(description).replace(/_/g,' ');
+ const rules={plan:/\b(?:floor plans?|ground plans?|ground floor plan|first floor plan|site plans?|architectural plans?|grundriss(?:e)?|planta(?:s)? arquitectonica(?:s)?|planta baja|plan du|plan de masse|plan sch[eé]matique|plan of the)\b/,section:/\b(?:architectural sections?|cross sections?|building sections?|sectional drawings?|schnitt|coupe architecturale|seccion arquitectonica|corte arquitectonico)\b/,elevation:/\b(?:architectural elevations?|building elevations?|elevation drawings?|front elevation|side elevation|ansicht|alzado|elevation architecturale|facade drawing)\b/};
+ return kinds.some(k=>rules[k]?.test(name+' '+desc));
+}
+
 function plan(query){
  const q=norm(query);
  if(!q)return null;
+ const visual=architecturalVisual(query);
+ if(visual)return {kind:'architectural-visual',topic:visual.topic,visual,reviewed:null,queries:[]};
  const occupation=globalOccupation(query);
  if(occupation)return {kind:'evaluation',topic:occupation.term+({es:' famosos',en:' famous',fr:' célèbres'}[occupation.locale]||''),reviewed:null,queries:[],occupation};
  const ranking=/\b(?:mas (?:famos[oa]s?|importantes?|influyentes?|conocid[oa]s?|reconocid[oa]s?|destacad[oa]s?)|mejor(?:es)?|most (?:famous|important|influential|renowned|well known)|greatest|best|plus (?:celebre|connu|important|influent)|meilleur(?:e|s|es)?)\b/.test(q);
@@ -68,13 +94,13 @@ const answers={
 };
 function reviewedAnswer(query,lang){const q=norm(query);const locale=/^(?:cual|quien|que)\b/.test(q)?'es':/^(?:who|what|which)\b/.test(q)?'en':/^(?:quel|qui)\b/.test(q)?'fr':lang;return plan(query)?.reviewed==='architects20'?{text:answers[locale]||answers.en,sources}:null}
 function isBroadQuestion(query){const kind=plan(query)?.kind;return kind==='evaluation'||kind==='comparison'}
-root.VitruviaQuestionIntent={plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion};
+root.VitruviaQuestionIntent={plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence};
 if(typeof document==='undefined')return;
 let panel,request=null,renderId=0;
 function render(q){
  const token=++renderId;request?.abort();request=null;
  if(!panel){const article=document.getElementById('vitruvia-article');if(!article)return;panel=document.createElement('section');panel.id='vr-question-answer';panel.style.cssText='margin:18px 0;padding:16px;border:1px solid var(--line,#777);border-radius:9px;line-height:1.65';article.before(panel)}
- panel.replaceChildren();const result=plan(q);panel.hidden=!result;if(!result)return;
+ panel.replaceChildren();const result=plan(q);panel.hidden=!result||result.kind==='architectural-visual';if(panel.hidden)return;
  const lang=document.documentElement.lang,labels={es:['Respuesta documentada','Consulta de investigación','Se necesitan fuentes que permitan responder la pregunta. La búsqueda continúa; la síntesis neuronal local puede activarse cuando esté disponible.'],en:['Documented answer','Research question','Relevant evidence is needed to answer. Search continues; local neural synthesis can be enabled when available.'],fr:['Réponse documentée','Question de recherche','Des sources pertinentes sont nécessaires. La recherche continue ; la synthèse neuronale locale peut être activée si disponible.']}[lang]||['Documented answer','Research question','Search continues; relevant evidence is required.'];
  const answer=reviewedAnswer(q,lang),h=document.createElement('h3'),p=document.createElement('p');h.textContent=answer?labels[0]:labels[1];p.textContent=answer?answer.text:labels[2];panel.append(h,p);
  if(result.occupation&&!answer){void renderOccupation(result.occupation,p,token);}
