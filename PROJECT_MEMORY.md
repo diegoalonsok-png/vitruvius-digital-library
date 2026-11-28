@@ -1,0 +1,25 @@
+# Memoria técnica compartida — Vitruvia AI
+Fecha inicial: 2026-11-28. Registro de coordinación, no auditoría exhaustiva.
+
+## Objetivo del responsable
+Convertir Vitruvia en un motor de investigación semántica y generativa comparable a Google AI Mode (no a la aplicación Gemini), con respuestas reflexivas, contextualización, investigación paralela, referencias comprobables, autocorrección y mejora cotidiana. Priorizar gratuidad, acceso académico, velocidad y diseño existente. Inglés por defecto y preferencia global de idioma. Respetar íntegramente AGENTS.md y la política de R2.
+
+## Estado de referencia
+- En main se han localizado assets/vitruvia-ai.js (E5/BM25) y assets/vitruvia-local-generative.js (WebLLM/Qwen experimental). Revisar versiones vigentes antes de editar. La existencia del código no demuestra ejecución neuronal en producción.
+- Se han realizado pruebas del resolutor de temas y del detector contextual; no equivalen a una evaluación independiente del modelo. Existen scripts/test-vitruvia-semantic-retrieval.mjs y scripts/test-vitruvia-conversation.mjs.
+- Se mencionó desarrollo Python/PyTorch en otros chats, pero aún no se ha localizado una implementación verificable en main. Buscar ramas, PR y artefactos antes de duplicar. No afirmar entrenamiento diario de pesos sin evidencia.
+- Evaluación horaria existente; meta académica previamente propuesta 9,75/10, sin calificación global validada.
+
+## Próximas prioridades
+1. Validar ejecución real de la IA en producción, cobertura de fuentes y calidad de respuestas reflexivas; medir latencias y contrastar citas.
+2. Banco de preguntas inéditas, pruebas ciegas y comparaciones equivalentes con Google AI Mode y ChatGPT; registrar fallos y corregir sin sobreajuste.
+3. Consolidar motor único de planificación, recuperación, síntesis, autocorrección y contexto; evaluar infraestructura abierta para inferencia/entrenamiento sin costes no autorizados.
+4. Arquitectos de todas las épocas: biografía, obras cronológicas, plantas, cortes, vistas, perspectivas y tratados. Adaptar presentación a cada disciplina.
+5. Conservar biblioteca, facsímiles, rutas, catálogos y reglas de almacenamiento R2; no alterar otros componentes sin motivo.
+
+## Protocolo de continuidad entre chats (Mac, celular y automatizaciones)
+- Leer este archivo, AGENTS.md si existe y el estado actual de main antes de iniciar. Comprobar commits recientes, PR abiertos y cambios concurrentes; no asumir que una conversación contiene el estado completo.
+- No duplicar módulos o tareas. Si dos ramas modifican el mismo componente, reconciliar cambios y probar antes de fusionar; no sobrescribir trabajo ajeno.
+- Separar diseño propuesto, código publicado en repositorio, pruebas unitarias, pruebas integrales y despliegue en producción.
+- Actualizar este registro al concluir cada cambio significativo: fecha UTC, objetivo, archivos, commit/PR, pruebas y resultados reales, limitaciones y próximo paso. Mantener un historial compacto, sin datos personales, claves o conversaciones privadas.
+- No atribuir una puntuación global a una prueba parcial ni declarar publicado lo no verificado. No realizar gastos no autorizados.
