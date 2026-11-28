@@ -59,7 +59,7 @@ function entityMetadata(entity){
  return {entityMetadata:!!entity.claims,instanceOf,kind:instanceOf.length?(instanceOf.includes("Q5")?"person":"topic"):null,
   aliases:[...new Set([...Object.values(entity.labels||{}).map(x=>x.value),...Object.values(entity.aliases||{}).flat().map(x=>x.value)])].slice(0,40),
   commonsSearchName:entity.labels?.en?.value||"",commonsCategory:values("P373")[0]||null,
-  imageFiles:values("P18").filter(x=>typeof x==="string").slice(0,4),
+  imageFiles:values("P18").filter(x=>typeof x==="string").map((name,index)=>({name,index,score:/\b(colorized|colourized|colorisation|colorization|ai.generated)\b/i.test(name.replace(/[_-]/g," "))?-3:/\b(black and white|black white|grayscale|greyscale|monochrome|noir et blanc|schwarzwei[ßs]|b w)\b/i.test(name.replace(/[_-]/g," "))?-1:/\b(colour|color|couleur|farbig|polychrome)\b/i.test(name.replace(/[_-]/g," "))?2:0})).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.name).slice(0,4),
   notableWorkIds:values("P800").map(v=>v.id).filter(Boolean).slice(0,50),
   occupationIds:values("P106").map(v=>v.id).filter(Boolean),
   catalogName:entity.labels?.["en"]?.value||entity.labels?.["es"]?.value||"",birthYear:born?Number(born[1]):null,
