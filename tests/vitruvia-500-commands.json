@@ -1,0 +1,2505 @@
+{
+  "description": "500 synthetic intent-routing cases, not end-to-end answer validation. Calibration cases, not independent held-out data.",
+  "cases": [
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer el Quijote"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir el Quijote"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer el Quijote"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de el Quijote"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro el Quijote?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la Divina Comedia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la Divina Comedia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la Divina Comedia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la Divina Comedia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la Divina Comedia?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la Ilíada"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la Ilíada"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la Ilíada"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la Ilíada"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la Ilíada?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la Odisea"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la Odisea"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la Odisea"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la Odisea"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la Odisea?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la Eneida"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la Eneida"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la Eneida"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la Eneida"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la Eneida?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer Hamlet"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir Hamlet"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer Hamlet"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de Hamlet"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro Hamlet?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer Fausto"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir Fausto"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer Fausto"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de Fausto"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro Fausto?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer el Lazarillo de Tormes"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir el Lazarillo de Tormes"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer el Lazarillo de Tormes"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de el Lazarillo de Tormes"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro el Lazarillo de Tormes?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer las Meditaciones de Marco Aurelio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir las Meditaciones de Marco Aurelio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer las Meditaciones de Marco Aurelio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de las Meditaciones de Marco Aurelio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro las Meditaciones de Marco Aurelio?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la República de Platón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la República de Platón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la República de Platón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la República de Platón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la República de Platón?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer el Banquete"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir el Banquete"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer el Banquete"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de el Banquete"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro el Banquete?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer De architectura"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir De architectura"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer De architectura"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de De architectura"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro De architectura?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la Metamorfosis"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la Metamorfosis"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la Metamorfosis"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la Metamorfosis"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la Metamorfosis?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer Don Juan Tenorio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir Don Juan Tenorio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer Don Juan Tenorio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de Don Juan Tenorio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro Don Juan Tenorio?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer Orgullo y prejuicio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir Orgullo y prejuicio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer Orgullo y prejuicio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de Orgullo y prejuicio"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro Orgullo y prejuicio?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer Los miserables"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir Los miserables"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer Los miserables"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de Los miserables"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro Los miserables?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la Biblia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la Biblia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la Biblia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la Biblia"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la Biblia?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer el Sutra del Corazón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir el Sutra del Corazón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer el Sutra del Corazón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de el Sutra del Corazón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro el Sutra del Corazón?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer el Decamerón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir el Decamerón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer el Decamerón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de el Decamerón"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro el Decamerón?"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Quiero leer la Poética"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Podés abrir la Poética"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Me gustaría leer la Poética"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "Mostrame el texto completo de la Poética"
+    },
+    {
+      "group": "lectura",
+      "expected": "reading",
+      "query": "¿Me podés mostrar el libro la Poética?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura moderna?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura romana"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura romana"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura romana"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura romana?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura romana"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura gótica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura gótica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura gótica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura gótica?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura gótica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura egipcia"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura egipcia"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura egipcia"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura egipcia?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura egipcia"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura brutalista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura brutalista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura brutalista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura brutalista?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura brutalista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquictura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquictura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquictura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquictura moderna?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquictura moderna"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de Palladio"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de Palladio"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de Palladio"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de Palladio?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de Palladio"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de Le Corbusier"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de Le Corbusier"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de Le Corbusier"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de Le Corbusier?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de Le Corbusier"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de Frank Lloyd Wright"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de Frank Lloyd Wright"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de Frank Lloyd Wright"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de Frank Lloyd Wright?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de Frank Lloyd Wright"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de Mies van der Rohe"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de Mies van der Rohe"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de Mies van der Rohe"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de Mies van der Rohe?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de Mies van der Rohe"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de edificios públicos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de edificios públicos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de edificios públicos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de edificios públicos?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de edificios públicos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de casas modernas"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de casas modernas"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de casas modernas"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de casas modernas?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de casas modernas"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de templos griegos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de templos griegos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de templos griegos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de templos griegos?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de templos griegos"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de catedrales medievales"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de catedrales medievales"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de catedrales medievales"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de catedrales medievales?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de catedrales medievales"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de Bauhaus"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de Bauhaus"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de Bauhaus"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de Bauhaus?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de Bauhaus"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura japonesa"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura japonesa"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura japonesa"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura japonesa?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura japonesa"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura islámica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura islámica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura islámica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura islámica?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura islámica"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura renacentista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura renacentista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura renacentista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura renacentista?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura renacentista"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura contemporánea"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura contemporánea"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura contemporánea"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura contemporánea?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura contemporánea"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrar plantas de arquitectura colonial"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Quiero ver cortes de arquitectura colonial"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Mostrame fachadas de arquitectura colonial"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "¿Me mostrás planos de arquitectura colonial?"
+    },
+    {
+      "group": "gráfica",
+      "expected": "architectural-visual",
+      "query": "Buscame plantas y cortes de arquitectura colonial"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Platón y Aristóteles"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Platón y Aristóteles?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Platón y Aristóteles?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Platón y Aristóteles"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Platón y Aristóteles"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Palladio y Vitruvio"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Palladio y Vitruvio?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Palladio y Vitruvio?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Palladio y Vitruvio"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Palladio y Vitruvio"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Le Corbusier y Wright"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Le Corbusier y Wright?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Le Corbusier y Wright?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Le Corbusier y Wright"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Le Corbusier y Wright"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara gótico y románico"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre gótico y románico?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre gótico y románico?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará gótico y románico"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar gótico y románico"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Egipto y Mesopotamia"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Egipto y Mesopotamia?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Egipto y Mesopotamia?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Egipto y Mesopotamia"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Egipto y Mesopotamia"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara latín y griego"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre latín y griego?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre latín y griego?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará latín y griego"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar latín y griego"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara gnosticismo y estoicismo"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre gnosticismo y estoicismo?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre gnosticismo y estoicismo?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará gnosticismo y estoicismo"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar gnosticismo y estoicismo"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Newton y Einstein"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Newton y Einstein?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Newton y Einstein?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Newton y Einstein"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Newton y Einstein"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara átomos y moléculas"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre átomos y moléculas?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre átomos y moléculas?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará átomos y moléculas"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar átomos y moléculas"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara mito y alegoría"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre mito y alegoría?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre mito y alegoría?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará mito y alegoría"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar mito y alegoría"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Borges y Kafka"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Borges y Kafka?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Borges y Kafka?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Borges y Kafka"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Borges y Kafka"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Cervantes y Shakespeare"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Cervantes y Shakespeare?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Cervantes y Shakespeare?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Cervantes y Shakespeare"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Cervantes y Shakespeare"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara imperio y república"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre imperio y república?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre imperio y república?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará imperio y república"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar imperio y república"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Bauhaus y Art Déco"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Bauhaus y Art Déco?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Bauhaus y Art Déco?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Bauhaus y Art Déco"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Bauhaus y Art Déco"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara democracia y monarquía"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre democracia y monarquía?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre democracia y monarquía?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará democracia y monarquía"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar democracia y monarquía"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara dibujo y pintura"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre dibujo y pintura?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre dibujo y pintura?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará dibujo y pintura"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar dibujo y pintura"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara hormigón y acero"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre hormigón y acero?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre hormigón y acero?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará hormigón y acero"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar hormigón y acero"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara urbanismo y arquitectura"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre urbanismo y arquitectura?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre urbanismo y arquitectura?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará urbanismo y arquitectura"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar urbanismo y arquitectura"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Sócrates y Epicuro"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Sócrates y Epicuro?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Sócrates y Epicuro?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Sócrates y Epicuro"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Sócrates y Epicuro"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compara Kant y Hegel"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Qué diferencias existen entre Kant y Hegel?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "¿Cuál es la diferencia entre Kant y Hegel?"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Compará Kant y Hegel"
+    },
+    {
+      "group": "comparación",
+      "expected": "comparison",
+      "query": "Quiero comparar Kant y Hegel"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se construyeron las pirámides?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se construyeron las pirámides"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se construyeron las pirámides"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se construyeron las pirámides?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se construyeron las pirámides"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se origina la perspectiva?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se origina la perspectiva"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se origina la perspectiva"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se origina la perspectiva?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se origina la perspectiva"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo funciona la gravedad?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo funciona la gravedad"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo funciona la gravedad"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo funciona la gravedad?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo funciona la gravedad"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se formó el universo?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se formó el universo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se formó el universo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se formó el universo?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se formó el universo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se desarrolló la arquitectura romana?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se desarrolló la arquitectura romana"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se desarrolló la arquitectura romana"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se desarrolló la arquitectura romana?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se desarrolló la arquitectura romana"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se explica la inflación?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se explica la inflación"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se explica la inflación"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se explica la inflación?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se explica la inflación"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se interpreta el mito de Prometeo?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se interpreta el mito de Prometeo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se interpreta el mito de Prometeo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se interpreta el mito de Prometeo?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se interpreta el mito de Prometeo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se define el espacio arquitectónico?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se define el espacio arquitectónico"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se define el espacio arquitectónico"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se define el espacio arquitectónico?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se define el espacio arquitectónico"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo funciona una bóveda?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo funciona una bóveda"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo funciona una bóveda"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo funciona una bóveda?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo funciona una bóveda"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se conserva un manuscrito?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se conserva un manuscrito"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se conserva un manuscrito"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se conserva un manuscrito?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se conserva un manuscrito"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se produce un eclipse?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se produce un eclipse"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se produce un eclipse"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se produce un eclipse?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se produce un eclipse"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se calcula la proporción áurea?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se calcula la proporción áurea"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se calcula la proporción áurea"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se calcula la proporción áurea?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se calcula la proporción áurea"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se desarrolla la escritura?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se desarrolla la escritura"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se desarrolla la escritura"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se desarrolla la escritura?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se desarrolla la escritura"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se estudia el latín?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se estudia el latín"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se estudia el latín"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se estudia el latín?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se estudia el latín"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se formaron los océanos?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se formaron los océanos"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se formaron los océanos"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se formaron los océanos?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se formaron los océanos"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se originó el cristianismo?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se originó el cristianismo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se originó el cristianismo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se originó el cristianismo?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se originó el cristianismo"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se estructura una ciudad?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se estructura una ciudad"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se estructura una ciudad"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se estructura una ciudad?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se estructura una ciudad"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se compone un soneto?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se compone un soneto"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se compone un soneto"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se compone un soneto?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se compone un soneto"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se entiende la entropía?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se entiende la entropía"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se entiende la entropía"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se entiende la entropía?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se entiende la entropía"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Cómo se construye un arco?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explicame cómo se construye un arco"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Quisiera saber cómo se construye un arco"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "¿Podés explicar cómo se construye un arco?"
+    },
+    {
+      "group": "explicación",
+      "expected": "explanation",
+      "query": "Explícame cómo se construye un arco"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Palladio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Palladio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Palladio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Palladio?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Palladio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Akhenatón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Akhenatón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Akhenatón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Akhenatón?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Akhenatón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Cervantes"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Cervantes"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Cervantes"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Cervantes?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Cervantes"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Borges"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Borges"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Borges"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Borges?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Borges"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Platón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Platón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Platón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Platón?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Platón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Aristóteles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Aristóteles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Aristóteles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Aristóteles?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Aristóteles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Tutankamón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Tutankamón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Tutankamón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Tutankamón?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Tutankamón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bauhaus"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Bauhaus"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Bauhaus"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Bauhaus?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Bauhaus"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Vitruvio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Vitruvio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Vitruvio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Vitruvio?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Vitruvio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Euclides"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Euclides"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Euclides"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Euclides?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Euclides"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Newton"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Newton"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Newton"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Newton?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Newton"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Hegel"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Hegel"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Hegel"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Hegel?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Hegel"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Kant"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Kant"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Kant"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Kant?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Kant"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Plotino"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Plotino"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Plotino"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Plotino?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Plotino"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Homero"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Homero"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Homero"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Homero?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Homero"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Sófocles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Sófocles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Sófocles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Sófocles?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Sófocles"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Cicerón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Cicerón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Cicerón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Cicerón?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Cicerón"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Piranesi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Piranesi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Piranesi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Piranesi?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Piranesi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Brunelleschi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Brunelleschi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Brunelleschi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Brunelleschi?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Brunelleschi"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Caravaggio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Biografía de Caravaggio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Obras de Caravaggio"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "¿Quién fue Caravaggio?"
+    },
+    {
+      "group": "búsqueda convencional",
+      "expected": null,
+      "query": "Bibliografía académica de Caravaggio"
+    }
+  ]
+}
