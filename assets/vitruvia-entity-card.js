@@ -135,7 +135,7 @@ function place(){
 }
 async function onSearch(query){
  const me=++serial;current=null;window.VitruviaCurrentEntity=null;$("vitruvia-entity-card")?.remove();const hosts=ensureHosts();if(hosts.top)hosts.top.replaceChildren();
- if(!window.VitruviaUnderstand||!query||query.length<2)return;
+ if(!window.VitruviaUnderstand||!query||query.length<2||window.VitruviaQuestionIntent?.isBroadQuestion(query))return;
  if(/^(?:vitr|[ivx]+\.\d|\d+\.\d|f\.|fol)/i.test(query.trim()))return; // locus o folio: lo resuelve el índice propio
  const r=await Promise.race([window.VitruviaUnderstand.resolve(query,lang()),new Promise(res=>setTimeout(()=>res(null),15000))]).catch(()=>null);
  if(me!==serial||!r)return;
@@ -178,7 +178,7 @@ window.addEventListener("vitruvia:search",e=>onSearch(e.detail?.query||""));
 const triedFallback=new Set();
 window.addEventListener("vitruvia:results",async e=>{setTimeout(place,0);
  const q=String(e.detail?.query||"").trim(),n=(e.detail?.rows||[]).length;
- if(!q||n>2||triedFallback.has(q)||skipCorrectionFor===q||!window.VitruviaUnderstand)return;triedFallback.add(q);
+ if(!q||window.VitruviaQuestionIntent?.isBroadQuestion(q)||n>2||triedFallback.has(q)||skipCorrectionFor===q||!window.VitruviaUnderstand)return;triedFallback.add(q);
  // A sparse early result batch must not replace a still-resolving proper
  // name with a dictionary word (Radiohed → Radio → an unrelated article).
  if(window.VitruviaEntityResolver){
