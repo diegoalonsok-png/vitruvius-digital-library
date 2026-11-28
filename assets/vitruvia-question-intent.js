@@ -67,9 +67,53 @@ function drawingEvidence(title,description,kinds){
  return kinds.some(k=>rules[k]?.test(name+' '+desc));
 }
 
+
+// Direct reading requests are actions, not encyclopedic entity lookups.
+function readingIntent(query){
+ const raw=String(query||'').trim().replace(/^[¿¡]+|[?!]+$/g,'').trim();
+ const patterns=[['es',/^(?:(?:por favor|puedes|pod[eé]s|podr[ií]as|me dej[aá]s) +)?(?:dejarme leer|dejame leer|d[eé]jame leer|quiero leer|leer|abrir(?: el libro)?|mostrame el texto completo de|mostrar el texto completo de|dame el texto completo de|buscar (?:el libro|una edici[oó]n) de) +/i],['en',/^(?:(?:please|can you) +)?(?:i want to read|let me read|read|open (?:the book )?|show me the full text of) +/i],['fr',/^(?:je veux lire|laisse moi lire|lire|ouvrir(?: le livre)?|montre moi le texte integral de) +/i]];
+ for(const [locale,rx] of patterns){
+  if(!rx.test(raw))continue;
+  let title=raw.replace(rx,'').trim().replace(/^(?:un libro (?:libre de derechos|de dominio p[uú]blico) (?:como|titulado)|el libro titulado|el libro|the book) +/i,'').replace(/\s+(?:libre de derechos|de dominio p[uú]blico|gratis|gratuitamente|in the public domain|for free|du domaine public)$/i,'').trim();
+  if(!title||title.length>160||/^(?:sobre|acerca de|about|sur|un libro|a book|un livre)\b/i.test(title))return null;
+  const language=title.match(/\s+(?:en|in) (espa[nñ]ol|castellano|ingl[eé]s|franc[eé]s|spanish|english|french|fran[cç]ais)$/i);
+  const requested=language?norm(language[1]):'';
+  if(language)title=title.slice(0,language.index).trim();
+  const lang=/^(?:espanol|castellano|spanish)$/.test(requested)?'es':/^(?:ingles|english)$/.test(requested)?'en':/^(?:frances|french|francais)$/.test(requested)?'fr':locale;
+  if(!title)return null;
+  return {title,locale,language:lang};
+ }
+ return null;
+}
+const readingKey=s=>norm(s).replace(/^(?:el|la|los|las|the|le|les|l) +/,'').replace(/\s+/g,' ').trim();
+function registeredReading(intent){
+ const key=readingKey(intent.title);
+ if(intent.language==='es'&&/^(?:(?:don )?quijote(?: de la mancha)?|el ingenioso hidalgo don quijote de la mancha)(?: de (?:miguel de )?cervantes(?: saavedra)?)?$/.test(key))
+  return [{id:2000,title:'Don Quijote',author:'Miguel de Cervantes Saavedra',language:'es',url:'https://www.gutenberg.org/files/2000/2000-h/2000-h.htm',record:'https://www.gutenberg.org/ebooks/2000'}];
+ return [];
+}
+function publicReadingCandidates(data,intent){
+ const key=readingKey(intent.title).replace(/\b(?:de|by|par)\s+.+$/,'').trim();
+ const all=readingKey(intent.title);const out=[],seen=new Set();
+ for(const b of data?.results||[]){
+  if(b.copyright!==false||!Number.isSafeInteger(b.id)||b.id<1||seen.has(b.id)||!b.languages?.includes(intent.language))continue;
+  const title=String(b.title||'').trim(),normalized=readingKey(title);
+  const author=(b.authors||[]).map(a=>String(a.name||'')).filter(Boolean).join('; ');
+  const titleMatch=normalized===all||normalized.startsWith(all+':')||normalized.startsWith(all+' ;')||normalized.startsWith(all+' ');
+  const authorMatch=key!==all&&key.length>=4&&(normalized===key||normalized.startsWith(key+' '))&&all.slice(key.length).replace(/^(?: de | by | par )/,'').split(' ').every(word=>norm(author).includes(word));
+  if(!title||(!titleMatch&&!authorMatch))continue;
+  const html=Object.entries(b.formats||{}).find(([type,url])=>/^text\/html(?:;|$)/i.test(type)&&/^https:\/\/www\.gutenberg\.org\/(?:files|cache\/epub|ebooks)\//.test(url))?.[1];
+  if(!html)continue;seen.add(b.id);
+  out.push({id:b.id,title,author,language:intent.language,url:html,record:'https://www.gutenberg.org/ebooks/'+b.id});
+ }
+ return out.slice(0,5);
+}
+
 function plan(query){
  const q=norm(query);
  if(!q)return null;
+ const reading=readingIntent(query);
+ if(reading)return {kind:'reading',topic:reading.title,reading,reviewed:null,queries:[]};
  const visual=architecturalVisual(query);
  if(visual)return {kind:'architectural-visual',topic:visual.topic,visual,reviewed:null,queries:[]};
  const occupation=globalOccupation(query);
@@ -94,7 +138,7 @@ const answers={
 };
 function reviewedAnswer(query,lang){const q=norm(query);const locale=/^(?:cual|quien|que)\b/.test(q)?'es':/^(?:who|what|which)\b/.test(q)?'en':/^(?:quel|qui)\b/.test(q)?'fr':lang;return plan(query)?.reviewed==='architects20'?{text:answers[locale]||answers.en,sources}:null}
 function isBroadQuestion(query){const kind=plan(query)?.kind;return kind==='evaluation'||kind==='comparison'}
-root.VitruviaQuestionIntent={plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence};
+root.VitruviaQuestionIntent={plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates};
 if(typeof document==='undefined')return;
 let panel,request=null,renderId=0;
 function render(q){
@@ -102,9 +146,27 @@ function render(q){
  if(!panel){const article=document.getElementById('vitruvia-article');if(!article)return;panel=document.createElement('section');panel.id='vr-question-answer';panel.style.cssText='margin:18px 0;padding:16px;border:1px solid var(--line,#777);border-radius:9px;line-height:1.65';article.before(panel)}
  panel.replaceChildren();const result=plan(q);panel.hidden=!result||result.kind==='architectural-visual';if(panel.hidden)return;
  const lang=document.documentElement.lang,labels={es:['Respuesta documentada','Consulta de investigación','Se necesitan fuentes que permitan responder la pregunta. La búsqueda continúa; la síntesis neuronal local puede activarse cuando esté disponible.'],en:['Documented answer','Research question','Relevant evidence is needed to answer. Search continues; local neural synthesis can be enabled when available.'],fr:['Réponse documentée','Question de recherche','Des sources pertinentes sont nécessaires. La recherche continue ; la synthèse neuronale locale peut être activée si disponible.']}[lang]||['Documented answer','Research question','Search continues; relevant evidence is required.'];
+ if(result.reading){void renderReading(result.reading,token);return;}
  const answer=reviewedAnswer(q,lang),h=document.createElement('h3'),p=document.createElement('p');h.textContent=answer?labels[0]:labels[1];p.textContent=answer?answer.text:labels[2];panel.append(h,p);
  if(result.occupation&&!answer){void renderOccupation(result.occupation,p,token);}
  if(answer){const list=document.createElement('ol');for(const source of answer.sources){const li=document.createElement('li'),a=document.createElement('a');a.href=source.url;a.textContent=source.title;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li)}panel.append(list)}
+}
+
+
+async function renderReading(intent,token){
+ const labels={es:['Leer la obra','Buscando una edición de acceso libre…','Leer texto','Ficha de la edición','No se encontró una edición coincidente de acceso libre. Consulta los catálogos.','Consultar catálogos','Dominio público en EE. UU. según Project Gutenberg; verificar derechos en el país de lectura y edición.'],en:['Read the work','Looking for an open edition…','Read full text','Edition record','No matching open edition found. Consult the catalogues.','Consult catalogues','Public domain in the US according to Project Gutenberg; check local and edition rights.'],fr:['Lire l’œuvre','Recherche d’une édition libre…','Lire le texte','Notice de l’édition','Aucune édition libre correspondante. Consultez les catalogues.','Consulter les catalogues','Domaine public aux États-Unis selon Project Gutenberg ; vérifier les droits locaux et de l’édition.']}[intent.locale];
+ const node=(tag,value)=>{const e=document.createElement(tag);if(value)e.textContent=value;return e};
+ const link=(label,url)=>{const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+ const status=node('p',labels[1]);status.setAttribute('role','status');panel.append(node('h3',labels[0]+' · '+intent.title),status);
+ const cards=node('div');panel.append(cards);
+ const show=rows=>{if(token!==renderId)return;cards.replaceChildren();status.textContent=rows.length?labels[6]:labels[4];for(const row of rows){const p=node('p');p.append(node('strong',row.title),document.createTextNode(' — '+row.author+' · '+row.language.toUpperCase()+' · '),link(labels[2],row.url),document.createTextNode(' · '),link(labels[3],row.record));cards.append(p)}};
+ const known=registeredReading(intent);if(known.length){show(known);return}
+ const privateSearch=()=>document.getElementById('search-privacy')?.getAttribute('aria-pressed')==='true';
+ const more=node('p',labels[5]+': ');more.append(link('Project Gutenberg','https://www.gutenberg.org/ebooks/search/?'+new URLSearchParams({query:intent.title})),document.createTextNode(' · '),link('Wikisource','https://'+intent.language+'.wikisource.org/wiki/Special:Search?'+new URLSearchParams({search:intent.title})));panel.append(more);
+ if(privateSearch()){status.textContent=labels[5];return}
+ const ctrl=new AbortController();request=ctrl;const timer=setTimeout(()=>ctrl.abort(),8000);
+ try{const res=await fetch('https://gutendex.com/books/?'+new URLSearchParams({search:intent.title,languages:intent.language,copyright:'false'}),{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!privateSearch())show(publicReadingCandidates(data,intent))}
+ catch{if(!privateSearch())show([])}finally{clearTimeout(timer);if(request===ctrl)request=null}
 }
 
 async function renderOccupation(occupation,paragraph,token){
