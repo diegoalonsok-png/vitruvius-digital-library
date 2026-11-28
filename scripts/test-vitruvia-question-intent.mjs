@@ -126,3 +126,60 @@ assert.equal(p.occupationQuery({id:'Q0; injection'}),null);
 const mock={results:{bindings:[{person:{value:'http://www.wikidata.org/entity/Q123'},personLabel:{value:'Example'},links:{value:'90'}},{person:{value:'https://evil.example/Q1'},personLabel:{value:'Bad'},links:{value:'100'}},{person:{value:'http://www.wikidata.org/entity/Q123'},personLabel:{value:'Duplicate'},links:{value:'10'}}]}};
 assert.equal(p.parseOccupation(mock).length,1);
 console.log(occupations.length+' additional occupation routing cases plus 3 guards');
+
+const readingRequests=[
+  [
+    "Leer el Quijote",
+    "el Quijote",
+    "es"
+  ],
+  [
+    "Quiero leer Don Quijote de la Mancha",
+    "Don Quijote de la Mancha",
+    "es"
+  ],
+  [
+    "dejarme leer un libro libre de derechos como el quijote",
+    "el quijote",
+    "es"
+  ],
+  [
+    "Leer la Divina Comedia en inglés",
+    "la Divina Comedia",
+    "en"
+  ],
+  [
+    "Read Pride and Prejudice",
+    "Pride and Prejudice",
+    "en"
+  ],
+  [
+    "Lire Les Misérables",
+    "Les Misérables",
+    "fr"
+  ],
+  [
+    "¿Quién escribió el Quijote?",
+    null
+  ],
+  [
+    "leer sobre arquitectura moderna",
+    null
+  ],
+  [
+    "Mostrar plantas de arquictura moderna",
+    null
+  ],
+  [
+    "Leer el Quijote en francés",
+    "el Quijote",
+    "fr"
+  ]
+];
+for(const [q,title,lang] of readingRequests){const r=p.readingIntent(q);assert.equal(r?.title??null,title,q);if(title)assert.equal(r.language,lang,q)}
+assert.equal(p.registeredReading(p.readingIntent('Leer el Quijote'))[0].id,2000);
+assert.equal(p.registeredReading(p.readingIntent('Leer el Quijote en francés')).length,0);
+const readingMock={"results":[{"id":1,"title":"Pride and Prejudice","authors":[{"name":"Austen, Jane"}],"copyright":false,"languages":["en"],"formats":{"text/html":"https://www.gutenberg.org/files/1/1-h.htm"}},{"id":2,"title":"Pride and Prejudice","copyright":true,"languages":["en"],"formats":{"text/html":"https://www.gutenberg.org/ebooks/2"}},{"id":3,"title":"Unrelated","copyright":false,"languages":["en"],"formats":{"text/html":"https://www.gutenberg.org/ebooks/3"}},{"id":4,"title":"Pride and Prejudice","copyright":false,"languages":["en"],"formats":{"text/html":"https://evil.example/x"}}]};
+assert.equal(p.publicReadingCandidates(readingMock,p.readingIntent('Read Pride and Prejudice')).length,1);
+const drawingRequests=[["Mostrar plantas de arquictura moderna",true,"plan"],["Show me floor plans of modern architecture",true,"plan"],["Mostrar cortes de edificios",true,"section"],["planos y fachadas de Palladio",true,"plan"],["plantas medicinales",false],["Qué son las plantas de arquitectura",false],["Palladio",false],["mostrar plantas eléctricas",false]];
+for(const [q,b,k] of drawingRequests){assert.equal(!!p.architecturalVisual(q),b,q);if(b)assert.ok(p.architecturalVisual(q).kinds.includes(k),q)}
