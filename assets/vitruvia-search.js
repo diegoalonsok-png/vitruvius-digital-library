@@ -1766,6 +1766,7 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  S.semanticRanks=null;
+ const questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
  const aiStatus=$("ai-status");if(aiStatus){aiStatus.hidden=true;aiStatus.textContent="";}
  /* Comprension de la consulta antes de preguntar a ninguna fuente: grafia,
     flexion, escritura cruzada, onomastica y citas. Si el modulo no estuviera
@@ -1798,11 +1799,11 @@ async function search(){
  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode,...(["all","ai"].includes(S.mode)&&$("ai-method").value==="neural"?{engine:"e5"}:{})}));
  // Start authority lookup immediately, in parallel with loading the large
  // static catalogue; the main results are still rendered in the usual place.
- const earlyIdentity=!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
+ const earlyIdentity=!questionPlan&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
   ["all","wiki","external","ai"].includes(S.mode)&&window.VitruviaEntityResolver?
   (expanded?window.VitruviaEntityResolver.resolve(q,S.lang):window.VitruviaEntityResolver.resolveFast(q,S.lang)).catch(()=>null):null;
  // Give the academically documented historical subject priority over fuzzy matches.
- const academicPrimary=primaryAcademicSubject(q);
+ const academicPrimary=questionPlan?null:primaryAcademicSubject(q);
  if(academicPrimary)applyFeatured(academicPrimary,9500,q,q);
  // The catalogue remains necessary for reading its actual manuscripts.
  let previewIdentity=null;
@@ -1831,9 +1832,9 @@ async function search(){
  // Voz griega con equivalente latino documentado en el léxico (εὐρυθμία → eurythmia): se busca también la forma latina.
  if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&q.split(/\s+/).length<=3){try{S.lexiconPromise=S.lexiconPromise||((window.VitruviaData?window.VitruviaData.json("data/latin-lexicon.json"):fetch("data/latin-lexicon.json").then(r=>r.json())).then(d=>d.entries||[]).catch(e=>{S.lexiconPromise=null;throw e}));S.lexicon=S.lexicon||await S.lexiconPromise;if(searchSignal.aborted||id!==S.searchId)return;
   const fg=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ");const hit=S.lexicon.find(e=>e.greek&&fg(e.greek)===fg(q));if(hit&&!q.includes(hit.lemma))q=q+" "+hit.lemma}catch{}}
- const authority=currentAuthorityFor(q);
- const person=identifyHistoricalPerson(q)||(authority?{id:authority.id,name:authority.personName}:null);
- const generalQuery=authority?authority.personName:(window.VitruviaEntityResolver?.subject(topicQuery(q))||topicQuery(q));
+ const authority=questionPlan?null:currentAuthorityFor(q);
+ const person=questionPlan?null:(identifyHistoricalPerson(q)||(authority?{id:authority.id,name:authority.personName}:null));
+ const generalQuery=questionPlan?.topic||(authority?authority.personName:(window.VitruviaEntityResolver?.subject(topicQuery(q))||topicQuery(q)));
  // Conservar la primera imagen/ficha mientras se integran las fuentes.
  promotePrimaryManuscript(q);
  const mode=S.mode,concept=mode==="concept",internal=["all","site","concept","ai"].includes(mode);
@@ -1945,7 +1946,7 @@ async function search(){
  }
  // Resolve the subject independently of matching catalog titles.
  // Wikipedia titles and redirects supply canonical names for external retrieval.
- if(window.VitruviaEntityResolver&&wikiEnabled){
+ if(!questionPlan&&window.VitruviaEntityResolver&&wikiEnabled){
   pending.push((earlyIdentity||window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
    if(!identity||historicalIdentityConflict(q,identity))return {name:"Identidad externa no coincidente con el registro histórico",rows:[]};
    return {name:"Autoridad enciclopédica · "+identity.canonical,
@@ -2046,6 +2047,7 @@ async function search(){
   else pending.push(passages().then(ps=>({name:"Corpus de Vitruvio",rows:livePassages(ps,q,concept)})).catch(e=>({name:"Corpus no disponible: "+e.message,rows:[]})));
  }
  if(wikiEnabled){
+  if(questionPlan?.queries?.length)for(const candidate of questionPlan.queries.slice(0,3))pending.push(wiki(candidate,S.lang).then(rows=>({name:'Comparative evidence · '+candidate,rows:rows.slice(0,3)})).catch(()=>({name:'Comparative evidence unavailable',rows:[]})));
   /* Wikipedia is queried even for precise codex/locus searches in All mode. */
   pending.push((expanded?wiki(person?person.name:generalQuery,S.lang):Promise.resolve(earlyIdentity).then(identity=>identity?[]:wiki(generalQuery,S.lang))).then(rows=>({name:person?"Biografía · Wikipedia":"Wikipedia",rows})).catch(e=>({name:"Wikipedia sin respuesta: "+e.message,rows:[]})));
   if(expanded&&S.lang!=="en")pending.push(wiki(person?person.name:generalQuery,"en").then(rows=>({name:"Wikipedia EN",rows})).catch(e=>({name:"Wikipedia EN sin respuesta: "+e.message,rows:[]})));
