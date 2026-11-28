@@ -1766,7 +1766,7 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  S.semanticRanks=null;
- const questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
+ let questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
  const aiStatus=$("ai-status");if(aiStatus){aiStatus.hidden=true;aiStatus.textContent="";}
  /* Comprension de la consulta antes de preguntar a ninguna fuente: grafia,
     flexion, escritura cruzada, onomastica y citas. Si el modulo no estuviera
@@ -1782,6 +1782,8 @@ async function search(){
  document.body.classList.add("vitruvia-reading");
  window.VitruviaSearchSnapshot={query:q,rows:[]};
  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q}}));
+ const contextualRetrieval=window.VitruviaConversation?.retrievalQuery(q)||q;
+ if(contextualRetrieval!==q)questionPlan={...questionPlan,kind:"followup",topic:contextualRetrieval,queries:[]};
  $("clear-search").hidden=false;
  restoreFeature();
  $("results-heading").textContent=T().heading;
