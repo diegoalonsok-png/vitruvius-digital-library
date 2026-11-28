@@ -32,3 +32,6 @@ Convertir Vitruvia en un motor de investigación semántica y generativa compara
 - **Entorno de ejecución:** verificar recursos, permisos, dependencias y ejecución real en el entorno de prueba y, cuando esté autorizado, producción.
 - **Bucles:** recuperar la memoria anterior, experimentar, corregir, medir y conservar únicamente mejoras verificadas; limitar iteraciones y recursos, descartar regresiones y evitar duplicaciones.
 - **Trabajo en el que puedes confiar:** exigir evidencia reproducible, trazabilidad de commits, pruebas y estado de despliegue; declarar incertidumbres y bloqueos. No equiparar autoevaluación con validación independiente.
+
+## 2026-11-28 — Regresión contextual
+- Main: 79e06d7 (detector contextual), 45cb167 (104 casos de regresión). 24 preguntas nuevas: 11/24 antes, 24/24 después del ajuste; no son validación independiente. Se ejecutaron 100 casos del resolutor, 104 del detector y 9 comprobaciones sintéticas de recuperación (213/213 en total). Actualizada referencia de script a 20261128-context-v3. Pendiente verificar despliegue, WebGPU/Qwen en navegador y preguntas inéditas reservadas.
