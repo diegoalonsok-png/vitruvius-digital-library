@@ -35,3 +35,9 @@ Convertir Vitruvia en un motor de investigación semántica y generativa compara
 
 ## 2026-11-28 — Regresión contextual
 - Main: 79e06d7 (detector contextual), 45cb167 (104 casos de regresión). 24 preguntas nuevas: 11/24 antes, 24/24 después del ajuste; no son validación independiente. Se ejecutaron 100 casos del resolutor, 104 del detector y 9 comprobaciones sintéticas de recuperación (213/213 en total). Actualizada referencia de script a 20261128-context-v3. Pendiente verificar despliegue, WebGPU/Qwen en navegador y preguntas inéditas reservadas.
+
+## 2026-11-28 — Consolidación de búsqueda
+- Auditoría de main: 56 scripts externos iniciales y 39 módulos opcionales únicos. No se hallaron inclusiones iniciales duplicadas por URL base; sí responsabilidades solapadas y carga indiscriminada de 23 módulos research.
+- Commit 328b917 y cambios asociados: preguntas de comparación y valoración cargan 3 módulos research-core en vez de 23; se evita activar automáticamente galerías (salvo petición visual), resolver un nombre único en entity-card y web-dossier para esas preguntas. Las consultas normales conservan el paquete completo. Sintaxis JS comprobada y 7 casos de ruta superados; pendiente comprobar tiempo, efectos en paneles y despliegue Cloudflare.
+- Backend experimental Python/PyTorch: services/vitruvia-torch/app.py, requirements.txt y README.md. Código presente en main; pesos, servidor, ejecución neuronal real y conexión con barra pendientes. No duplicar servicios antes de verificar.
+- Prioridad: inventariar responsabilidades, unificar recuperación y diagnóstico, medir red/CPU y evitar nuevos módulos paralelos; conservar funciones especializadas, obras y R2.
