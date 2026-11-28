@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-28T09:30:38.741104+00:00",
+ "generated": "2026-11-28T18:33:07.221329+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2127,6 +2127,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0010-tlg019-en-99fb439588ae8aaa.json",
    "indexSha256": "99fb439588ae8aaa9ad9ddbc7305be21c628d945fe6ee31aef71a6956ef49ae3"
+  },
+  {
+   "workId": "cts-tlg0010-tlg020",
+   "author": "Isócrates",
+   "title": "To Philip",
+   "language": "en",
+   "filename": "cts-tlg0010-tlg020-en-6f084537d5fa383d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0010-tlg020-en-6f084537d5fa383d.json",
+   "sha256": "6f084537d5fa383d66e2003fe858ff563e379b074e4dbad6bfc030d99eb1e66f",
+   "passages": 155,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0010/tlg020/tlg0010.tlg020.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0010.tlg020.perseus-eng2",
+   "sourceSha256": "31a11b72b9b65700c5ad5b7022e4c38836b2d73aeaab689056a943370810c142",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/31a11b72b9b65700c5ad5b7022e4c38836b2d73aeaab689056a943370810c142.xml",
+   "translators": [
+    "George Norlin"
+   ],
+   "publicationYear": 1928,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0010-tlg020-en-fcd6123fa79bd482.json",
+   "indexSha256": "fcd6123fa79bd4829322063709ff53fa977bbabcd5e1f4b049284719aa36ed4c"
+  },
+  {
+   "workId": "cts-tlg0010-tlg021",
+   "author": "Isócrates",
+   "title": "Panathenaicus",
+   "language": "en",
+   "filename": "cts-tlg0010-tlg021-en-f2f4129cd25ec14d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0010-tlg021-en-f2f4129cd25ec14d.json",
+   "sha256": "f2f4129cd25ec14dcfcc94c43c66b661bd295eca0099b884db8dc8549dd09871",
+   "passages": 272,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0010/tlg021/tlg0010.tlg021.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0010.tlg021.perseus-eng2",
+   "sourceSha256": "1f700bced4f6f85f5407fe2e8a0d9eb3537b28c9baaff49372883aef81ff3837",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1f700bced4f6f85f5407fe2e8a0d9eb3537b28c9baaff49372883aef81ff3837.xml",
+   "translators": [
+    "George Norlin"
+   ],
+   "publicationYear": 1928,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0010-tlg021-en-ed596f8e97c27667.json",
+   "indexSha256": "ed596f8e97c27667ddb3066a769bcf0cef502e76697aa5a74d11e9daacff2c95"
+  },
+  {
+   "workId": "cts-tlg0014-tlg012",
+   "author": "Demóstenes",
+   "title": "Philip’s Letter",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg012-en-a52e90e1f68aced8.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg012-en-a52e90e1f68aced8.json",
+   "sha256": "a52e90e1f68aced84f74ae50c0d353e3ef644c0c6892f12fe9e5c09423366458",
+   "passages": 25,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg012/tlg0014.tlg012.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg012.perseus-eng2",
+   "sourceSha256": "8e09738e66e463ed36743fe7b7f8a80765235831313625b919cac973577727ef",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8e09738e66e463ed36743fe7b7f8a80765235831313625b919cac973577727ef.xml",
+   "translators": [
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1930,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg012-en-5d367ff067ba4a25.json",
+   "indexSha256": "5d367ff067ba4a25579724959f461cff04616172e4a59ab5e83da4f32ce342d7"
+  },
+  {
+   "workId": "cts-tlg0014-tlg013",
+   "author": "Demóstenes",
+   "title": "On Organization",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg013-en-cc3c03d2cc100850.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg013-en-cc3c03d2cc100850.json",
+   "sha256": "cc3c03d2cc1008504b6191bbd47c9d2336ae12fa00f46947e1d163172f423ae0",
+   "passages": 36,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg013/tlg0014.tlg013.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg013.perseus-eng2",
+   "sourceSha256": "f665e51399059adee34ce75b1e1c77d2b7d3f10ba992f87a3f42c2c73b83eebf",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f665e51399059adee34ce75b1e1c77d2b7d3f10ba992f87a3f42c2c73b83eebf.xml",
+   "translators": [
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1930,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg013-en-b7a9f2b337de2230.json",
+   "indexSha256": "b7a9f2b337de22303a19df344e9d5fcd14480d70adbf209893cbd12946575a7b"
   }
  ],
  "lastDeferred": [
@@ -2425,6 +2517,22 @@
   {
    "workId": "cts-tlg0010-tlg015",
    "reason": "Sin traducción publicable: tlg0010.tlg015.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg025",
+   "reason": "Sin traducción publicable: tlg0010.tlg025.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg026",
+   "reason": "Sin traducción publicable: tlg0010.tlg026.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg027",
+   "reason": "Sin traducción publicable: tlg0010.tlg027.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0011-tlg008",
+   "reason": "Sin traducción publicable: tlg0011.tlg008.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"

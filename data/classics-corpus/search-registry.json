@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-11-28",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1218,
+ "count": 1222,
  "works": 909,
  "entries": [
   {
@@ -3624,6 +3624,19 @@
    "workId": "cts-tlg0010-tlg020",
    "author": "Isócrates",
    "title": "To Philip",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0010-tlg020-en-6f084537d5fa383d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0010-tlg020&lang=en&edition=6f084537d5fa383d",
+   "sourceDescription": "Traducción humana acreditada: George Norlin; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0010.tlg020.perseus-eng2",
+   "sha256": "6f084537d5fa383d66e2003fe858ff563e379b074e4dbad6bfc030d99eb1e66f",
+   "passages": 155
+  },
+  {
+   "workId": "cts-tlg0010-tlg020",
+   "author": "Isócrates",
+   "title": "To Philip",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0010-tlg020-grc-687801fa597708dc.json",
@@ -3632,6 +3645,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0010.tlg020.perseus-grc2",
    "sha256": "687801fa597708dc0007ff7791ad18ba0f925bbf6ef0ed453d3659b06d08b055",
    "passages": 160
+  },
+  {
+   "workId": "cts-tlg0010-tlg021",
+   "author": "Isócrates",
+   "title": "Panathenaicus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0010-tlg021-en-f2f4129cd25ec14d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0010-tlg021&lang=en&edition=f2f4129cd25ec14d",
+   "sourceDescription": "Traducción humana acreditada: George Norlin; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0010.tlg021.perseus-eng2",
+   "sha256": "f2f4129cd25ec14dcfcc94c43c66b661bd295eca0099b884db8dc8549dd09871",
+   "passages": 272
   },
   {
    "workId": "cts-tlg0010-tlg021",
@@ -3894,6 +3920,19 @@
    "workId": "cts-tlg0014-tlg012",
    "author": "Demóstenes",
    "title": "Philip’s Letter",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg012-en-a52e90e1f68aced8.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg012&lang=en&edition=a52e90e1f68aced8",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg012.perseus-eng2",
+   "sha256": "a52e90e1f68aced84f74ae50c0d353e3ef644c0c6892f12fe9e5c09423366458",
+   "passages": 25
+  },
+  {
+   "workId": "cts-tlg0014-tlg012",
+   "author": "Demóstenes",
+   "title": "Philip’s Letter",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg012-grc-4d207278595de4f2.json",
@@ -3902,6 +3941,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0014.tlg012.perseus-grc2",
    "sha256": "4d207278595de4f29bfb4fcf8a97011ab603d07baa986a45423f1f7fa70977c7",
    "passages": 24
+  },
+  {
+   "workId": "cts-tlg0014-tlg013",
+   "author": "Demóstenes",
+   "title": "On Organization",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg013-en-cc3c03d2cc100850.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg013&lang=en&edition=cc3c03d2cc100850",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg013.perseus-eng2",
+   "sha256": "cc3c03d2cc1008504b6191bbd47c9d2336ae12fa00f46947e1d163172f423ae0",
+   "passages": 36
   },
   {
    "workId": "cts-tlg0014-tlg013",
