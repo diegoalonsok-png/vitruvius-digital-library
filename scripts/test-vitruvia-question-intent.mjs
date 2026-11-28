@@ -77,3 +77,52 @@ const cases=[
 for(const [q,kind,reviewed] of cases){assert.equal(p.plan(q)?.kind??null,kind,q);assert.equal(!!p.reviewedAnswer(q,'en'),reviewed,q)}
 assert.match(p.reviewedAnswer(cases[0][0],'en').text,/No existe una medida universal/);
 console.log(cases.length+' question-intent cases passed');
+
+const occupations=[
+  [
+    "Cuales son los arquitecos mas famosos del mundo",
+    "Q42973"
+  ],
+  [
+    "¿Cuáles son los arquitectos más famosos del mundo?",
+    "Q42973"
+  ],
+  [
+    "¿Quiénes son los pintores más famosos de la historia?",
+    "Q1028181"
+  ],
+  [
+    "Who are the most famous philosophers in the world?",
+    "Q4964182"
+  ],
+  [
+    "Quels sont les écrivains les plus célèbres du monde ?",
+    "Q36180"
+  ],
+  [
+    "¿Cuáles son los arquitectos argentinos más famosos del mundo?",
+    null
+  ],
+  [
+    "¿Cuáles son los mejores arquitectos del mundo?",
+    null
+  ],
+  [
+    "¿Quién fue el arquitecto más famoso del siglo XX?",
+    null
+  ],
+  [
+    "¿Cuáles son los arquitectos más famosos del mundo en 2026?",
+    null
+  ],
+  [
+    "¿Cuáles son los cocineros más famosos del mundo?",
+    null
+  ]
+];
+for(const [q,id] of occupations)assert.equal(p.globalOccupation(q)?.id??null,id,q);
+assert.equal(p.plan(occupations[0][0]).topic,'arquitectos famosos');
+assert.equal(p.occupationQuery({id:'Q0; injection'}),null);
+const mock={results:{bindings:[{person:{value:'http://www.wikidata.org/entity/Q123'},personLabel:{value:'Example'},links:{value:'90'}},{person:{value:'https://evil.example/Q1'},personLabel:{value:'Bad'},links:{value:'100'}},{person:{value:'http://www.wikidata.org/entity/Q123'},personLabel:{value:'Duplicate'},links:{value:'10'}}]}};
+assert.equal(p.parseOccupation(mock).length,1);
+console.log(occupations.length+' additional occupation routing cases plus 3 guards');
