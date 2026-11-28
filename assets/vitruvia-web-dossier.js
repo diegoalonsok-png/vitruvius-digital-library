@@ -678,6 +678,7 @@ function render(panel,query,rows,isCurrent){
  const valid=()=>isCurrent()&&section.isConnected;
  void (async()=>{
   let authority=null;
+  if(window.VitruviaQuestionIntent?.isBroadQuestion(query)){if(valid())section.remove();return}
   try{authority=await window.VitruviaEntityResolver?.resolve(query,language())}catch{}
   if(!valid())return;
   let records=rows||[];
