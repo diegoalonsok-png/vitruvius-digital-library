@@ -1,21 +1,21 @@
 {
   "schema": "vdl-bibliotheca-indexation-control-v1",
-  "generated": "2026-11-28T19:33:32.825Z",
+  "generated": "2026-11-29T19:36:00.134Z",
   "methodology": "Auditoría documental reproducible de GitHub. Los índices del catálogo y los registros remotos son declaraciones; no sustituyen GET/HEAD de R2, cotejo del interior del PDF ni recensio manuscrita. Una obra sin índice NO se marca indexada automáticamente.",
   "counts": {
-    "catalogueWorks": 810,
+    "catalogueWorks": 862,
     "supplementaryWorks": 127,
     "additionalR2Works": 10,
-    "combinedCataloguedWorks": 947,
+    "combinedCataloguedWorks": 999,
     "r2EditionRecords": 117,
-    "registeredTextVersions": 1222,
-    "registeredDistinctWorks": 911,
+    "registeredTextVersions": 1286,
+    "registeredDistinctWorks": 963,
     "verifiedLocalSourceWorkIds": 329,
-    "declaredRemoteSourceWorkIds": 677,
-    "r2TextManifestVersions": 678,
-    "r2ExpansionIndexedEditions": 652,
-    "r2ExpansionIndexedPassages": 273398,
-    "r2RegisteredTranslationEditions": 96,
+    "declaredRemoteSourceWorkIds": 729,
+    "r2TextManifestVersions": 730,
+    "r2ExpansionIndexedEditions": 704,
+    "r2ExpansionIndexedPassages": 281505,
+    "r2RegisteredTranslationEditions": 108,
     "r2SourcesSharedAcrossManifests": 12,
     "r2InvertedIndexDeclaredEditions": 119,
     "worksWithExistingPageOcrIndex": 34,
@@ -27,12 +27,12 @@
     "unindexedAncientWorks": 26,
     "unindexedEditorialManifestations": 0,
     "worksMissingRegisteredOriginal": 0,
-    "greekTitleNeedsIndividualReview": 510,
+    "greekTitleNeedsIndividualReview": 562,
     "documentedGreekTitleAuthorities": 2,
     "r2UnlinkedEditions": 0,
     "duplicateR2BinaryGroups": 2,
     "structuralErrors": 0,
-    "editorialReviewItems": 539
+    "editorialReviewItems": 591
   },
   "scope": {
     "r2Expansion": {
@@ -279,6 +279,18 @@
         "cts-tlg0030-tlg002|grc",
         "cts-tlg0030-tlg003|grc",
         "cts-tlg0030-tlg004|grc",
+        "cts-tlg0031-tlg003|grc",
+        "cts-tlg0031-tlg004|grc",
+        "cts-tlg0031-tlg005|grc",
+        "cts-tlg0031-tlg009|grc",
+        "cts-tlg0031-tlg010|grc",
+        "cts-tlg0031-tlg011|grc",
+        "cts-tlg0031-tlg015|grc",
+        "cts-tlg0031-tlg016|grc",
+        "cts-tlg0031-tlg017|grc",
+        "cts-tlg0031-tlg021|grc",
+        "cts-tlg0031-tlg022|grc",
+        "cts-tlg0031-tlg023|grc",
         "cts-tlg0032-tlg003|grc",
         "cts-tlg0032-tlg004|grc",
         "cts-tlg0032-tlg005|grc",
@@ -305,6 +317,16 @@
         "cts-tlg0057-tlg018|grc",
         "cts-tlg0057-tlg019|grc",
         "cts-tlg0057-tlg020|grc",
+        "cts-tlg0057-tlg031|grc",
+        "cts-tlg0057-tlg032|grc",
+        "cts-tlg0057-tlg033|grc",
+        "cts-tlg0057-tlg034|grc",
+        "cts-tlg0057-tlg035|grc",
+        "cts-tlg0057-tlg036|grc",
+        "cts-tlg0057-tlg037|grc",
+        "cts-tlg0057-tlg038|grc",
+        "cts-tlg0057-tlg039|grc",
+        "cts-tlg0057-tlg040|grc",
         "cts-tlg0057-tlg041|grc",
         "cts-tlg0057-tlg042|grc",
         "cts-tlg0057-tlg043|grc",
@@ -321,6 +343,7 @@
         "cts-tlg0057-tlg054|grc",
         "cts-tlg0057-tlg055|grc",
         "cts-tlg0057-tlg056|grc",
+        "cts-tlg0057-tlg057|grc",
         "cts-tlg0057-tlg058|grc",
         "cts-tlg0057-tlg059|grc",
         "cts-tlg0057-tlg060|grc",
@@ -347,12 +370,17 @@
         "cts-tlg0057-tlg082|grc",
         "cts-tlg0057-tlg083|grc",
         "cts-tlg0057-tlg084|grc",
+        "cts-tlg0057-tlg085|grc",
         "cts-tlg0057-tlg086|grc",
         "cts-tlg0057-tlg087|grc",
         "cts-tlg0057-tlg089|grc",
         "cts-tlg0057-tlg092|grc",
         "cts-tlg0057-tlg093|grc",
         "cts-tlg0057-tlg094|grc",
+        "cts-tlg0057-tlg095|grc",
+        "cts-tlg0057-tlg096|grc",
+        "cts-tlg0057-tlg099|grc",
+        "cts-tlg0057-tlg100|grc",
         "cts-tlg0057-tlg101|grc",
         "cts-tlg0057-tlg102|grc",
         "cts-tlg0057-tlg103|grc",
@@ -421,6 +449,10 @@
         "cts-tlg0062-tlg027|grc",
         "cts-tlg0062-tlg028|grc",
         "cts-tlg0062-tlg029|grc",
+        "cts-tlg0062-tlg030|grc",
+        "cts-tlg0062-tlg031|grc",
+        "cts-tlg0062-tlg032|grc",
+        "cts-tlg0062-tlg033|grc",
         "cts-tlg0062-tlg034|grc",
         "cts-tlg0062-tlg035|grc",
         "cts-tlg0062-tlg036|grc",
@@ -529,6 +561,18 @@
         "cts-tlg0552-tlg001|grc",
         "cts-tlg0552-tlg002|grc",
         "cts-tlg0552-tlg003|grc",
+        "cts-tlg0552-tlg004|grc",
+        "cts-tlg0552-tlg005|grc",
+        "cts-tlg0552-tlg006|grc",
+        "cts-tlg0552-tlg007|grc",
+        "cts-tlg0552-tlg009|grc",
+        "cts-tlg0552-tlg010|grc",
+        "cts-tlg0552-tlg011|grc",
+        "cts-tlg0552-tlg012|grc",
+        "cts-tlg0552-tlg013|grc",
+        "cts-tlg0557-tlg003|grc",
+        "cts-tlg0557-tlg004|grc",
+        "cts-tlg0557-tlg005|grc",
         "cts-tlg0627-tlg001|grc",
         "cts-tlg0627-tlg002|grc",
         "cts-tlg0627-tlg003|grc",
@@ -539,6 +583,8 @@
         "cts-tlg0627-tlg008|grc",
         "cts-tlg0627-tlg009|grc",
         "cts-tlg0627-tlg010|grc",
+        "cts-tlg0627-tlg011|grc",
+        "cts-tlg0627-tlg013|grc",
         "cts-tlg0627-tlg014|grc",
         "cts-tlg0627-tlg015|grc",
         "cts-tlg0627-tlg016|grc",
@@ -549,6 +595,12 @@
         "cts-tlg0627-tlg021|grc",
         "cts-tlg0627-tlg022|grc",
         "cts-tlg0627-tlg023|grc",
+        "cts-tlg0627-tlg024a|grc",
+        "cts-tlg0627-tlg024b|grc",
+        "cts-tlg0627-tlg025|grc",
+        "cts-tlg0627-tlg026|grc",
+        "cts-tlg0627-tlg027|grc",
+        "cts-tlg0627-tlg028|grc",
         "cts-tlg0627-tlg040|grc",
         "cts-tlg0627-tlg041|grc",
         "cts-tlg0627-tlg042|grc",
@@ -692,7 +744,7 @@
         "xenophon-hellenica|grc",
         "xenophon-memorabilia|grc"
       ],
-      "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/ampliacion/8f08c4bc2b7586fd4e234ac2/manifest.json"
+      "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/ampliacion/85c6864b7c3c27b12c673dba/manifest.json"
     },
     "greekTitleReview": [
       {
@@ -2594,6 +2646,214 @@
       {
         "id": "cts-tlg0030-tlg004",
         "title": "In Defence of Euxenippus"
+      },
+      {
+        "id": "cts-tlg0057-tlg095",
+        "title": "In Hippocratis De articulis"
+      },
+      {
+        "id": "cts-tlg0057-tlg057",
+        "title": "De locis affectis"
+      },
+      {
+        "id": "cts-tlg0057-tlg096",
+        "title": "De Humero iis Modis Prolapso quos Hippocrates non Vidit"
+      },
+      {
+        "id": "cts-tlg0057-tlg085",
+        "title": "In Hippocratis De natura hominis"
+      },
+      {
+        "id": "cts-tlg0062-tlg030",
+        "title": "De parasito sive artem esse parasiticam"
+      },
+      {
+        "id": "cts-tlg0062-tlg031",
+        "title": "Philopseudes sive incredulus"
+      },
+      {
+        "id": "cts-tlg0057-tlg099",
+        "title": "In Hippocratis Prognosticum"
+      },
+      {
+        "id": "cts-tlg0057-tlg100",
+        "title": "In Hippocratis De fracturis"
+      },
+      {
+        "id": "cts-tlg0062-tlg032",
+        "title": "Dearum judicium"
+      },
+      {
+        "id": "cts-tlg0062-tlg033",
+        "title": "De mercede"
+      },
+      {
+        "id": "cts-tlg0031-tlg003",
+        "title": "Luke"
+      },
+      {
+        "id": "cts-tlg0031-tlg004",
+        "title": "John"
+      },
+      {
+        "id": "cts-tlg0031-tlg005",
+        "title": "Acts"
+      },
+      {
+        "id": "cts-tlg0627-tlg013",
+        "title": "Jusjurandum"
+      },
+      {
+        "id": "cts-tlg0557-tlg004",
+        "title": "Gnomology (Books 1-2)"
+      },
+      {
+        "id": "cts-tlg0557-tlg005",
+        "title": "Gnomology (Books 3-4)"
+      },
+      {
+        "id": "cts-tlg0627-tlg011",
+        "title": "Vectiarius"
+      },
+      {
+        "id": "cts-tlg0627-tlg024b",
+        "title": "De natura pueri"
+      },
+      {
+        "id": "cts-tlg0627-tlg025",
+        "title": "De affectionibus"
+      },
+      {
+        "id": "cts-tlg0627-tlg024a",
+        "title": "De genitura"
+      },
+      {
+        "id": "cts-tlg0627-tlg026",
+        "title": "De locis in homine"
+      },
+      {
+        "id": "cts-tlg0627-tlg027",
+        "title": "De morbo sacro"
+      },
+      {
+        "id": "cts-tlg0627-tlg028",
+        "title": "De ulceribus"
+      },
+      {
+        "id": "cts-tlg0031-tlg010",
+        "title": "Ephesians"
+      },
+      {
+        "id": "cts-tlg0031-tlg009",
+        "title": "Galatians"
+      },
+      {
+        "id": "cts-tlg0031-tlg011",
+        "title": "Philippians"
+      },
+      {
+        "id": "cts-tlg0057-tlg033",
+        "title": "Thrasybulus sive utrum medicinae sit an gymnasticae hygieine"
+      },
+      {
+        "id": "cts-tlg0057-tlg034",
+        "title": "De parvae pilae exercitio"
+      },
+      {
+        "id": "cts-tlg0057-tlg031",
+        "title": "De usu pulsuum"
+      },
+      {
+        "id": "cts-tlg0057-tlg032",
+        "title": "De placitis Hippocratis et Platonis"
+      },
+      {
+        "id": "cts-tlg0057-tlg035",
+        "title": "De venereis"
+      },
+      {
+        "id": "cts-tlg0057-tlg037",
+        "title": "De alimentorum facultatibus"
+      },
+      {
+        "id": "cts-tlg0057-tlg038",
+        "title": "De rebus boni malique suci"
+      },
+      {
+        "id": "cts-tlg0057-tlg036",
+        "title": "De sanitate tuenda"
+      },
+      {
+        "id": "cts-tlg0057-tlg039",
+        "title": "De ptisana"
+      },
+      {
+        "id": "cts-tlg0057-tlg040",
+        "title": "De dignotione ex insomniis"
+      },
+      {
+        "id": "cts-tlg0031-tlg016",
+        "title": "2 Timothy"
+      },
+      {
+        "id": "cts-tlg0031-tlg015",
+        "title": "1 Timothy"
+      },
+      {
+        "id": "cts-tlg0031-tlg017",
+        "title": "Titus"
+      },
+      {
+        "id": "cts-tlg0552-tlg005",
+        "title": "De planorum aequilibriis"
+      },
+      {
+        "id": "cts-tlg0552-tlg004",
+        "title": "De lineis spiralibus"
+      },
+      {
+        "id": "cts-tlg0552-tlg006",
+        "title": "Arenarius"
+      },
+      {
+        "id": "cts-tlg0552-tlg007",
+        "title": "Quadratura parabolae"
+      },
+      {
+        "id": "cts-tlg0552-tlg009",
+        "title": "Stomachion"
+      },
+      {
+        "id": "cts-tlg0552-tlg010",
+        "title": "Ad Eratosthenem methodus"
+      },
+      {
+        "id": "cts-tlg0552-tlg011",
+        "title": "Liber assumptorum"
+      },
+      {
+        "id": "cts-tlg0552-tlg012",
+        "title": "Problema bovinum"
+      },
+      {
+        "id": "cts-tlg0552-tlg013",
+        "title": "Fragmenta"
+      },
+      {
+        "id": "cts-tlg0557-tlg003",
+        "title": "Fragments"
+      },
+      {
+        "id": "cts-tlg0031-tlg021",
+        "title": "1 Peter"
+      },
+      {
+        "id": "cts-tlg0031-tlg022",
+        "title": "2 Peter"
+      },
+      {
+        "id": "cts-tlg0031-tlg023",
+        "title": "1 John"
       },
       {
         "id": "first1k-tlg0057-tlg002",
@@ -6364,6 +6624,318 @@
       "severity": "review",
       "code": "greek_title_not_documented",
       "id": "cts-tlg0030-tlg004",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg095",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg057",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg096",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg085",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0062-tlg030",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0062-tlg031",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg099",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg100",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0062-tlg032",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0062-tlg033",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg003",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg004",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg005",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg013",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0557-tlg004",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0557-tlg005",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg011",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg024b",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg025",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg024a",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg026",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg027",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0627-tlg028",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg010",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg009",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg011",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg033",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg034",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg031",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg032",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg035",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg037",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg038",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg036",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg039",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0057-tlg040",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg016",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg015",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg017",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg005",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg004",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg006",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg007",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg009",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg010",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg011",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg012",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0552-tlg013",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0557-tlg003",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg021",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg022",
+      "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
+    },
+    {
+      "severity": "review",
+      "code": "greek_title_not_documented",
+      "id": "cts-tlg0031-tlg023",
       "description": "La ficha no contiene denominación griega acreditada; podría ser una colección o edición"
     },
     {
