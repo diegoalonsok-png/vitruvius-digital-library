@@ -369,8 +369,8 @@ function showIndexedWorks(rows,registry=[]){
  if(!groups.size){workSummary.hidden=true;return}
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
  const disclosure=make("section");disclosure.className="lx-work-catalogue lx-work-catalogue-flat";
- const summary=make("strong","Obras candidatas · "+groups.size);summary.className="lx-work-compact-title";
- const note=make("p","El índice de raíces propone obras candidatas, no coincidencias literales verificadas. Al abrir una obra se buscan exclusivamente palabras completas. Filtrá por autor o título.");
+ const summary=make("strong","Obras/ediciones candidatas · "+groups.size);summary.className="lx-work-compact-title";
+ const note=make("p","El índice propone obras/ediciones candidatas, no coincidencias literales verificadas. La búsqueda consulta "+Object.values(directCorpusTerms(input.value.trim())).join(" / ")+". Los recuentos por edición no se suman como obras distintas. Filtrá por autor o título.");
  const toolbar=make("div");toolbar.className="lx-work-filter";
  const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
  const order=make("select");order.setAttribute("aria-label","Orden alfabético");for(const [v,t] of [["author","Autor A–Z"],["title","Obra A–Z"]]){const o=make("option",t);o.value=v;order.append(o)}
@@ -385,8 +385,8 @@ function showIndexedWorks(rows,registry=[]){
   const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+entries.length+" de "+groups.size+" obras";prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;ol.style.setProperty('--lx-catalogue-rows',String(Math.max(1,Math.ceil(Math.min(size,Math.max(0,entries.length-page*size))/2))));empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
-   a.href="#lx-library-passages";a.addEventListener("click",event=>{event.preventDefault();void selectLibraryWork(id,g)});
-   counts.textContent=g.editions.map(v=>(langs[v.language]||v.language)+": "+v.count).join(" · ");
+   a.href="#lx-library-passages";a.addEventListener("click",event=>{event.preventDefault();void selectLibraryWork(id,g)}); if(directCorpusTerms(input.value.trim()).la==="symmetria"){const f=make("button","Formas del lema");f.type="button";f.className="lx-library-button";f.style.cssText="font-size:11px;margin-left:8px;padding:2px 6px";f.addEventListener("click",()=>void selectLibraryWork(id,g,true));counts.append(f);}
+   counts.prepend(document.createTextNode(g.editions.map(v=>(langs[v.language]||v.language)+": "+v.count).join(" · ")));
    li.append(a,counts);ol.append(li);
   }
  }
@@ -485,7 +485,21 @@ async function indexedWorkPassages(workId,term,registered){
  return out;
 }
 
-async function selectLibraryWork(workId,meta=null){
+// A documented direct Greek/Latin pair, not a broad semantic synonym or guessed stem.
+function directCorpusTerms(q){
+ const key=String(q||"").trim().normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ");
+ if(key==="symmetria"||key==="συμμετρια")return {la:"symmetria",grc:"συμμετρία"};
+ if(key==="logos"||key==="λογοσ")return {grc:"λόγος"};
+ return /[Ͱ-Ͽἀ-῿]/u.test(q)?{grc:q}:{la:q};
+}
+function verifiedCorpusTerms(q,language,inflections=false){
+ const terms=directCorpusTerms(q),base=terms[language];
+ if(!base)return [];
+ if(inflections&&terms.la==="symmetria"&&terms.grc==="συμμετρία")
+  return language==="la"?["symmetria","symmetriae","symmetriam","symmetriarum","symmetriis","symmetrias"]:["συμμετρία","συμμετρίας","συμμετρίᾳ","συμμετρίαν","συμμετρίαι","συμμετριῶν","συμμετρίαις"];
+ return [base];
+}
+async function selectLibraryWork(workId,meta=null,inflections=false){
  if(workId==="vitruvius-recensio-la")workId="vitruvius";
  const term=input.value.trim();
  if(!workId||!term||typeof window.ClassicsCorpusSearch?.searchPassages!=="function")return;
@@ -507,7 +521,7 @@ async function selectLibraryWork(workId,meta=null){
    status.textContent=label+" · El índice registra coincidencias preliminares, pero la edición no figura en el registro de lectura disponible.";
    pending.textContent=status.textContent;return;
   }
-  const specific=await window.ClassicsCorpusSearch.searchPassages(/^logos$/i.test(term)?[term,"λόγος"]:term,{workId,languages,allMatches:true,includeOCR:false,maxPerEdition:100000});
+  const specific=(await Promise.all(languages.filter(l=>["la","grc"].includes(l)&&verifiedCorpusTerms(term,l,inflections).length).map(l=>window.ClassicsCorpusSearch.searchPassages(verifiedCorpusTerms(term,l,inflections),{workId,language:l,allMatches:true,includeOCR:false,maxPerEdition:100000})))).flat();
   if(token!==serial)return;
   const diagnostic=window.ClassicsCorpusSearch.diagnostics?.()||{};
   let selected=specific.filter(row=>row.workId===workId);
@@ -519,7 +533,7 @@ async function selectLibraryWork(workId,meta=null){
   }
   showLiteralRows(selected,currentEditions);
   const count=selected.reduce((n,r)=>n+(Number(r.hitsInPassage)||0),0);
-  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias literales mostradas en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
+  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias de "+(inflections?"formas flexionadas del lema":"grafía exacta por lengua")+" mostradas en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
   const section=[...list.querySelectorAll(".lx-library-work-group")].find(e=>e.dataset.workId===workId);
   section?.scrollIntoView({behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});
   // Translations are populated by the existing per-passage reader; do not block original text on them.
@@ -576,7 +590,7 @@ async function execute(mode="literal"){
    let summaryShown=0;
    if(window.ClassicsCorpusSearch.indexSummary){
     try{
-     const terms=/^logos$/i.test(q)?[q,"λόγος"]:[q];
+     const terms=Object.values(directCorpusTerms(q));
      const quick=(await Promise.all(terms.map(term=>window.ClassicsCorpusSearch.indexSummary(term,{limit:10000,translations:false})))).flat();
      if(token!==serial)return;
      if(quick.length){
@@ -601,7 +615,8 @@ async function execute(mode="literal"){
      " · ediciones examinadas: "+progress.checked+"/"+progress.total+
      ". Vista rápida; el recorrido completo se inicia en Concordancia completa.";
    };
-   const rows=await window.ClassicsCorpusSearch.searchPassages(/^logos$/i.test(q)?[q,"λόγος"]:q,{limit:160,maxPerEdition:12,previewEditions:48,language:greek?"grc":"",onProgress});
+   const direct=directCorpusTerms(q);
+   const rows=(await Promise.all(Object.entries(direct).map(([language,form])=>window.ClassicsCorpusSearch.searchPassages(form,{limit:160,maxPerEdition:12,previewEditions:48,language,onProgress:Object.keys(direct).length===1?onProgress:null})))).flat();
    if(token!==serial)return;
    /* El resumen por edición se sustituye por los pasajes verificados, pero las
       fichas de la frase se conservan: son un hallazgo distinto y más preciso. */
