@@ -1108,21 +1108,33 @@ body .pwa-install-button{display:none!important}
 #results:not(:has(#lx-word-tree:not([hidden]):not(:empty),#lx-results:not(:empty),#lx-side-extra:not(:empty),#lx-entry:not([hidden]):not(:empty),#lx-encyclopedia:not([hidden]):not(:empty),#lx-antiguedad-resultados:not([hidden]):not(:empty),.lx-library-list:not(:empty),.lx-library-work-overview:not([hidden]),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
 </style>
 <style id="lx-compact-active-search">
-/* During research, the editorial sidebar must not determine the height of the header. */
-body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero,
-body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero{
- grid-template-columns:minmax(0,1fr)!important;
- gap:0!important;padding-bottom:0!important;
+/* A search is a reading workspace, not the editorial landing page.
+   Remove the entire landing region from normal flow while a query is active. */
+body:has(#lx-q:not(:placeholder-shown)) #main-content>section.hero,
+body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>section.hero,
+html.lx-active-research #main-content>section.hero{
+ display:none!important;min-height:0!important;height:0!important;
+ padding:0!important;margin:0!important;gap:0!important;
 }
-body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero>.featured,
-body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero>.featured{display:none!important}
-body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero .lead,
-body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero .lead{max-width:none!important;margin-bottom:10px!important}
-body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero .suggestions,
-body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero .suggestions{margin-bottom:0!important}
-#results #lx-word-tree{margin-top:4px!important}
+#main-content>#results{min-height:0!important;height:auto!important;padding:0!important;margin:0!important;gap:0!important}
+#main-content>#results>#lx-word-tree{margin:8px 0 0!important;padding:0!important;min-height:0!important}
 #results #lx-word-tree[hidden]{display:none!important}
+#results>[hidden]{display:none!important}
+html.lx-active-research #lx-primary-search{padding-bottom:8px!important}
 </style>
+<script>
+(function(){
+ const input=document.getElementById("lx-q"),form=document.getElementById("lx-form");
+ if(!input||!form)return;
+ const sync=()=>document.documentElement.classList.toggle("lx-active-research",Boolean(input.value.trim()));
+ const initial=new URLSearchParams(location.search).get("q");
+ if(initial&&initial.trim())document.documentElement.classList.add("lx-active-research");
+ input.addEventListener("input",sync);
+ form.addEventListener("submit",sync,true);
+ document.getElementById("lx-clear")?.addEventListener("click",()=>queueMicrotask(sync));
+ window.addEventListener("vitruvia:lexicon-search",sync);
+})();
+</script>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
 #lx-tabs,#lx-mode-note,.hero .lx-options,#lx-qb,#sb-panel,#lx-metrics,#lx-study-guide,#lx-technical-terms{display:none!important}
