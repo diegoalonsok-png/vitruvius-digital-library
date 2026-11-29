@@ -162,8 +162,10 @@ function show(title,body,url,source,more=[]){
  if(!panel)return;
  const key=JSON.stringify([title,body,url,source,more.map(x=>x.row.link)]);if(key===renderKey)return;renderKey=key;
  panel.replaceChildren(el("h3",title));
- const text=String(body||"");const parts=text.length>420?text.match(/.{1,420}?(?:[.!?](?=\s|$)|$)|.{1,420}(?:\s|$)/g):null;
- if(parts&&parts.join("").replace(/\s/g,"")===text.replace(/\s/g,"")){for(const p of parts.map(x=>x.trim()).filter(Boolean))panel.append(el("p",p))}else panel.append(el("p",text));
+ const text=String(body||"");
+ // Preserve source prose: punctuation is not a paragraph boundary.
+ // In particular c., a. C., B.C., initials and decimal numbers must remain intact.
+ for(const p of text.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean))panel.append(el("p",p));
  const links=el("div");links.className="vr-answer-sources";
  const add=(href,label)=>{if(!safeLink(href))return;const a=el("a",label);a.href=href;if(/^https?:\/\//i.test(href)){a.target="_blank";a.rel="noopener noreferrer"}links.append(a)};
  if(url)add(url,source||L("Fuente","Source","Source"));
