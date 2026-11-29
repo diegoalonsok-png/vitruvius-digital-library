@@ -1,10 +1,10 @@
 {
  "schema": "vdl-classics-expansion-manifest-v1",
- "generated": "2026-11-29T16:10:47.814368+00:00",
+ "generated": "2026-11-29T17:55:31.799336+00:00",
  "discovery": {
-  "sourceRecords": 1301,
-  "alreadyIndexedCatalogueWorks": 757,
-  "pendingGroups": 1243,
+  "sourceRecords": 1288,
+  "alreadyIndexedCatalogueWorks": 770,
+  "pendingGroups": 1230,
   "policy": "Una obra bibliográfica, múltiples ediciones identificadas por URN y hash; sin sustituir ni duplicar archivos",
   "githubTextFiles": 450,
   "githubUnregisteredFiles": 14,
@@ -33425,6 +33425,540 @@
    "characters": 4473,
    "bytes": 18308,
    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg017-grc-5dfdac9a12c01f12.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg005",
+   "author": "Arquímedes",
+   "title": "De planorum aequilibriis",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "De planorum aequilibriis",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 2 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg005.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg005/tlg0552.tlg005.1st1K-grc1.xml",
+     "sourceSha256": "2934f4579d4d5ce6c3fadbd004b49e6a2548e6ae01950109df9a910a58c6139d",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2934f4579d4d5ce6c3fadbd004b49e6a2548e6ae01950109df9a910a58c6139d.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg005-grc-2f5cdd4df172259b.json",
+   "sha256": "2f5cdd4df172259b67b90a301e39e58fb98de77d0afac0f197ceec4b049d72c2",
+   "passages": 117,
+   "characters": 46400,
+   "bytes": 109663,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg005-grc-2f5cdd4df172259b.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg004",
+   "author": "Arquímedes",
+   "title": "De lineis spiralibus",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "De lineis spiralibus",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 2 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg004.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg004/tlg0552.tlg004.1st1K-grc1.xml",
+     "sourceSha256": "8b6ed7ae63a2ad1d65e9fd4939a9b4a114fc161d13fab929d82b58709a5b885f",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8b6ed7ae63a2ad1d65e9fd4939a9b4a114fc161d13fab929d82b58709a5b885f.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg004-grc-15bfaf5fbdbac030.json",
+   "sha256": "15bfaf5fbdbac030019258b8858b98249aa8299c6753257ba939123e6f3f9058",
+   "passages": 144,
+   "characters": 77116,
+   "bytes": 173875,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg004-grc-15bfaf5fbdbac030.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg006",
+   "author": "Arquímedes",
+   "title": "Arenarius",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "Arenarius",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 2 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg006.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg006/tlg0552.tlg006.1st1K-grc1.xml",
+     "sourceSha256": "7d65e870a9603ddefff906d1e4eb3b9ea8425455b4d4bc6cdd1fe733e6991a66",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/7d65e870a9603ddefff906d1e4eb3b9ea8425455b4d4bc6cdd1fe733e6991a66.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg006-grc-54a8c24d9259a31b.json",
+   "sha256": "54a8c24d9259a31bd7002cca76c0d51815c4381dac25b5b26a2f30fe93f5d648",
+   "passages": 5,
+   "characters": 30307,
+   "bytes": 61747,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg006-grc-54a8c24d9259a31b.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg007",
+   "author": "Arquímedes",
+   "title": "Quadratura parabolae",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "Quadratura parabolae",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 2 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg007.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg007/tlg0552.tlg007.1st1K-grc1.xml",
+     "sourceSha256": "785f8a33edd41c5d243c02607c3263a807b2b83a9b8723a93d8b8fdf92a40c83",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/785f8a33edd41c5d243c02607c3263a807b2b83a9b8723a93d8b8fdf92a40c83.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg007-grc-680209d45648f0aa.json",
+   "sha256": "680209d45648f0aa150d09cb7b924db00af4be3b47c9f7be5bb5d3479964da12",
+   "passages": 80,
+   "characters": 29724,
+   "bytes": 71537,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg007-grc-680209d45648f0aa.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg009",
+   "author": "Arquímedes",
+   "title": "Stomachion",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "Stomachion",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 3 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg009.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg009/tlg0552.tlg009.1st1K-grc1.xml",
+     "sourceSha256": "9f5123fd47c9d9ed3835d70472759333e2b0108e488d1edb343a1f19292e6f6e",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9f5123fd47c9d9ed3835d70472759333e2b0108e488d1edb343a1f19292e6f6e.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg009-grc-92f0dd0a2c2e8760.json",
+   "sha256": "92f0dd0a2c2e87603318fe8776ffee7c8e0abc36e89d037d22d5b3d663bae663",
+   "passages": 6,
+   "characters": 2524,
+   "bytes": 7481,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg009-grc-92f0dd0a2c2e8760.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg010",
+   "author": "Arquímedes",
+   "title": "Ad Eratosthenem methodus",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "Ad Eratosthenem methodus",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 3 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg010.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg010/tlg0552.tlg010.1st1K-grc1.xml",
+     "sourceSha256": "0821ee3eba52c12e44fa17aa812d42efb22eb78756001fa8c3cb5eaba3fe0430",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0821ee3eba52c12e44fa17aa812d42efb22eb78756001fa8c3cb5eaba3fe0430.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg010-grc-3afcd499aa538a06.json",
+   "sha256": "3afcd499aa538a06f349b8abd41718d4f81cdbbb4a78ee742c0edb9d714eebab",
+   "passages": 70,
+   "characters": 53323,
+   "bytes": 115738,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg010-grc-3afcd499aa538a06.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg011",
+   "author": "Arquímedes",
+   "title": "Liber assumptorum",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "Liber assumptorum",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 3 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg011.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg011/tlg0552.tlg011.1st1K-grc1.xml",
+     "sourceSha256": "326d8026cdc5d34b6f0d1cba82d2ba90f7d9ff120d63f42e783716e577c5f56f",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/326d8026cdc5d34b6f0d1cba82d2ba90f7d9ff120d63f42e783716e577c5f56f.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg011-grc-bf2fe3dcdeca7a09.json",
+   "sha256": "bf2fe3dcdeca7a09f2870604c1854242f3fcf2e3e90347b14128b23e47ee6ce8",
+   "passages": 65,
+   "characters": 19041,
+   "bytes": 48939,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg011-grc-bf2fe3dcdeca7a09.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg012",
+   "author": "Arquímedes",
+   "title": "Problema bovinum",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "Problema bovinum",
+     "titleLanguage": "lat",
+     "author": "Archimède",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Belles Lettres Paris 1971 3 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg012.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg012/tlg0552.tlg012.1st1K-grc1.xml",
+     "sourceSha256": "8d06012ef5140851e68745d649897b5b5cd894e5138f75be38f384205399bb21",
+     "sourceReferences": [],
+     "publicationYear": "1971",
+     "publisher": "Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8d06012ef5140851e68745d649897b5b5cd894e5138f75be38f384205399bb21.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg012-grc-46d4cb0db94725d5.json",
+   "sha256": "46d4cb0db94725d5804ec05d51c4ada72de7a26077912af11dcf860eea315fba",
+   "passages": 5,
+   "characters": 4345,
+   "bytes": 10974,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg012-grc-46d4cb0db94725d5.json"
+  },
+  {
+   "workId": "cts-tlg0552-tlg013",
+   "author": "Arquímedes",
+   "title": "Fragmenta",
+   "language": "grc",
+   "dating": "siglo III a. C.",
+   "sources": [
+    {
+     "title": "Fragmenta",
+     "titleLanguage": "lat",
+     "author": "Archimedes",
+     "editors": [
+      "Charles Mugler"
+     ],
+     "bibliography": "Archimède Charles Mugler Archimedes Les Belles Lettres Paris 1972 4 SLUB Dresden",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0552.tlg013.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0552/tlg013/tlg0552.tlg013.1st1K-grc1.xml",
+     "sourceSha256": "e5c7e12101f64e44056e46d4cc9542a5e23a48f9ccad58416539206fefc3b08c",
+     "sourceReferences": [],
+     "publicationYear": "1972",
+     "publisher": "Les Belles Lettres",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e5c7e12101f64e44056e46d4cc9542a5e23a48f9ccad58416539206fefc3b08c.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0552-tlg013-grc-2f60fa7c4ba00fde.json",
+   "sha256": "2f60fa7c4ba00fdeccfa5f004fb9d5b3f5a17b407b5ca1242931b859f834b8fe",
+   "passages": 31,
+   "characters": 7762,
+   "bytes": 21338,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0552-tlg013-grc-2f60fa7c4ba00fde.json"
+  },
+  {
+   "workId": "cts-tlg0557-tlg003",
+   "author": "Epicteto (por Arriano)",
+   "title": "Fragments",
+   "language": "grc",
+   "dating": "c. 50–c. 135 d. C.",
+   "sources": [
+    {
+     "title": "Dissertationum Epictetearum sive ab Arriano sive ab aliis digestarum fragmenta",
+     "titleLanguage": "lat",
+     "author": "Epictetus",
+     "editors": [
+      "Heinrich Schenkl"
+     ],
+     "bibliography": "Epicteti Dissertationes ab Arriano digestae Epictetus Heinrich Schenkl Leipzig B. G. Teubner 1916 The Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0557.tlg003.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg003/tlg0557.tlg003.perseus-grc2.xml",
+     "sourceSha256": "58cbd09bc0e8109c9d8f49972ffb2fd04ce058fac6707afb1a479f120166c75d",
+     "sourceReferences": [
+      "https://archive.org/details/ldpd_10922736_000/page/574"
+     ],
+     "publicationYear": "1916",
+     "publisher": "B. G. Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/58cbd09bc0e8109c9d8f49972ffb2fd04ce058fac6707afb1a479f120166c75d.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0557-tlg003-grc-378621089d085b59.json",
+   "sha256": "378621089d085b590e46662b217f72494cf55006078d3bc569e79acf6b348187",
+   "passages": 65,
+   "characters": 11638,
+   "bytes": 34971,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0557-tlg003-grc-378621089d085b59.json"
+  },
+  {
+   "workId": "cts-tlg0031-tlg021",
+   "author": "Nuevo Testamento",
+   "title": "1 Peter",
+   "language": "grc",
+   "dating": "s. I d. C.",
+   "sources": [
+    {
+     "title": "Πέτρου Α′",
+     "titleLanguage": "grc",
+     "author": "New Testament",
+     "editors": [
+      "Brooke Foss Westcott",
+      "Fenton John Anthony Hort"
+     ],
+     "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0031.tlg021.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg021/tlg0031.tlg021.perseus-grc2.xml",
+     "sourceSha256": "50ff228b67bd061097c8d09465fa9ba395cb4aae8db3c6526b04825c9b0682d3",
+     "sourceReferences": [
+      "https://archive.org/details/newtestamentinor00west_0/page/324/mode/2up",
+      "https://archive.org/details/newtestamentino00west"
+     ],
+     "publicationYear": "1882-1892",
+     "publisher": "Harper and Brothers",
+     "publicationPlace": "New York",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/50ff228b67bd061097c8d09465fa9ba395cb4aae8db3c6526b04825c9b0682d3.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0031-tlg021-grc-d7f2bd9a3324990d.json",
+   "sha256": "d7f2bd9a3324990dda2d02e5df87af7901fc040542d6dac796a871d84fc9e0c6",
+   "passages": 106,
+   "characters": 10823,
+   "bytes": 40306,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg021-grc-d7f2bd9a3324990d.json"
+  },
+  {
+   "workId": "cts-tlg0031-tlg022",
+   "author": "Nuevo Testamento",
+   "title": "2 Peter",
+   "language": "grc",
+   "dating": "s. I d. C.",
+   "sources": [
+    {
+     "title": "Πέτρου B′",
+     "titleLanguage": "grc",
+     "author": "New Testament",
+     "editors": [
+      "Brooke Foss Westcott",
+      "Fenton John Anthony Hort"
+     ],
+     "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0031.tlg022.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg022/tlg0031.tlg022.perseus-grc2.xml",
+     "sourceSha256": "9afe2a6138df89a4f0a7393047c9819819b690979fcfe5c44648c97911a3ba78",
+     "sourceReferences": [
+      "https://archive.org/details/newtestamentinor00west_0/page/330/mode/2up",
+      "https://archive.org/details/newtestamentino00west"
+     ],
+     "publicationYear": "1882-1892",
+     "publisher": "Harper and Brothers",
+     "publicationPlace": "New York",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9afe2a6138df89a4f0a7393047c9819819b690979fcfe5c44648c97911a3ba78.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0031-tlg022-grc-e7054956f03e9d7c.json",
+   "sha256": "e7054956f03e9d7c77b7534ec5ebf54e772de2a1ce92553155ceecfb38136b44",
+   "passages": 62,
+   "characters": 7250,
+   "bytes": 26266,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg022-grc-e7054956f03e9d7c.json"
+  },
+  {
+   "workId": "cts-tlg0031-tlg023",
+   "author": "Nuevo Testamento",
+   "title": "1 John",
+   "language": "grc",
+   "dating": "s. I d. C.",
+   "sources": [
+    {
+     "title": "Ἰωάννου Α′",
+     "titleLanguage": "grc",
+     "author": "New Testament",
+     "editors": [
+      "Brooke Foss Westcott",
+      "Fenton John Anthony Hort"
+     ],
+     "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0031.tlg023.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg023/tlg0031.tlg023.perseus-grc2.xml",
+     "sourceSha256": "2de27d5ea9d138f665a429831b27f50b9ccf46dac1b8e3244023bca20e4a8e69",
+     "sourceReferences": [
+      "https://archive.org/details/newtestamentinor00west_0/page/336/mode/2up",
+      "https://archive.org/details/newtestamentino00west"
+     ],
+     "publicationYear": "1882-1892",
+     "publisher": "Harper and Brothers",
+     "publicationPlace": "New York",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2de27d5ea9d138f665a429831b27f50b9ccf46dac1b8e3244023bca20e4a8e69.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0031-tlg023-grc-1fb87de783559d4e.json",
+   "sha256": "1fb87de783559d4e8eed437b61995af96376140718119f835de60d27ff37aaa9",
+   "passages": 106,
+   "characters": 11822,
+   "bytes": 42459,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg023-grc-1fb87de783559d4e.json"
   }
  ],
  "githubPreserved": [
@@ -36630,9 +37164,30 @@
  ],
  "deferred": [
   {
-   "workId": "lucretius",
+   "workId": "cts-tlg1805-tlg010",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0550/phi001/phi0550.phi001.perseus-lat1.xml"
+    "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg1805/tlg010/tlg1805.tlg010.1st1K-grc1.xml"
+   ],
+   "reason": "Lengua TEI discrepante o sin acreditar: la"
+  },
+  {
+   "workId": "horace-ars-poetica",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi006/phi0893.phi006.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "horace-epistulae",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi005/phi0893.phi005.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "horace-epodi",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi003/phi0893.phi003.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -36640,6 +37195,27 @@
    "workId": "horace-sermones",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi004/phi0893.phi004.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "horace-odes",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi001/phi0893.phi001.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "lucretius",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0550/phi001/phi0550.phi001.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "ovid-ars-amatoria",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi004/phi0959.phi004.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -36658,30 +37234,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "ovid-ars-amatoria",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi004/phi0959.phi004.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
    "workId": "ovid-ex-ponto",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi009/phi0959.phi009.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid-fasti",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi007/phi0959.phi007.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid-tristia",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi008/phi0959.phi008.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -36700,9 +37255,23 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "seneca-de-clementia",
+   "workId": "ovid-fasti",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi014/phi1017.phi014.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi007/phi0959.phi007.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "ovid-tristia",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi008/phi0959.phi008.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "virgil-aeneid",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -36723,16 +37292,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "virgil-aeneid",
+   "workId": "seneca-de-clementia",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "virgil-georgica",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi014/phi1017.phi014.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -36744,16 +37306,23 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi0690-phi001",
+   "workId": "cts-phi0893-phi002",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi001/phi0690.phi001.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi002/phi0893.phi002.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi0893-phi002",
+   "workId": "virgil-georgica",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi002/phi0893.phi002.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi0690-phi001",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi001/phi0690.phi001.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -36765,16 +37334,16 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi0959-phi010",
+   "workId": "cts-phi0959-phi001",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi010/phi0959.phi010.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi001/phi0959.phi001.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi1014-phi002",
+   "workId": "cts-phi0959-phi010",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi002/phi1014.phi002.perseus-lat1.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi010/phi0959.phi010.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -36786,46 +37355,11 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi0959-phi001",
+   "workId": "cts-phi1014-phi002",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi001/phi0959.phi001.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi002/phi1014.phi002.perseus-lat1.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi1014-phi003",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi003/phi1014.phi003.perseus-lat1.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi1017-phi011",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi011/phi1017.phi011.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi1014-phi004",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi004/phi1014.phi004.perseus-lat1.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi1017-phi013",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi013/phi1017.phi013.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-tlg1805-tlg010",
-   "sources": [
-    "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg1805/tlg010/tlg1805.tlg010.1st1K-grc1.xml"
-   ],
-   "reason": "Lengua TEI discrepante o sin acreditar: la"
   }
  ],
  "policy": "No se borran ni reemplazan originales de GitHub, PDFs, traducciones o códices. Cobertura relativa a los catálogos CTS inventariados, no a toda la literatura antigua."
