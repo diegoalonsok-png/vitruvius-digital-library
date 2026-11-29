@@ -55,6 +55,7 @@ function topicType(query,rows){
  const personName=String(person?.catalogName||person?.entityCanonical||person?.title||'').replace(/\s*\([^)]*\)\s*$/,'').trim();
  const q=normalized(query);
  if(person){
+  if(['music-group','band','musical-group'].includes(person.entityKind))return{kind:'music',name:personName,person};
   // A literary title is a WORK, not the writer mentioned in its description.
   const literary=/\b(novel|novella|book|books|poem|epic|epopeya|poema|poes(i|í)a|novela|libro|tragedia|comedia|play|drama|literary work|obra literaria|texto literario|treatise|tratado|cuento|relato)\b/i;
   const title=normalized(person.title||person.entityCanonical||'');
@@ -69,7 +70,7 @@ function topicType(query,rows){
   }
   // For people with several professions, the first documented role leads.
   const roles=[
-   {kind:'music',pattern:/\b(singer|musician|composer|vocalist|cantante|musico|musica|compositor|compositora|rapero|rapper|band|grupo musical|banda|rock band|cantautor|pianista|guitarrista|interprete)\b/},
+   {kind:'music',pattern:/\b(singer|musician|composer|vocalist|cantante|musico|musica|compositor|compositora|rapero|rapper|band|grupo musical|banda|rock band|cantautor|pianista|guitarrista|interprete|musicien|musicienne|chanteur|chanteuse|compositeur|compositrice|groupe musical|groupe de rock|orchestra|orquesta|orchestre|pianist|guitarist|conductor)\b/},
    {kind:'visual',pattern:/\b(painter|sculptor|photographer|illustrator|artist|pintor|pintora|escultor|escultora|fotografo|fotografa|ilustrador|ilustradora|artista visual|peintre|sculpteur|photographe)\b/},
    {kind:'cinema',pattern:/\b(film director|filmmaker|cinematographer|director de cine|directora de cine|cineasta|realisateur|realisatrice|acteur|actrice|actor|actriz)\b/},
    {kind:'architect',pattern:/\b(architect|arquitecto|arquitecta|urbanista|engineer|ingeniero|ingeniera)\b/},
@@ -468,7 +469,7 @@ async function albums(root,topic,valid){
   // Catalogue edition dates, not inferred original release years.
   window.dispatchEvent(new CustomEvent("vitruvia:albums",{detail:{
    query:artistName,albums:records.slice(0,30).map(a=>({
-    title:a.collectionName,releaseDate:a.releaseDate,url:a.collectionViewUrl,
+    title:a.collectionName,releaseDate:a.releaseDate,url:a.collectionViewUrl,collectionId:a.collectionId,artist:a.artistName,
     image:String(a.artworkUrl100||'').replace(/100x100bb/,'200x200bb')
    }))
   }}));
@@ -724,7 +725,7 @@ function render(panel,query,rows,isCurrent){
   if(topic.kind==='music')void songAlbumRelations(section,topic,valid);
   if(['album-work','song-work'].includes(topic.kind))void musicalWork(section,topic,valid);
   if(topic.person&&['author','literature'].includes(topic.kind))manuscriptWitnesses(section,topic,records);
-  if(topic.person&&['author','literature','architect','cinema','visual','general'].includes(topic.kind))void books(section,topic,valid);
+  if(topic.person&&['author','literature','architect','cinema','visual','general','music'].includes(topic.kind))void books(section,topic,valid);
   if(topic.person&&['author','literature'].includes(topic.kind))void literaryFilmAdaptations(section,topic,valid);
   if(topic.kind==='literary-work')void literaryEditions(section,topic,valid);
   const relationKind=topic.kind==='music'&&/compos/.test(normalized(topic.person?.entityDescription))&&
