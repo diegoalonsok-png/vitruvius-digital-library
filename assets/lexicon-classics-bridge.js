@@ -108,6 +108,8 @@ async function prepareTranslation(workId,editions){
 }
 function appendTranslation(card,row,editions){
  if(!["la","grc"].includes(row.language)||row.ocr)return;
+ const disclosure=document.createElement("details");
+ const summary=document.createElement("summary");summary.textContent="Editorial translation and academic sources";disclosure.append(summary);
  const block=document.createElement("section");
  block.className="lx-library-parallel";
  block.lang=translationSelect.value;
@@ -116,7 +118,7 @@ function appendTranslation(card,row,editions){
  note.className="lx-library-translation-note";
  note.textContent="Consultando traducción editorial por obra y locus…";
  block.append(note);
- card.append(block);
+ disclosure.append(block);card.append(disclosure);
 
  // Consult only visible passages: never download dozens of translation volumes
  // during the first search. Individual source/target/locus matches are required.
@@ -174,13 +176,8 @@ function appendTranslation(card,row,editions){
   if(searched)comparison.searchParams.set("q",searched.slice(0,120));
   const compare=document.createElement("a");compare.href=comparison.href;compare.textContent=" · Leer en visor académico";block.append(compare);
  };
- if(typeof IntersectionObserver!=="undefined"){
-  const observer=new IntersectionObserver(entries=>{
-   if(!card.isConnected){observer.disconnect();return}
-   if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();void populate()}
-  },{rootMargin:"220px"});
-  observer.observe(card);
- }else queueMicrotask(()=>{void populate()});
+ let loaded=false;
+ disclosure.addEventListener("toggle",()=>{if(disclosure.open&&!loaded){loaded=true;void populate()}});
 }
 const safeUrl=value=>{try{const u=new URL(value,location.href);return ["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}};
 let editionRegistryTask=null;
@@ -290,7 +287,23 @@ function addResult(row,editions){
  const count=document.createElement("small");count.className="lx-library-count";
  count.textContent=" · "+row.hitsInPassage+" coincidencia"+(row.hitsInPassage===1?"":"s")+" en este pasaje";
  const excerpt=document.createElement("p");excerpt.className="lx-library-excerpt";excerpt.lang=row.language==="grc"?"grc":row.language==="la"?"la":row.language||"";
- if(!markedOriginalPassage(excerpt,row))markedExcerpt(excerpt,row.excerpt,row.language);
+ const raw=String(row.originalText||row.excerpt||"");
+ const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ");
+ const sought=norm(row.term||row.matchedTerm||"");
+ const hit=[...raw.matchAll(LEXICAL_WORD)].find(m=>norm(m[0])===sought);
+ const marked=String(row.excerpt||"").match(/«([^»]+)»/u);
+ const anchor=hit?.index??(marked?raw.indexOf(marked[1]):-1);
+ const preview=window.LexiconAutoPassageTranslation?.compact?.(raw,Math.max(0,anchor),Math.max(0,anchor)+(hit?.[0]?.length||marked?.[1]?.length||0))||{text:raw,start:0,end:raw.length};
+ const display=preview.text.replace(/[«»]/g,"");
+ if(preview.before)excerpt.append(document.createTextNode("… "));
+ if(!markedOriginalPassage(excerpt,{...row,originalText:display}))excerpt.append(document.createTextNode(display));
+ if(preview.after)excerpt.append(document.createTextNode(" …"));
+ const full=document.createElement("details");full.className="lx-library-full-original";
+ const fullLabel=document.createElement("summary");fullLabel.textContent="Read full original passage";
+ full.append(fullLabel);
+ const fullText=document.createElement("p");fullText.className="lx-library-excerpt";fullText.lang=excerpt.lang;
+ full.addEventListener("toggle",()=>{if(full.open&&!fullText.hasChildNodes()){if(!markedOriginalPassage(fullText,row))markedExcerpt(fullText,row.excerpt,row.language)}});
+ full.append(fullText);
  const source=document.createElement("p");source.className="lx-library-meta";
  source.textContent="Fuente digital: "+(row.attribution||row.source||"Registro sin atribución detallada");
  const copy=document.createElement("button");copy.type="button";copy.className="lx-library-cite-button";
@@ -301,7 +314,7 @@ function addResult(row,editions){
   try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(text);copy.textContent="Referencia copiada";}
   catch{window.prompt("Copiar referencia y pasaje:",text)}
  });
- card.append(passage,count,top,excerpt);if(!row.ocr&&row.originalText)window.LexiconAutoPassageTranslation?.mount(card,{text:row.originalText,source:row.language});appendTranslation(card,row,editions);card.append(source,copy,editionConnections(row,editions));list.append(card);
+ card.append(passage,count,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:display,source:row.language});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);card.append(source,copy,editionConnections(row,editions));list.append(card);
 }
 function addSummaryResult(row){
  const card=document.createElement("article");card.className="lx-library-result";
