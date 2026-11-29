@@ -1783,7 +1783,7 @@ function renderFastLexicon(entry,query,id){
  const lang=S.lang==="fr"?"fr":S.lang==="es"?"es":"en";
  const L=(en,es,fr)=>lang==="en"?en:lang==="fr"?fr:es;
  const list=$("result-list"),state=$("result-state");
- document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
+ document.body.classList.add("vitruvia-reading","vr-fast-local");document.body.classList.remove("vr-direct-reading");
  $("clear-search").hidden=false;$("answer").hidden=true;
  const expand=$("expand-search-sources");expand.hidden=false;expand.disabled=false;
  expand.textContent=L("Expand sources","Ampliar fuentes","Élargir les sources");
@@ -1834,6 +1834,7 @@ function renderFastLexicon(entry,query,id){
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ document.body.classList.remove("vr-fast-local");
  const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
  if(fastEntry){renderFastLexicon(fastEntry,q,id);return;}
  if(window.VitruviaDialogueUI?.contextIntent(q)){
@@ -2512,6 +2513,7 @@ function updateClearControl(){
  clearControl.hidden=empty;clearAll.hidden=empty;
 }
 function clearSearch(options){
+ document.body.classList.remove("vr-fast-local");
  S.expandedFor="";
  const preserveUrl=options?.preserveUrl===true;
  S.searchController?.abort();
