@@ -304,6 +304,7 @@ function addResult(row,editions){
  const fullText=document.createElement("p");fullText.className="lx-library-excerpt";fullText.lang=excerpt.lang;
  full.addEventListener("toggle",()=>{if(full.open&&!fullText.hasChildNodes()){if(!markedOriginalPassage(fullText,row))markedExcerpt(fullText,row.excerpt,row.language)}});
  full.append(fullText);
+ passage.addEventListener("click",event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();if(!full.isConnected)card.insertBefore(full,source);full.open=true;if(!fullText.hasChildNodes()){if(!markedOriginalPassage(fullText,row))fullText.textContent=raw}full.scrollIntoView({block:"nearest",behavior:"auto"})});
  const source=document.createElement("p");source.className="lx-library-meta";
  source.textContent="Fuente digital: "+(row.attribution||row.source||"Registro sin atribución detallada");
  const copy=document.createElement("button");copy.type="button";copy.className="lx-library-cite-button";
@@ -314,7 +315,7 @@ function addResult(row,editions){
   try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(text);copy.textContent="Referencia copiada";}
   catch{window.prompt("Copiar referencia y pasaje:",text)}
  });
- card.append(passage,count,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:display,source:row.language,term:[hit?.[0]||marked?.[1]||row.term||row.matchedTerm||currentQuery],work:row.workId});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);card.append(source,copy,editionConnections(row,editions));list.append(card);
+ card.append(passage,count,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:display,source:row.language,term:[hit?.[0]||marked?.[1]||row.term||row.matchedTerm||currentQuery],work:row.workId});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);const openReader=document.createElement("a");openReader.href=passage.href;openReader.textContent="Open passage in reader";openReader.className="lx-library-button";card.append(source,openReader,copy,editionConnections(row,editions));list.append(card);
 }
 function addSummaryResult(row){
  const card=document.createElement("article");card.className="lx-library-result";
@@ -335,7 +336,7 @@ function addSummaryResult(row){
 }
 
 /* Keep source identity and actual locus order; do not conflate distinct editions. */
-let currentLiteralRows=[],currentEditions=[],currentQuery="",selectedWorkId="";
+let currentLiteralRows=[],currentEditions=[],currentQuery="",selectedWorkId="",selectedPage=0;
 function compareLoci(a,b){
  return String(a.locus||"").localeCompare(String(b.locus||""),undefined,{numeric:true,sensitivity:"base"})||
   String(a.language||"").localeCompare(String(b.language||""))||
@@ -463,10 +464,16 @@ function showLiteralRows(rows,editions){
    header.append(show);
   }
   heading.append(header);
-  for(const row of ordered){
-   // addResult uses the shared bridge list. Move the card into its original-work group.
-   addResult(row,editions);
-   heading.append(list.lastElementChild);
+  const pageSize=10,chosen=selectedWorkId===workId;
+  const offset=chosen?Math.min(selectedPage*pageSize,Math.floor((ordered.length-1)/pageSize)*pageSize):0;
+  for(const row of (chosen?ordered.slice(offset,offset+pageSize):ordered)){
+   addResult(row,editions);heading.append(list.lastElementChild);
+  }
+  if(chosen&&ordered.length>pageSize){
+   const paging=document.createElement("div");paging.className="lx-work-filter";
+   const pageButton=(label,step,disabled)=>{const b=document.createElement("button");b.type="button";b.className="lx-library-button";b.textContent=label;b.disabled=disabled;b.onclick=()=>{selectedPage+=step;showLiteralRows(rows,editions);list.scrollIntoView({block:"start",behavior:"auto"})};return b};
+   const info=document.createElement("span");info.textContent=(offset+1)+"–"+Math.min(offset+pageSize,ordered.length)+" / "+ordered.length;
+   paging.append(pageButton("Previous passages",-1,offset===0),info,pageButton("Next passages",1,offset+pageSize>=ordered.length));heading.append(paging);
   }
   fragment.append(heading);
  }
@@ -519,12 +526,15 @@ async function selectLibraryWork(workId,meta=null,inflections=false){
  const term=input.value.trim();
  if(!workId||!term||typeof window.ClassicsCorpusSearch?.searchPassages!=="function")return;
  const token=++serial;
- currentQuery=term;selectedWorkId=workId;selectedLiteralRows=[];translationContext=null;
+ currentQuery=term;selectedWorkId=workId;selectedPage=0;selectedLiteralRows=[];translationContext=null;
  semantic.disabled=true;
  const label=[meta?.author,meta?.title].filter(Boolean).join(" · ")||workId;
  status.textContent="Recuperando todos los pasajes de "+label+"…";
  list.replaceChildren();
- const pending=document.createElement("p");pending.className="lx-library-meta";pending.textContent=status.textContent;list.append(pending);
+ const pending=document.createElement("p");pending.className="lx-library-meta";pending.setAttribute("role","status");pending.textContent="Loading verified passages · "+label+"…";
+ const previewRows=currentLiteralRows.filter(row=>row.workId===workId);
+ if(previewRows.length){selectedLiteralRows=previewRows;showLiteralRows(previewRows,currentEditions)}
+ list.prepend(pending);
  list.scrollIntoView({block:"start",behavior:"auto"});list.focus({preventScroll:true});
  try{
   const editions=await registeredEditions();if(token!==serial)return;
@@ -532,10 +542,6 @@ async function selectLibraryWork(workId,meta=null,inflections=false){
   const registered=editions.filter(e=>e.workId===workId);
   const originals=registered.filter(e=>["la","grc"].includes(e.language));
   const languages=originals.length?[...new Set(originals.map(e=>e.language))]:[...new Set(registered.map(e=>e.language))];
-  if(!registered.length){
-   status.textContent=label+" · El índice registra coincidencias preliminares, pero la edición no figura en el registro de lectura disponible.";
-   pending.textContent=status.textContent;return;
-  }
   const specific=[];let failedEditions=0,loadedEditions=0;
   for(const l of languages){
    const equivalent=l==="la"&&isLogosQuery(term)&&isVitruviusWork(workId,meta);
@@ -548,22 +554,47 @@ async function selectLibraryWork(workId,meta=null,inflections=false){
    const d=window.ClassicsCorpusSearch.diagnostics?.()||{};failedEditions+=d.failed||0;loadedEditions+=d.loaded||0;
   }
   if(token!==serial)return;
-  const diagnostic={failed:failedEditions,loaded:loadedEditions};
   let selected=specific.filter(row=>row.workId===workId);
+  if(!selected.length&&meta?.editions?.length){
+   for(const candidate of meta.editions){
+    const source=String(candidate.source||"").replace(/^Índice léxico · /,"");
+    const lang=candidate.language;
+    if(!["la","grc"].includes(lang)||!verifiedCorpusTerms(term,lang,inflections).length)continue;
+    if(!/^(?:data\/classics-corpus\/[a-z0-9-]+\.json|https:\/\/libros\.vitruvius-digital-library\.org\/corpus\/[a-z0-9-]+\.json)$/.test(source))continue;
+    try{
+     const res=await fetch(source,{cache:"no-cache"});if(!res.ok)throw Error("HTTP "+res.status);
+     const doc=await res.json(),identity=candidate.indexWorkId||workId;
+     if(doc.workId!==identity||doc.language!==lang||!Array.isArray(doc.passages))throw Error("Source identity mismatch");
+     loadedEditions++;
+     for(const p of doc.passages){
+      if(typeof p.text!=="string"||!p.locus)continue;
+      const hits=verifiedCorpusTerms(term,lang,inflections).flatMap(form=>(window.ClassicalLexicon?.find(p.text,form,{prefix:false})||[]).map(span=>({span,form})));
+      if(!hits.length)continue;
+      const {span,form}=hits[0],reader=new URL("classics-text-reader.html",location.href);
+      reader.search=new URLSearchParams({work:identity,lang,locus:String(p.locus),q:form}).toString();
+      selected.push({workId,author:doc.author||meta.author,title:doc.title||meta.title,language:lang,source,locus:String(p.locus),term:form,hitsInPassage:hits.length,excerpt:p.text.slice(Math.max(0,span[0]-90),span[0])+"«"+p.text.slice(span[0],span[1])+"»"+p.text.slice(span[1],span[1]+140),originalText:p.text,link:reader.href,attribution:doc.attribution||source});
+     }
+    }catch{failedEditions++}
+    if(token!==serial)return;
+   }
+  }
+  const diagnostic={failed:failedEditions,loaded:loadedEditions};
   // Root index candidates are not literal attestations. Never append stem-only passages to a word search.
   selectedLiteralRows=selected;
   if(!selected.length){
    status.textContent=label+" · "+(diagnostic.failed||!diagnostic.loaded?"No se pudo verificar el texto original. No equivale a cero coincidencias.":"No se halló la forma literal «"+term+"» en las ediciones consultadas; el índice preliminar puede contar formas flexionadas o raíces.");
-   pending.textContent=status.textContent;return;
+   pending.textContent=diagnostic.failed||!diagnostic.loaded?"Original text unavailable for "+label+". The index alone does not establish an exact quotation.":"No exact occurrence of “"+term+"” was found in "+label+". The preliminary index may include related or inflected forms.";
+   if(previewRows.length){pending.textContent+=" Previously verified passages remain visible.";selectedLiteralRows=previewRows}
+   return;
   }
   showLiteralRows(selected,currentEditions);
   const count=selected.reduce((n,r)=>n+(Number(r.hitsInPassage)||0),0);
   status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias de "+(selected.some(row=>row.conceptEquivalent)?"formas latinas de ratio (equivalencia contextual de λόγος)":inflections?"formas flexionadas del lema":"grafía exacta por lengua")+" mostradas en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
   const section=[...list.querySelectorAll(".lx-library-work-group")].find(e=>e.dataset.workId===workId);
-  section?.scrollIntoView({behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});
+  (section||list).scrollIntoView({behavior:"auto",block:"start"});
   // Translations are populated by the existing per-passage reader; do not block original text on them.
  }catch(error){
-  if(token===serial){status.textContent="No se pudieron recuperar los pasajes de "+label+": "+String(error.message||error);pending.textContent=status.textContent}
+  if(token===serial){status.textContent="No se pudieron recuperar los pasajes de "+label+": "+String(error.message||error);pending.textContent="Could not retrieve the original passages · "+label+": "+String(error.message||error)}
  }finally{if(token===serial){button.disabled=false;semantic.disabled=false}}
 }
 async function execute(mode="literal"){
