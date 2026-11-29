@@ -10,6 +10,25 @@ const patterns=[
  ["author",/^qui[eé]n (?:escribi[oó]|es el autor de|fue el autor de)\s+(.+)$/i,/^who wrote (.+)$/i,/^qui a [eé]crit (.+)$/i],
  ["capital",/^cu[aá]l es la capital de\s+(.+)$/i,/^what is the capital of (.+)$/i],
  ["works",/^(?:qu[eé]|cu[aá]les?)\s+(?:obras|libros|novelas|tratados|composiciones)\s+(?:escribi[oó]|compuso|cre[oó]|public[oó]|realiz[oó])\s+(.+)$/i,/^what (?:books|works) did (.+?) (?:write|compose|create)$/i],
+
+ ["deathPlace",/^(?:d[oó]nde (?:muri[oó]|falleci[oó])|lugar de (?:muerte|fallecimiento) de)\s+(.+)$/i,/^where did (.+?) die$/i],
+ ["birthPlace",/^lugar de nacimiento de\s+(.+)$/i],
+ ["occupations",/^(?:a qu[eé] se dedicaba|qu[eé] profesi[oó]n ten[ií]a|cu[aá]l era la profesi[oó]n de)\s+(.+)$/i],
+ ["movements",/^(?:a qu[eé] (?:movimiento|corriente|estilo) pertenec[ií]a|cu[aá]l (?:es|era) el estilo (?:arquitect[oó]nico )?de)\s+(.+)$/i],
+ ["genres",/^(?:qu[eé] g[eé]nero (?:musical )?(?:tocaba|interpretaba|ten[ií]a)|cu[aá]l es el g[eé]nero musical de)\s+(.+)$/i],
+ ["members",/^(?:qui[eé]nes (?:son|eran|fueron) los (?:integrantes|miembros) de|qui[eé]nes integraban)\s+(.+)$/i,/^who were the members of (.+)$/i],
+ ["country",/^(?:en qu[eé] pa[ií]s (?:est[aá]|se encuentra|queda))\s+(.+)$/i,/^which country is (.+?) in$/i],
+ ["place",/^(?:d[oó]nde (?:est[aá]|se encuentra|queda|se ubica))\s+(.+)$/i,/^where is (.+)$/i],
+ ["founded",/^(?:cu[aá]ndo (?:se fund[oó]|fue fundad[oa]|se cre[oó])|en qu[eé] a[nñ]o se fund[oó])\s+(.+)$/i,/^when was (.+?) founded$/i],
+ ["publication",/^(?:cu[aá]ndo (?:se public[oó]|fue publicad[oa])|en qu[eé] a[nñ]o se public[oó])\s+(.+)$/i,/^when was (.+?) published$/i],
+ ["completion",/^(?:cu[aá]ndo (?:se construy[oó]|se inaugur[oó]|fue construid[oa])|en qu[eé] a[nñ]o se construy[oó])\s+(.+)$/i],
+ ["date",/^(?:cu[aá]ndo (?:ocurri[oó]|sucedi[oó]|tuvo lugar|fue)|en qu[eé] a[nñ]o (?:ocurri[oó]|sucedi[oó]|fue))\s+(.+)$/i,/^when did (.+?) happen$/i],
+ ["composer",/^(?:qui[eé]n (?:compuso|es el compositor de))\s+(.+)$/i,/^who composed (.+)$/i],
+ ["creator",/^(?:qui[eé]n (?:pint[oó]|esculpi[oó]|cre[oó]))\s+(.+)$/i,/^who painted (.+)$/i],
+ ["discoverer",/^(?:qui[eé]n (?:descubri[oó]|realiz[oó] el descubrimiento de))\s+(.+)$/i,/^who discovered (.+)$/i],
+ ["inventor",/^(?:qui[eé]n invent[oó])\s+(.+)$/i,/^who invented (.+)$/i],
+ ["director",/^(?:qui[eé]n dirigi[oó])\s+(.+)$/i,/^who directed (.+)$/i],
+ ["winner",/^(?:qui[eé]n gan[oó])\s+(.+)$/i,/^who won (.+)$/i],
  ["definition",/^(?:qui[eé]n (?:fue|es)|qu[eé] (?:es|era|fue|significa))\s+(.+)$/i,/^(?:who|what) (?:is|was) (.+)$/i,/^(?:qui [eé]tait|qu['’]est-ce que)\s+(.+)$/i]
 ];
 // Explicit classical-language questions use the local dictionary before web retrieval.
@@ -47,15 +66,15 @@ async function lookupLexical(p,locale,signal){
 
 function plan(raw){
  const lex=lexicalPlan(raw);if(lex)return lex;
- const q=clean(raw);if(!q||q.length>180)return null;
+ const q=clean(raw).replace(/^(?:por favor[, ]+|(?:me )?pod[eé]s decir(?:me)?\s+|(?:me )?puedes decir(?:me)?\s+|quisiera saber\s+)/i,"");if(!q||q.length>180)return null;
  for(const [kind,...rules] of patterns)for(const re of rules){const m=q.match(re);if(!m)continue;
- const subject=clean(m[1]);if(subject.length<2||/\b(?:y por que|o por que|y como|and why|and how)\b/.test(fold(subject)))return null;
+ const subject=clean(m[1]);if(subject.length<2||/\b(?:y por que|o por que|y como|and why|and how|y cuando|y donde|y quien|and when|and where)\b/.test(fold(subject)))return null;
  return {kind,subject,question:q};}return null;
 }
 function valueList(kind,f){
  if(!f)return [];
- if(kind==="birth"||kind==="death"){const v=f[kind]?.iso||f[kind]?.year;return v?[v]:[]}
- if(kind==="birthPlace")return f.birthPlace?.label&&!/^Q\d+$/.test(f.birthPlace.label)?[f.birthPlace.label]:[];
+ if(["birth","death","date","founded","publication","completion"].includes(kind)){const v=f[kind]?.iso||f[kind]?.year;return v?[v]:[]}
+ if(["birthPlace","deathPlace","place","country"].includes(kind))return f[kind]?.label&&!/^Q\d+$/.test(f[kind].label)?[f[kind].label]:[];
  return (Array.isArray(f[kind])?f[kind]:[]).map(x=>x?.label).filter(x=>x&&!/^Q\d+$/.test(x));
 }
 
@@ -126,8 +145,9 @@ function receive(snapshot){
  const identity=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&/^Q\d+$/.test(r.wikidataId||""));
  if(a.kind==="definition"||a.kind==="topic"){
   // A resolved authority has already passed the subject resolver, including spelling variants.
-  const hit=identity&&safeLink(identity.link)&&excerptOf(identity).length>=25?{row:identity,strong:true}:evidence[0];
-  if(hit){const r=hit.row;show(hit.strong?L("Respuesta de Vitruvia","Vitruvia answer","Réponse de Vitruvia"):L("Información relacionada · respuesta parcial","Related information · partial answer","Informations liées · réponse partielle"),concise(r),r.link,r.source||r.author||r.title,evidence.slice(0,3));lastId=r.wikidataId||r.link;return}
+  const complex=a.kind==="topic"&&/^(?:por que|como|why|how|pourquoi|comment|cual es la diferencia|que diferencias|diferencias|compara|compare|que relacion|what is the difference)\b/.test(norm(a.question||a.query));
+  const hit=identity&&safeLink(identity.link)&&excerptOf(identity).length>=25?{row:identity,strong:!complex}:evidence[0];
+  if(hit){const r=hit.row;show(hit.strong&&!complex?L("Respuesta de Vitruvia","Vitruvia answer","Réponse de Vitruvia"):L("Información relacionada · respuesta parcial","Related information · partial answer","Informations liées · réponse partielle"),concise(r),r.link,r.source||r.author||r.title,evidence.slice(0,3));lastId=r.wikidataId||r.link;return}
   if(snapshot.complete&&!lastId)show(L("Sin evidencia suficiente","Insufficient evidence","Preuves insuffisantes"),L("No encontré una respuesta verificable para esta consulta. Podés revisar los resultados disponibles o reformular la pregunta.","No verified answer found. Review available results or rephrase the question.","Aucune réponse vérifiable. Consultez les résultats ou reformulez la question."));return
  }
  if(!identity){if(snapshot.complete&&!lastId)show(L("Evidencia insuficiente","Insufficient evidence","Preuves insuffisantes"),L("No se recuperó una identidad verificable. Consultá las fuentes que siguen.","No verified identity was retrieved. See the sources below.","Aucune identité vérifiable retrouvée."));return}

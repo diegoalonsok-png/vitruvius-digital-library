@@ -1,0 +1,1366 @@
+{
+  "description": "Synthetic routing and extraction fixtures. Not live answer accuracy or latency.",
+  "cases": [
+    {
+      "q": "¿Cuándo nació Leonardo da Vinci?",
+      "kind": "birth",
+      "subject": "Leonardo da Vinci"
+    },
+    {
+      "q": "Fecha de nacimiento de Leonardo da Vinci",
+      "kind": "birth",
+      "subject": "Leonardo da Vinci"
+    },
+    {
+      "q": "¿Me podés decir cuándo nació Leonardo da Vinci?",
+      "kind": "birth",
+      "subject": "Leonardo da Vinci"
+    },
+    {
+      "q": "¿Cuándo nació Marie Curie?",
+      "kind": "birth",
+      "subject": "Marie Curie"
+    },
+    {
+      "q": "Fecha de nacimiento de Marie Curie",
+      "kind": "birth",
+      "subject": "Marie Curie"
+    },
+    {
+      "q": "¿Me podés decir cuándo nació Marie Curie?",
+      "kind": "birth",
+      "subject": "Marie Curie"
+    },
+    {
+      "q": "¿Cuándo nació Aristóteles?",
+      "kind": "birth",
+      "subject": "Aristóteles"
+    },
+    {
+      "q": "Fecha de nacimiento de Aristóteles",
+      "kind": "birth",
+      "subject": "Aristóteles"
+    },
+    {
+      "q": "¿Me podés decir cuándo nació Aristóteles?",
+      "kind": "birth",
+      "subject": "Aristóteles"
+    },
+    {
+      "q": "¿Cuándo nació Bach?",
+      "kind": "birth",
+      "subject": "Bach"
+    },
+    {
+      "q": "Fecha de nacimiento de Bach",
+      "kind": "birth",
+      "subject": "Bach"
+    },
+    {
+      "q": "¿Me podés decir cuándo nació Bach?",
+      "kind": "birth",
+      "subject": "Bach"
+    },
+    {
+      "q": "¿Cuándo nació Jorge Luis Borges?",
+      "kind": "birth",
+      "subject": "Jorge Luis Borges"
+    },
+    {
+      "q": "Fecha de nacimiento de Jorge Luis Borges",
+      "kind": "birth",
+      "subject": "Jorge Luis Borges"
+    },
+    {
+      "q": "¿Me podés decir cuándo nació Jorge Luis Borges?",
+      "kind": "birth",
+      "subject": "Jorge Luis Borges"
+    },
+    {
+      "q": "¿Cuándo nació Frank Lloyd Wright?",
+      "kind": "birth",
+      "subject": "Frank Lloyd Wright"
+    },
+    {
+      "q": "Fecha de nacimiento de Frank Lloyd Wright",
+      "kind": "birth",
+      "subject": "Frank Lloyd Wright"
+    },
+    {
+      "q": "¿Me podés decir cuándo nació Frank Lloyd Wright?",
+      "kind": "birth",
+      "subject": "Frank Lloyd Wright"
+    },
+    {
+      "q": "¿Cuándo murió Platón?",
+      "kind": "death",
+      "subject": "Platón"
+    },
+    {
+      "q": "Fecha de fallecimiento de Platón",
+      "kind": "death",
+      "subject": "Platón"
+    },
+    {
+      "q": "¿Cuándo murió Einstein?",
+      "kind": "death",
+      "subject": "Einstein"
+    },
+    {
+      "q": "Fecha de fallecimiento de Einstein",
+      "kind": "death",
+      "subject": "Einstein"
+    },
+    {
+      "q": "¿Cuándo murió Ajenatón?",
+      "kind": "death",
+      "subject": "Ajenatón"
+    },
+    {
+      "q": "Fecha de fallecimiento de Ajenatón",
+      "kind": "death",
+      "subject": "Ajenatón"
+    },
+    {
+      "q": "¿Cuándo murió Mozart?",
+      "kind": "death",
+      "subject": "Mozart"
+    },
+    {
+      "q": "Fecha de fallecimiento de Mozart",
+      "kind": "death",
+      "subject": "Mozart"
+    },
+    {
+      "q": "¿Cuándo murió Virginia Woolf?",
+      "kind": "death",
+      "subject": "Virginia Woolf"
+    },
+    {
+      "q": "Fecha de fallecimiento de Virginia Woolf",
+      "kind": "death",
+      "subject": "Virginia Woolf"
+    },
+    {
+      "q": "¿Cuándo murió Mies van der Rohe?",
+      "kind": "death",
+      "subject": "Mies van der Rohe"
+    },
+    {
+      "q": "Fecha de fallecimiento de Mies van der Rohe",
+      "kind": "death",
+      "subject": "Mies van der Rohe"
+    },
+    {
+      "q": "¿Dónde murió Cicerón?",
+      "kind": "deathPlace",
+      "subject": "Cicerón"
+    },
+    {
+      "q": "Lugar de fallecimiento de Cicerón",
+      "kind": "deathPlace",
+      "subject": "Cicerón"
+    },
+    {
+      "q": "¿Dónde murió Séneca?",
+      "kind": "deathPlace",
+      "subject": "Séneca"
+    },
+    {
+      "q": "Lugar de fallecimiento de Séneca",
+      "kind": "deathPlace",
+      "subject": "Séneca"
+    },
+    {
+      "q": "¿Dónde murió Mozart?",
+      "kind": "deathPlace",
+      "subject": "Mozart"
+    },
+    {
+      "q": "Lugar de fallecimiento de Mozart",
+      "kind": "deathPlace",
+      "subject": "Mozart"
+    },
+    {
+      "q": "¿Dónde murió Van Gogh?",
+      "kind": "deathPlace",
+      "subject": "Van Gogh"
+    },
+    {
+      "q": "Lugar de fallecimiento de Van Gogh",
+      "kind": "deathPlace",
+      "subject": "Van Gogh"
+    },
+    {
+      "q": "¿Dónde murió Kafka?",
+      "kind": "deathPlace",
+      "subject": "Kafka"
+    },
+    {
+      "q": "Lugar de fallecimiento de Kafka",
+      "kind": "deathPlace",
+      "subject": "Kafka"
+    },
+    {
+      "q": "¿Dónde murió Newton?",
+      "kind": "deathPlace",
+      "subject": "Newton"
+    },
+    {
+      "q": "Lugar de fallecimiento de Newton",
+      "kind": "deathPlace",
+      "subject": "Newton"
+    },
+    {
+      "q": "¿Dónde nació Galileo?",
+      "kind": "birthPlace",
+      "subject": "Galileo"
+    },
+    {
+      "q": "Lugar de nacimiento de Galileo",
+      "kind": "birthPlace",
+      "subject": "Galileo"
+    },
+    {
+      "q": "¿Dónde nació Darwin?",
+      "kind": "birthPlace",
+      "subject": "Darwin"
+    },
+    {
+      "q": "Lugar de nacimiento de Darwin",
+      "kind": "birthPlace",
+      "subject": "Darwin"
+    },
+    {
+      "q": "¿Dónde nació Beethoven?",
+      "kind": "birthPlace",
+      "subject": "Beethoven"
+    },
+    {
+      "q": "Lugar de nacimiento de Beethoven",
+      "kind": "birthPlace",
+      "subject": "Beethoven"
+    },
+    {
+      "q": "¿Dónde nació Cervantes?",
+      "kind": "birthPlace",
+      "subject": "Cervantes"
+    },
+    {
+      "q": "Lugar de nacimiento de Cervantes",
+      "kind": "birthPlace",
+      "subject": "Cervantes"
+    },
+    {
+      "q": "¿Dónde nació Palladio?",
+      "kind": "birthPlace",
+      "subject": "Palladio"
+    },
+    {
+      "q": "Lugar de nacimiento de Palladio",
+      "kind": "birthPlace",
+      "subject": "Palladio"
+    },
+    {
+      "q": "¿Dónde nació Hypatia?",
+      "kind": "birthPlace",
+      "subject": "Hypatia"
+    },
+    {
+      "q": "Lugar de nacimiento de Hypatia",
+      "kind": "birthPlace",
+      "subject": "Hypatia"
+    },
+    {
+      "q": "¿Quién diseñó la Villa Savoye?",
+      "kind": "architect",
+      "subject": "la Villa Savoye"
+    },
+    {
+      "q": "¿Quién proyectó la Villa Savoye?",
+      "kind": "architect",
+      "subject": "la Villa Savoye"
+    },
+    {
+      "q": "¿Quién diseñó la Casa de la Cascada?",
+      "kind": "architect",
+      "subject": "la Casa de la Cascada"
+    },
+    {
+      "q": "¿Quién proyectó la Casa de la Cascada?",
+      "kind": "architect",
+      "subject": "la Casa de la Cascada"
+    },
+    {
+      "q": "¿Quién diseñó el Panteón de Roma?",
+      "kind": "architect",
+      "subject": "el Panteón de Roma"
+    },
+    {
+      "q": "¿Quién proyectó el Panteón de Roma?",
+      "kind": "architect",
+      "subject": "el Panteón de Roma"
+    },
+    {
+      "q": "¿Quién diseñó el Guggenheim de Bilbao?",
+      "kind": "architect",
+      "subject": "el Guggenheim de Bilbao"
+    },
+    {
+      "q": "¿Quién proyectó el Guggenheim de Bilbao?",
+      "kind": "architect",
+      "subject": "el Guggenheim de Bilbao"
+    },
+    {
+      "q": "¿Quién diseñó la Ópera de Sídney?",
+      "kind": "architect",
+      "subject": "la Ópera de Sídney"
+    },
+    {
+      "q": "¿Quién proyectó la Ópera de Sídney?",
+      "kind": "architect",
+      "subject": "la Ópera de Sídney"
+    },
+    {
+      "q": "¿Quién diseñó el Museo de Arte Moderno?",
+      "kind": "architect",
+      "subject": "el Museo de Arte Moderno"
+    },
+    {
+      "q": "¿Quién proyectó el Museo de Arte Moderno?",
+      "kind": "architect",
+      "subject": "el Museo de Arte Moderno"
+    },
+    {
+      "q": "¿Quién escribió El Quijote?",
+      "kind": "author",
+      "subject": "El Quijote"
+    },
+    {
+      "q": "¿Quién fue el autor de El Quijote?",
+      "kind": "author",
+      "subject": "El Quijote"
+    },
+    {
+      "q": "¿Quién escribió La República?",
+      "kind": "author",
+      "subject": "La República"
+    },
+    {
+      "q": "¿Quién fue el autor de La República?",
+      "kind": "author",
+      "subject": "La República"
+    },
+    {
+      "q": "¿Quién escribió La Odisea?",
+      "kind": "author",
+      "subject": "La Odisea"
+    },
+    {
+      "q": "¿Quién fue el autor de La Odisea?",
+      "kind": "author",
+      "subject": "La Odisea"
+    },
+    {
+      "q": "¿Quién escribió De architectura?",
+      "kind": "author",
+      "subject": "De architectura"
+    },
+    {
+      "q": "¿Quién fue el autor de De architectura?",
+      "kind": "author",
+      "subject": "De architectura"
+    },
+    {
+      "q": "¿Quién escribió El proceso?",
+      "kind": "author",
+      "subject": "El proceso"
+    },
+    {
+      "q": "¿Quién fue el autor de El proceso?",
+      "kind": "author",
+      "subject": "El proceso"
+    },
+    {
+      "q": "¿Quién escribió La divina comedia?",
+      "kind": "author",
+      "subject": "La divina comedia"
+    },
+    {
+      "q": "¿Quién fue el autor de La divina comedia?",
+      "kind": "author",
+      "subject": "La divina comedia"
+    },
+    {
+      "q": "¿Quién compuso La flauta mágica?",
+      "kind": "composer",
+      "subject": "La flauta mágica"
+    },
+    {
+      "q": "¿Quién es el compositor de La flauta mágica?",
+      "kind": "composer",
+      "subject": "La flauta mágica"
+    },
+    {
+      "q": "¿Quién compuso La novena sinfonía?",
+      "kind": "composer",
+      "subject": "La novena sinfonía"
+    },
+    {
+      "q": "¿Quién es el compositor de La novena sinfonía?",
+      "kind": "composer",
+      "subject": "La novena sinfonía"
+    },
+    {
+      "q": "¿Quién compuso El arte de la fuga?",
+      "kind": "composer",
+      "subject": "El arte de la fuga"
+    },
+    {
+      "q": "¿Quién es el compositor de El arte de la fuga?",
+      "kind": "composer",
+      "subject": "El arte de la fuga"
+    },
+    {
+      "q": "¿Quién compuso Las cuatro estaciones?",
+      "kind": "composer",
+      "subject": "Las cuatro estaciones"
+    },
+    {
+      "q": "¿Quién es el compositor de Las cuatro estaciones?",
+      "kind": "composer",
+      "subject": "Las cuatro estaciones"
+    },
+    {
+      "q": "¿Quién compuso Carmen?",
+      "kind": "composer",
+      "subject": "Carmen"
+    },
+    {
+      "q": "¿Quién es el compositor de Carmen?",
+      "kind": "composer",
+      "subject": "Carmen"
+    },
+    {
+      "q": "¿Quién compuso El lago de los cisnes?",
+      "kind": "composer",
+      "subject": "El lago de los cisnes"
+    },
+    {
+      "q": "¿Quién es el compositor de El lago de los cisnes?",
+      "kind": "composer",
+      "subject": "El lago de los cisnes"
+    },
+    {
+      "q": "¿Quién pintó La Gioconda?",
+      "kind": "creator",
+      "subject": "La Gioconda"
+    },
+    {
+      "q": "Who painted La Gioconda?",
+      "kind": "creator",
+      "subject": "La Gioconda"
+    },
+    {
+      "q": "¿Quién pintó Las meninas?",
+      "kind": "creator",
+      "subject": "Las meninas"
+    },
+    {
+      "q": "Who painted Las meninas?",
+      "kind": "creator",
+      "subject": "Las meninas"
+    },
+    {
+      "q": "¿Quién pintó Guernica?",
+      "kind": "creator",
+      "subject": "Guernica"
+    },
+    {
+      "q": "Who painted Guernica?",
+      "kind": "creator",
+      "subject": "Guernica"
+    },
+    {
+      "q": "¿Quién pintó La noche estrellada?",
+      "kind": "creator",
+      "subject": "La noche estrellada"
+    },
+    {
+      "q": "Who painted La noche estrellada?",
+      "kind": "creator",
+      "subject": "La noche estrellada"
+    },
+    {
+      "q": "¿Quién pintó La escuela de Atenas?",
+      "kind": "creator",
+      "subject": "La escuela de Atenas"
+    },
+    {
+      "q": "Who painted La escuela de Atenas?",
+      "kind": "creator",
+      "subject": "La escuela de Atenas"
+    },
+    {
+      "q": "¿Quién pintó El nacimiento de Venus?",
+      "kind": "creator",
+      "subject": "El nacimiento de Venus"
+    },
+    {
+      "q": "Who painted El nacimiento de Venus?",
+      "kind": "creator",
+      "subject": "El nacimiento de Venus"
+    },
+    {
+      "q": "¿Quién descubrió el penicilio?",
+      "kind": "discoverer",
+      "subject": "el penicilio"
+    },
+    {
+      "q": "Who discovered el penicilio?",
+      "kind": "discoverer",
+      "subject": "el penicilio"
+    },
+    {
+      "q": "¿Quién descubrió el planeta Urano?",
+      "kind": "discoverer",
+      "subject": "el planeta Urano"
+    },
+    {
+      "q": "Who discovered el planeta Urano?",
+      "kind": "discoverer",
+      "subject": "el planeta Urano"
+    },
+    {
+      "q": "¿Quién descubrió el electrón?",
+      "kind": "discoverer",
+      "subject": "el electrón"
+    },
+    {
+      "q": "Who discovered el electrón?",
+      "kind": "discoverer",
+      "subject": "el electrón"
+    },
+    {
+      "q": "¿Quién descubrió el neutrón?",
+      "kind": "discoverer",
+      "subject": "el neutrón"
+    },
+    {
+      "q": "Who discovered el neutrón?",
+      "kind": "discoverer",
+      "subject": "el neutrón"
+    },
+    {
+      "q": "¿Quién descubrió el radio?",
+      "kind": "discoverer",
+      "subject": "el radio"
+    },
+    {
+      "q": "Who discovered el radio?",
+      "kind": "discoverer",
+      "subject": "el radio"
+    },
+    {
+      "q": "¿Quién descubrió la penicilina?",
+      "kind": "discoverer",
+      "subject": "la penicilina"
+    },
+    {
+      "q": "Who discovered la penicilina?",
+      "kind": "discoverer",
+      "subject": "la penicilina"
+    },
+    {
+      "q": "¿Quién inventó el teléfono?",
+      "kind": "inventor",
+      "subject": "el teléfono"
+    },
+    {
+      "q": "¿Quién inventó la imprenta?",
+      "kind": "inventor",
+      "subject": "la imprenta"
+    },
+    {
+      "q": "¿Quién inventó el telégrafo?",
+      "kind": "inventor",
+      "subject": "el telégrafo"
+    },
+    {
+      "q": "¿Quién inventó el fonógrafo?",
+      "kind": "inventor",
+      "subject": "el fonógrafo"
+    },
+    {
+      "q": "¿Quién inventó el barómetro?",
+      "kind": "inventor",
+      "subject": "el barómetro"
+    },
+    {
+      "q": "¿Quién inventó el cinematógrafo?",
+      "kind": "inventor",
+      "subject": "el cinematógrafo"
+    },
+    {
+      "q": "¿Quién dirigió Metrópolis?",
+      "kind": "director",
+      "subject": "Metrópolis"
+    },
+    {
+      "q": "¿Quién dirigió 2001 una odisea del espacio?",
+      "kind": "director",
+      "subject": "2001 una odisea del espacio"
+    },
+    {
+      "q": "¿Quién dirigió El padrino?",
+      "kind": "director",
+      "subject": "El padrino"
+    },
+    {
+      "q": "¿Quién dirigió Psicosis?",
+      "kind": "director",
+      "subject": "Psicosis"
+    },
+    {
+      "q": "¿Quién dirigió Solaris?",
+      "kind": "director",
+      "subject": "Solaris"
+    },
+    {
+      "q": "¿Quién dirigió Nosferatu?",
+      "kind": "director",
+      "subject": "Nosferatu"
+    },
+    {
+      "q": "¿Cuándo se fundó Roma?",
+      "kind": "founded",
+      "subject": "Roma"
+    },
+    {
+      "q": "¿En qué año se fundó Roma?",
+      "kind": "founded",
+      "subject": "Roma"
+    },
+    {
+      "q": "¿Cuándo se fundó Buenos Aires?",
+      "kind": "founded",
+      "subject": "Buenos Aires"
+    },
+    {
+      "q": "¿En qué año se fundó Buenos Aires?",
+      "kind": "founded",
+      "subject": "Buenos Aires"
+    },
+    {
+      "q": "¿Cuándo se fundó Alejandría?",
+      "kind": "founded",
+      "subject": "Alejandría"
+    },
+    {
+      "q": "¿En qué año se fundó Alejandría?",
+      "kind": "founded",
+      "subject": "Alejandría"
+    },
+    {
+      "q": "¿Cuándo se fundó Oxford?",
+      "kind": "founded",
+      "subject": "Oxford"
+    },
+    {
+      "q": "¿En qué año se fundó Oxford?",
+      "kind": "founded",
+      "subject": "Oxford"
+    },
+    {
+      "q": "¿Cuándo se fundó la Universidad de Bolonia?",
+      "kind": "founded",
+      "subject": "la Universidad de Bolonia"
+    },
+    {
+      "q": "¿En qué año se fundó la Universidad de Bolonia?",
+      "kind": "founded",
+      "subject": "la Universidad de Bolonia"
+    },
+    {
+      "q": "¿Cuándo se fundó Constantinopla?",
+      "kind": "founded",
+      "subject": "Constantinopla"
+    },
+    {
+      "q": "¿En qué año se fundó Constantinopla?",
+      "kind": "founded",
+      "subject": "Constantinopla"
+    },
+    {
+      "q": "¿Cuándo se publicó El origen de las especies?",
+      "kind": "publication",
+      "subject": "El origen de las especies"
+    },
+    {
+      "q": "¿En qué año se publicó El origen de las especies?",
+      "kind": "publication",
+      "subject": "El origen de las especies"
+    },
+    {
+      "q": "¿Cuándo se publicó El contrato social?",
+      "kind": "publication",
+      "subject": "El contrato social"
+    },
+    {
+      "q": "¿En qué año se publicó El contrato social?",
+      "kind": "publication",
+      "subject": "El contrato social"
+    },
+    {
+      "q": "¿Cuándo se publicó Crítica de la razón pura?",
+      "kind": "publication",
+      "subject": "Crítica de la razón pura"
+    },
+    {
+      "q": "¿En qué año se publicó Crítica de la razón pura?",
+      "kind": "publication",
+      "subject": "Crítica de la razón pura"
+    },
+    {
+      "q": "¿Cuándo se publicó Ulises?",
+      "kind": "publication",
+      "subject": "Ulises"
+    },
+    {
+      "q": "¿En qué año se publicó Ulises?",
+      "kind": "publication",
+      "subject": "Ulises"
+    },
+    {
+      "q": "¿Cuándo se publicó El capital?",
+      "kind": "publication",
+      "subject": "El capital"
+    },
+    {
+      "q": "¿En qué año se publicó El capital?",
+      "kind": "publication",
+      "subject": "El capital"
+    },
+    {
+      "q": "¿Cuándo se publicó Cien años de soledad?",
+      "kind": "publication",
+      "subject": "Cien años de soledad"
+    },
+    {
+      "q": "¿En qué año se publicó Cien años de soledad?",
+      "kind": "publication",
+      "subject": "Cien años de soledad"
+    },
+    {
+      "q": "¿Cuándo se construyó el Partenón?",
+      "kind": "completion",
+      "subject": "el Partenón"
+    },
+    {
+      "q": "¿En qué año se construyó el Partenón?",
+      "kind": "completion",
+      "subject": "el Partenón"
+    },
+    {
+      "q": "¿Cuándo se construyó la Torre Eiffel?",
+      "kind": "completion",
+      "subject": "la Torre Eiffel"
+    },
+    {
+      "q": "¿En qué año se construyó la Torre Eiffel?",
+      "kind": "completion",
+      "subject": "la Torre Eiffel"
+    },
+    {
+      "q": "¿Cuándo se construyó la Villa Rotonda?",
+      "kind": "completion",
+      "subject": "la Villa Rotonda"
+    },
+    {
+      "q": "¿En qué año se construyó la Villa Rotonda?",
+      "kind": "completion",
+      "subject": "la Villa Rotonda"
+    },
+    {
+      "q": "¿Cuándo se construyó el Coliseo?",
+      "kind": "completion",
+      "subject": "el Coliseo"
+    },
+    {
+      "q": "¿En qué año se construyó el Coliseo?",
+      "kind": "completion",
+      "subject": "el Coliseo"
+    },
+    {
+      "q": "¿Cuándo se construyó el Palacio de Versalles?",
+      "kind": "completion",
+      "subject": "el Palacio de Versalles"
+    },
+    {
+      "q": "¿En qué año se construyó el Palacio de Versalles?",
+      "kind": "completion",
+      "subject": "el Palacio de Versalles"
+    },
+    {
+      "q": "¿Cuándo se construyó la Casa de la Cascada?",
+      "kind": "completion",
+      "subject": "la Casa de la Cascada"
+    },
+    {
+      "q": "¿En qué año se construyó la Casa de la Cascada?",
+      "kind": "completion",
+      "subject": "la Casa de la Cascada"
+    },
+    {
+      "q": "¿Cuándo ocurrió la Revolución francesa?",
+      "kind": "date",
+      "subject": "la Revolución francesa"
+    },
+    {
+      "q": "¿En qué año fue la Revolución francesa?",
+      "kind": "date",
+      "subject": "la Revolución francesa"
+    },
+    {
+      "q": "¿Cuándo ocurrió la batalla de Waterloo?",
+      "kind": "date",
+      "subject": "la batalla de Waterloo"
+    },
+    {
+      "q": "¿En qué año fue la batalla de Waterloo?",
+      "kind": "date",
+      "subject": "la batalla de Waterloo"
+    },
+    {
+      "q": "¿Cuándo ocurrió la caída de Constantinopla?",
+      "kind": "date",
+      "subject": "la caída de Constantinopla"
+    },
+    {
+      "q": "¿En qué año fue la caída de Constantinopla?",
+      "kind": "date",
+      "subject": "la caída de Constantinopla"
+    },
+    {
+      "q": "¿Cuándo ocurrió la batalla de Maratón?",
+      "kind": "date",
+      "subject": "la batalla de Maratón"
+    },
+    {
+      "q": "¿En qué año fue la batalla de Maratón?",
+      "kind": "date",
+      "subject": "la batalla de Maratón"
+    },
+    {
+      "q": "¿Cuándo ocurrió el terremoto de Lisboa?",
+      "kind": "date",
+      "subject": "el terremoto de Lisboa"
+    },
+    {
+      "q": "¿En qué año fue el terremoto de Lisboa?",
+      "kind": "date",
+      "subject": "el terremoto de Lisboa"
+    },
+    {
+      "q": "¿Cuándo ocurrió la Revolución de Mayo?",
+      "kind": "date",
+      "subject": "la Revolución de Mayo"
+    },
+    {
+      "q": "¿En qué año fue la Revolución de Mayo?",
+      "kind": "date",
+      "subject": "la Revolución de Mayo"
+    },
+    {
+      "q": "¿En qué país está el Partenón?",
+      "kind": "country",
+      "subject": "el Partenón"
+    },
+    {
+      "q": "¿En qué país está Machu Picchu?",
+      "kind": "country",
+      "subject": "Machu Picchu"
+    },
+    {
+      "q": "¿En qué país está Stonehenge?",
+      "kind": "country",
+      "subject": "Stonehenge"
+    },
+    {
+      "q": "¿En qué país está Petra?",
+      "kind": "country",
+      "subject": "Petra"
+    },
+    {
+      "q": "¿En qué país está Angkor Wat?",
+      "kind": "country",
+      "subject": "Angkor Wat"
+    },
+    {
+      "q": "¿En qué país está Chichén Itzá?",
+      "kind": "country",
+      "subject": "Chichén Itzá"
+    },
+    {
+      "q": "¿Dónde se encuentra el Museo del Louvre?",
+      "kind": "place",
+      "subject": "el Museo del Louvre"
+    },
+    {
+      "q": "¿Dónde está el Museo del Louvre?",
+      "kind": "place",
+      "subject": "el Museo del Louvre"
+    },
+    {
+      "q": "¿Dónde se encuentra la Capilla Sixtina?",
+      "kind": "place",
+      "subject": "la Capilla Sixtina"
+    },
+    {
+      "q": "¿Dónde está la Capilla Sixtina?",
+      "kind": "place",
+      "subject": "la Capilla Sixtina"
+    },
+    {
+      "q": "¿Dónde se encuentra el templo de Karnak?",
+      "kind": "place",
+      "subject": "el templo de Karnak"
+    },
+    {
+      "q": "¿Dónde está el templo de Karnak?",
+      "kind": "place",
+      "subject": "el templo de Karnak"
+    },
+    {
+      "q": "¿Dónde se encuentra el Coliseo?",
+      "kind": "place",
+      "subject": "el Coliseo"
+    },
+    {
+      "q": "¿Dónde está el Coliseo?",
+      "kind": "place",
+      "subject": "el Coliseo"
+    },
+    {
+      "q": "¿Dónde se encuentra la Villa Rotonda?",
+      "kind": "place",
+      "subject": "la Villa Rotonda"
+    },
+    {
+      "q": "¿Dónde está la Villa Rotonda?",
+      "kind": "place",
+      "subject": "la Villa Rotonda"
+    },
+    {
+      "q": "¿Dónde se encuentra el Museo del Prado?",
+      "kind": "place",
+      "subject": "el Museo del Prado"
+    },
+    {
+      "q": "¿Dónde está el Museo del Prado?",
+      "kind": "place",
+      "subject": "el Museo del Prado"
+    },
+    {
+      "q": "¿A qué se dedicaba Newton?",
+      "kind": "occupations",
+      "subject": "Newton"
+    },
+    {
+      "q": "¿A qué se dedicaba Aristóteles?",
+      "kind": "occupations",
+      "subject": "Aristóteles"
+    },
+    {
+      "q": "¿A qué se dedicaba Hilma af Klint?",
+      "kind": "occupations",
+      "subject": "Hilma af Klint"
+    },
+    {
+      "q": "¿A qué se dedicaba Bach?",
+      "kind": "occupations",
+      "subject": "Bach"
+    },
+    {
+      "q": "¿A qué se dedicaba Vitruvio?",
+      "kind": "occupations",
+      "subject": "Vitruvio"
+    },
+    {
+      "q": "¿A qué se dedicaba Simone de Beauvoir?",
+      "kind": "occupations",
+      "subject": "Simone de Beauvoir"
+    },
+    {
+      "q": "¿A qué movimiento pertenecía Monet?",
+      "kind": "movements",
+      "subject": "Monet"
+    },
+    {
+      "q": "¿Cuál era el estilo de Monet?",
+      "kind": "movements",
+      "subject": "Monet"
+    },
+    {
+      "q": "¿A qué movimiento pertenecía Dalí?",
+      "kind": "movements",
+      "subject": "Dalí"
+    },
+    {
+      "q": "¿Cuál era el estilo de Dalí?",
+      "kind": "movements",
+      "subject": "Dalí"
+    },
+    {
+      "q": "¿A qué movimiento pertenecía Le Corbusier?",
+      "kind": "movements",
+      "subject": "Le Corbusier"
+    },
+    {
+      "q": "¿Cuál era el estilo de Le Corbusier?",
+      "kind": "movements",
+      "subject": "Le Corbusier"
+    },
+    {
+      "q": "¿A qué movimiento pertenecía Mies van der Rohe?",
+      "kind": "movements",
+      "subject": "Mies van der Rohe"
+    },
+    {
+      "q": "¿Cuál era el estilo de Mies van der Rohe?",
+      "kind": "movements",
+      "subject": "Mies van der Rohe"
+    },
+    {
+      "q": "¿A qué movimiento pertenecía Botticelli?",
+      "kind": "movements",
+      "subject": "Botticelli"
+    },
+    {
+      "q": "¿Cuál era el estilo de Botticelli?",
+      "kind": "movements",
+      "subject": "Botticelli"
+    },
+    {
+      "q": "¿A qué movimiento pertenecía Kandinsky?",
+      "kind": "movements",
+      "subject": "Kandinsky"
+    },
+    {
+      "q": "¿Cuál era el estilo de Kandinsky?",
+      "kind": "movements",
+      "subject": "Kandinsky"
+    },
+    {
+      "q": "¿Quiénes fueron los integrantes de The Beatles?",
+      "kind": "members",
+      "subject": "The Beatles"
+    },
+    {
+      "q": "¿Quiénes integraban The Beatles?",
+      "kind": "members",
+      "subject": "The Beatles"
+    },
+    {
+      "q": "¿Quiénes fueron los integrantes de Queen?",
+      "kind": "members",
+      "subject": "Queen"
+    },
+    {
+      "q": "¿Quiénes integraban Queen?",
+      "kind": "members",
+      "subject": "Queen"
+    },
+    {
+      "q": "¿Quiénes fueron los integrantes de Pink Floyd?",
+      "kind": "members",
+      "subject": "Pink Floyd"
+    },
+    {
+      "q": "¿Quiénes integraban Pink Floyd?",
+      "kind": "members",
+      "subject": "Pink Floyd"
+    },
+    {
+      "q": "¿Quiénes fueron los integrantes de Radiohead?",
+      "kind": "members",
+      "subject": "Radiohead"
+    },
+    {
+      "q": "¿Quiénes integraban Radiohead?",
+      "kind": "members",
+      "subject": "Radiohead"
+    },
+    {
+      "q": "¿Quiénes fueron los integrantes de Genesis?",
+      "kind": "members",
+      "subject": "Genesis"
+    },
+    {
+      "q": "¿Quiénes integraban Genesis?",
+      "kind": "members",
+      "subject": "Genesis"
+    },
+    {
+      "q": "¿Quiénes fueron los integrantes de Yes?",
+      "kind": "members",
+      "subject": "Yes"
+    },
+    {
+      "q": "¿Quiénes integraban Yes?",
+      "kind": "members",
+      "subject": "Yes"
+    },
+    {
+      "q": "¿Cuál es la capital de Egipto?",
+      "kind": "capital",
+      "subject": "Egipto"
+    },
+    {
+      "q": "¿Cuál es la capital de Grecia?",
+      "kind": "capital",
+      "subject": "Grecia"
+    },
+    {
+      "q": "¿Cuál es la capital de Japón?",
+      "kind": "capital",
+      "subject": "Japón"
+    },
+    {
+      "q": "¿Cuál es la capital de Argentina?",
+      "kind": "capital",
+      "subject": "Argentina"
+    },
+    {
+      "q": "¿Cuál es la capital de Italia?",
+      "kind": "capital",
+      "subject": "Italia"
+    },
+    {
+      "q": "¿Cuál es la capital de Francia?",
+      "kind": "capital",
+      "subject": "Francia"
+    },
+    {
+      "q": "¿Qué obras realizó Platón?",
+      "kind": "works",
+      "subject": "Platón"
+    },
+    {
+      "q": "¿Qué obras publicó Platón?",
+      "kind": "works",
+      "subject": "Platón"
+    },
+    {
+      "q": "¿Qué obras realizó Aristóteles?",
+      "kind": "works",
+      "subject": "Aristóteles"
+    },
+    {
+      "q": "¿Qué obras publicó Aristóteles?",
+      "kind": "works",
+      "subject": "Aristóteles"
+    },
+    {
+      "q": "¿Qué obras realizó Cervantes?",
+      "kind": "works",
+      "subject": "Cervantes"
+    },
+    {
+      "q": "¿Qué obras publicó Cervantes?",
+      "kind": "works",
+      "subject": "Cervantes"
+    },
+    {
+      "q": "¿Qué obras realizó Bach?",
+      "kind": "works",
+      "subject": "Bach"
+    },
+    {
+      "q": "¿Qué obras publicó Bach?",
+      "kind": "works",
+      "subject": "Bach"
+    },
+    {
+      "q": "¿Qué obras realizó Borges?",
+      "kind": "works",
+      "subject": "Borges"
+    },
+    {
+      "q": "¿Qué obras publicó Borges?",
+      "kind": "works",
+      "subject": "Borges"
+    },
+    {
+      "q": "¿Qué obras realizó Vitruvio?",
+      "kind": "works",
+      "subject": "Vitruvio"
+    },
+    {
+      "q": "¿Qué obras publicó Vitruvio?",
+      "kind": "works",
+      "subject": "Vitruvio"
+    },
+    {
+      "q": "¿Qué es la fotosíntesis?",
+      "kind": "definition",
+      "subject": "la fotosíntesis"
+    },
+    {
+      "q": "¿Qué era la fotosíntesis?",
+      "kind": "definition",
+      "subject": "la fotosíntesis"
+    },
+    {
+      "q": "¿Qué es el estoicismo?",
+      "kind": "definition",
+      "subject": "el estoicismo"
+    },
+    {
+      "q": "¿Qué era el estoicismo?",
+      "kind": "definition",
+      "subject": "el estoicismo"
+    },
+    {
+      "q": "¿Qué es la entropía?",
+      "kind": "definition",
+      "subject": "la entropía"
+    },
+    {
+      "q": "¿Qué era la entropía?",
+      "kind": "definition",
+      "subject": "la entropía"
+    },
+    {
+      "q": "¿Qué es el brutalismo?",
+      "kind": "definition",
+      "subject": "el brutalismo"
+    },
+    {
+      "q": "¿Qué era el brutalismo?",
+      "kind": "definition",
+      "subject": "el brutalismo"
+    },
+    {
+      "q": "¿Qué es el átomo?",
+      "kind": "definition",
+      "subject": "el átomo"
+    },
+    {
+      "q": "¿Qué era el átomo?",
+      "kind": "definition",
+      "subject": "el átomo"
+    },
+    {
+      "q": "¿Qué es el Sancta Sanctorum?",
+      "kind": "definition",
+      "subject": "el Sancta Sanctorum"
+    },
+    {
+      "q": "¿Qué era el Sancta Sanctorum?",
+      "kind": "definition",
+      "subject": "el Sancta Sanctorum"
+    },
+    {
+      "q": "¿Qué significa symmetria en latín?",
+      "kind": "lexical",
+      "subject": "symmetria"
+    },
+    {
+      "q": "¿Cuál es el significado latino de la palabra symmetria?",
+      "kind": "lexical",
+      "subject": "symmetria"
+    },
+    {
+      "q": "¿Qué significa firmitas en latín?",
+      "kind": "lexical",
+      "subject": "firmitas"
+    },
+    {
+      "q": "¿Cuál es el significado latino de la palabra firmitas?",
+      "kind": "lexical",
+      "subject": "firmitas"
+    },
+    {
+      "q": "¿Qué significa utilitas en latín?",
+      "kind": "lexical",
+      "subject": "utilitas"
+    },
+    {
+      "q": "¿Cuál es el significado latino de la palabra utilitas?",
+      "kind": "lexical",
+      "subject": "utilitas"
+    },
+    {
+      "q": "¿Qué significa venustas en latín?",
+      "kind": "lexical",
+      "subject": "venustas"
+    },
+    {
+      "q": "¿Cuál es el significado latino de la palabra venustas?",
+      "kind": "lexical",
+      "subject": "venustas"
+    },
+    {
+      "q": "¿Qué significa domus en latín?",
+      "kind": "lexical",
+      "subject": "domus"
+    },
+    {
+      "q": "¿Cuál es el significado latino de la palabra domus?",
+      "kind": "lexical",
+      "subject": "domus"
+    },
+    {
+      "q": "¿Qué significa aedes en latín?",
+      "kind": "lexical",
+      "subject": "aedes"
+    },
+    {
+      "q": "¿Cuál es el significado latino de la palabra aedes?",
+      "kind": "lexical",
+      "subject": "aedes"
+    }
+  ],
+  "negatives": [
+    "Quiero leer El Quijote",
+    "locus 1.1.1",
+    "Leonardo da Vinci",
+    "¿Por qué es importante el Partenón?",
+    "¿Cuál es la diferencia entre Mies y Wright?",
+    "¿Quién fue Platón y por qué es famoso?",
+    "¿Quién fue Platón y cuándo nació?"
+  ],
+  "facts": {
+    "deathPlace": {
+      "label": "Viena"
+    },
+    "country": {
+      "label": "Grecia"
+    },
+    "publication": {
+      "iso": "1859"
+    },
+    "completion": {
+      "iso": "1889-03-31"
+    },
+    "composer": [
+      {
+        "label": "Mozart"
+      }
+    ],
+    "discoverer": [
+      {
+        "label": "Alexander Fleming"
+      }
+    ],
+    "members": [
+      {
+        "label": "John Lennon"
+      },
+      {
+        "label": "Q1"
+      }
+    ]
+  }
+}

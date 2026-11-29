@@ -1877,7 +1877,7 @@ async function search(){
  // Initial search does not wait for the large catalogue.
  // Primary holdings merge after vitruvia:catalogue-core, without restarting external providers.
  if(researchReady){
-  await researchReady;
+  let featureTimer;try{await Promise.race([researchReady,new Promise(resolve=>{featureTimer=setTimeout(resolve,1200)})])}finally{clearTimeout(featureTimer)}
   if(id!==S.searchId||searchSignal.aborted)return;
   S.cardCache.clear(); // Source classifications are now available to early cards.
  }

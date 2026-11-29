@@ -95,7 +95,7 @@ async function facts(qid,lang){
  const p=new URLSearchParams({action:"wbgetentities",ids:qid,props:"claims|labels|descriptions|sitelinks",languages:lang+"|en",format:"json",origin:"*"});
  const d=await j("https://www.wikidata.org/w/api.php?"+p,5000).catch(()=>null);const e=d?.entities?.[qid];if(!e)return null;
  const C=e.claims||{},items=k=>(C[k]||[]).filter(c=>c.rank!=="deprecated").map(c=>c.mainsnak?.datavalue?.value?.id).filter(Boolean);
- const want=["P31","P19","P20","P106","P135","P136","P800","P1346","P276","P17","P84","P50","P36","P527","P264","P1303","P149"];
+ const want=["P31","P19","P20","P106","P135","P136","P800","P1346","P276","P17","P84","P50","P36","P527","P264","P1303","P149","P86","P170","P61","P57","P176"];
  const ids=want.flatMap(k=>items(k).slice(0,k==="P800"?12:8));const lab=await labels(ids,lang);
  const list=k=>items(k).slice(0,k==="P800"?12:8).map(id=>({id,...(lab[id]||{label:id})}));
  const types=items("P31");
@@ -103,10 +103,10 @@ async function facts(qid,lang){
   (C.P1346||types.some(t=>/^Q(27020041|500834|1079023|46190676|13406554)$/.test(t)))?"event":(C.P84||C.P149)?"building":"other";
  return{qid,kind,label:e.labels?.[lang]?.value||e.labels?.en?.value||qid,description:e.descriptions?.[lang]?.value||e.descriptions?.en?.value||"",
   wiki:e.sitelinks?.[lang+"wiki"]?.title||e.sitelinks?.enwiki?.title||"",wikiLang:e.sitelinks?.[lang+"wiki"]?lang:"en",
-  birth:timeOf(C.P569?.[0]),death:timeOf(C.P570?.[0]),date:timeOf(C.P585?.[0])||timeOf(C.P580?.[0]),founded:timeOf(C.P571?.[0]),
+  birth:timeOf(C.P569?.[0]),death:timeOf(C.P570?.[0]),date:timeOf(C.P585?.[0])||timeOf(C.P580?.[0]),founded:timeOf(C.P571?.find(c=>c.rank!=="deprecated")),publication:timeOf(C.P577?.find(c=>c.rank!=="deprecated")),completion:timeOf(C.P1619?.find(c=>c.rank!=="deprecated")),
   birthPlace:list("P19")[0]||null,deathPlace:list("P20")[0]||null,occupations:list("P106"),movements:[...list("P135"),...list("P149")],genres:list("P136"),
   works:list("P800"),winner:list("P1346"),place:list("P276")[0]||null,country:list("P17")[0]||null,architect:list("P84"),author:list("P50"),capital:list("P36"),
-  members:list("P527"),labelsOf:lab,types};
+  members:list("P527"),composer:list("P86"),creator:list("P170"),discoverer:list("P61"),inventor:list("P61"),director:list("P57"),labelsOf:lab,types};
 }
 
 /* ---------- Obras de una persona o grupo (Wikidata SPARQL) ----------
