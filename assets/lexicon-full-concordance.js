@@ -19,8 +19,8 @@ const progress=el("progress");progress.max=1;progress.value=0;
 let run=null,records=[],catalogue=[],report=null,page=0,selected="",registrySource="",lastPaint=0;
 const start=makeButton("Iniciar búsqueda completa",()=>void launch());
 const stop=makeButton("Detener",()=>{run?.abort();status.textContent="Deteniendo la búsqueda…"});stop.disabled=true;
-const exportSummary=makeButton("Excel · obras (CSV)",()=>downloadCsv(false));
-const exportPassages=makeButton("Excel · pasajes (CSV)",()=>downloadCsv(true));
+const exportSummary=makeButton("Excel · obras (XLSX)",()=>downloadCsv(false,true));
+const exportPassages=makeButton("Excel · pasajes (XLSX)",()=>downloadCsv(true,true));
 const exportHtml=makeButton("Word · informe HTML",()=>downloadReport());
 const printReport=makeButton("Imprimir / guardar PDF",()=>downloadReport(true));
 const mail=makeButton("Compartir resumen por correo",()=>sendSummary());
@@ -88,11 +88,12 @@ async function launch(){
 function reportLabel(){return "Vitruvia Lexicon · Concordancia "+(report?.done?"recorrido terminado":"parcial")+" · "+Object.values(report?.forms||{}).filter(Boolean).join(" / ")+" · "+(report?.checked||0)+"/"+(report?.total||0)+" ediciones · "+(report?.failed||0)+" no disponibles · registro "+registrySource}
 const safeCell=x=>{let s=String(x??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 function save(parts,type,name){const blob=new Blob(parts,{type});const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-function downloadCsv(passages){
+function downloadCsv(passages,xlsx=false){
  if(!report)return;
  const lines=[["Informe",reportLabel()],["Método","Forma literal normalizada; recuentos por edición, sin sumarlos; traducción por locus único, sin cotejo crítico."]];
  if(passages){lines.push(["Autor","Obra","ID","Lengua","Edición","Locus","Apariciones","Original","Traducción ("+(translationNames[report.translationLanguage]||"—")+")","Fuente original","Fuente traducción"]);for(const r of records)for(const p of r.rows)lines.push([r.edition.author,r.edition.title,r.edition.workId,r.edition.language,r.edition.path,p.locus,p.count,p.text,p.translation,p.source,p.translationSource])}
  else{lines.push(["Autor","Obra","ID","Lengua","Edición","Apariciones","Pasajes","Estado"]);for(const w of allWorks()){if(!w.editions.length)lines.push([w.author,w.title,w.id,"","","","",stateOf(w)]);for(const r of w.editions)lines.push([w.author,w.title,w.id,r.edition.language,r.edition.path,r.count,r.rows.length,r.status])}}
+ if(xlsx){try{window.VitruviaXlsx.download(lines,"vitruvia-"+(passages?"pasajes":"obras")+".xlsx");return}catch(e){status.textContent="XLSX no disponible: "+e.message+". Se descarga CSV."}}
  save(["\uFEFF",...lines.map(row=>row.map(safeCell).join(";")+"\r\n")],"text/csv;charset=utf-8","vitruvia-"+(passages?"pasajes":"obras")+".csv");
 }
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
