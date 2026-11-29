@@ -138,11 +138,13 @@ function hasTerm(hay,term){
    every author, edition and text row. The cache is bounded and query-local. */
 const scorePlans=new Map();
 function scorePlan(q,expand){
- const key=(expand?"1:":"0:")+q;
+ const semanticMode=["all","ai","concept"].includes(S.mode);
+ const key=(expand?"1:":"0:")+(semanticMode?"s:":"l:")+q;
  if(scorePlans.has(key))return scorePlans.get(key);
  const n=norm(q),unique=[...new Set(words(q))];
  const synonyms=expand?related(q).filter(w=>!unique.includes(w)):[];
- const plan={n,unique,synonyms};
+ const semanticVariants=semanticMode?(window.VitruviaTorchRank?.variants(q)||[]):[];
+ const plan={n,unique,synonyms,semanticVariants};
  scorePlans.set(key,plan);
  if(scorePlans.size>96)scorePlans.delete(scorePlans.keys().next().value);
  return plan;
@@ -154,6 +156,9 @@ function score(s,q,expand=false){
  for(const word of plan.unique)if(hasTerm(txt,word)){matched++;r+=word.length>=5?7:4;}
  if(plan.unique.length>1&&matched===plan.unique.length)r+=14;
  for(const word of plan.synonyms)if(hasTerm(txt,word))r+=1.25;
+ // A verified lexical equivalent can recover a candidate in general search;
+ // exact hits still outrank it, and site/lexical modes keep their literal rules.
+ if(plan.semanticVariants.length&&plan.semanticVariants.some(v=>(" "+txt+" ").includes(" "+norm(v)+" ")))r+=5;
  return r;
 }
 const verified=w=>["lectura-local-completa","lectura-local-parcial"].includes(w.publicStatus)&&!!(w.localReader?.verified||w.pdf?.url||w.localHtml||w.localVersions?.length);
@@ -2093,19 +2098,21 @@ async function search(){
      limit:36,maxPerEdition:2
     });
    }else if(!isPerson||!mentionNames.length){
-    const spellings=normalized==="logos"?[q,"λόγος"]:[q];
+    const equivalents=["all","ai","concept"].includes(mode)?window.VitruviaTorchRank?.variants(q)||[]:[];
+    const spellings=[...new Set([q,...(normalized==="logos"?["λόγος"]:[]),...equivalents])].slice(0,5);
     verified=await window.ClassicsCorpusSearch.searchPassages(spellings,{
      limit:180,maxPerEdition:7,includeOCR:false
     });
    }
    return verified.map((p,index)=>({
-    type:"passage",kind:"classic-passage",curatedAcademic:true,exactTextMatch:!authorIds.length,
+    type:"passage",kind:"classic-passage",curatedAcademic:true,exactTextMatch:!authorIds.length&&(!p.term||norm(p.term)===norm(q)),
+    semanticVariant:!authorIds.length&&p.term&&norm(p.term)!==norm(q)?p.term:null,
     workId:p.workId,locus:p.locus,edition:p.edition||p.source,sourcePath:p.source,language:p.language,originalText:p.originalText,
     title:p.author+" · "+p.title+" · "+(p.locus||"pasaje"),
     author:(languageNames[p.language]||p.language)+(p.edition?" · "+p.edition:""),
     excerpt:p.excerpt,
     meta:"BIBLIOTHECA · "+(authorIds.length?"PASAJE DE OBRA DEL AUTOR":"COINCIDENCIA TEXTUAL")+" · LOCUS "+p.locus+
-     (!authorIds.length&&p.term!==q?" · grafía: "+p.term:""),
+     (!authorIds.length&&p.term&&norm(p.term)!==norm(q)?" · "+(S.lang==="en"?"Matched form: ":S.lang==="fr"?"Forme trouvée : ":"Forma encontrada: ")+p.term:""),
     rating:12000-index,link:p.link,
     source:"Bibliotheca Graeca et Latina · "+(p.attribution||"edición indexada")
    }));
