@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const source=readFileSync("assets/vitruvia-topic-rail.js","utf8");
+const window={addEventListener(){},VitruviaSourceModel:{acceptsBook:()=>true}};
+const rail={hidden:true,replaceChildren(){}};
+new Function("window","document","location","MutationObserver",source)(window,{getElementById:()=>rail,documentElement:{lang:"es"}},{href:"https://example.org/vitruvia.html",origin:"https://example.org"},class{observe(){}});
+const {collect}=window.VitruviaTopicRail;
+const groups=collect([{type:"book",title:"Frank Lloyd Wright",link:"https://example.org/book"},{type:"book",title:"Unrelated",link:"https://example.org/no"}],[{medium:"architecture",title:"Fallingwater",href:"https://example.org/building",plan:"https://example.org/plan"},{medium:"album",title:"Music",href:"https://example.org/music"}],"Frank Lloyd Wright");
+assert.equal(groups.books.length,1);assert.equal(groups.plans[0].plan,"https://example.org/plan");assert.equal(groups.music.length,1);
+assert.equal(collect([{type:"book",title:"Frank Lloyd Wright",link:"javascript:alert(1)"}],[],"Frank Lloyd Wright").books.length,0);
+console.log("PASS: topic rail classification, relevance, safe links");

@@ -151,13 +151,23 @@ function fullNameMatch(input,candidate){
  // No partial match to another person; typo allowance scales with length.
  return matched===a.length&&errors<=Math.max(2,Math.floor(norm(input).length/8));
 }
+// PyTorch CPU logistic ranker, synthetic training (96 pairs), 48 held-out pairs.
+// This is a tie-breaker, never an identity authority.
+function trainedNameScore(query,title){
+ const a=norm(query),b=norm(title),x=a.replace(/ /g,''),y=b.replace(/ /g,'');
+ const aa=new Set(a.split(' ')),bb=new Set(b.split(' ')),union=new Set([...aa,...bb]);
+ const max=Math.max(x.length,y.length,1);
+ const features=[Number(a===b),1-distance(x,y)/max,[...aa].filter(t=>bb.has(t)).length/Math.max(union.size,1),Math.min(x.length,y.length)/max,Number(/\b(restaurant|restaurante|hotel|pizzeria)\b/.test(b))];
+ const weights=[3.803647041320801,11.095236778259277,-0.20108598470687866,1.1721004247665405,-3.3598873615264893];
+ return features.reduce((sum,v,i)=>sum+v*weights[i],-8.973540306091309);
+}
 async function searchTitle(q,lang,suggest=true){
  // 1) Título exacto o redirección de Wikipedia («Carlos Magno» → «Carlomagno») antes que la búsqueda de texto,
  //    que puede devolver primero una obra cuyo título solo contiene el nombre.
  try{const direct=await lookupTitle(q,lang);if(direct&&direct.wikidataId&&!/desambiguaci[oó]n|disambiguation/i.test(direct.canonical+' '+direct.description.slice(0,120)))return direct}catch{}
  const d=await get(mediaWiki(lang,{action:"query",list:"search",srsearch:q,srlimit:"8",srprop:"snippet",srinfo:"suggestion|rewrittenquery",utf8:"1"}));
  const hits=d.query?.search||[];
- const matches=hits.filter(x=>!/(?:desambiguaci[oó]n|disambiguation)/i.test(x.title)).map((x,index)=>({x,index,score:nameSimilarity(q,x.title)})).filter(x=>x.score>0&&fullNameMatch(q,x.x.title)).sort((a,b)=>b.score-a.score||a.index-b.index);
+ const matches=hits.filter(x=>!/(?:desambiguaci[oó]n|disambiguation)/i.test(x.title)).map((x,index)=>({x,index,score:nameSimilarity(q,x.title)})).filter(x=>x.score>0&&fullNameMatch(q,x.x.title)).sort((a,b)=>b.score-a.score||trainedNameScore(q,b.x.title)-trainedNameScore(q,a.x.title)||a.index-b.index);
  for(const match of matches.slice(0,3)){
   if(!academicCandidate(q,{title:match.x.title}))continue;
   try{const page=await lookupTitle(match.x.title,lang);

@@ -1035,7 +1035,7 @@ html[data-theme=light] #vitruvia-welcome .welcome-examples a:hover{background:#e
 .hero .featured #featured-title.featured-title-break{overflow-wrap:anywhere!important}
 </style>
 <link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261129-stable-first-result-v2" fetchpriority="high">
-<link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261129-name-recovery-v2" fetchpriority="high">
+<link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261129-torch-tiebreak-v1" fetchpriority="high">
 <style id="vitruvia-academic-accessibility">.vdl-skip-link{position:absolute;left:14px;top:-80px;z-index:99999;padding:9px 15px;border:2px solid #e1bb74;border-radius:7px;background:#181818;color:#fff;font:600 14px system-ui,sans-serif}.vdl-skip-link:focus{top:12px}.semantic-coverage{max-width:850px;margin:10px 0 16px;border:1px solid #666;border-radius:8px;padding:8px 15px;color:inherit;font:13px/1.55 system-ui,sans-serif}.semantic-coverage summary{cursor:pointer;font-weight:600}.semantic-coverage p{margin:9px 0}.semantic-coverage a{color:inherit;text-decoration:underline;text-underline-offset:3px}.semantic-coverage :is(summary,a):focus-visible{outline:3px solid #c6a266;outline-offset:3px}</style><link rel="stylesheet" href="assets/unified-books-discovery.css?v=20261115-v1">
 <style id="vitruvia-footer-no-columns-v1">.footer .footer-columns{display:none!important} .footer .wrap:has(a[href="instalar-apps.html"]){display:none!important}.footer .footer-legal{width:100%;max-width:100%;margin:0 auto}</style>
 <style id="vitruvia-identity-panel-removal-v1">
@@ -1322,6 +1322,7 @@ html body .hero #search-form #query::selection{
   <a href="bibliotheca-graeca-latina.html?work=lucretius" class="featured-reading-item" data-feature-term="lucrecio"><span class="featured-number">05</span><span>Lucrecio · De rerum natura</span><span aria-hidden="true">›</span></a>
  </nav>
 </aside>
+<aside id="search-topic-rail" aria-label="Documentación relacionada" hidden></aside>
 </section>
 <!-- instantánea de recuentos · scripts/build-vitruvia-metrics.mjs -->
 <script type="application/json" id="vitruvia-metrics-snapshot">{"generated":"2026-11-11","note":"Instantánea precalculada de los índices locales. No sustituye la verificación contra las fuentes; la página la reemplaza por el recuento del índice cargado.","sources":["data/bibliotheca-graeca-latina-I-bce-I-ce.json","data/witruvia-pages.json","data/bibliotheca-testimonia-verified.json"],"metrics":{"metric-works":227,"metric-pages":62,"metric-read":52,"metric-witnesses":100,"metric-editions":63}}</script>
@@ -1450,7 +1451,7 @@ html body .hero #search-form #query::selection{
 <script src="assets/documentary-relevance.js?v=20261109-unicode-precision-2" defer></script>
 <script src="assets/vitruvia-optical-reader.js?v=20261127-optical-v1" defer></script>
 <script src="assets/vitruvia-article.js?v=20261129-editorial-first-v3" defer></script>
-<script src="assets/vitruvia-entity-resolver.js?v=20261129-name-recovery-v2" defer></script>
+<script src="assets/vitruvia-entity-resolver.js?v=20261129-torch-tiebreak-v1" defer></script>
 
 
 
@@ -2541,6 +2542,25 @@ body.vitruvia-reading #vitruvia-article .article-body h3{font-weight:600;letter-
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="vr-topic-rail-v1">
+#search-topic-rail[hidden]{display:none!important}
+@media screen{
+body.vitruvia-reading .hero:has(>#search-topic-rail:not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,340px)!important;gap:24px!important;align-items:start!important}
+body.vitruvia-reading .hero:has(>#search-topic-rail:not([hidden])) .search-wrap{max-width:none!important}
+#search-topic-rail{position:relative!important;inset:auto!important;min-width:0;max-width:100%;box-sizing:border-box;padding:8px 0 8px 18px;border-left:1px solid rgba(145,145,145,.38);max-height:390px;overflow:auto;scrollbar-width:thin;font:13px/1.5 system-ui,sans-serif}
+#search-topic-rail .vr-rail-heading{font:600 15px/1.35 system-ui,sans-serif;margin:0 0 12px;color:inherit}
+#search-topic-rail .vr-rail-section{margin:0 0 13px}
+#search-topic-rail .vr-rail-section h3{font:600 13px/1.4 system-ui,sans-serif;margin:0;padding:7px 0;border-bottom:1px solid rgba(145,145,145,.35)}
+#search-topic-rail .vr-rail-card{display:flow-root;min-width:0;padding:9px 0;border-bottom:1px solid rgba(145,145,145,.18);overflow-wrap:anywhere}
+#search-topic-rail .vr-rail-card a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#search-topic-rail .vr-rail-card small{display:block;opacity:.75}
+#search-topic-rail .vr-rail-card img{float:left;width:64px;height:48px;object-fit:contain;margin:0 9px 4px 0}
+#search-topic-rail .vr-rail-status{margin:0;opacity:.75}
+@media(max-width:900px){body.vitruvia-reading .hero:has(>#search-topic-rail:not([hidden])){grid-template-columns:minmax(0,1fr)!important;gap:12px!important}#search-topic-rail{border-left:0;border-top:1px solid rgba(145,145,145,.38);padding:12px 0;max-height:280px}}
+}
+@media print{#search-topic-rail{display:none!important}}
+</style>
+<script defer src="assets/vitruvia-topic-rail.js?v=20261129-v1"></script>
 </body></html>
 
 
