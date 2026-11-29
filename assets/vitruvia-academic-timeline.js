@@ -336,7 +336,7 @@
   const span=Math.max(1,maxYear-minYear),padding=lifeScope?0:Math.max(1,Math.ceil(span*.04));
   const fullLow=lifeScope?lifeScope.born:minYear-padding;
   const fullHigh=lifeScope?lifeScope.died:maxYear+padding;
-  const zoom=state.zoom??(isNero()?1:automaticZoom(fullHigh-fullLow));
+  const zoom=state.zoom??(lifeScope?1:automaticZoom(fullHigh-fullLow));
   const {low,high,range,travel}=dateWindow(fullLow,fullHigh,zoom,state.position);
   const windowEvents=visibleEvents.filter(e=>e.year>=low&&e.year<=high);
   const eventKey=e=>[e.title,e.year,e.lane].join("|");
