@@ -860,7 +860,7 @@ html[data-theme=light] .lx-attestations .lx-attestation-row{border-bottom-color:
 <script src="assets/scholarly-query-tools.js?v=20261111-lexicon-citation-controls-v1" defer></script>
 <script src="assets/classical-lexicon.js?v=20261112-externo" defer></script>
 <script defer src="assets/classics-lexical-popup.js?v=20261129-context-only"></script>
-<script defer src="assets/sitio-integrado.js?v=20261112-atlas"></script><script defer src="assets/sentido-bibliotheca.js?v=20261112-sentido2"></script><script src="assets/lexicon-classics-bridge.js?v=20261129-exact-compact-v2" defer></script>
+<script defer src="assets/sitio-integrado.js?v=20261112-atlas"></script><script defer src="assets/sentido-bibliotheca.js?v=20261112-sentido2"></script><script src="assets/lexicon-classics-bridge.js?v=20261129-layout-recovery-v3" defer></script>
 <script defer src="assets/lexicon-xlsx-export.js?v=20261129-v1"></script>
 <script defer src="assets/lexicon-full-concordance.js?v=20261129-inflected-highlight-v4"></script>
 <script defer src="assets/lexicon-philosophical-context.js?v=20261129-en-rounded-v2"></script>
@@ -1155,7 +1155,7 @@ html.lx-active-research #lx-primary-search{padding-bottom:8px!important}
 #lx-entry .lx-greek-correlates button{font:inherit!important;background:none!important;border:0!important;padding:0!important;color:inherit;cursor:pointer}
 #lx-entry .lx-greek-correlates button:hover{text-decoration:underline}
 #lx-entry .lx-greek-correlates .lx-greek-suggestion{font-size:.5em;margin-left:.5em;color:inherit;opacity:.8}
-#lx-classics-bridge .lx-work-catalogue[open]{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:6px 12px}
+#lx-classics-bridge .lx-work-catalogue[open]{display:block!important}
 #lx-classics-bridge .lx-work-catalogue>summary{font:600 13px/1.35 system-ui!important;padding:4px 0!important;white-space:nowrap}
 #lx-classics-bridge .lx-work-compact-bar{display:flex;align-items:center;gap:6px;min-width:0}
 #lx-classics-bridge .lx-work-compact-bar .lx-work-filter{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0!important;min-width:0}
@@ -1166,7 +1166,7 @@ html.lx-active-research #lx-primary-search{padding-bottom:8px!important}
 #lx-classics-bridge .lx-work-compact-bar span{white-space:nowrap;font-size:12px}
 #lx-classics-bridge .lx-work-index-info{cursor:help;opacity:.8}
 #lx-classics-bridge .lx-work-catalogue[open]>ol,#lx-classics-bridge .lx-work-catalogue[open]>p,#lx-classics-bridge .lx-work-catalogue[open]>.lx-work-filter{grid-column:1/-1}
-@media(max-width:1100px){#lx-classics-bridge .lx-work-catalogue[open]{grid-template-columns:minmax(0,1fr)}#lx-classics-bridge .lx-work-compact-bar,#lx-classics-bridge .lx-work-compact-bar .lx-work-filter{flex-wrap:wrap}#lx-classics-bridge .lx-work-compact-bar .lx-work-filter:first-of-type{flex:1 1 180px}}
+@media(max-width:1100px){#lx-classics-bridge .lx-work-catalogue[open]{display:block!important}#lx-classics-bridge .lx-work-compact-bar,#lx-classics-bridge .lx-work-compact-bar .lx-work-filter{flex-wrap:wrap}#lx-classics-bridge .lx-work-compact-bar .lx-work-filter:first-of-type{flex:1 1 180px}}
 @media(max-width:560px){#lx-classics-bridge .lx-work-catalogue>summary{white-space:normal}#lx-classics-bridge .lx-work-compact-bar .lx-work-filter{flex-basis:100%!important}}
 </style>
 <style id="lx-tight-reading-flow-v2">
@@ -1188,6 +1188,16 @@ html.lx-active-research #lx-primary-search{padding-bottom:8px!important}
 #results .lx-work-compact-bar button,#results .lx-work-compact-bar select,#results .lx-work-compact-bar span{flex-shrink:0}
 #results .lx-work-catalogue-flat>ol{margin-top:6px!important}
 #results .lx-work-catalogue-flat>p[hidden]{display:none!important}
+</style>
+<style id="lx-work-layout-recovery">
+#results #lx-classics-bridge,#results #lx-classics-bridge .lx-library-work-overview,#results #lx-classics-bridge .lx-work-catalogue{box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important}
+#results #lx-classics-bridge .lx-work-catalogue:not(details),#results #lx-classics-bridge details.lx-work-catalogue[open]{display:block!important;margin:0!important;padding:0!important}
+#results #lx-classics-bridge .lx-work-catalogue>summary{display:block!important;margin:0 0 6px!important}
+#results #lx-classics-bridge .lx-work-compact-bar{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;width:100%!important;overflow-x:auto!important;margin:0 0 8px!important}
+#results #lx-classics-bridge .lx-work-catalogue>ol{display:grid!important;width:auto!important;max-width:none!important;margin:6px 0 8px!important;padding-left:28px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:28px!important}
+#results #lx-entry{padding:4px 0!important;margin:0 0 8px!important;min-height:0!important}
+#results #lx-classics-bridge.lx-library-bridge,#results #lx-classics-bridge .lx-library-work-overview{margin:4px 0 8px!important;padding:0!important;min-height:0!important}
+@media(max-width:720px){#results #lx-classics-bridge .lx-work-catalogue>ol{display:block!important}}
 </style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
