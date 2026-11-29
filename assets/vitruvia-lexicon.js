@@ -2307,13 +2307,16 @@ async function renderEtymTree(word,langCode,box,{auto=true,online=false,tree=nul
   ol.append(li);
  });
  out.append(ol);
+ const treeActions=el("div",{class:"lx-tree-actions"});
+ treeActions.style.cssText="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0";
  if(t.curated){
-  out.append(el("p",{class:"article-note"},"Fuente: ficha editorial del Etymologicum. Los cognados y paralelos conservan el estado de la ficha."),
-   el("button",{type:"button",class:"lx-btn",onclick:()=>{sec.remove();renderEtymTree(word,langCode,box,{online:true})}},"Ampliar árbol con Wiktionary · CC BY-SA 4.0"));
+  out.append(el("p",{class:"article-note"},"Fuente: ficha editorial del Etymologicum. Los cognados y paralelos conservan el estado de la ficha."));
+  treeActions.append(el("button",{type:"button",class:"lx-btn",onclick:()=>{sec.remove();renderEtymTree(word,langCode,box,{online:true})}},"Ampliar árbol con Wiktionary · CC BY-SA 4.0"));
  }
  if(!t.curated){const src=el("p",{class:"article-note"},"Fuente: ");t.chain.filter(n=>n.href&&n.href.startsWith("/wiki/")).slice(0,8).forEach((n,k)=>{if(k)src.append(" · ");src.append(el("a",{href:"https://en.wiktionary.org"+n.href,target:"_blank",rel:"noopener noreferrer"},n.word))});out.append(src)}
  const cur=findCurated(t.chain.filter(n=>["la","grc"].includes(n.lang)).map(n=>n.word));
- if(cur&&!box.querySelector("#etym-"+cur.id)){out.append(el("p",{},el("button",{type:"button",class:"lx-btn",onclick:()=>{$("#lx-q").value=cur.lemma;S.mode="palabra";S.lang=cur.l;$("#lx-lang").value=cur.l;renderTabs();run()}},`Ficha editorial del Etymologicum: ${cur.lemma}`)))}
+ if(cur&&!box.querySelector("#etym-"+cur.id)){treeActions.append(el("button",{type:"button",class:"lx-btn",onclick:()=>{$("#lx-q").value=cur.lemma;S.mode="palabra";S.lang=cur.l;$("#lx-lang").value=cur.l;renderTabs();run()}},`Ficha editorial del Etymologicum: ${cur.lemma}`))}
+ if(treeActions.childElementCount)out.append(treeActions);
  /* Preserve the documented editorial tree until the reader explicitly
     requests a Wiktionary comparison. Never silently replace curated evidence
     with community-sourced etymology while a user is studying a word. */
