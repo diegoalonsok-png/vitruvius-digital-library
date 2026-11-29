@@ -427,7 +427,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
   <span class="lx-sub">Lexicon</span>
   
   <p class="lead" data-i18n>Buscador exclusivo de léxico, sintaxis y frases del mundo antiguo. Consulta palabras griegas y latinas —con su lema, morfología, acepciones y etimología, el latín arcaico y los equivalentes hebreos— y los pasajes de los autores antiguos donde se usan, con referencias canónicas verificables. Toda palabra latina, griega, castellana, inglesa, francesa o alemana recibe su árbol etimológico, y los personajes históricos se buscan por su nombre griego y latino.</p>
-  <div class="tabs" id="lx-tabs" role="group" aria-label="Tipo de búsqueda"></div>
+  <div class="tabs" id="lx-tabs" role="group" aria-label="Tipo de búsqueda" hidden></div>
   <p class="explain" id="lx-mode-note"></p>
   <div class="lx-options">
    <label><input type="checkbox" id="lx-lemmatize"> Incluir todas las formas del lema</label><small style="display:block;line-height:1.5;max-width:500px">Análisis automático: una forma puede corresponder a varios lemas. Los resultados por lema y las variantes aproximadas son propuestas de búsqueda; la confirmación exige consultar el locus y la edición. ✓ identifica corrección manual documentada.</small>
@@ -1109,7 +1109,7 @@ body .pwa-install-button{display:none!important}
 </style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
-#lx-mode-note,.hero .lx-options,#lx-qb,#sb-panel,#lx-metrics,#lx-study-guide,#lx-technical-terms{display:none!important}
+#lx-tabs,#lx-mode-note,.hero .lx-options,#lx-qb,#sb-panel,#lx-metrics,#lx-study-guide,#lx-technical-terms{display:none!important}
 </style>
 <footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
