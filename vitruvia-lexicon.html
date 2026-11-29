@@ -394,17 +394,8 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
 </header>
 
 <main id="main-content">
-<section id="lx-primary-search" class="lx-primary-search" aria-label="Buscador principal de Vitruvia Lexicon">
- <label for="lx-q" class="lx-primary-search-label">Buscar en el Lexicon</label>
- <div class="search-wrap">
-   <form class="searchform" id="lx-form" autocomplete="off" role="search">
-    <span class="icon-search" aria-hidden="true">⌕</span>
-    <input id="lx-q" type="search" spellcheck="false" placeholder="λόγος · symmetria · anthropos · &quot;arma virumque&quot; · @domus · aedi*" aria-label="Buscar palabra, frase o patrón">
-    <button type="button" class="icon-btn" id="lx-clear" aria-label="Limpiar" title="Limpiar">✕</button>
-    <button type="submit" class="lx-search-feedback-motion" data-i18n>Buscar ↗</button>
-   </form>
-  </div>
-</section>
+<div id="lx-active-search-slot"></div>
+
 
 <section class="hero" aria-label="Buscar en Vitruvia Lexicon">
  <div>
@@ -436,6 +427,19 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
    <button type="button" data-q="casa" data-mode="etimologia">casa</button>
    <button type="button" data-q="house" data-mode="etimologia">house</button>
    <button type="button" data-q="√בנה">√בנה</button>
+  </div>
+  <div id="lx-home-search-slot">
+<section id="lx-primary-search" class="lx-primary-search" aria-label="Buscador principal de Vitruvia Lexicon">
+ <label for="lx-q" class="lx-primary-search-label">Buscar en el Lexicon</label>
+ <div class="search-wrap">
+   <form class="searchform" id="lx-form" autocomplete="off" role="search">
+    <span class="icon-search" aria-hidden="true">⌕</span>
+    <input id="lx-q" type="search" spellcheck="false" placeholder="λόγος · symmetria · anthropos · &quot;arma virumque&quot; · @domus · aedi*" aria-label="Buscar palabra, frase o patrón">
+    <button type="button" class="icon-btn" id="lx-clear" aria-label="Limpiar" title="Limpiar">✕</button>
+    <button type="submit" class="lx-search-feedback-motion" data-i18n>Buscar ↗</button>
+   </form>
+  </div>
+</section>
   </div>
   
  </div>
@@ -1094,31 +1098,38 @@ body .pwa-install-button{display:none!important}
 #results:not(:has(#lx-word-tree:not([hidden]):not(:empty),#lx-results:not(:empty),#lx-side-extra:not(:empty),#lx-entry:not([hidden]):not(:empty),#lx-encyclopedia:not([hidden]):not(:empty),#lx-antiguedad-resultados:not([hidden]):not(:empty),.lx-library-list:not(:empty),.lx-library-work-overview:not([hidden]),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
 </style>
 <style id="lx-compact-active-search">
-/* A search is a reading workspace, not the editorial landing page.
-   Remove the entire landing region from normal flow while a query is active. */
-body:has(#lx-q:not(:placeholder-shown)) #main-content>section.hero,
-body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>section.hero,
-html.lx-active-research #main-content>section.hero{
- display:none!important;min-height:0!important;height:0!important;
- padding:0!important;margin:0!important;gap:0!important;
-}
+/* One search form, below the introductory chips on the home page and above
+   the results after an actual query. Typing alone does not change the layout. */
+#lx-active-search-slot:empty,#lx-home-search-slot:empty{display:none!important}
+#lx-home-search-slot{margin:12px 0 0;min-width:0}
+#lx-home-search-slot #lx-primary-search.lx-primary-search,
+#lx-active-search-slot #lx-primary-search.lx-primary-search{width:100%!important;max-width:820px!important;margin:0!important;padding:0 0 8px!important}
+#lx-home-search-slot #lx-form,#lx-active-search-slot #lx-form{max-width:820px!important}
+#main-content>section.hero{padding-top:16px!important;align-items:start!important}
+html.lx-active-research #main-content>section.hero{display:none!important;min-height:0!important;height:0!important;padding:0!important;margin:0!important;gap:0!important}
+html.lx-active-research #lx-active-search-slot{padding:12px 0 4px}
 #main-content>#results{min-height:0!important;height:auto!important;padding:0!important;margin:0!important;gap:0!important}
 #main-content>#results>#lx-word-tree{margin:8px 0 0!important;padding:0!important;min-height:0!important}
-#results #lx-word-tree[hidden]{display:none!important}
-#results>[hidden]{display:none!important}
-html.lx-active-research #lx-primary-search{padding-bottom:8px!important}
+#results #lx-word-tree[hidden],#results>[hidden]{display:none!important}
+@media(max-width:700px){#lx-home-search-slot{margin-top:10px}#lx-home-search-slot #lx-primary-search.lx-primary-search,#lx-active-search-slot #lx-primary-search.lx-primary-search{padding:0 0 6px!important}}
 </style>
 <script>
 (function(){
- const input=document.getElementById("lx-q"),form=document.getElementById("lx-form");
- if(!input||!form)return;
- const sync=()=>document.documentElement.classList.toggle("lx-active-research",Boolean(input.value.trim()));
+ const input=document.getElementById("lx-q"),form=document.getElementById("lx-form"),bar=document.getElementById("lx-primary-search");
+ const home=document.getElementById("lx-home-search-slot"),active=document.getElementById("lx-active-search-slot");
+ if(!input||!form||!bar||!home||!active)return;
+ function place(searching){
+  const target=searching?active:home;
+  const focused=document.activeElement===input;
+  if(bar.parentNode!==target)target.append(bar);
+  document.documentElement.classList.toggle("lx-active-research",searching);
+  if(focused&&document.activeElement!==input)input.focus({preventScroll:true});
+ }
  const initial=new URLSearchParams(location.search).get("q");
- if(initial&&initial.trim())document.documentElement.classList.add("lx-active-research");
- input.addEventListener("input",sync);
- form.addEventListener("submit",sync,true);
- document.getElementById("lx-clear")?.addEventListener("click",()=>queueMicrotask(sync));
- window.addEventListener("vitruvia:lexicon-search",sync);
+ place(Boolean(initial&&initial.trim()));
+ form.addEventListener("submit",()=>place(Boolean(input.value.trim())),true);
+ window.addEventListener("vitruvia:lexicon-search",event=>place(Boolean(String(event.detail?.query??input.value).trim())));
+ document.getElementById("lx-clear")?.addEventListener("click",()=>queueMicrotask(()=>{place(false);input.focus({preventScroll:true})}));
 })();
 </script>
 <style id="lx-clean-header-navigation">
