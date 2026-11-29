@@ -431,7 +431,7 @@ async function run(push=true){
   }
   if(S.mode==="sententiae")return renderSententiae(q);
   if(S.mode==="etimologia")return renderEtymSearch(q);
-  if(["es","en","fr","de"].includes(S.lang)){const concepts=await conceptus();if(!isCurrent())return;const mapped=exactModernConcept(q,concepts,CONC_ALIASES);if(mapped)return renderModernEquivalents(q,mapped,isCurrent);return renderModernWord(q,S.lang);}
+  if(["es","en","fr","de"].includes(S.lang)){const concepts=await conceptus();if(!isCurrent())return;const mapped=exactModernConcept(q,concepts,CONC_ALIASES);if(mapped)return renderModernEquivalents(q,mapped,isCurrent);return renderModernWord(q,S.lang,isCurrent);}
   if(S.mode==="analizar")return analyzeSentence(q);
   if(S.mode==="paralelos")return parallels(q);
   if(S.mode==="palabra"&&S.lang==="auto"){
@@ -2319,10 +2319,11 @@ async function renderEtymTree(word,langCode,box,{auto=true,online=false,tree=nul
     with community-sourced etymology while a user is studying a word. */
  return sec;
 }
-async function renderModernWord(q,l){
+async function renderModernWord(q,l,isCurrent=()=>true){
+ if(!isCurrent())return;
  const box=$("#lx-entry");box.hidden=false;box.replaceChildren(el("header",{class:"lx-entry-head"},el("div",{class:"article-kicker"},"LEXICON · ETYMOLOGIA"),el("h2",{},q),el("p",{class:"article-byline"},l&&WK_LANG[l]?"Lengua: "+wkName(l):"Lengua detectada en Wiktionary")));
  setState(`Etimología y árbol etimológico de «${q}».`);
- const c=await findConcept(q);if(c)box.append(conceptCard(c,q));
+ const c=await findConcept(q);if(!isCurrent())return;if(c)box.append(conceptCard(c,q));
  await renderEtymTree(q,l,box);
 }
 function collocationList(D,hits,win=4,top=12){
@@ -2901,9 +2902,9 @@ async function init(){
  expanded.addEventListener("click",()=>{S.expanded=true;expanded.setAttribute("aria-pressed","true");S.mode="grupo";renderTabs();run()});
  $("#lx-form").addEventListener("submit",()=>{S.expanded=false;expanded.setAttribute("aria-pressed","false")},true);
  $("#lx-form").addEventListener("submit",e=>{e.preventDefault();const submitted=$("#lx-q").value.trim();run().then(()=>{if($("#lx-q").value.trim()===submitted)$("#results").scrollIntoView({behavior:"smooth",block:"start"})})});
- $("#lx-lang").addEventListener("change",e=>{S.lang=e.target.value;syncSearchLanguageSelector();if(S.q)run()});
+ $("#lx-lang").addEventListener("change",e=>{const next=e.target.value;if(S.lang===next){syncSearchLanguageSelector();return}S.lang=next;syncSearchLanguageSelector();if(S.q)run()});
  $("#lx-lang-quick")?.addEventListener("change",e=>{
-  const primary=$("#lx-lang");primary.value=e.target.value;
+  const primary=$("#lx-lang");if(primary.value===e.target.value&&S.lang===e.target.value)return;primary.value=e.target.value;
   primary.dispatchEvent(new Event("change",{bubbles:true}));
  });
  $("#lx-work").addEventListener("change",e=>{S.work=e.target.value;const only=$("#lx-only-vitruvius");if(only)only.checked=S.work==="vitruvius";if(S.q)run()});
