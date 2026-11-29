@@ -382,7 +382,7 @@ function showIndexedWorks(rows,registry=[]){
  let page=0;const size=10;
  function paint(){
   const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>{const author=norm(g.author),title=norm(g.title);const terms=term.split(/\s+/).filter(Boolean);return terms.every(t=>author.includes(t)||title.includes(t))}).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
-  const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+entries.length+" de "+groups.size+" obras";prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;ol.style.setProperty('--lx-catalogue-rows',String(Math.max(1,Math.ceil(Math.min(size,Math.max(0,entries.length-page*size))/2))));empty.hidden=entries.length!==0;
+  const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+(entries.length?page*size+1:0)+"–"+Math.min((page+1)*size,entries.length)+" de "+entries.length;prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;ol.style.setProperty('--lx-catalogue-rows',String(Math.max(1,Math.ceil(Math.min(size,Math.max(0,entries.length-page*size))/2))));empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
    a.href="#lx-library-passages";a.addEventListener("click",event=>{event.preventDefault();void selectLibraryWork(id,g)}); if(directCorpusTerms(input.value.trim()).la==="symmetria"){const f=make("button","Formas del lema");f.type="button";f.className="lx-library-button";f.style.cssText="font-size:11px;margin-left:8px;padding:2px 6px";f.addEventListener("click",()=>void selectLibraryWork(id,g,true));counts.append(f);}
@@ -521,9 +521,17 @@ async function selectLibraryWork(workId,meta=null,inflections=false){
    status.textContent=label+" · El índice registra coincidencias preliminares, pero la edición no figura en el registro de lectura disponible.";
    pending.textContent=status.textContent;return;
   }
-  const specific=(await Promise.all(languages.filter(l=>["la","grc"].includes(l)&&verifiedCorpusTerms(term,l,inflections).length).map(l=>window.ClassicsCorpusSearch.searchPassages(verifiedCorpusTerms(term,l,inflections),{workId,language:l,allMatches:true,includeOCR:false,maxPerEdition:100000})))).flat();
+  const specific=[];let failedEditions=0,loadedEditions=0;
+  for(const l of languages){
+   const forms=verifiedCorpusTerms(term,l,inflections);
+   if(!forms.length)continue;
+   const unique=[...new Map(forms.map(f=>[(window.ClassicalLexicon?.fold?.(f)||f.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()),f])).values()];
+   specific.push(...await window.ClassicsCorpusSearch.searchPassages(unique,{workId,language:l,allMatches:true,includeOCR:false,maxPerEdition:100000}));
+   if(token!==serial)return;
+   const d=window.ClassicsCorpusSearch.diagnostics?.()||{};failedEditions+=d.failed||0;loadedEditions+=d.loaded||0;
+  }
   if(token!==serial)return;
-  const diagnostic=window.ClassicsCorpusSearch.diagnostics?.()||{};
+  const diagnostic={failed:failedEditions,loaded:loadedEditions};
   let selected=specific.filter(row=>row.workId===workId);
   // Root index candidates are not literal attestations. Never append stem-only passages to a word search.
   selectedLiteralRows=selected;
@@ -616,7 +624,12 @@ async function execute(mode="literal"){
      ". Vista rápida; el recorrido completo se inicia en Concordancia completa.";
    };
    const direct=directCorpusTerms(q);
-   const rows=(await Promise.all(Object.entries(direct).map(([language,form])=>window.ClassicsCorpusSearch.searchPassages(form,{limit:160,maxPerEdition:12,previewEditions:48,language,onProgress:Object.keys(direct).length===1?onProgress:null})))).flat();
+   const rows=[];let scanFailed=0;
+   for(const [language,form] of Object.entries(direct)){
+    rows.push(...await window.ClassicsCorpusSearch.searchPassages(form,{limit:160,maxPerEdition:12,previewEditions:48,language,onProgress:Object.keys(direct).length===1?onProgress:null}));
+    if(token!==serial)return;
+    scanFailed+=window.ClassicsCorpusSearch.diagnostics?.()?.failed||0;
+   }
    if(token!==serial)return;
    /* El resumen por edición se sustituye por los pasajes verificados, pero las
       fichas de la frase se conservan: son un hallazgo distinto y más preciso. */
@@ -627,11 +640,11 @@ async function execute(mode="literal"){
    const editions=await registeredEditions();
    if(token!==serial)return;
    currentLiteralRows=rows;currentEditions=editions;showLiteralRows(rows,editions);
-   const diagnostic=window.ClassicsCorpusSearch.diagnostics?.()||{};
+   const diagnostic={failed:scanFailed};
    status.textContent=rows.length?
     rows.length+" pasajes mostrados de "+editionCount+" ediciones indexadas, con referencia y término resaltado. La lista tiene un límite de visualización; el recuento por lema de Lexicon se calcula por separado.":
     "No se encontraron pasajes con esta grafía literal en la vista rápida. El recorrido completo puede recuperar otros pasajes.";
-   status.textContent+=" Vista rápida: hasta 48 ediciones consultadas; para todo el catálogo, abrir Concordancia completa.";
+   status.textContent+=" Vista rápida: hasta 48 ediciones por lengua consultadas; para todo el catálogo, abrir Concordancia completa.";
    if(diagnostic.failed)status.textContent+=" "+diagnostic.failed+" fuentes no pudieron cargarse; el resultado puede ser incompleto.";
   }
  }catch(error){if(token===serial)status.textContent="No se pudo completar la búsqueda: "+String(error.message||error)}
