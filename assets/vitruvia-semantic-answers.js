@@ -33,7 +33,7 @@ const patterns=[
 ];
 // Explicit classical-language questions use the local dictionary before web retrieval.
 function lexicalPlan(raw){
- const q=clean(raw),n=fold(q);
+ const q=clean(raw).replace(/[¿?¡!.,;:]+$/gu,"").replace(/^[¿¡]+/u,"").trim(),n=fold(q);
  const greek=/\b(?:griego|griega|greek|grec|grecque)\b/.test(n),latin=/\b(?:latin|latino|latina|latine)\b/.test(n);
  // Language is optional: exact attested entries determine it, not a guessed Latin default.
  if(!/\b(?:signific\w*|definici\w*|etimologi\w*|traduc\w*|meaning|mean|definition|etymology|sens|traduction)\b/.test(n))return null;
@@ -41,6 +41,15 @@ function lexicalPlan(raw){
  if(!term)term=q.match(/(?:significa|significado\s+(?:de|del)|definici[oó]n\s+de|meaning\s+of|sens\s+de|etimolog[ií]a\s+de)\s+["“«']?([\p{L}\p{M}]+)["”»']?\s+(?:en|in)\s+(?:lat[ií]n|griego|latin|greek)$/iu)?.[1];
  if(!term)term=q.match(/(?:significa|significado|definici[oó]n|meaning|etimolog[ií]a|sens)\s+(?:en\s+)?(?:lat[ií]n|latin[oa]|grieg[oa]|latin|greek|grec)\s+(?:de\s+)?["“«']?([\p{L}\p{M}]+)["”»']?$/iu)?.[1];
  if(!term&&!greek&&!latin)term=q.match(/^(?:(?:cu[aá]l es el|qu[eé] es el)\s+significado\s+(?:de|del)|qu[eé] significa|significado\s+(?:de|del)|definici[oó]n\s+de|etimolog[ií]a\s+de|what does|what is the meaning of|meaning of|definition of|que signifie)\s+(?:(?:la|el|the)\s+)?(?:(?:palabra|t[eé]rmino|vocablo|word|term|mot)\s+)?["“«']?([\p{L}\p{M}]+)["”»']?(?:\s+mean)?$/iu)?.[1];
+ if(!term){
+  // General lexical questions: remove language and grammatical framing, never select an arbitrary final word.
+  const tail=q.match(/(?:palabra|t[eé]rmino|vocablo|word|term|mot)\s+(.+)$/iu)?.[1] ||
+   q.match(/(?:signific(?:a|ado)|definici[oó]n|etimolog[ií]a|meaning|definition|etymology|sens)\s+(?:de(?:l)?\s+|of\s+|du\s+)?(.+)$/iu)?.[1];
+  if(tail){
+   const parts=tail.replace(/["“”«»']/gu,"").split(/\s+/u).filter(w=>! /^(?:de|del|la|el|en|in|of|the|du|le|latin|latino|latina|latín|griego|griega|greek|grec|grecque|latine|clásico|clasico|classical|mean)$/iu.test(w));
+   if(parts.length===1&&/^[\p{L}\p{M}]+$/u.test(parts[0]))term=parts[0];
+  }
+ }
  if(!term)return null;
  return {kind:"lexical",subject:term,language:greek?"grc":latin?"la":"auto",question:q};
 }
@@ -75,7 +84,7 @@ function sharedLexicalRecord(entry,context,locale,latinData){
  return {type:"topic",title:entry.lemma,excerpt:body,source:"Vitruvia Lexicon · Etymologicum"+(entry.refs?.length?" · "+entry.refs.slice(0,2).join("; "):""),link:"vitruvia-lexicon.html?q="+encodeURIComponent(entry.lemma)+"&mode=palabra",lexicalEvidence:true,lexicalLanguage:lang,meta:entry.morph||"",rating:9000};
 }
 async function lookupShared(p,locale,signal){
- const load=(url)=>Promise.resolve(root.VitruviaData?.json(url,{signal,timeoutMs:1900})).catch(()=>null);
+ const load=(url)=>Promise.resolve(root.VitruviaData?.json(url,{signal,timeoutMs:8000})).catch(()=>null);
  const [etym,context,latin]=await Promise.all([load("data/lexicon/etymologicum.json"),load("data/lexicon/philosophical-context.json"),load("data/latin-lexicon.json")]);
  if(signal?.aborted)return null;
  const entries=matchEtymology(etym,p.subject,p.language);
