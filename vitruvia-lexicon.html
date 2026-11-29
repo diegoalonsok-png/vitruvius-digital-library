@@ -505,6 +505,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
 <section class="results" id="results" aria-live="polite">
  <div class="section-head"><h2 id="lx-head-title" data-i18n>Resultados</h2>
   <div class="lx-controls">
+   <div class="lx-reading-size-control" role="group" aria-label="Tamaño de lectura"><button type="button" id="lx-reading-smaller" aria-label="Reducir tamaño del texto">A−</button><output id="lx-reading-size" aria-live="polite">22 px</output><button type="button" id="lx-reading-larger" aria-label="Aumentar tamaño del texto">A+</button></div>
    <label for="lx-only-vitruvius" class="lx-vitruvio-only" style="display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:600 12px/1.5 system-ui,sans-serif"><input id="lx-only-vitruvius" type="checkbox" style="width:18px;height:18px;accent-color:#b79b63"> Solo Vitruvio</label>
    <select id="lx-work" class="lx-select" aria-label="Filtrar por obra"><option value="">Todas las obras</option></select>
    <select id="lx-order" class="lx-select" aria-label="Orden"><option value="corpus">Orden del corpus</option><option value="vitruvio">Vitruvio primero</option><option value="chrono">Orden cronológico</option></select>
@@ -885,7 +886,7 @@ html[data-theme=light] .lx-attestations .lx-attestation-row{border-bottom-color:
 <script defer src="assets/bibliotheca-offsite-latin.js?v=20261110-macrobius-7books-v4"></script>
 <script defer src="assets/vitruvia-philology.js?v=20261111-filologia-v1"></script><script defer src="assets/classics-lexical-index.js?v=20261127-critical-lexical-v1"></script><script src="assets/classics-corpus-search.js?v=20261117-indexed-rose-krohn-v1" defer></script>
 <script src="assets/hiero-render.js?v=20261109-quadrats-v1" defer></script><script src="assets/lexicon-hiero-enhance.js?v=20261109-v1" defer></script><script src="assets/academic-inline-translation.js?v=20261111-hebrew-passage-v1" defer></script><script src="assets/lexicon-ngram-engine.js?v=20261116-comparatio-ngrams-v1" defer></script>
-<script src="assets/vitruvia-lexicon.js?v=20261129-stable-entry-v1" defer></script>
+<script src="assets/vitruvia-lexicon.js?v=20261129-reading-size-v1" defer></script>
 <script src="assets/lexicon-free-selection.js?v=20261113-seleccion-libre-v1" defer></script>
 <script src="assets/scholarly-query-tools.js?v=20261111-lexicon-citation-controls-v1" defer></script>
 <script src="assets/classical-lexicon.js?v=20261112-externo" defer></script>
@@ -985,4 +986,30 @@ html[data-theme=light] #lx-gematria button.lx-gem-catalog-item{background:#f1f0e
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="lx-reading-legibility">
+/* Legibility for source texts and translations only; scholarly controls remain compact. */
+:root{--lx-fs:22px;--lx-passage-ink:#e5e5e3;--lx-translation-ink:#e1e1df}
+html[data-theme=light]{--lx-passage-ink:#232628;--lx-translation-ink:#272b2d}
+#lx-classics-bridge .lx-library-excerpt,
+#lx-classics-bridge .lx-reader-attestation p[lang],
+#lx-results .lx-kwic,#lx-results .lx-passage,
+#lx-entry .lx-locus p:not(.article-note):not(.lx-tr),
+#lx-viewer .lx-passage{
+ font-size:var(--lx-fs,22px)!important;line-height:1.75!important;color:var(--lx-passage-ink)!important;
+}
+#lx-classics-bridge .lx-library-translation-text,
+#results .academic-inline-translation-output > p,
+#lx-viewer .academic-inline-translation-output > p,
+#results .lx-tr,#lx-viewer .lx-tr{
+ font-family:var(--lx-text,Georgia,serif)!important;
+ font-size:calc(var(--lx-fs,22px) - 2px)!important;line-height:1.8!important;
+ font-style:normal!important;font-weight:400!important;color:var(--lx-translation-ink)!important;
+ overflow-wrap:anywhere;
+}
+#lx-classics-bridge .lx-library-excerpt{margin-block:10px!important;text-align:start!important}
+#results .academic-inline-translation-output > p,#lx-viewer .academic-inline-translation-output > p{margin-block:9px!important}
+.lx-reading-size-control{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:12px/1.4 system-ui,sans-serif}
+.lx-reading-size-control button{border:1px solid #626266;border-radius:5px;padding:6px 10px;background:transparent;color:inherit;cursor:pointer;font:600 14px/1.4 system-ui,sans-serif}
+.lx-reading-size-control output{min-width:40px;text-align:center;color:inherit;font-variant-numeric:tabular-nums}
+</style>
 </body></html>
