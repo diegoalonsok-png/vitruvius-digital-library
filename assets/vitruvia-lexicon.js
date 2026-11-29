@@ -2169,14 +2169,14 @@ function alsoIn(D,p){
  return det;
 }
 /* ---------- Herramientas de lectura: traducción, tamaño, color del resaltado, lupa ---------- */
-const READ=(()=>{try{const value=Object.assign({tr:true,fs:17,mark:"",lupa:false},JSON.parse(localStorage.getItem("vitruvia-lexicon-read")||"{}"));if(!localStorage.getItem("vitruvia-lexicon-translation-default-v2")){value.tr=true;localStorage.setItem("vitruvia-lexicon-translation-default-v2","1")}return value}catch{return{tr:true,fs:17,mark:"",lupa:false}}})();
+const READ=(()=>{try{const value=Object.assign({tr:true,fs:22,mark:"",lupa:false},JSON.parse(localStorage.getItem("vitruvia-lexicon-read")||"{}"));if(!localStorage.getItem("vitruvia-lexicon-translation-default-v2")){value.tr=true;localStorage.setItem("vitruvia-lexicon-translation-default-v2","1")}if(!localStorage.getItem("vitruvia-lexicon-reading-size-v1")){if(Number(value.fs)===17)value.fs=22;localStorage.setItem("vitruvia-lexicon-reading-size-v1","1")}value.fs=Math.max(13,Math.min(32,Number(value.fs)||22));return value}catch{return{tr:true,fs:22,mark:"",lupa:false}}})();
 const MARKS=[["","Gris"],["#7a5c12","Oro"],["#6b1f1f","Rojo"],["#1f4f6b","Azul"],["#2f5d36","Verde"],["#5a2f6b","Violeta"]];
-function applyRead(){const r=$("#lx-results");if(!r)return;r.style.setProperty("--lx-fs",READ.fs+"px");if(READ.mark)r.style.setProperty("--lx-mark",READ.mark);else r.style.removeProperty("--lx-mark");r.classList.toggle("lx-lupa-on",!!READ.lupa);r.classList.toggle("lx-marked",!!READ.mark);try{localStorage.setItem("vitruvia-lexicon-read",JSON.stringify(READ))}catch{}}
+function applyRead(){const r=$("#lx-results");if(!r)return;document.documentElement.style.setProperty("--lx-fs",READ.fs+"px");r.style.setProperty("--lx-fs",READ.fs+"px");const size=$("#lx-reading-size");if(size)size.textContent=READ.fs+" px";if(READ.mark)r.style.setProperty("--lx-mark",READ.mark);else r.style.removeProperty("--lx-mark");r.classList.toggle("lx-lupa-on",!!READ.lupa);r.classList.toggle("lx-marked",!!READ.mark);try{localStorage.setItem("vitruvia-lexicon-read",JSON.stringify(READ))}catch{}}
 function readingToolbar(){
  const bar=el("div",{class:"lx-readbar",role:"toolbar","aria-label":T("Herramientas de lectura")});
  const trB=el("button",{type:"button","aria-pressed":String(READ.tr),onclick:()=>{READ.tr=!READ.tr;trB.setAttribute("aria-pressed",String(READ.tr));for(const c of document.querySelectorAll("#lx-results .lx-hit")){const b=c.querySelector(".lx-hit-tr");if(!b)continue;b.hidden=!READ.tr;if(READ.tr)c._tr?.()}applyRead()}},T("Traducción"));
  const lupa=el("button",{type:"button","aria-pressed":String(READ.lupa),title:T("Agranda la línea bajo el cursor"),onclick:()=>{READ.lupa=!READ.lupa;lupa.setAttribute("aria-pressed",String(READ.lupa));applyRead()}},"🔍 "+T("Lupa"));
- bar.append(trB,el("button",{type:"button",title:"A−",onclick:()=>{READ.fs=Math.max(13,READ.fs-1);applyRead()}},"A−"),el("button",{type:"button",title:"A+",onclick:()=>{READ.fs=Math.min(30,READ.fs+1);applyRead()}},"A+"),lupa,el("span",{class:"lx-small"},T("Resaltado")+":"));
+ bar.append(trB,el("button",{type:"button",title:"A−",onclick:()=>{READ.fs=Math.max(13,READ.fs-1);applyRead()}},"A−"),el("button",{type:"button",title:"A+",onclick:()=>{READ.fs=Math.min(32,READ.fs+1);applyRead()}},"A+"),lupa,el("span",{class:"lx-small"},T("Resaltado")+":"));
  for(const [c,n] of MARKS)bar.append(el("button",{type:"button",class:"lx-swatch",title:n,"aria-label":n,style:`background:${c||"#565656"}`,onclick:()=>{READ.mark=c;applyRead()}}));
  setTimeout(applyRead,0);return bar;
 }
@@ -2886,6 +2886,9 @@ async function init(){
  const uiSel=$("#lx-ui");if(uiSel){uiSel.value=S.ui;uiSel.addEventListener("change",()=>{S.ui=uiSel.value;try{localStorage.setItem("vitruvius-ui-lang",S.ui)}catch{};applyUI()})}
  try{const th=localStorage.getItem("vitruvia-theme");if(["light","dark"].includes(th))document.documentElement.dataset.theme=th}catch{}
  setupPalette();
+ $("#lx-reading-smaller")?.addEventListener("click",()=>{READ.fs=Math.max(13,READ.fs-1);applyRead()});
+ $("#lx-reading-larger")?.addEventListener("click",()=>{READ.fs=Math.min(32,READ.fs+1);applyRead()});
+ applyRead();
  renderTabs();
  themeIcon();
  $("#theme")?.addEventListener("click",()=>{
