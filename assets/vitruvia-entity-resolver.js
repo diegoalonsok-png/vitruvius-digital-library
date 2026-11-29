@@ -114,7 +114,7 @@ const clean=q=>{
  // Multilingual prefixes are matched only when followed by a meaningful subject.
  const prefix=/^(?:(?:qué|que|quién|quien|who|what)\s+(?:es|fue|is|was)\s+|(?:vida y obra|biograf[ií]a|bibliograf[ií]a|historia|vida|obras|pinturas|cuadros|retratos|fotograf[ií]as|fotos|im[aá]genes|esculturas|grabados|dibujos|instalaciones|museos|pel[ií]culas|filmograf[ií]a|libros|novelas|poemas|poes[ií]a|ensayos|manuscritos|tratados|[aá]lbumes|discos|discograf[ií]a|canciones|v[ií]deos|videos|m[uú]sica|conciertos|composiciones|planos|plantas|cortes|fachadas|edificios|secciones|proyectos|arquitectura)\s+(?:de|del|sobre)\s+|(?:floor plans|books|poetry|songs|albums|discs|records|music|concerts|compositions|paintings|artworks|pictures|photographs|photos|images|sculptures|drawings|films|movies|works|biography|history|architecture|plans|novels|essays|manuscripts|discography)\s+(?:of|by|about)\s+)/i;
  const cleaned=full.replace(prefix,"").trim();
- const suffix=/\s+(?:obras|obra|arquitectura|arquitecto|arquitecta|edificios|proyectos|construcciones|puentes|planos|plantas|cortes|secciones|fachadas|buildings|projects|works|architecture|architect|architectural works|floor plans|filmografia|discografia|discography|albumes|álbumes|albums|peliculas|películas|films|movies|libros|books|novelas|poemas|poesía|ensayos|manuscritos|pinturas|paintings|dibujos|grabados|esculturas|instalaciones|pintor|pintora|painter|artist|artista|sculptor|escultor|escultora|filosofo|filósofo|philosopher|poeta|poet|historiador|historian|cientifico|científico|scientist|fisico|físico|physicist|faraon|faraón|pharaoh|rey|king|bibliografia|bibliografía|politico|político|politica|política|politician|politician argentino|militar|general|libertador|liberator|revolucionario|revolutionary|estadista|statesman|emperador|emperor|santo|saint|presidente|president|historico|histórico|historical|futbolista|footballer|soccer player|football player|deportista|arquero|goalkeeper|atleta|athlete|cantante|singer|musico|músico|musician|música|music|compositor|composer)$/i;
+ const suffix=/\s+(?:obras|obra|arquitectura|arquitecto|arquitecta|edificios|proyectos|construcciones|puentes|planos|plantas|cortes|secciones|fachadas|buildings|projects|works|architecture|architect|architectural works|floor plans|filmografia|discografia|discography|albumes|álbumes|albums|peliculas|películas|films|movies|libros|books|novelas|poemas|poesía|ensayos|manuscritos|pinturas|paintings|dibujos|grabados|esculturas|instalaciones|pintor|pintora|painter|artist|artista|sculptor|escultor|escultora|filosofo|filósofo|philosopher|poeta|poet|historiador|historian|cientifico|científico|scientist|fisico|físico|physicist|faraon|faraón|pharaoh|rey|bibliografia|bibliografía|politico|político|politica|política|politician|politician argentino|militar|general|libertador|liberator|revolucionario|revolutionary|estadista|statesman|emperador|emperor|santo|saint|presidente|president|historico|histórico|historical|futbolista|footballer|soccer player|football player|deportista|arquero|goalkeeper|atleta|athlete|cantante|singer|musico|músico|musician|música|music|compositor|composer)$/i;
  let subject=cleaned.replace(/^(?:el|la|the|le)\s+(?:rey|reina|king|queen|fara[oó]n|pharaoh|pintor|pintora|painter|artista|artist|fil[oó]sofo|philosopher|arquitecto|architect)\s+/i,"");
  // Some cultural names really begin with "King" or "Rey": never rewrite
  // them into the isolated remainder as if they were royal titles.
@@ -460,6 +460,21 @@ async function resolve(query,preferredLang="es"){
    const film=await lookupTitle("2001: A Space Odyssey","en");
    if(film)return await localize({...film,spellingMatch:norm(q)===norm("2001: A Space Odyssey")?null:q},"es");
   }catch{}
+ }
+ // Exact multiword names are checked before fuzzy authority selection.
+ // This prevents a surname or a name ending in an occupation from becoming a different person.
+ if(!creatorIntent(query)&&!personRole&&norm(q).includes(" ")){
+  const raw=String(query||"").trim();
+  for(const candidate of [...new Set([raw,q])]){
+   if(candidate.length>130||!norm(candidate).includes(" "))continue;
+   try{const direct=await lookupTitle(candidate,lang);
+    if(direct?.wikidataId&&academicCandidate(query,direct)&&
+      [direct.canonical,...(direct.aliases||[])].some(n=>norm(n)===norm(candidate))){
+      const verified=await completeIdentity(direct);
+      if(verified?.kind==="person"||verified?.kind==="music-group")return await localize(verified,lang);
+    }
+   }catch{}
+  }
  }
  // Wikidata has aliases such as "Virgen María" for the historical figure.
  // Direct page-title matching on another language can instead return a DJ.
