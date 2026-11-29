@@ -18,7 +18,7 @@ function collect(rows,works,query,canonical){
  function add(r,verified){const key=classify(r),href=url(r.href||r.link);if(!key||!href||!r.title||(!verified&&!related(r,canonical||query)&&!related(r,query)))return;
  if(!verified&&["googlebook","openlibrary"].includes(r.type)&&!(window.VitruviaSourceModel?.acceptsBook(r)))return;
  const id=key+"|"+norm(r.title);if(seen.has(id)||groups[key].length>=5)return;seen.add(id);
- groups[key].push({title:r.title,href,meta:[r.author,r.date||r.year,r.source].filter(Boolean).join(" · "),plan:url(r.plan),image:verified&&key==="plans"?url(r.image):null,verified});}
+ groups[key].push({title:r.title,href,meta:[r.author,r.date||r.year,r.source].filter(Boolean).join(" · "),plan:url(r.plan),image:url(r.image||r.cover||r.artworkUrl100),verified});}
  for(const w of works.slice().sort((a,b)=>Number(b.notable)-Number(a.notable)||Number(!!b.plan)-Number(!!a.plan)))add(w,true);
  for(const r of rows)add(r,false);return groups;
 }
@@ -40,14 +40,14 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
   const excerpt=String(row.excerpt||"").replace(/<[^>]*>/g," ").trim();if(excerpt)card.append(node("small",excerpt.slice(0,125)+(excerpt.length>125?"…":"")));
   rail.append(card);count++;
  }
- let remaining=2;
+ let remaining=15;
  for(const [i,key] of ["books","music","plans"].entries()){
-  if(!groups[key].length||remaining<=0)continue;const limited=groups[key].slice(0,remaining);remaining-=limited.length;count+=limited.length;
+  if(!groups[key].length||remaining<=0)continue;const limited=groups[key].slice(0,5);remaining-=limited.length;count+=limited.length;
   const section=node("section",null,"vr-rail-section");section.append(node("h3",L[i+1]));
   for(const item of limited){
    const card=node("div",null,"vr-rail-card"),a=node("a",item.title,"vr-rail-title");a.href=item.href;
    if(new URL(item.href).origin!==location.origin){a.target="_blank";a.rel="noopener noreferrer"}
-   if(item.image){const img=node("img");img.src=item.image+(item.image.includes("?")?"&":"?")+"width=120";img.alt="";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove(),{once:true});card.append(img)}
+   if(item.image){const img=node("img");img.src=item.image;img.alt="";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove(),{once:true});card.append(img)}
    card.append(a);if(item.meta)card.append(node("small",item.meta));
    if(item.plan){const p=node("a",lang()==="en"?"Documented plan":lang()==="fr"?"Plan documenté":"Plano documentado");p.href=item.plan;p.target="_blank";p.rel="noopener noreferrer";card.append(p)}
    section.append(card);
