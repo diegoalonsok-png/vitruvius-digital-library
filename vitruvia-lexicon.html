@@ -504,9 +504,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
  <div class="results-grid">
   <div id="lx-results"></div>
   <aside class="sidebar" aria-label="Distribución, colocaciones y exportación"><div id="lx-side-extra"></div>
-   <section class="lx-side-block"><h3 data-i18n>Sintaxis de búsqueda</h3>
-    <p class="lx-small"><code>"frase exacta"</code> · <code>@lema</code> · <code>aedi*</code> · <code>t?xis</code> · <code>~simetria</code> · <code>prefijo:aedi</code> · <code>pie:*dem-</code> · <code>concepto:justicia</code> · <code>A ..3 B</code> · <code>A NEAR/5 B</code> · <code>[mood=ptc case=gen]</code>. Detalle en <a href="#methodus">Método</a>.</p>
-   </section>
+   
   </aside>
  </div>
 </section>
@@ -1087,6 +1085,18 @@ html[data-theme=light] .lx-auto-passage select,html[data-theme=light] #lx-librar
  color:#282825!important;background-color:#f7f7f5!important;border-color:#b4b4ae!important;color-scheme:light;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
 }
+</style>
+<style id="lx-clean-results-interface">
+/* Keep corpus retrieval and passage rendering; remove duplicate entry controls. */
+#lx-classics-bridge > .lx-library-heading,
+#lx-classics-bridge > .lx-library-note,
+#lx-classics-bridge > .lx-library-actions,
+#lx-classics-bridge > .lx-library-status,
+#lx-selection-help,#lx-state,
+body .pwa-install-button{display:none!important}
+#lx-classics-bridge:not(:has(.lx-library-work-overview:not([hidden]),.lx-library-list:not(:empty),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
+#results .results-grid:not(:has(#lx-side-extra:not(:empty))){grid-template-columns:minmax(0,1fr)!important}
+#results .sidebar:not(:has(#lx-side-extra:not(:empty))){display:none!important}
 </style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
