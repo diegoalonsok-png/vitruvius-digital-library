@@ -439,6 +439,21 @@ async function resolve(query,preferredLang="es"){
  // La provincia, el liceo o el municipio homónimo no son respuestas a "político/militar".
  const personRole=/\b(politic[oa]|politician|militar|general|libertador|liberator|estadista|statesman|emperador|emperor|revolucionario|revolutionary|santo|saint|presidente|president)\b/i.test(norm(query));
  try{const creator=await qualifiedCreator(query,lang);if(creator)return await localize(creator,lang)}catch{}
+ // Exact multiword names are checked before fuzzy authority selection.
+ // This prevents a surname or a name ending in an occupation from becoming a different person.
+ if(!creatorIntent(query)&&!personRole&&norm(query).includes(" ")){
+  const raw=String(query||"").trim();
+  for(const candidate of [...new Set([raw,q])]){
+   if(candidate.length>130||!norm(candidate).includes(" "))continue;
+   try{const direct=await lookupTitle(candidate,lang);
+    if(direct?.wikidataId&&academicCandidate(query,direct)&&
+      [direct.canonical,...(direct.aliases||[])].some(n=>norm(n)===norm(candidate))){
+      const verified=await completeIdentity(direct);
+      if(verified?.kind==="person"||verified?.kind==="music-group")return await localize(verified,lang);
+    }
+   }catch{}
+  }
+ }
  // Fast path for a single exact Wikipedia title or sourced redirect
  // (e.g. Dalí -> Salvador Dalí). Validate P31=human before avoiding the
  // slower multi-language search; do not infer identity from text mentions.
@@ -460,21 +475,6 @@ async function resolve(query,preferredLang="es"){
    const film=await lookupTitle("2001: A Space Odyssey","en");
    if(film)return await localize({...film,spellingMatch:norm(q)===norm("2001: A Space Odyssey")?null:q},"es");
   }catch{}
- }
- // Exact multiword names are checked before fuzzy authority selection.
- // This prevents a surname or a name ending in an occupation from becoming a different person.
- if(!creatorIntent(query)&&!personRole&&norm(q).includes(" ")){
-  const raw=String(query||"").trim();
-  for(const candidate of [...new Set([raw,q])]){
-   if(candidate.length>130||!norm(candidate).includes(" "))continue;
-   try{const direct=await lookupTitle(candidate,lang);
-    if(direct?.wikidataId&&academicCandidate(query,direct)&&
-      [direct.canonical,...(direct.aliases||[])].some(n=>norm(n)===norm(candidate))){
-      const verified=await completeIdentity(direct);
-      if(verified?.kind==="person"||verified?.kind==="music-group")return await localize(verified,lang);
-    }
-   }catch{}
-  }
  }
  // Wikidata has aliases such as "Virgen María" for the historical figure.
  // Direct page-title matching on another language can instead return a DJ.
