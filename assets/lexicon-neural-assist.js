@@ -101,29 +101,21 @@ async function run(value){
   }
   panel.hidden=false;return;
  }
- if(parsed.intent!=="word"&&!/^\p{L}[\p{L}\p{M}\s'’\-]*$/u.test(q))return;
- const cs=await concepts();if(version!==serial)return;
- const exact=cs.filter(c=>aliases(c).some(a=>norm(a)===key));
- let matches=exact,neural=false;
- if(!matches.length){const m=await model();if(version!==serial)return;if(!m)return;const ranking=infer(m,q);if(ranking[0]?.score<.40)return;matches=ranking.slice(0,3).filter(x=>x.score>=.12).map(x=>x.concept);neural=true}
- if(!matches.length)return;
- const title=el("strong",neural?"Related concepts · neural suggestions":"Related concepts · documented Conceptus");panel.append(title);
- const consent=el("input");consent.type="checkbox";const label=el("label"," Save selected suggestions on this device for review");label.prepend(consent);
- const note=el("p",neural?"Neural suggestions can be checked against indexed passages here. The original query and verified corpus results remain unchanged.":"Documented semantic equivalents; not identical meanings in every context.");
- note.style.cssText="margin:4px 0;color:inherit;opacity:.8";panel.append(note);
- let count=0;
- for(const concept of matches.slice(0,3)){
-  const line=el("div");line.append(el("span",(concept.id||"")+" · "));
-  for(const w of [...new Set([...(concept.la||[]),...(concept.grc||[])])].filter(w=>norm(w)!==key).slice(0,6)){addRelatedSearch(line,w,concept,q,consent);count++}
-  panel.append(line);
- }
- if(!count){panel.replaceChildren();return}
- const footer=el("details");footer.append(el("summary","Optional local feedback"),label);
- const exp=el("button","Export for editorial review");exp.type="button";exp.onclick=exportFeedback;const clear=el("button","Clear local feedback");clear.type="button";clear.onclick=()=>{try{localStorage.removeItem(storageKey)}catch{}};footer.append(el("p","Nothing is sent to a server. Exported entries require human approval before training."),exp,clear);panel.append(footer);
- panel.hidden=false;
+ // Ordinary lexical queries must not display a separate Conceptus/feedback card.
+ // Keep the existing semantic search and the underlying neural API independent.
+ return;
 }
 form.addEventListener("submit",()=>void run(input.value));
 window.addEventListener("vitruvia:lexicon-search",e=>void run(e.detail?.query||input.value));
 const initial=new URLSearchParams(location.search).get("q");if(initial)void run(initial);
-window.LexiconNeuralAssist=Object.freeze({infer,features,analyzeQuery});
+async function resolveConcepts(value){
+ const key=norm(value);if(!key||key.length>120)return [];
+ const cs=await concepts();
+ const exact=cs.filter(c=>aliases(c).some(a=>norm(a)===key));
+ if(exact.length)return exact.map(concept=>({concept,source:"conceptus"}));
+ const m=await model();if(!m)return [];
+ const ranking=infer(m,value);
+ return ranking[0]?.score>=.40?ranking.slice(0,3).filter(x=>x.score>=.12).map(x=>({...x,source:"neural"})):[];
+}
+window.LexiconNeuralAssist=Object.freeze({infer,features,analyzeQuery,resolveConcepts});
 })();
