@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-29T00:52:34.749418+00:00",
+ "generated": "2026-11-29T09:31:20.555758+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2311,6 +2311,99 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg017-en-71eb435f8882dc7a.json",
    "indexSha256": "71eb435f8882dc7a6c404218e75af1d518ecc2e7a97ab00d9293904aa0a2addd"
+  },
+  {
+   "workId": "cts-tlg0014-tlg019",
+   "author": "Demóstenes",
+   "title": "On the False Embassy",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg019-en-8e16b457f5253585.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-en-8e16b457f5253585.json",
+   "sha256": "8e16b457f5253585c03c7d1af59e0f7c16711879e97affbbb339d967724d5165",
+   "passages": 380,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg019/tlg0014.tlg019.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg019.perseus-eng2",
+   "sourceSha256": "1d77501623fe56cc037685c4718768c1c0e72c62d57f5860c5978916e7d86886",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1d77501623fe56cc037685c4718768c1c0e72c62d57f5860c5978916e7d86886.xml",
+   "translators": [
+    "Charles Anthony Vince",
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1926,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg019-en-13ec98755919b921.json",
+   "indexSha256": "13ec98755919b9217cca43a224d41e72b95b3eb6e74fa8053aa987d9de5eac8e"
+  },
+  {
+   "workId": "cts-tlg0014-tlg020",
+   "author": "Demóstenes",
+   "title": "Against Leptines",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg020-en-8530486f5d16de02.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-en-8530486f5d16de02.json",
+   "sha256": "8530486f5d16de028374b8b2c9dab16ba4f345eaa4541d46e6147dc3fdc99b7f",
+   "passages": 191,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg020/tlg0014.tlg020.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg020.perseus-eng2",
+   "sourceSha256": "6a6e0a847d71e901fb93a056e2a51f9f83dacfaf2affa0d05b4c682fdce088ff",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6a6e0a847d71e901fb93a056e2a51f9f83dacfaf2affa0d05b4c682fdce088ff.xml",
+   "translators": [
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1930,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg020-en-6024881be08bf7dc.json",
+   "indexSha256": "6024881be08bf7dc3e6ab3f904e6de0c5bd29d68c3e010e274a5997ae7dce793"
+  },
+  {
+   "workId": "cts-tlg0017-tlg001",
+   "author": "Iseo",
+   "title": "On The Estate of Cleonymus",
+   "language": "en",
+   "filename": "cts-tlg0017-tlg001-en-6d77358c6b6bb1b1.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-en-6d77358c6b6bb1b1.json",
+   "sha256": "6d77358c6b6bb1b1bca754a80548f9810d07250d617cb546e69cc45651de02d4",
+   "passages": 57,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0017/tlg001/tlg0017.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg001.perseus-eng2",
+   "sourceSha256": "3cde7c6fefa5350f5f94af0b46b0808d8c2ca1eb43d057f5eeb80700f091dc94",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/3cde7c6fefa5350f5f94af0b46b0808d8c2ca1eb43d057f5eeb80700f091dc94.xml",
+   "translators": [
+    "Edward Seymour Forster"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg001-en-35c7679f86b73c31.json",
+   "indexSha256": "35c7679f86b73c311b821ce05e68ae1bdf8b0950e7959da4f73525c28aa570e5"
+  },
+  {
+   "workId": "cts-tlg0017-tlg002",
+   "author": "Iseo",
+   "title": "On the Estate of Menecles",
+   "language": "en",
+   "filename": "cts-tlg0017-tlg002-en-863fc8d2e8e987bd.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-en-863fc8d2e8e987bd.json",
+   "sha256": "863fc8d2e8e987bdc46f11b4b71cd0b2175e4fac487cd976b81d8630234e49dc",
+   "passages": 55,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0017/tlg002/tlg0017.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg002.perseus-eng2",
+   "sourceSha256": "934107b9670a91f83f1c55c7c86af546bae83768c2fe3efc4444189f423ac8d0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/934107b9670a91f83f1c55c7c86af546bae83768c2fe3efc4444189f423ac8d0.xml",
+   "translators": [
+    "Edward Seymour Forster"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg002-en-6e77f560195ae17d.json",
+   "indexSha256": "6e77f560195ae17dda4cb60e1e9581b837e3f2cb041d5f0ceeebc19766634974"
   }
  ],
  "lastDeferred": [
@@ -2625,6 +2718,182 @@
   {
    "workId": "cts-tlg0011-tlg008",
    "reason": "Sin traducción publicable: tlg0011.tlg008.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg021",
+   "reason": "Sin traducción publicable: tlg0014.tlg021.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg022",
+   "reason": "Sin traducción publicable: tlg0014.tlg022.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg023",
+   "reason": "Sin traducción publicable: tlg0014.tlg023.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg024",
+   "reason": "Sin traducción publicable: tlg0014.tlg024.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg025",
+   "reason": "Sin traducción publicable: tlg0014.tlg025.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg026",
+   "reason": "Sin traducción publicable: tlg0014.tlg026.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg027",
+   "reason": "Sin traducción publicable: tlg0014.tlg027.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg028",
+   "reason": "Sin traducción publicable: tlg0014.tlg028.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg029",
+   "reason": "Sin traducción publicable: tlg0014.tlg029.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg030",
+   "reason": "Sin traducción publicable: tlg0014.tlg030.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg031",
+   "reason": "Sin traducción publicable: tlg0014.tlg031.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg032",
+   "reason": "Sin traducción publicable: tlg0014.tlg032.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg033",
+   "reason": "Sin traducción publicable: tlg0014.tlg033.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg034",
+   "reason": "Sin traducción publicable: tlg0014.tlg034.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg035",
+   "reason": "Sin traducción publicable: tlg0014.tlg035.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg036",
+   "reason": "Sin traducción publicable: tlg0014.tlg036.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg037",
+   "reason": "Sin traducción publicable: tlg0014.tlg037.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg038",
+   "reason": "Sin traducción publicable: tlg0014.tlg038.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg039",
+   "reason": "Sin traducción publicable: tlg0014.tlg039.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg040",
+   "reason": "Sin traducción publicable: tlg0014.tlg040.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg041",
+   "reason": "Sin traducción publicable: tlg0014.tlg041.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg042",
+   "reason": "Sin traducción publicable: tlg0014.tlg042.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg043",
+   "reason": "Sin traducción publicable: tlg0014.tlg043.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg044",
+   "reason": "Sin traducción publicable: tlg0014.tlg044.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg045",
+   "reason": "Sin traducción publicable: tlg0014.tlg045.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg046",
+   "reason": "Sin traducción publicable: tlg0014.tlg046.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg047",
+   "reason": "Sin traducción publicable: tlg0014.tlg047.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg048",
+   "reason": "Sin traducción publicable: tlg0014.tlg048.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg049",
+   "reason": "Sin traducción publicable: tlg0014.tlg049.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg050",
+   "reason": "Sin traducción publicable: tlg0014.tlg050.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg051",
+   "reason": "Sin traducción publicable: tlg0014.tlg051.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg052",
+   "reason": "Sin traducción publicable: tlg0014.tlg052.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg053",
+   "reason": "Sin traducción publicable: tlg0014.tlg053.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg054",
+   "reason": "Sin traducción publicable: tlg0014.tlg054.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg055",
+   "reason": "Sin traducción publicable: tlg0014.tlg055.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg056",
+   "reason": "Sin traducción publicable: tlg0014.tlg056.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg057",
+   "reason": "Sin traducción publicable: tlg0014.tlg057.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg058",
+   "reason": "Sin traducción publicable: tlg0014.tlg058.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg059",
+   "reason": "Sin traducción publicable: tlg0014.tlg059.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg060",
+   "reason": "Sin traducción publicable: tlg0014.tlg060.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg061",
+   "reason": "Sin traducción publicable: tlg0014.tlg061.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg062",
+   "reason": "Sin traducción publicable: tlg0014.tlg062.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg063",
+   "reason": "Sin traducción publicable: tlg0014.tlg063.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0015-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"

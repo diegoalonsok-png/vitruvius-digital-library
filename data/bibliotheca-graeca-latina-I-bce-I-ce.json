@@ -62652,7 +62652,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-grc-4184b8d0581f996d.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-grc-4184b8d0581f996d.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-en-8e16b457f5253585.json"
    },
    "localVersions": [
     {
@@ -62664,6 +62665,14 @@
       "urn:cts:greekLit:tlg0014.tlg019.perseus-grc2"
      ],
      "sha256": "4184b8d0581f996d07da225cebf7528a90b4455638f2711d6994dec67223c2d5"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-en-8e16b457f5253585.json",
+     "label": "Traducción humana: Charles Anthony Vince, James Herbert Vince",
+     "reader": "classics-text-reader.html?work=cts-tlg0014-tlg019&lang=en&edition=8e16b457f5253585",
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg019.perseus-eng2",
+     "sha256": "8e16b457f5253585c03c7d1af59e0f7c16711879e97affbbb339d967724d5165"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -62700,7 +62709,23 @@
     "characters": 146845,
     "bytes": 349520,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-grc-4184b8d0581f996d.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Charles Anthony Vince",
+      "James Herbert Vince"
+     ],
+     "publicationYear": 1926,
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg019.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-en-8e16b457f5253585.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg019-en-13ec98755919b921.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0014-tlg020",
@@ -62732,7 +62757,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-grc-c2f29adb865fbcb3.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-grc-c2f29adb865fbcb3.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-en-8530486f5d16de02.json"
    },
    "localVersions": [
     {
@@ -62744,6 +62770,14 @@
       "urn:cts:greekLit:tlg0014.tlg020.perseus-grc2"
      ],
      "sha256": "c2f29adb865fbcb33192687773dfc653a92bcae45ed55fb797e319c6a82e13d0"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-en-8530486f5d16de02.json",
+     "label": "Traducción humana: James Herbert Vince",
+     "reader": "classics-text-reader.html?work=cts-tlg0014-tlg020&lang=en&edition=8530486f5d16de02",
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg020.perseus-eng2",
+     "sha256": "8530486f5d16de028374b8b2c9dab16ba4f345eaa4541d46e6147dc3fdc99b7f"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -62778,7 +62812,22 @@
     "characters": 70234,
     "bytes": 169171,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-grc-c2f29adb865fbcb3.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "James Herbert Vince"
+     ],
+     "publicationYear": 1930,
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg020.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-en-8530486f5d16de02.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg020-en-6024881be08bf7dc.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0014-tlg021",
@@ -72113,7 +72162,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-grc-9945ff0e76d9ecc0.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-grc-9945ff0e76d9ecc0.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-en-6d77358c6b6bb1b1.json"
    },
    "localVersions": [
     {
@@ -72125,6 +72175,14 @@
       "urn:cts:greekLit:tlg0017.tlg001.perseus-grc2"
      ],
      "sha256": "9945ff0e76d9ecc03a89f89828a0e178f79bcde04eebe40ef07499d863b15c52"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-en-6d77358c6b6bb1b1.json",
+     "label": "Traducción humana: Edward Seymour Forster",
+     "reader": "classics-text-reader.html?work=cts-tlg0017-tlg001&lang=en&edition=6d77358c6b6bb1b1",
+     "sourceUrn": "urn:cts:greekLit:tlg0017.tlg001.perseus-eng2",
+     "sha256": "6d77358c6b6bb1b1bca754a80548f9810d07250d617cb546e69cc45651de02d4"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -72161,7 +72219,22 @@
     "characters": 17784,
     "bytes": 45969,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-grc-9945ff0e76d9ecc0.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward Seymour Forster"
+     ],
+     "publicationYear": 1927,
+     "sourceUrn": "urn:cts:greekLit:tlg0017.tlg001.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-en-6d77358c6b6bb1b1.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg001-en-35c7679f86b73c31.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0015-tlg001",
@@ -72273,7 +72346,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-grc-56615f2024b17782.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-grc-56615f2024b17782.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-en-863fc8d2e8e987bd.json"
    },
    "localVersions": [
     {
@@ -72285,6 +72359,14 @@
       "urn:cts:greekLit:tlg0017.tlg002.perseus-grc2"
      ],
      "sha256": "56615f2024b17782645bdbf9db975b1b58d19cb64cb1bea8f8291cf00b0db2da"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-en-863fc8d2e8e987bd.json",
+     "label": "Traducción humana: Edward Seymour Forster",
+     "reader": "classics-text-reader.html?work=cts-tlg0017-tlg002&lang=en&edition=863fc8d2e8e987bd",
+     "sourceUrn": "urn:cts:greekLit:tlg0017.tlg002.perseus-eng2",
+     "sha256": "863fc8d2e8e987bdc46f11b4b71cd0b2175e4fac487cd976b81d8630234e49dc"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -72321,7 +72403,22 @@
     "characters": 16965,
     "bytes": 44153,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-grc-56615f2024b17782.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward Seymour Forster"
+     ],
+     "publicationYear": 1927,
+     "sourceUrn": "urn:cts:greekLit:tlg0017.tlg002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-en-863fc8d2e8e987bd.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg002-en-6e77f560195ae17d.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0086-tlg043",

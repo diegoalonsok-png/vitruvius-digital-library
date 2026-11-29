@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-11-29",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1252,
+ "count": 1256,
  "works": 935,
  "entries": [
   {
@@ -4076,6 +4076,19 @@
    "workId": "cts-tlg0014-tlg019",
    "author": "Demóstenes",
    "title": "On the False Embassy",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-en-8e16b457f5253585.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg019&lang=en&edition=8e16b457f5253585",
+   "sourceDescription": "Traducción humana acreditada: Charles Anthony Vince, James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg019.perseus-eng2",
+   "sha256": "8e16b457f5253585c03c7d1af59e0f7c16711879e97affbbb339d967724d5165",
+   "passages": 380
+  },
+  {
+   "workId": "cts-tlg0014-tlg019",
+   "author": "Demóstenes",
+   "title": "On the False Embassy",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg019-grc-4184b8d0581f996d.json",
@@ -4084,6 +4097,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0014.tlg019.perseus-grc2",
    "sha256": "4184b8d0581f996d07da225cebf7528a90b4455638f2711d6994dec67223c2d5",
    "passages": 382
+  },
+  {
+   "workId": "cts-tlg0014-tlg020",
+   "author": "Demóstenes",
+   "title": "Against Leptines",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg020-en-8530486f5d16de02.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg020&lang=en&edition=8530486f5d16de02",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg020.perseus-eng2",
+   "sha256": "8530486f5d16de028374b8b2c9dab16ba4f345eaa4541d46e6147dc3fdc99b7f",
+   "passages": 191
   },
   {
    "workId": "cts-tlg0014-tlg020",
@@ -4666,6 +4692,19 @@
    "workId": "cts-tlg0017-tlg001",
    "author": "Iseo",
    "title": "On The Estate of Cleonymus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-en-6d77358c6b6bb1b1.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0017-tlg001&lang=en&edition=6d77358c6b6bb1b1",
+   "sourceDescription": "Traducción humana acreditada: Edward Seymour Forster; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg001.perseus-eng2",
+   "sha256": "6d77358c6b6bb1b1bca754a80548f9810d07250d617cb546e69cc45651de02d4",
+   "passages": 57
+  },
+  {
+   "workId": "cts-tlg0017-tlg001",
+   "author": "Iseo",
+   "title": "On The Estate of Cleonymus",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg001-grc-9945ff0e76d9ecc0.json",
@@ -4674,6 +4713,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0017.tlg001.perseus-grc2",
    "sha256": "9945ff0e76d9ecc03a89f89828a0e178f79bcde04eebe40ef07499d863b15c52",
    "passages": 57
+  },
+  {
+   "workId": "cts-tlg0017-tlg002",
+   "author": "Iseo",
+   "title": "On the Estate of Menecles",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg002-en-863fc8d2e8e987bd.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0017-tlg002&lang=en&edition=863fc8d2e8e987bd",
+   "sourceDescription": "Traducción humana acreditada: Edward Seymour Forster; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg002.perseus-eng2",
+   "sha256": "863fc8d2e8e987bdc46f11b4b71cd0b2175e4fac487cd976b81d8630234e49dc",
+   "passages": 55
   },
   {
    "workId": "cts-tlg0017-tlg002",
