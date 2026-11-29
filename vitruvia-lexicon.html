@@ -406,13 +406,9 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
   <button type="button" id="theme" class="theme-switch" aria-label="Cambiar apariencia" title="Cambiar apariencia"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3Z"/></svg></button><span id="site-typeface-slot" class="navtools-slot"></span>
  </div>
 </header>
-<main id="main-content">
-<section class="hero" aria-label="Buscar en Vitruvia Lexicon">
- <div>
-  <div class="eyebrow">BIBLIOTHECA VITRUVII · LEXICON GRAECO-LATINUM · INSTRUMENTUM PHILOLOGICUM</div>
-  <h1>Vitruvia</h1>
-  <span class="lx-sub">Lexicon</span>
-  <div class="search-wrap">
+<section id="lx-primary-search" class="lx-primary-search site-shell" aria-label="Buscador principal de Vitruvia Lexicon">
+ <label for="lx-q" class="lx-primary-search-label">Buscar en el Lexicon</label>
+ <div class="search-wrap">
    <form class="searchform" id="lx-form" autocomplete="off" role="search">
     <span class="icon-search" aria-hidden="true">⌕</span>
     <input id="lx-q" type="search" spellcheck="false" placeholder="λόγος · symmetria · anthropos · &quot;arma virumque&quot; · @domus · aedi*" aria-label="Buscar palabra, frase o patrón">
@@ -420,6 +416,14 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
     <button type="submit" class="lx-search-feedback-motion" data-i18n>Buscar ↗</button>
    </form>
   </div>
+</section>
+<main id="main-content">
+<section class="hero" aria-label="Buscar en Vitruvia Lexicon">
+ <div>
+  <div class="eyebrow">BIBLIOTHECA VITRUVII · LEXICON GRAECO-LATINUM · INSTRUMENTUM PHILOLOGICUM</div>
+  <h1>Vitruvia</h1>
+  <span class="lx-sub">Lexicon</span>
+  
   <p class="lead" data-i18n>Buscador exclusivo de léxico, sintaxis y frases del mundo antiguo. Consulta palabras griegas y latinas —con su lema, morfología, acepciones y etimología, el latín arcaico y los equivalentes hebreos— y los pasajes de los autores antiguos donde se usan, con referencias canónicas verificables. Toda palabra latina, griega, castellana, inglesa, francesa o alemana recibe su árbol etimológico, y los personajes históricos se buscan por su nombre griego y latino.</p>
   <div class="tabs" id="lx-tabs" role="group" aria-label="Tipo de búsqueda"></div>
   <p class="explain" id="lx-mode-note"></p>
@@ -1027,4 +1031,15 @@ html[data-theme=light]{--lx-passage-ink:#232628;--lx-translation-ink:#272b2d}
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="lx-primary-search-visible">
+/* Search is a dedicated first-screen region, independent of the large editorial hero. */
+#lx-primary-search.lx-primary-search{display:block!important;position:relative!important;z-index:20!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:14px 32px 8px!important;margin:0 auto!important;box-sizing:border-box!important;width:100%!important}
+#lx-primary-search .lx-primary-search-label{display:block!important;margin:0 0 7px!important;color:#a7a7a7!important;font:600 11px/1.4 Arial,Helvetica,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#lx-primary-search .search-wrap{display:block!important;position:relative!important;width:100%!important;max-width:none!important;margin:0!important;visibility:visible!important;opacity:1!important}
+#lx-primary-search #lx-form{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:1120px!important;min-height:60px!important;margin:0!important}
+#lx-primary-search #lx-q{display:block!important;visibility:visible!important;opacity:1!important;min-width:0!important;flex:1 1 auto!important}
+#lx-primary-search #lx-form button{visibility:visible!important}
+#main-content>.hero{padding-top:20px!important}
+@media(max-width:700px){#lx-primary-search.lx-primary-search{padding:12px 16px 6px!important}#lx-primary-search #lx-form{min-height:54px!important}#lx-primary-search .searchform{gap:5px!important}}
+</style>
 </body></html>
