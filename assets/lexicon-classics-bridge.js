@@ -150,14 +150,7 @@ function appendTranslation(card,row,editions){
     "No hay traducción textual consultable en este idioma dentro del registro de esta obra.";
    block.append(caveat);
    if(info?.edition){const url=translationUrl(info.edition,"");if(url){const a=document.createElement("a");a.href=url;a.textContent="Consultar edición sin alineación";block.append(a);}}
-   // The provider receives a fragment only after a voluntary button click.
-   // Never publish a machine rendering as if it were a critical translation.
-   const anchor=document.createElement("p");anchor.className="lx-library-translation-note";
-   anchor.textContent="Traducción automática orientativa del pasaje original (opcional):";
-   block.append(anchor);
-   window.VitruviaInlineTranslation?.attach(anchor,{
-    sourceLanguage:row.language,originalText:row.originalText||row.excerpt
-   });
+
   }
   // External editions are links, not claims of verified locus alignment.
   const external=await verifiedExternalTranslations(row.workId);
@@ -308,7 +301,7 @@ function addResult(row,editions){
   try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(text);copy.textContent="Referencia copiada";}
   catch{window.prompt("Copiar referencia y pasaje:",text)}
  });
- card.append(passage,count,top,excerpt);appendTranslation(card,row,editions);card.append(source,copy,editionConnections(row,editions));list.append(card);
+ card.append(passage,count,top,excerpt);if(!row.ocr&&row.originalText)window.LexiconAutoPassageTranslation?.mount(card,{text:row.originalText,source:row.language});appendTranslation(card,row,editions);card.append(source,copy,editionConnections(row,editions));list.append(card);
 }
 function addSummaryResult(row){
  const card=document.createElement("article");card.className="lx-library-result";
