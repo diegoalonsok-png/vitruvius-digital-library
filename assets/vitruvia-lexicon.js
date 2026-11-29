@@ -473,8 +473,16 @@ async function run(push=true){
   if(ctxDropped||S.ctxAll){const b=el("p",{class:"lx-small lx-ctx-note"},S.ctxAll?T("Se muestran todas las coincidencias de la tabla, sin el filtro contextual. "):`${ctxDropped} ${T("coincidencias descartadas: el análisis contextual (Stanza) asigna allí otro lema.")} `,el("button",{type:"button",class:"lx-btn",onclick:()=>{S.ctxAll=!S.ctxAll;run(false)}},S.ctxAll?T("Aplicar el filtro contextual"):T("Mostrarlas también")));$("#lx-results").prepend(b)}
   if(S.mode==="palabra"&&!res.hits.length&&parsed.steps.length===1&&parsed.steps[0].term.type==="form"&&!/^\*/.test(q)){const P=await findPerson(q);if(!isCurrent())return;
    if(P){await renderPerson(P,q);return}}
-  if(S.mode==="palabra"&&!res.hits.length&&parsed.steps.length===1&&parsed.steps[0].term.type==="form"){const box=$("#lx-entry");box.hidden=false;box.replaceChildren(el("header",{class:"lx-entry-head"},el("div",{class:"article-kicker"},"LEXICON · ETYMOLOGIA"),el("h2",{},q),el("p",{class:"article-byline"},"Sin pasajes en el corpus antiguo local: se ofrecen su etimología y su raíz semántica antigua.")));void appendGreekCorrelates(box.querySelector(".lx-entry-head"),q,[],resolveLang(q));const cc=await findConcept(q);if(!isCurrent())return;
-   if(S.expanded&&cc)box.append(conceptCard(cc,q));if(!wordTreeVisible())renderEtymTree(q,resolveLang(q),box);box.append(el("p",{class:"lx-small"},"Sin coincidencia documentada para esta forma. Puede probar Búsqueda ampliada sin modificar la consulta original."))}
+  if(S.mode==="palabra"&&!res.hits.length&&parsed.steps.length===1&&parsed.steps[0].term.type==="form"){
+   const box=$("#lx-entry"),language=resolveLang(q);box.hidden=false;
+   box.replaceChildren(el("header",{class:"lx-entry-head"},el("div",{class:"article-kicker"},"LEXICON · LEXICOGRAPHIA"),el("h2",{lang:language},q),el("p",{class:"article-byline"},"Sin coincidencias literales en el corpus especializado. La consulta del diccionario y del índice general es independiente.")));
+   void appendGreekCorrelates(box.querySelector(".lx-entry-head"),q,[],language);
+   const known=await appendIndependentDefinition(box,q,language,[],{suggest:true});if(!isCurrent())return;
+   const cc=await findConcept(q);if(!isCurrent())return;
+   if(S.expanded&&cc)box.append(conceptCard(cc,q));
+   if(!known&&!wordTreeVisible())renderEtymTree(q,language,box);
+   if(!known)box.append(el("p",{class:"lx-small"},"No se recuperó una ficha léxica local para esta grafía. Esto no implica que la palabra no exista."));
+  }
  }catch(err){console.error(err);if(isCurrent())setState("No se pudo completar la búsqueda: "+err.message)}
  if(isCurrent())$("#lx-state").dataset.completeQuery=q;
 }
@@ -1126,6 +1134,40 @@ async function appendGreekCorrelates(head,word,lemmas=[],language="la"){
   title.append(line);
  }catch{}
 }
+// A dictionary entry does not depend on corpus frequency. Never infer lexical absence from zero hits.
+async function appendIndependentDefinition(box,word,language,lemmas=[],{suggest=false}={}){
+ if(!["la","grc"].includes(language)||!/^[\p{L}\p{M}]+$/u.test(word))return false;
+ const heading=box.querySelector(".lx-entry-head");if(!heading)return false;
+ const active=()=>heading.isConnected&&!box.hidden&&box.contains(heading)&&$("#lx-q").value.trim().replace(/^@/,"")===word;
+ const keys=[word,...lemmas.map(lemmaDisplay)];
+ try{if(!S.etym)S.etym=await load("data/lexicon/etymologicum.json")}catch{}
+ if(!active())return false;
+ let entry=findCurated(keys);if(entry?.l!==language)entry=null;
+ let possible=false;
+ if(!entry&&suggest&&language==="la"&&fold(word)==="numem"){
+  entry=findCurated(["numen"]);possible=!!entry;
+ }
+ if(entry){
+  const section=el("section",{class:"lx-independent-definition"},
+   el("p",{},el("strong",{},entry.head||entry.lemma)," · ",[entry.pos,entry.morph].filter(Boolean).join(" · ")),
+   el("p",{},(entry.sens||[]).join(" ")));
+  if(possible){
+   const b=el("button",{type:"button",class:"lx-btn",onclick:()=>{$("#lx-q").value=entry.lemma;S.lang=language;$("#lx-lang").value=language;S.mode="palabra";renderTabs();run()}},"Buscar "+entry.lemma);
+   section.prepend(el("p",{class:"lx-small"},"Posible errata: «"+word+"» → «"+entry.lemma+"». Se conserva la consulta literal. ",b));
+  }
+  const detail=el("details",{},el("summary",{},"Etimología y fuentes"),etymCard(entry));section.append(detail);
+  box.append(section);return true;
+ }
+ let data;
+ try{data=await window.ClassicalLexicon?.lookup?.(word,{lang:language,online:false})}catch{}
+ if(!active()||!data?.entries?.length)return false;
+ if(["stem","root"].includes(data.via))return false;
+ const definitions=data.entries.filter(e=>e.es||e.gloss).slice(0,4);
+ if(!definitions.length)return false;
+ const section=el("section",{class:"lx-independent-definition"});
+ for(const e of definitions)section.append(el("p",{},el("strong",{},e.lemma||word)," · ",e.es||e.gloss,e.es&&e.gloss?" · "+e.gloss:"",el("small",{}," · "+(e.source||"Diccionario local"))));
+ box.append(section);return true;
+}
 function renderExactEntry(D,word,res){
  const box=$("#lx-entry");box.replaceChildren();box.hidden=false;
  const key=fold(word).replace(/[^\p{L}']/gu,""),an=analyses(D,key);
@@ -1143,6 +1185,7 @@ function renderExactEntry(D,word,res){
   }
   if(body.childNodes.length)box.append(body);
  }
+ if(res.hits.length)void appendIndependentDefinition(box,word,D.l,lemmas);
  if(!wordTreeVisible())renderEtymTree(lemmas[0]?lemmaDisplay(lemmas[0]):word,D.l,box);
 }
 function quickWord(word,language){
