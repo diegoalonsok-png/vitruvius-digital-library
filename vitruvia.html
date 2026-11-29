@@ -2564,6 +2564,39 @@ body.vitruvia-reading .hero:has(>#search-topic-rail:not([hidden])) .search-wrap{
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="vr-architecture-parallel-style">
+#vr-architecture-parallel[hidden]{display:none!important}
+#vr-architecture-parallel{margin:22px 0;color:inherit}
+#vr-architecture-parallel h2{font:500 25px Georgia,serif;margin:0 0 12px}
+#vr-architecture-parallel .vr-ap-row{border-top:1px solid #8886;padding:14px 0}
+#vr-architecture-parallel .vr-ap-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#vr-architecture-parallel p{font:normal 16px/1.7 Georgia,serif;overflow-wrap:anywhere;margin:7px 0}
+#vr-architecture-parallel a{color:inherit}#vr-architecture-parallel mark{background:#ffe34f;color:#171409}
+@media(max-width:650px){#vr-architecture-parallel .vr-ap-columns{grid-template-columns:1fr;gap:8px}}
+</style>
+<script>
+(()=>{"use strict";
+const host=document.createElement("section");host.id="vr-architecture-parallel";host.hidden=true;
+const anchor=document.getElementById("vitruvia-academic-timeline");if(!anchor)return;anchor.after(host);
+let seq=0,current="";
+const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
+const groups=[
+["symmetria","simetria","symmetry","symetrie"],["decor","decoro","propriety","convenance"],["eurythmia","euritmia","eurythmie"],["proportio","proportion","proporcion"],["ordinatio","ordenacion","ordination"],["dispositio","disposicion","disposition"],["firmitas","solidez","durability","solidite"],["utilitas","utilidad","utility","utilite"],["venustas","belleza","beauty","beaute"],["architectura","arquitectura","architecture"],["domus","casa","house","maison"],["aedes","templum","templo","temple"],["columna","columnae","columnas","column","columns","colonne"],["atrium","atrio"],["basilica","basilique"],["theatrum","teatro","theatre","theater"],["forum","foro"],["opus","obra","construction"],["murus","muro","muros","wall","walls"],["fundamentum","cimientos","foundation"],["vitruvius","vitruvio","vitruve"],["doricus","dorico","doric"],["ionicus","jonico","ionic"],["corinthius","corintio","corinthian"],["modulus","modulo","module"],["trabeatio","entablamento","entablature"],["capitulum","capitel","capital"],["aquaeductus","acueducto","aqueduct"],["caementum","cemento"],["porticus","portico","portico"],["fenestra","ventana","window"],["tectum","cubierta","roof"]];
+const labels={es:["Vitruvio · De architectura — pasajes bilingües","Latín original","Castellano","Leer pasaje completo","Mostrar más pasajes"],en:["Vitruvius · De architectura — parallel passages","Original Latin","English","Read full passage","Show more passages"],fr:["Vitruve · De architectura — passages bilingues","Latin original","Français","Lire le passage complet","Afficher plus de passages"]};
+function el(tag,t){const e=document.createElement(tag);if(t!=null)e.textContent=t;return e}
+function marked(node,value,terms){const text=String(value||"");const re=new RegExp("\\b(?:"+terms.filter(x=>/^[a-z]+$/.test(x)).join("|")+")\\p{L}*","giu");let last=0;for(const m of text.matchAll(re)){node.append(document.createTextNode(text.slice(last,m.index)),el("mark",m[0]));last=m.index+m[0].length}node.append(document.createTextNode(text.slice(last)))}
+async function run(q){current=q;const token=++seq;host.hidden=true;host.replaceChildren();if(document.body.classList.contains("vr-direct-reading"))return;
+const words=norm(q).split(/[^a-z]+/).filter(Boolean);const matched=groups.filter(g=>g.some(t=>words.includes(t)));const explicit=words.some(w=>["arquitectura","architecture","architectural","arquitectonico","arquitectonicos","vitruvio","vitruvius","vitruve"].includes(w));if(!matched.length&&!explicit)return;
+const engine=window.VitruviaResearchEngine;if(!engine)return;
+try{const lang=labels[document.documentElement.lang]?document.documentElement.lang:"en",L=labels[lang],edition={es:"recensio-es",en:"theory-en",fr:"recensio-fr"}[lang];const corpus=(await engine.getCorpora()).filter(p=>p.edition===edition&&p.latin&&p.translation);if(token!==seq)return;
+const terms=[...new Set(matched.flat())];const searches=matched.filter(g=>!["architectura","vitruvius"].includes(g[0])).flat();if(!searches.length)searches.push(...(matched.length?terms:words));const hits=new Map();for(const term of searches){for(const row of engine.passageRows(term,corpus,{concept:false,limit:2000})){if(!hits.has(row.locus)||hits.get(row.locus).rating<row.rating)hits.set(row.locus,row)}}
+const rows=[...hits.values()].sort((a,b)=>b.rating-a.rating||a.locus.localeCompare(b.locus,undefined,{numeric:true}));if(!rows.length)return;
+host.append(el("h2",L[0]),el("small",rows.length+" · "+({es:"Kurilo V514",en:"Kurilo V297",fr:"Kurilo V554"}[lang])));host.hidden=false;let offset=0;const more=el("button",L[4]);more.type="button";
+function batch(){for(const row of rows.slice(offset,offset+10)){const item=el("article");item.className="vr-ap-row";const a=el("a","De architectura · "+row.locus+" · "+L[3]);a.href="lector-bilingue.html?"+new URLSearchParams({edition:row.edition,locus:row.locus});item.append(a);const cols=el("div");cols.className="vr-ap-columns";for(const [label,value] of [[L[1],row.latin],[L[2],row.translation]]){const col=el("div"),p=el("p");col.append(el("strong",label));marked(p,value,searches);col.append(p);cols.append(col)}item.append(cols);host.insertBefore(item,more)}offset+=10;more.hidden=offset>=rows.length}host.append(more);more.addEventListener("click",batch);batch();
+}catch(e){if(token===seq)host.hidden=true}}
+window.addEventListener("vitruvia:search",e=>run(String(e.detail?.query||"")));window.addEventListener("vitruvia:clear",()=>{seq++;current="";host.hidden=true;host.replaceChildren()});new MutationObserver(()=>{if(current)run(current)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});if(window.VitruviaSearchSnapshot?.query)run(window.VitruviaSearchSnapshot.query);
+})();
+</script>
 </body></html>
 
 
