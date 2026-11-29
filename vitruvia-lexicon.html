@@ -1065,6 +1065,43 @@ html[data-theme=light]{--lx-passage-ink:#232628;--lx-translation-ink:#272b2d}
  #lx-primary-search #lx-form #lx-clear{flex-basis:26px!important;width:26px!important;min-width:26px!important;max-width:26px!important}
 }
 </style>
+<style id="lx-translation-reading-parity">
+/* Equal reading scale for original and translated passages; controls stay compact. */
+#lx-classics-bridge .lx-auto-passage > p,
+#lx-classics-bridge .lx-library-translation-text,
+#lx-neural-assist .lx-auto-passage > p,
+#lx-results .academic-inline-translation-output > p,
+#lx-viewer .academic-inline-translation-output > p,
+#lx-results .lx-tr,#lx-viewer .lx-tr,
+#results .academic-inline-translation-output > p,#results .lx-tr{
+ font-family:var(--lx-text,Georgia,serif)!important;
+ font-size:var(--lx-fs,22px)!important;
+ line-height:1.75!important;
+ font-style:normal!important;font-weight:400!important;
+ color:var(--lx-translation-ink,#e1e1df)!important;
+ margin-block:10px!important;text-align:start!important;
+ overflow-wrap:anywhere;
+}
+#lx-classics-bridge .lx-library-excerpt{font-family:var(--lx-text,Georgia,serif)!important}
+#lx-classics-bridge .lx-auto-passage > label,
+#lx-neural-assist .lx-auto-passage > label{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 13px/1.5 system-ui,sans-serif;color:inherit}
+.lx-auto-passage select,#lx-library-translation-lang,#lx-full-concordance select[data-content-language]{
+ appearance:none!important;-webkit-appearance:none!important;
+ box-sizing:border-box!important;border:1px solid #57575b!important;
+ background-color:#202022!important;color:#e9e9e7!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23bfbfbd' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 12px center!important;
+ padding:7px 32px 7px 13px!important;border-radius:22px!important;
+ font:500 13px/1.3 system-ui,sans-serif!important;min-height:34px!important;cursor:pointer!important;
+ color-scheme:dark;
+}
+.lx-auto-passage select:hover,#lx-library-translation-lang:hover,#lx-full-concordance select[data-content-language]:hover{border-color:#92928f!important}
+.lx-auto-passage select:focus-visible,#lx-library-translation-lang:focus-visible,#lx-full-concordance select[data-content-language]:focus-visible{outline:2px solid #b6b6b3!important;outline-offset:2px!important}
+html[data-theme=light] .lx-auto-passage select,html[data-theme=light] #lx-library-translation-lang,html[data-theme=light] #lx-full-concordance select[data-content-language]{
+ color:#282825!important;background-color:#f7f7f5!important;border-color:#b4b4ae!important;color-scheme:light;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+}
+</style>
 <footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
