@@ -54,9 +54,10 @@ async function load(path){
 
 // R2 expansion supplements the original GitHub index. Keep both sources;
 // overlapping catalogue identities are counted once, with GitHub first.
-let cataloguesTask=null,manifestTask=null;
+let cataloguesTask=null,manifestTask=null,expansionComplete=true;
 function catalogues(){
  if(!cataloguesTask)cataloguesTask=(async()=>{
+  expansionComplete=true;
   const local=await load(BASE+"manifest.json");
   const out=[{base:BASE,info:local}];
   // Independently indexed and source-grounded additions; never alter the stable base index.
@@ -77,7 +78,7 @@ function catalogues(){
     if(extra.works!==descriptor.works)throw Error("Índice ampliado discordante");
     const remoteBase=descriptor.url.replace(/manifest\.json$/,"");
     if(extra.schema==="vdl-classics-index-segments-v1"&&Array.isArray(extra.segments)){
-     const segments=await Promise.all(extra.segments.map(async segment=>{
+     const attempts=await Promise.allSettled(extra.segments.map(async segment=>{
       // Los segmentos anteriores conservan su URL inmutable de R2.
       const rel=/^segment-\d{4}\/manifest\.json$/.test(segment.file);
       const absolute=/^https:\/\/libros\.vitruvius-digital-library\.org\/corpus\/indice\/ampliacion\/[a-f0-9]{24}\/segment-\d{4}\/manifest\.json$/.test(segment.file);
@@ -87,14 +88,15 @@ function catalogues(){
       if(info.schema!=="vitruvia-classics-lexical-index-v1"||!Array.isArray(info.index)||info.index.length!==segment.works)throw Error("Segmento discordante");
       return {base:segmentUrl.slice(0,-"manifest.json".length),info};
      }));
-     if(segments.reduce((n,s)=>n+s.info.works,0)!==extra.works)throw Error("Cobertura segmentada discordante");
+     const segments=attempts.filter(r=>r.status==="fulfilled").map(r=>r.value);
+     if(segments.reduce((n,s)=>n+s.info.works,0)!==extra.works)expansionComplete=false;
      out.push(...segments);
     }else{
      if(extra.schema!=="vitruvia-classics-lexical-index-v1"||!Array.isArray(extra.index)||extra.works!==extra.index.length)throw Error("Índice ampliado discordante");
      out.push({base:remoteBase,info:extra});
     }
    }
-  }catch{/* The original index remains usable if the optional expansion is offline. */}
+  }catch{expansionComplete=false;/* Keep local index, but never certify incomplete coverage. */}
   // Independently transcribed critical editions; keep their identities and loci separate.
   try{
    const base="data/index/classics-critical-vitruvius-2026-11-27/";
@@ -137,7 +139,7 @@ function manifest(){
    index.push({...work,i:index.length,indexSource:base,indexSourceIndex:sourceIndex});
   }
   return {...first,index,works:index.length,passages:index.reduce((n,w)=>n+(w.passages||0),0),tokens:index.reduce((n,w)=>n+(w.tokens||0),0),
-   sourceCount:sources.length,generated:sources.map(s=>s.info.generated).sort().at(-1),
+   sourceCount:sources.length,expansionComplete,generated:sources.map(s=>s.info.generated).sort().at(-1),
    method:first.method+" La ampliación R2 se consulta por fragmentos y conserva la procedencia de cada edición."};
  });
  return manifestTask;
@@ -179,7 +181,7 @@ async function lookup(query,options){
  const stem=Philology?Philology.stem(raw,script==="greek"?"greek":script==="hebrew"?"hebrew":"latin"):raw.toLowerCase();
  const languages=languagesFor(raw,settings);
  const hits=[];
- let total=0,complete=true;
+ let total=0,complete=info.expansionComplete!==false;
  const sourceWorks=new Map(info.index.map(w=>[w.indexSource+"|"+w.indexSourceIndex,w]));
  for(const {base,info:sourceInfo} of await catalogues())for(const language of languages){
   if(Array.isArray(sourceInfo.languages)&&!sourceInfo.languages.some(l=>l.language===language))continue;
