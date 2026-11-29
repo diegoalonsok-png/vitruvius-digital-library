@@ -1766,6 +1766,8 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ const semanticQuestion=!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null;
+ if(semanticQuestion)q=semanticQuestion.subject;
  const localConceptRows=window.VitruviaEntityResolver?.documentedConceptRows?.(q,S.lang)||[];
  q=window.VitruviaEntityResolver?.canonicalConcept?.(q)||q;
  S.semanticRanks=null;
@@ -1805,7 +1807,7 @@ async function search(){
  // Mostrar la ficha inicial sin esperar bibliotecas extensas ni APIs secundarias.
  document.body.classList.add("vitruvia-reading");
  window.VitruviaSearchSnapshot={query:q,rows:[]};
- window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q}}));
+ window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,semanticQuestion}}));
  const contextualRetrieval=window.VitruviaConversation?.retrievalQuery(q)||q;
  if(contextualRetrieval!==q)questionPlan={...questionPlan,kind:"followup",topic:contextualRetrieval,queries:[]};
  $("clear-search").hidden=false;
