@@ -2691,11 +2691,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 let queued=false;new MutationObserver(rs=>{if(queued||!rs.some(r=>r.addedNodes.length||r.type==="characterData"))return;queued=true;queueMicrotask(()=>{queued=false;clean()})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
 </script>
+
+<style>#vr-answer-slot .vr-research-answer-section{margin:0 0 18px}#vr-answer-slot .vr-research-answer-section h4{font:600 17px/1.5 system-ui,sans-serif;margin:0 0 5px;color:inherit}#vr-answer-slot .vr-research-answer-section p{font-size:17px!important}#vr-answer-slot .vr-research-answer-section a{display:inline-block;margin:0 0 5px}</style>
 <footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
-<style>#vr-answer-slot .vr-research-answer-section{margin:0 0 18px}#vr-answer-slot .vr-research-answer-section h4{font:600 17px/1.5 system-ui,sans-serif;margin:0 0 5px;color:inherit}#vr-answer-slot .vr-research-answer-section p{font-size:17px!important}#vr-answer-slot .vr-research-answer-section a{display:inline-block;margin:0 0 5px}</style>
 </body></html>
 
 
