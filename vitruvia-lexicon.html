@@ -864,7 +864,7 @@ html[data-theme=light] .lx-attestations .lx-attestation-row{border-bottom-color:
 <script src="assets/scholarly-query-tools.js?v=20261111-lexicon-citation-controls-v1" defer></script>
 <script src="assets/classical-lexicon.js?v=20261112-externo" defer></script>
 <script defer src="assets/classics-lexical-popup.js?v=20261129-context-only"></script>
-<script defer src="assets/sitio-integrado.js?v=20261112-atlas"></script><script defer src="assets/sentido-bibliotheca.js?v=20261112-sentido2"></script><script src="assets/lexicon-classics-bridge.js?v=20261129-auto-author-title-v8" defer></script>
+<script defer src="assets/sitio-integrado.js?v=20261112-atlas"></script><script defer src="assets/sentido-bibliotheca.js?v=20261112-sentido2"></script><script src="assets/lexicon-classics-bridge.js?v=20261129-passage-click-v9" defer></script>
 <script defer src="assets/lexicon-xlsx-export.js?v=20261129-v1"></script>
 <script defer src="assets/lexicon-full-concordance.js?v=20261129-auto-author-title-v8"></script>
 <script defer src="assets/lexicon-philosophical-context.js?v=20261129-en-rounded-v2"></script>
@@ -1134,10 +1134,17 @@ html.lx-active-research #lx-active-search-slot{padding:12px 0 4px}
 </script>
 <style id="lx-clean-header-navigation">
 .site-shell>.nav .navlinks{display:none!important}
-.site-shell>.nav{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto!important;gap:8px 16px!important}
-.site-shell>.nav .logo-small{grid-column:1!important;grid-row:1!important}
-.site-shell>.nav .navtools{grid-column:2!important;grid-row:1!important;justify-self:end!important;flex-wrap:wrap!important}
-@media(max-width:880px){.site-shell>.nav{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}.site-shell>.nav .navtools{grid-column:1!important;grid-row:2!important;justify-self:stretch!important;justify-content:flex-start!important}}
+.site-shell>.nav{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px clamp(8px,1.5vw,20px)!important}
+.site-shell>.nav .logo-small{display:inline-flex!important;flex:0 0 auto!important;align-items:baseline!important;gap:5px;white-space:nowrap!important;width:auto!important;margin:0!important}
+.site-shell>.nav .logo-small small{display:inline!important;white-space:nowrap!important}
+.site-shell>.nav .navtools{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;min-width:0!important;gap:7px!important;margin:0!important;overflow:visible!important}
+.site-shell>.nav .navtools>*{flex:0 0 auto!important;white-space:nowrap!important;margin-block:0!important}
+.site-shell>.nav .navtools #lx-lang{min-width:0!important;width:clamp(105px,15vw,190px)!important}
+@media(max-width:640px){
+ .site-shell>.nav{flex-wrap:wrap!important}
+ .site-shell>.nav .navtools{flex:1 1 100%!important;justify-content:flex-start!important;flex-wrap:nowrap!important}
+ .site-shell>.nav .navtools #lx-lang{width:105px!important}
+}
 </style>
 <style id="lx-remove-horizontal-separators">
 /* Clean the main reading flow without removing tree branches or text highlights. */
