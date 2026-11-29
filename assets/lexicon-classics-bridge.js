@@ -353,7 +353,7 @@ function showIndexedWorks(rows){
   groups.get(row.workId).editions.push(row);
  }
  if(!groups.size){workSummary.hidden=true;return}
- const heading=document.createElement("h4");heading.textContent="Libros con la palabra · "+groups.size+" obra"+(groups.size===1?"":"s");
+ const heading=document.createElement("h4");heading.textContent="Obras localizadas por el índice preliminar · "+groups.size+" obra"+(groups.size===1?"":"s");
  const note=document.createElement("p");note.textContent="Frecuencia de la raíz en cada edición; no se suman textos originales y traducciones. Debajo figuran los párrafos con coincidencias literales verificadas.";
  const ol=document.createElement("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
  for(const [id,g] of [...groups].sort((a,b)=>a[1].title.localeCompare(b[1].title,"es"))){
@@ -418,11 +418,11 @@ async function selectLibraryWork(workId){
  if(!workId||!term||term!==currentQuery||typeof window.ClassicsCorpusSearch?.searchPassages!=="function")return;
  const token=++serial;
  selectedWorkId=workId;
- button.disabled=true;semantic.disabled=true;
+ semantic.disabled=true;
  status.textContent="Recuperando todos los pasajes de la obra seleccionada…";
  try{
   // Do not use the global 12-passages-per-edition preview for this work.
-  const specific=await window.ClassicsCorpusSearch.searchPassages(term,{workId,allMatches:true,includeOCR:false,maxPerEdition:100000});
+  const specific=await window.ClassicsCorpusSearch.searchPassages(/^logos$/i.test(term)?[term,"λόγος"]:term,{workId,allMatches:true,includeOCR:false,maxPerEdition:100000});
   if(token!==serial)return;
   const remaining=currentLiteralRows.filter(row=>row.workId!==workId);
   const selected=specific.filter(row=>row.workId===workId);
@@ -445,7 +445,7 @@ async function execute(mode="literal"){
  const q=input.value.trim(),token=++serial;list.replaceChildren();workSummary.replaceChildren();workSummary.hidden=true;selectedWorkId="";currentLiteralRows=[];selectedLiteralRows=[];translationContext=null;currentQuery=q;
  if(!/[\p{L}]/u.test(q)){status.textContent="Escriba una palabra griega o latina para consultar los textos indexados.";return}
  if(!window.ClassicsCorpusSearch){status.textContent="El motor de textos clásicos no está disponible.";return}
- button.disabled=true;semantic.disabled=true;status.textContent="Buscando pasajes en las ediciones indexadas…";
+ semantic.disabled=true;status.textContent="Buscando pasajes en las ediciones indexadas…";
  try{
   if(mode==="semantic"){
    const rows=await window.ClassicsCorpusSearch.semanticSearch(q,{limit:32});
@@ -490,7 +490,8 @@ async function execute(mode="literal"){
    let summaryShown=0;
    if(window.ClassicsCorpusSearch.indexSummary){
     try{
-     const quick=await window.ClassicsCorpusSearch.indexSummary(q,{limit:600});
+     const terms=/^logos$/i.test(q)?[q,"λόγος"]:[q];
+     const quick=(await Promise.all(terms.map(term=>window.ClassicsCorpusSearch.indexSummary(term,{limit:10000,translations:false})))).flat();
      if(token!==serial)return;
      if(quick.length){
       showIndexedWorks(quick);
@@ -513,7 +514,7 @@ async function execute(mode="literal"){
      " · ediciones examinadas: "+progress.checked+"/"+progress.total+
      ". Vista rápida; el recorrido completo se inicia en Concordancia completa.";
    };
-   const rows=await window.ClassicsCorpusSearch.searchPassages(q,{limit:160,maxPerEdition:12,previewEditions:48,language:greek?"grc":"",onProgress});
+   const rows=await window.ClassicsCorpusSearch.searchPassages(/^logos$/i.test(q)?[q,"λόγος"]:q,{limit:160,maxPerEdition:12,previewEditions:48,language:greek?"grc":"",onProgress});
    if(token!==serial)return;
    /* El resumen por edición se sustituye por los pasajes verificados, pero las
       fichas de la frase se conservan: son un hallazgo distinto y más preciso. */
@@ -550,7 +551,7 @@ document.getElementById("lx-ui")?.addEventListener("change",()=>{
   translationSelect.value=lang;translationSelect.dispatchEvent(new Event("change"));
  }
 });
-button.addEventListener("click",()=>execute("literal"));
+button.addEventListener("click",()=>{const full=window.VitruviaFullConcordance;if(full?.startFromSearch){full.startFromSearch();return}const panel=document.getElementById("lx-full-concordance");if(panel){panel.open=true;panel.scrollIntoView({block:"start"});return}status.textContent="La concordancia completa no se ha cargado. Recargá la página para acceder al recorrido integral."});
 semantic.addEventListener("click",()=>execute("semantic"));
 // Corpus complementario explícitamente bajo demanda: el buscador principal
 // no debe lanzar una segunda búsqueda exhaustiva de todas las ediciones.
@@ -594,7 +595,7 @@ const singleWord=q=>typeof q==="string"&&q.length<=100&&/^[\p{L}\p{M}]+(?:[-'’
 function autoLiteralQuery(query){
  const q=String(query||"").trim();
  if(!singleWord(q)||input.value.trim()!==q)return;
- if(currentQuery===q&&(button.disabled||!workSummary.hidden||list.childElementCount))return;
+ if(currentQuery===q&&(semantic.disabled||!workSummary.hidden||list.childElementCount))return;
  void execute("literal");
 }
 window.addEventListener("vitruvia:lexicon-search",event=>{
