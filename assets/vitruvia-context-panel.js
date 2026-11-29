@@ -328,9 +328,11 @@ function redraw(keepPosition=true){
  else panel.scrollTop=0;
 }
 window.addEventListener('vitruvia:search',e=>{
+ if(e.detail?.fastLocal){lastQuery='';currentRows=[];subjectPortrait=null;clearArticlePortrait();requestId++;panel.hidden=true;panel.replaceChildren();return}
  const next=String(e.detail?.query||'').trim();subjectPortrait=null;clearArticlePortrait();if(norm(next)!==norm(lastQuery))expandedBibliography=false;lastQuery=next;currentRows=[];redraw(false);
 });
 window.addEventListener('vitruvia:results',e=>{
+ if(e.detail?.fastLocal)return;
  const q=String(e.detail?.query||'').trim();
  // Recover a missed initial search event when a cached search starts first.
  if(q&&!lastQuery&&norm(q)===norm($('query')?.value)){lastQuery=q;expandedBibliography=false}
