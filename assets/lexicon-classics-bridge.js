@@ -345,18 +345,21 @@ function groupByWork(rows){
   String(groups.get(a)[0]?.author||"").localeCompare(String(groups.get(b)[0]?.author||""),"es")||
   String(groups.get(a)[0]?.title||"").localeCompare(String(groups.get(b)[0]?.title||""),"es"));
 }
-function showIndexedWorks(rows){
+function showIndexedWorks(rows,registry=[]){
  workSummary.replaceChildren();
  if(!Array.isArray(rows)||!rows.length){workSummary.hidden=true;return}
- const groups=new Map();
+ const groups=new Map(),metadata=new Map(),seen=new Set();
+ for(const e of registry){if(e.workId&&!metadata.has(e.workId))metadata.set(e.workId,e)}
  for(const row of rows){
   if(!row.workId||!Number.isFinite(row.count)||row.count<=0)continue;
-  if(!groups.has(row.workId))groups.set(row.workId,{title:String(row.title||row.workId).replace(/\s*·\s*[^·]+\s*·\s*\d+\s+coincidencias\s*$/i,""),author:row.workAuthor||"",editions:[]});
+  const identity=[row.workId,row.language,row.source||row.link,row.count].join("|");if(seen.has(identity))continue;seen.add(identity);
+  const meta=metadata.get(row.workId);
+  if(!groups.has(row.workId))groups.set(row.workId,{title:meta?.title||String(row.title||row.workId).replace(/\s*·\s*[^·]+\s*·\s*\d+\s+coincidencias\s*$/i,""),author:meta?.author||row.workAuthor||"",editions:[]});
   groups.get(row.workId).editions.push(row);
  }
  if(!groups.size){workSummary.hidden=true;return}
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
- const disclosure=make("details");disclosure.className="lx-work-catalogue";disclosure.open=groups.size<=12;
+ const disclosure=make("details");disclosure.className="lx-work-catalogue";disclosure.open=true;
  const summary=make("summary","Obras localizadas por el índice preliminar · "+groups.size+" obras");disclosure.append(summary);
  const note=make("p","Frecuencia por edición, no suma de originales y traducciones. Seleccioná una obra para leer sus pasajes. El índice preliminar no certifica el recuento literal completo.");
  const toolbar=make("div");toolbar.className="lx-work-filter";
@@ -366,7 +369,7 @@ function showIndexedWorks(rows){
  toolbar.append(search,order,prev,counter,next);
  const ol=make("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
  const norm=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase().replace(/ς/g,"σ");
- let page=0;const size=24;
+ let page=0;const size=10;
  function paint(){
   const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>norm([id,g.title,g.author,...g.editions.map(e=>e.author)].join(" ")).includes(term)).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
   const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(page+1)+" / "+(max+1)+" · "+entries.length+" obras";prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;
@@ -378,7 +381,24 @@ function showIndexedWorks(rows){
   }
  }
  search.addEventListener("input",()=>{page=0;paint()});order.addEventListener("change",()=>{page=0;paint()});prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
- disclosure.append(note,toolbar,ol);workSummary.append(disclosure);workSummary.hidden=false;paint();
+ const exports=make("div");exports.className="lx-work-filter";
+ const action=(label,fn)=>{const b=make("button",label);b.type="button";b.className="lx-library-button";b.addEventListener("click",fn);exports.append(b);return b};
+ const query=input.value.trim();
+ const sorted=()=>[...groups].sort((a,b)=>String(a[1].author||a[1].title).localeCompare(String(b[1].author||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
+ const lines=()=>sorted().flatMap(([id,g])=>g.editions.map(e=>[g.author,g.title,id,langs[e.language]||e.language,e.count,e.source||""]));
+ const headers=["Autor","Obra","ID","Idioma","Frecuencia preliminar","Fuente"];
+ const title="Vitruvia Lexicon · "+query+" · "+groups.size+" obras · índice preliminar";
+ const save=(blob,name)=>{const url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+ const cell=v=>{let x=String(v??"");if(/^[\s]*[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function report(){return '<!doctype html><html lang="es"><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:14px/1.5 Arial;margin:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #aaa;padding:6px;text-align:left;overflow-wrap:anywhere}thead{display:table-header-group}tr{break-inside:avoid}</style><h1>'+esc(title)+'</h1><p>Recuentos del índice por edición; no son coincidencias literales verificadas. No se suman ediciones. Para pasajes y traducciones, ejecutar la concordancia completa.</p><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+lines().map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></html>'}
+ action("Excel · listado CSV",()=>save(new Blob(["\uFEFF",[[title],headers,...lines()].map(row=>row.map(cell).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),"vitruvia-indice.csv"));
+ action("Word · listado HTML",()=>save(new Blob([report()],{type:"text/html;charset=utf-8"}),"vitruvia-indice.html"));
+ action("PDF · imprimir",()=>{const url=URL.createObjectURL(new Blob([report()],{type:"text/html;charset=utf-8"}));const a=make("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();});
+ action("Correo",()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(title+"\nAdjuntar manualmente el informe descargado desde Lexicon.")});
+ action("Pasajes y traducciones · concordancia completa",()=>{window.VitruviaFullConcordance?.startFromSearch()});
+ const wordBox=make("div");wordBox.className="lx-work-filter";const word=make("input");word.type="search";word.value=query;word.placeholder="Buscar otra palabra…";word.setAttribute("aria-label","Buscar otra palabra en las obras");const go=make("button","Buscar palabra");go.type="button";go.className="lx-library-button";const submitWord=()=>{const value=word.value.trim();if(!value)return;input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("lx-form")?.requestSubmit();if(!document.getElementById("lx-form"))void execute("literal")};go.addEventListener("click",submitWord);word.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitWord()}});wordBox.append(word,go);
+ disclosure.append(note,wordBox,toolbar,ol,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
 }
 function showLiteralRows(rows,editions){
  list.replaceChildren();
@@ -505,7 +525,8 @@ async function execute(mode="literal"){
      const quick=(await Promise.all(terms.map(term=>window.ClassicsCorpusSearch.indexSummary(term,{limit:10000,translations:false})))).flat();
      if(token!==serial)return;
      if(quick.length){
-      showIndexedWorks(quick);
+      const metadata=await registeredEditions();if(token!==serial)return;
+      showIndexedWorks(quick,metadata);
       summaryShown=quick.length;
       status.textContent=quick.length+" ediciones contienen la raíz consultada. Recuperando los párrafos literales…";
      }
