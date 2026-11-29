@@ -1250,7 +1250,7 @@ html body .hero #search-form #query::selection{
 <div class="eyebrow">BIBLIOTHECA VITRUVII · INSTRUMENTUM QUAERENDI</div>
 <h1>Vitruvia</h1>
 <p class="lead" id="lead">Vitruvia es un buscador universal con orientación académica. Investiga personas, obras, lugares y cualquier tema en enciclopedias, fuentes documentales, bibliografía e imágenes con procedencia identificable.</p>
-<p class="pwa-front-entry"><a href="instalar-apps.html" data-pwa-install>Instalar Vitruvia</a><a href="vitruvia-lexicon.html" class="lexicon-front-entry" title="Vitruvia Lexicon: léxico griego y latino, etimología, sintaxis y frases del mundo antiguo">Lexicon · griego y latín ↗</a><a href="https://blackline-cad.org/" class="cad-front-entry" target="_blank" rel="noopener" title="CAD2D3D: CAD de arquitectura en línea, 2D y 3D, con láminas de los tratados clásicos">CAD2D3D · arquitectura ↗</a></p>
+
 <details id="vr-original-search" open><summary>Buscador y opciones</summary><div class="search-wrap"><form class="searchform" id="search-form" role="search" autocomplete="off"><span class="icon-search" aria-hidden="true">⌕</span><button type="button" id="vr-visual-add" class="vr-visual-icon vr-visual-add" aria-label="Agregar imagen o archivo" aria-expanded="false" aria-controls="vr-visual-panel" title="Agregar imagen o archivo">+</button><input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar en Vitruvio, códices, manuscritos, libros antiguos…" aria-label="Buscar en Vitruvia" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-suggestions" role="combobox" required maxlength="180"><button type="button" id="clear-search" class="clear-search" aria-label="Limpiar búsqueda" title="Limpiar búsqueda" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button type="button" id="vr-visual-camera" class="vr-visual-icon" aria-label="Buscar con imagen" title="Buscar con imagen" aria-controls="vr-visual-panel" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5H5a2 2 0 0 0-2 2v2M17 5h2a2 2 0 0 1 2 2v2M3 15v2a2 2 0 0 0 2 2h2M21 15v2a2 2 0 0 1-2 2h-2"/><path d="m8 9 1.1-1.6h5.8L16 9h1.4a1.6 1.6 0 0 1 1.6 1.6v4.8a1.6 1.6 0 0 1-1.6 1.6H6.6A1.6 1.6 0 0 1 5 15.4v-4.8A1.6 1.6 0 0 1 6.6 9Z"/><circle cx="12" cy="12.8" r="2.2"/></svg></button>
 <button type="submit" id="submit">Buscar ↗</button></form><div class="search-utility"><button type="button" id="clear-all" class="clear-all" hidden>Borrar búsqueda</button><button type="button" id="search-privacy" class="search-privacy" aria-pressed="false" title="Evita guardar la consulta en la URL; las fuentes externas reciben los términos buscados."><span aria-hidden="true">◇</span> Consulta privada: desactivada</button></div><div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda" hidden></div></div>
@@ -2664,6 +2664,35 @@ body.vitruvia-reading #vr-answer-slot :is(#vr-semantic-answer,#vr-question-answe
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="vr-remove-secondary-sectors-20261129">
+/* Search only: remove promotional shortcuts and redundant legacy tool rows.
+   The underlying controls and linked sites are preserved. */
+body #main-content .pwa-front-entry,
+body #main-content #sb-panel,
+body #main-content #vitruvia-compact-nav,
+body #main-content #vitruvia-session-tools,
+body #main-content .vitruvia-session-status,
+body #main-content .search-utility,
+body #main-content #vr-legacy-academic-actions{display:none!important}
+</style>
+<script id="vr-remove-secondary-sectors">
+(()=>{"use strict";
+const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const labels=new Set(["copiar enlace de busqueda","copiar referencia","guia universitaria","como citar","procedencia y cobertura","copy search link","copy reference","university guide","how to cite","provenance and coverage","copier le lien de recherche","copier la reference","guide universitaire","comment citer","provenance et couverture"]);
+function clean(){
+ const main=document.getElementById("main-content");if(!main)return;
+ const hero=main.querySelector(".hero");if(!hero)return;
+ // Legacy widgets may be inserted by deferred scripts. Match entire labels,
+ // only inside the search header; article references remain untouched.
+ const hits=[...hero.querySelectorAll("a,button")].filter(e=>labels.has(normalize(e.textContent)));
+ const parents=new Set(hits.map(x=>x.parentElement).filter(Boolean));
+ for(const p of parents){const children=[...p.querySelectorAll("a,button")];if(children.length>=2&&children.every(e=>labels.has(normalize(e.textContent)))&&!p.querySelector("input,textarea,select,form")){p.id=p.id||"vr-legacy-academic-actions";p.hidden=true;p.style.setProperty("display","none","important")}}
+ for(const e of hits){e.hidden=true;e.style.setProperty("display","none","important")}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean,{once:true});else clean();
+let queued=false;new MutationObserver(rs=>{if(queued||!rs.some(r=>r.addedNodes.length||r.type==="characterData"))return;queued=true;queueMicrotask(()=>{queued=false;clean()})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body></html>
 
 
