@@ -280,7 +280,7 @@ function addResult(row,editions){
  const card=document.createElement("article");card.className="lx-library-result";
  if(row.workId)card.dataset.work=row.workId;if(row.locus)card.dataset.locus=row.locus;
  const top=document.createElement("p");top.className="lx-library-meta";
- top.textContent=[row.language?.toUpperCase(),row.edition,row.ocr?"OCR histórico, no cotejado":""].filter(Boolean).join(" · ");
+ top.textContent=[row.language?.toUpperCase(),row.conceptEquivalent?"Equivalencia conceptual: λόγος / ratio (no coincidencia literal griega)":"",row.edition,row.ocr?"OCR histórico, no cotejado":""].filter(Boolean).join(" · ");
  const passage=document.createElement("a");passage.className="lx-library-result-link";
  passage.href=safeUrl(row.link)||"bibliotheca-graeca-latina.html";
  passage.textContent=[row.author,row.title,row.locus].filter(Boolean).join(" · ")||"Pasaje clásico";
@@ -370,7 +370,7 @@ function showIndexedWorks(rows,registry=[]){
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
  const disclosure=make("section");disclosure.className="lx-work-catalogue lx-work-catalogue-flat";
  const summary=make("strong","Obras/ediciones candidatas · "+groups.size);summary.className="lx-work-compact-title";
- const note=make("p","El índice propone obras/ediciones candidatas, no coincidencias literales verificadas. La búsqueda consulta "+Object.values(directCorpusTerms(input.value.trim())).join(" / ")+". Los recuentos por edición no se suman como obras distintas. Filtrá por autor o título.");
+ const note=make("p","El índice propone obras/ediciones candidatas, no coincidencias literales verificadas. La búsqueda consulta "+Object.values(directCorpusTerms(input.value.trim())).join(" / ")+(isLogosQuery(input.value.trim())?"; Vitruvio también por su equivalente latino ratio (no literal griego)":"")+". Los recuentos por edición no se suman como obras distintas. Filtrá por autor o título.");
  const toolbar=make("div");toolbar.className="lx-work-filter";
  const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
  const order=make("select");order.setAttribute("aria-label","Orden alfabético");for(const [v,t] of [["author","Autor A–Z"],["title","Obra A–Z"]]){const o=make("option",t);o.value=v;order.append(o)}
@@ -381,12 +381,12 @@ function showIndexedWorks(rows,registry=[]){
  const empty=make("p","No se encontraron obras con ese autor o título entre las coincidencias de la palabra consultada. Probá otro nombre o consultá Todas las obras en Concordancia completa.");empty.setAttribute("role","status");empty.hidden=true;
  let page=0;const size=10;
  function paint(){
-  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>{const author=norm(g.author),title=norm(g.title);const terms=term.split(/\s+/).filter(Boolean);return terms.every(t=>author.includes(t)||title.includes(t))}).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
+  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>{const author=norm(g.author),title=norm(g.title),aliases=isVitruviusWork(id,g)?"vitruvio vitruvius vitruve marcus vitruvius pollio marco vitruvio polion de architectura":"";const terms=term.split(/\s+/).filter(Boolean);return terms.every(t=>author.includes(t)||title.includes(t)||aliases.includes(t))}).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
   const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+(entries.length?page*size+1:0)+"–"+Math.min((page+1)*size,entries.length)+" de "+entries.length;prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;ol.style.setProperty('--lx-catalogue-rows',String(Math.max(1,Math.ceil(Math.min(size,Math.max(0,entries.length-page*size))/2))));empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
    a.href="#lx-library-passages";a.addEventListener("click",event=>{event.preventDefault();void selectLibraryWork(id,g)}); if(directCorpusTerms(input.value.trim()).la==="symmetria"){const f=make("button","Formas del lema");f.type="button";f.className="lx-library-button";f.style.cssText="font-size:11px;margin-left:8px;padding:2px 6px";f.addEventListener("click",()=>void selectLibraryWork(id,g,true));counts.append(f);}
-   counts.prepend(document.createTextNode(g.editions.map(v=>(langs[v.language]||v.language)+": "+v.count).join(" · ")));
+   counts.prepend(document.createTextNode(g.editions.map(v=>(langs[v.language]||v.language)+(v.conceptEquivalent?" · equivalente "+v.conceptEquivalent:"")+": "+v.count).join(" · ")));
    li.append(a,counts);ol.append(li);
   }
  }
@@ -395,7 +395,7 @@ function showIndexedWorks(rows,registry=[]){
  const action=(label,fn)=>{const b=make("button",label);b.type="button";b.className="lx-library-button";b.addEventListener("click",fn);exports.append(b);return b};
  const query=input.value.trim();
  const sorted=()=>[...groups].sort((a,b)=>String(a[1].author||a[1].title).localeCompare(String(b[1].author||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
- const lines=()=>sorted().flatMap(([id,g])=>g.editions.map(e=>[g.author,g.title,id,langs[e.language]||e.language,e.count,e.source||""]));
+ const lines=()=>sorted().flatMap(([id,g])=>g.editions.map(e=>[g.author,g.title,id,(langs[e.language]||e.language)+(e.conceptEquivalent?" · equivalente "+e.conceptEquivalent:""),e.count,e.source||""]));
  const headers=["Autor","Obra","ID","Idioma","Frecuencia preliminar","Fuente"];
  const title="Vitruvia Lexicon · "+query+" · "+groups.size+" obras · índice preliminar";
  const save=(blob,name)=>{const url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};
@@ -492,6 +492,9 @@ function directCorpusTerms(q){
  if(key==="logos"||key==="λογοσ")return {grc:"λόγος"};
  return /[Ͱ-Ͽἀ-῿]/u.test(q)?{grc:q}:{la:q};
 }
+function isLogosQuery(q){return directCorpusTerms(q).grc==="λόγος"}
+function logosLatinForms(){return ["ratio","rationis","rationi","rationem","ratione","rationes","rationum","rationibus"]}
+function isVitruviusWork(id,meta={}){return /vitruv|krohn-1912|rose-1899/i.test([id,meta?.author,meta?.title].join(" "))}
 function verifiedCorpusTerms(q,language,inflections=false){
  const terms=directCorpusTerms(q),base=terms[language];
  if(!base)return [];
@@ -523,10 +526,12 @@ async function selectLibraryWork(workId,meta=null,inflections=false){
   }
   const specific=[];let failedEditions=0,loadedEditions=0;
   for(const l of languages){
-   const forms=verifiedCorpusTerms(term,l,inflections);
+   const equivalent=l==="la"&&isLogosQuery(term)&&isVitruviusWork(workId,meta);
+   const forms=equivalent?logosLatinForms():verifiedCorpusTerms(term,l,inflections);
    if(!forms.length)continue;
    const unique=[...new Map(forms.map(f=>[(window.ClassicalLexicon?.fold?.(f)||f.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()),f])).values()];
-   specific.push(...await window.ClassicsCorpusSearch.searchPassages(unique,{workId,language:l,allMatches:true,includeOCR:false,maxPerEdition:100000}));
+   const found=await window.ClassicsCorpusSearch.searchPassages(unique,{workId,language:l,allMatches:true,includeOCR:false,maxPerEdition:100000});
+   specific.push(...found.map(row=>equivalent?{...row,conceptEquivalent:"ratio"}:row));
    if(token!==serial)return;
    const d=window.ClassicsCorpusSearch.diagnostics?.()||{};failedEditions+=d.failed||0;loadedEditions+=d.loaded||0;
   }
@@ -541,7 +546,7 @@ async function selectLibraryWork(workId,meta=null,inflections=false){
   }
   showLiteralRows(selected,currentEditions);
   const count=selected.reduce((n,r)=>n+(Number(r.hitsInPassage)||0),0);
-  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias de "+(inflections?"formas flexionadas del lema":"grafía exacta por lengua")+" mostradas en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
+  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias de "+(selected.some(row=>row.conceptEquivalent)?"formas latinas de ratio (equivalencia contextual de λόγος)":inflections?"formas flexionadas del lema":"grafía exacta por lengua")+" mostradas en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
   const section=[...list.querySelectorAll(".lx-library-work-group")].find(e=>e.dataset.workId===workId);
   section?.scrollIntoView({behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});
   // Translations are populated by the existing per-passage reader; do not block original text on them.
@@ -600,6 +605,11 @@ async function execute(mode="literal"){
     try{
      const terms=Object.values(directCorpusTerms(q));
      const quick=(await Promise.all(terms.map(term=>window.ClassicsCorpusSearch.indexSummary(term,{limit:10000,translations:false})))).flat();
+     // Preserve Greek literal results. Add Vitruvius separately as a documented Latin equivalent.
+     if(isLogosQuery(q)){
+      const equivalent=await window.ClassicsCorpusSearch.indexSummary("ratio",{limit:10000,translations:false}).catch(()=>[]);
+      quick.push(...equivalent.filter(row=>row.language==="la"&&isVitruviusWork(row.workId,{author:row.workAuthor,title:row.title})).map(row=>({...row,conceptEquivalent:"ratio"})));
+     }
      if(token!==serial)return;
      if(quick.length){
       const metadata=await registeredEditions();if(token!==serial)return;
