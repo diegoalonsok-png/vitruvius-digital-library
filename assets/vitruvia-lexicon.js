@@ -473,7 +473,7 @@ async function run(push=true){
   if(ctxDropped||S.ctxAll){const b=el("p",{class:"lx-small lx-ctx-note"},S.ctxAll?T("Se muestran todas las coincidencias de la tabla, sin el filtro contextual. "):`${ctxDropped} ${T("coincidencias descartadas: el análisis contextual (Stanza) asigna allí otro lema.")} `,el("button",{type:"button",class:"lx-btn",onclick:()=>{S.ctxAll=!S.ctxAll;run(false)}},S.ctxAll?T("Aplicar el filtro contextual"):T("Mostrarlas también")));$("#lx-results").prepend(b)}
   if(S.mode==="palabra"&&!res.hits.length&&parsed.steps.length===1&&parsed.steps[0].term.type==="form"&&!/^\*/.test(q)){const P=await findPerson(q);if(!isCurrent())return;
    if(P){await renderPerson(P,q);return}}
-  if(S.mode==="palabra"&&!res.hits.length&&parsed.steps.length===1&&parsed.steps[0].term.type==="form"){const box=$("#lx-entry");box.hidden=false;box.replaceChildren(el("header",{class:"lx-entry-head"},el("div",{class:"article-kicker"},"LEXICON · ETYMOLOGIA"),el("h2",{},q),el("p",{class:"article-byline"},"Sin pasajes en el corpus antiguo local: se ofrecen su etimología y su raíz semántica antigua.")));const cc=await findConcept(q);if(!isCurrent())return;
+  if(S.mode==="palabra"&&!res.hits.length&&parsed.steps.length===1&&parsed.steps[0].term.type==="form"){const box=$("#lx-entry");box.hidden=false;box.replaceChildren(el("header",{class:"lx-entry-head"},el("div",{class:"article-kicker"},"LEXICON · ETYMOLOGIA"),el("h2",{},q),el("p",{class:"article-byline"},"Sin pasajes en el corpus antiguo local: se ofrecen su etimología y su raíz semántica antigua.")));void appendGreekCorrelates(box.querySelector(".lx-entry-head"),q,[],resolveLang(q));const cc=await findConcept(q);if(!isCurrent())return;
    if(S.expanded&&cc)box.append(conceptCard(cc,q));if(!wordTreeVisible())renderEtymTree(q,resolveLang(q),box);box.append(el("p",{class:"lx-small"},"Sin coincidencia documentada para esta forma. Puede probar Búsqueda ampliada sin modificar la consulta original."))}
  }catch(err){console.error(err);if(isCurrent())setState("No se pudo completar la búsqueda: "+err.message)}
  if(isCurrent())$("#lx-state").dataset.completeQuery=q;
@@ -1099,6 +1099,33 @@ async function renderWordTree(query,isCurrent){
   origin(word,language==="auto"?wordTreeLanguage(word):language);
  }
 }
+// Place documented Greek parallels beside a Latin heading, without changing the search.
+async function appendGreekCorrelates(head,word,lemmas=[],language="la"){
+ if(language!=="la"||!/^\p{Script=Latin}[\p{L}\p{M}]*$/u.test(word))return;
+ const title=head?.querySelector("h2");if(!title)return;
+ const original=word,keys=[word,...lemmas.map(lemmaDisplay)];
+ try{
+  const [etym,concepts]=await Promise.all([S.etym?Promise.resolve(S.etym):load("data/lexicon/etymologicum.json"),conceptus()]);
+  if(!head.isConnected||head.closest("#lx-entry")?.hidden||$("#lx-q").value.trim().replace(/^@/,"")!==original)return;
+  const norm=s=>fold(String(s||""));
+  let matches=keys.map(norm),suggestion="";
+  if(matches.includes("numem")&&!matches.includes("numen")){matches=["numen"];suggestion="numen";}
+  const entries=(etym.entries||[]).filter(e=>e.l==="la"&&matches.includes(norm(e.lemma)));
+  const related=(concepts||[]).filter(e=>(e.la||[]).some(x=>matches.includes(norm(x))));
+  const words=new Map();
+  for(const e of entries)for(const g of e.gr||[])if(g.w)words.set(norm(g.w),{w:g.w,g:g.g||"",source:"Etymologicum"});
+  for(const e of related)for(const w of e.grc||[])if(!words.has(norm(w)))words.set(norm(w),{w,g:"Equivalencia conceptual; depende del contexto",source:"Conceptus"});
+  if(!words.size||title.querySelector(".lx-greek-correlates"))return;
+  const line=el("span",{class:"lx-greek-correlates",title:"Correlatos griegos documentados; no todos son traducciones ni cognados."});
+  if(suggestion)line.append(el("small",{class:"lx-greek-suggestion"},"¿"+suggestion+"? · "));
+  else line.append(el("span",{class:"lx-greek-divider"}," · "));
+  for(const [i,g] of [...words.values()].slice(0,4).entries()){
+   if(i)line.append(" / ");
+   line.append(el("button",{type:"button",class:"lx-formlink",lang:"grc",title:g.g+" · "+g.source,onclick:()=>{$("#lx-q").value=g.w;S.lang="grc";$("#lx-lang").value="grc";S.mode="palabra";renderTabs();run()}},g.w));
+  }
+  title.append(line);
+ }catch{}
+}
 function renderExactEntry(D,word,res){
  const box=$("#lx-entry");box.replaceChildren();box.hidden=false;
  const key=fold(word).replace(/[^\p{L}']/gu,""),an=analyses(D,key);
@@ -1107,7 +1134,7 @@ function renderExactEntry(D,word,res){
   el("div",{class:"article-kicker"},"LEXICON · FORMA EXACTA"),
   el("h2",{lang:D.l},word),
   el("p",{class:"article-byline"},"Coincidencias literales de «"+word+"»: "+res.hits.length+(res.capped?"+":"")+". No se incluyen sinónimos, flexiones ni traducciones."));
- box.append(header);
+ box.append(header);void appendGreekCorrelates(header,word,lemmas,D.l);
  if(lemmas.length){
   const body=el("section",{class:"lx-lemma"});
   for(const lemma of lemmas.slice(0,3)){
@@ -1139,7 +1166,7 @@ async function renderEntry(D,term,res){
  const head=el("header",{class:"lx-entry-head"},el("div",{class:"article-kicker"},`LEXICON · ${D.l==="grc"?"GRAECE":"LATINE"}`),el("h2",{lang:D.l},title),
   el("p",{class:"article-byline"},term.v!==title?`Forma buscada: ${term.v}. `:"",lemmas.length?`${lemmas.length>1?"Lemas posibles":"Lema"} según la lematización automática del corpus.`:"Forma sin lema en el índice local."));
  if(D.l==="grc"){const g=numericLine(lemmas[0]?lemmaDisplay(lemmas[0]):term.v);if(g)head.append(g)}
- box.append(head);
+ box.append(head);void appendGreekCorrelates(head,term.v,lemmas,D.l);
  const grid=el("div",{class:"article-grid"});const body=el("div",{class:"article-body"});const aside=el("aside",{class:"article-aside"});grid.append(body,aside);box.append(grid);
  if(D.l==="grc"&&(fold(term.v)==="λογοσ"||lemmas.some(l=>fold(lemmaDisplay(l))==="λογοσ")))body.append(renderLogosGrammar());
  /* Desambiguación interactiva: una forma, varios lemas posibles. */
