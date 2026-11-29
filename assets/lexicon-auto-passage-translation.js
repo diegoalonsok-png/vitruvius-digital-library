@@ -4,13 +4,22 @@
 const names={en:"English",es:"Castellano",fr:"Français"};
 const pending=[];let active=0;
 const MAX_ACTIVE=2;
+function priority(job){
+ if(!job.host?.isConnected)return -Infinity;
+ const r=job.host.getBoundingClientRect();
+ const distance=Math.max(0,r.top-window.innerHeight,-r.bottom);
+ return (job.manual?1000000:0)-distance;
+}
 function pump(){
  while(active<MAX_ACTIVE&&pending.length){
-  const job=pending.shift();active++;
+  pending.sort((a,b)=>priority(b)-priority(a));
+  const job=pending.shift();
+  if(!job.host?.isConnected){job.reject(Error("Passage removed"));continue}
+  active++;
   Promise.resolve().then(job.run).then(job.resolve,job.reject).finally(()=>{active--;pump()});
  }
 }
-function schedule(run){return new Promise((resolve,reject)=>{pending.push({run,resolve,reject});pump()})}
+function schedule(run,host,manual){return new Promise((resolve,reject)=>{pending.push({run,host,manual,resolve,reject});pump()})}
 // One provider-sized excerpt, centered on the attested match, not the entire locus.
 function compact(value,hitStart=0,hitEnd=hitStart){
  const raw=String(value||"");const bytes=s=>new TextEncoder().encode(s).length;
@@ -27,16 +36,31 @@ function compact(value,hitStart=0,hitEnd=hitStart){
 }
 
 const cache=new Map();
-function translate(text,source,target){
+const storageKey="vdl-lexicon-preview-cache-v2",TTL=30*24*60*60*1000,MAX_STORED=180;
+let stored;
+function localCache(){
+ if(!stored){try{const rows=JSON.parse(localStorage.getItem(storageKey)||"[]");stored=new Map(Array.isArray(rows)?rows.filter(x=>Array.isArray(x)&&x.length===2&&typeof x[0]==="string"&&Date.now()-x[1]?.at<TTL&&typeof x[1]?.value?.text==="string"&&x[1].value.text.length<=2500&&!x[1].value.partial):[])}catch{stored=new Map()}}
+ return stored;
+}
+function rememberTranslation(key,value){
+ if(value.partial||!value.text||value.text.length>2500)return;
+ const rows=localCache();rows.delete(key);rows.set(key,{at:Date.now(),value:{text:value.text,provider:String(value.provider||"Automatic translation"),partial:false}});
+ while(rows.size>MAX_STORED)rows.delete(rows.keys().next().value);
+ try{localStorage.setItem(storageKey,JSON.stringify([...rows]))}catch{}
+}
+function translate(text,source,target,host,manual){
  const key=JSON.stringify([source,target,text]);
+ const saved=localCache().get(key);
+ if(saved&&Date.now()-saved.at<TTL)return Promise.resolve({...saved.value,cached:true});
  if(cache.has(key))return cache.get(key);
  const task=schedule(()=>{
-  if(!window.VitruviaInlineTranslation?.translate)throw Error("Translation service unavailable");
-  return window.VitruviaInlineTranslation.translate(text,source,target);
- });
+  const api=window.VitruviaInlineTranslation;
+  if(!api?.translatePreview)throw Error("Fast translation service unavailable");
+  return api.translatePreview(text,source,target);
+ },host,manual);
  cache.set(key,task);
- task.catch(()=>cache.delete(key));
- if(cache.size>100)cache.delete(cache.keys().next().value);
+ task.then(value=>rememberTranslation(key,value),()=>cache.delete(key));
+ if(cache.size>250)cache.delete(cache.keys().next().value);
  return task;
 }
 // Candidate equivalents from the local Conceptus lexicon (not verified word alignment).
@@ -94,25 +118,25 @@ function mount(host,{text,source,term}){
  const retry=el("button","Retry");retry.type="button";retry.hidden=true;retry.className="lx-library-button";
  block.append(label,output,note,retry);host.append(block);
  let version=0,started=false;
- async function run(){
+ async function run(manual=false){
   started=true;const token=++version,target=select.value;
   output.lang=target;output.textContent={en:"Translating…",es:"Traduciendo…",fr:"Traduction…"}[target];retry.hidden=true;
   try{
-   const result=await translate(original,source,target);
+   const result=await translate(original,source,target,block,manual);
    if(token!==version||!block.isConnected)return;
    highlight(output,result.text,term,source,target);
-   note.textContent=[result.provider,"Machine translation; not a critical edition.",result.partial?"Partial translation.":"",source==="grc"?"Ancient Greek may be treated as modern Greek by the provider.":""].filter(Boolean).join(" · ");
+   note.textContent=[result.provider,result.cached?"Saved translation · local cache":"","Machine translation; not a critical edition.",result.partial?"Partial translation.":"",source==="grc"?"Ancient Greek may be treated as modern Greek by the provider.":""].filter(Boolean).join(" · ");
   }catch(error){
    if(token!==version||!block.isConnected)return;
    output.textContent={en:"Automatic translation unavailable.",es:"Traducción automática no disponible.",fr:"Traduction automatique indisponible."}[target];retry.hidden=false;
   }
  }
- retry.onclick=()=>void run();
- select.onchange=()=>void run();
+ retry.onclick=()=>void run(true);
+ select.onchange=()=>void run(true);
  if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{
    if(entries.some(e=>e.isIntersecting)){observer.disconnect();if(!started)void run()}
-  },{rootMargin:"160px"});
+  },{rootMargin:"32px"});
   observer.observe(host);
  }else{queueMicrotask(()=>{if(block.isConnected&&!started)void run()});}
 }
