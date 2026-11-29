@@ -227,13 +227,215 @@ const UI_TRANSLATIONS={
 
 /* Supplementary fixed translations for the main Bibliotheca page and its work links. */
 Object.assign(UI_TRANSLATIONS,{"Método y fuentes":["Sources and methods","Sources et méthode"],"Estado de indexación":["Indexing status","État de l’indexation"],"Códices tempranos":["Early codices","Codices anciens"],"originales locales ·":["local originals ·","originaux locaux ·"],"originales externos ·":["external originals ·","originaux externes ·"],"traducciones ·":["translations ·","traductions ·"],"obras del repertorio principal ·":["main catalogue works ·","œuvres du catalogue principal ·"],"fichas en total":["records in total","notices au total"],"Bibliotheca ampliada · PDF de dominio público":["Extended Bibliotheca · public-domain PDFs","Bibliotheca élargie · PDF du domaine public"],"Lectura de facsímiles · página a página":["Read facsimiles · page by page","Lire les fac-similés · page par page"],"Códices históricos · bibliotecas custodias":["Historical codices · holding libraries","Codices historiques · bibliothèques dépositaires"],"Matriz codicológica ·":["Codicological matrix ·","Matrice codicologique ·"],"Busca una palabra o frase en todos los libros indexados, o selecciona una obra. Consulta cuántas veces aparece en cada libro y dónde se encuentra.":["Search for a word or phrase across all indexed books, or select a work. See how many times it occurs in each book and where.","Recherchez un mot ou une expression dans tous les livres indexés, ou choisissez une œuvre. Consultez sa fréquence dans chaque livre et les passages concernés."],"La consulta de palabras y frases continúa en Lexicon para latín, griego, castellano, francés e inglés. Bibliotheca conserva los filtros por autor, obra, época y género; Lexicon presenta únicamente los análisis respaldados por sus índices.":["Word and phrase searches continue in Lexicon for Latin, Greek, Spanish, French and English. Bibliotheca retains author, work, period and genre filters; Lexicon shows only analyses supported by its indexes.","La recherche de mots et d’expressions se poursuit dans Lexicon pour le latin, le grec, l’espagnol, le français et l’anglais. Bibliotheca conserve les filtres d’auteur, d’œuvre, d’époque et de genre ; Lexicon n’affiche que les analyses étayées par ses index."],"Filtros académicos · obra, época y locus":["Academic filters · work, period and locus","Filtres scientifiques · œuvre, époque et locus"],"El lema amplía por formas documentadas, sin garantizar desambiguación morfológica completa. Las equivalencias Conceptus no son embeddings neuronales.":["Lemma search adds documented inflected forms, without guaranteeing complete morphological disambiguation. Conceptus equivalents are not neural embeddings.","La recherche par lemme inclut des formes fléchies documentées, sans garantir une désambiguïsation morphologique complète. Les équivalences Conceptus ne sont pas des embeddings neuronaux."],"Cronología aproximada":["Approximate chronology","Chronologie approximative"],"Auditoría documental académica · 281 fichas":["Scholarly documentary audit · 281 records","Audit documentaire scientifique · 281 notices"],"Se han cruzado las 271 fichas críticas existentes y 10 fichas de ediciones adicionales con los repertorios de testimonios, el índice textual y las ediciones PDF catalogadas. Se identifican las fuentes manuscritas documentadas, las referencias bibliográficas, el acceso de lectura y los límites de integridad. Esta auditoría de metadatos":["The 271 existing critical records and 10 additional edition records were cross-referenced with witness catalogues, the textual index and catalogued PDF editions. Documented manuscript sources, bibliographic references, reading access and completeness limits are identified. This metadata audit","Les 271 notices critiques existantes et les 10 notices d’éditions supplémentaires ont été confrontées aux répertoires de témoins, à l’index textuel et aux éditions PDF cataloguées. Les sources manuscrites documentées, les références bibliographiques, les accès à la lecture et les limites d’intégrité sont identifiés. Cet audit de métadonnées"],"no equivale a collatio manuscrita ni certifica que cada edición contenga íntegra la obra antigua":["does not constitute a manuscript collation or certify that every edition contains the complete ancient work","ne constitue pas une collation manuscrite et ne certifie pas que chaque édition contient l’œuvre antique dans son intégralité"],"Consultar el registro académico de las 281 fichas":["Consult the scholarly register of 281 records","Consulter le registre scientifique des 281 notices"],"Abrir fichas individuales y testimonios":["Open individual records and witnesses","Ouvrir les notices et les témoins"],"Control de lecturas y facsímiles":["Review of readings and facsimiles","Contrôle des leçons et des fac-similés"],"El recuento del registro textual se obtiene del índice vigente; no se contabilizan fichas sin texto.":["Text register counts come from the current index; records without text are not included.","Le décompte du registre textuel provient de l’index actuel ; les notices sans texte ne sont pas comptabilisées."],"44 originales digitales · Índice de obras y archivos":["44 digital originals · Index of works and files","44 originaux numériques · Index des œuvres et des fichiers"],"39 registros griegos y 5 latinos · 46.850 pasajes incorporados al índice léxico documentado el 16 de noviembre de 2026. Son transcripciones JSON por unidades de lectura, no necesariamente 44 libros impresos completos ni 44 PDF. Algunas entradas agrupan obras, selecciones o fragmentos. La certificación del índice no implica colación manuscrita ni garantiza la disponibilidad HTTP futura.":["39 Greek and 5 Latin records · 46,850 passages included in the lexical index documented on 16 November 2026. These are JSON reading units, not necessarily 44 complete printed books or 44 PDFs. Some entries group works, selections or fragments. Index certification does not imply manuscript collation or guarantee future HTTP availability.","39 notices grecques et 5 latines · 46 850 passages intégrés à l’index lexical documenté le 16 novembre 2026. Il s’agit d’unités de lecture en JSON, pas nécessairement de 44 livres imprimés complets ni de 44 PDF. Certaines entrées regroupent des œuvres, des extraits ou des fragments. La certification de l’index n’implique pas de collation manuscrite et ne garantit pas la disponibilité HTTP future."],"44/44 originales digitales con índice léxico y certificado de sincronización; 242/271 fichas del catálogo base con original indexado; 29 registros aún sin original textual indexado (25 conservan edición PDF).":["44/44 digital originals have a lexical index and synchronisation certificate; 242/271 base-catalogue records have an indexed original; 29 records still lack an indexed original text (25 retain a PDF edition).","44/44 originaux numériques disposent d’un index lexical et d’un certificat de synchronisation ; 242/271 notices du catalogue principal disposent d’un original indexé ; 29 notices n’ont pas encore de texte original indexé (25 conservent une édition PDF)."],"Estado del catálogo":["Catalogue status","État du catalogue"],". Estas cifras no certifican la integridad filológica de cada libro.":[". These figures do not certify the philological completeness of each book.",". Ces chiffres ne certifient pas l’intégrité philologique de chaque livre."],"Mostrar las 44 obras, sus lectores y sus fuentes digitales":["Show the 44 works, readers and digital sources","Afficher les 44 œuvres, leurs lecteurs et leurs sources numériques"],"Consultar transcripción digital":["Consult digital transcription","Consulter la transcription numérique"],"Obras clásicas, textos indexados y fichas pendientes":["Classical works, indexed texts and pending records","Œuvres classiques, textes indexés et notices en attente"],"Biblioteca Vitruvius":["Vitruvius Library","Bibliothèque Vitruvius"],"Idiomas y apariencia":["Languages and appearance","Langues et apparence"],"Idioma y apariencia":["Language and appearance","Langue et apparence"],"Lectura simplificada":["Simplified reading","Lecture simplifiée"],"Ficha académica":["Scholarly record","Notice scientifique"],"Traducciones históricas y modernas":["Historical and modern translations","Traductions historiques et modernes"],"Obras indexadas y manuscritos":["Indexed works and manuscripts","Œuvres indexées et manuscrits"],"Ediciones latinas y griegas de todas las épocas · Biblioteca de PDF":["Latin and Greek editions from every period · PDF library","Éditions latines et grecques de toutes les époques · Bibliothèque PDF"],"Ver traducciones y ediciones":["View translations and editions","Voir les traductions et les éditions"]});
+Object.assign(UI_TRANSLATIONS,{
+  "Buscar autor o título de una obra clásica": [
+    "Search for an author or classical work",
+    "Rechercher un auteur ou une œuvre classique"
+  ],
+  "Buscá una obra o autor: Julio César · De bello Gallico · Homero · Platón": [
+    "Search a work or author: Julius Caesar · De bello Gallico · Homer · Plato",
+    "Rechercher une œuvre ou un auteur : Jules César · De bello Gallico · Homère · Platon"
+  ],
+  "Buscar obras": [
+    "Search works",
+    "Rechercher des œuvres"
+  ],
+  "Buscar palabras en Lexicon ↗": [
+    "Search words in Lexicon ↗",
+    "Rechercher des mots dans Lexicon ↗"
+  ],
+  "Cifras pendientes de verificación; consulta el inventario académico.": [
+    "Figures pending verification; consult the academic inventory.",
+    "Chiffres en attente de vérification ; consulter l’inventaire scientifique."
+  ],
+  "Estado documental del corpus": [
+    "Documentary status of the corpus",
+    "État documentaire du corpus"
+  ],
+  "Registro auditable de fuentes (JSON)": [
+    "Auditable source register (JSON)",
+    "Registre vérifiable des sources (JSON)"
+  ],
+  "Inventario histórico de cobertura · 271 obras al 14 noviembre 2026 (JSON)": [
+    "Historical coverage inventory · 271 works as of 14 November 2026 (JSON)",
+    "Inventaire historique de couverture · 271 œuvres au 14 novembre 2026 (JSON)"
+  ],
+  "Auditoría de textos y códices · 10 noviembre 2026 (JSON)": [
+    "Audit of texts and codices · 10 November 2026 (JSON)",
+    "Audit des textes et des codices · 10 novembre 2026 (JSON)"
+  ],
+  "Concordancias documentadas. Las traducciones cuentan como versiones separadas. Citas Chicago 18 cuando los datos editoriales están verificados; se indican las referencias incompletas.": [
+    "Documented concordances. Translations count as separate versions. Chicago 18 citations where editorial data are verified; incomplete references are identified.",
+    "Concordances documentées. Les traductions comptent comme des versions distinctes. Citations Chicago 18 lorsque les données éditoriales sont vérifiées ; les références incomplètes sont signalées."
+  ],
+  "Resumen actualizado del catálogo": [
+    "Current catalogue summary",
+    "Résumé actualisé du catalogue"
+  ],
+  "Consultar cifras actualizadas en el catálogo": [
+    "Consult current catalogue figures",
+    "Consulter les chiffres actualisés du catalogue"
+  ],
+  "Limpiar búsqueda": [
+    "Clear search",
+    "Effacer la recherche"
+  ],
+  "Estado detallado del catálogo y de la sincronización de fuentes": [
+    "Detailed catalogue and source synchronisation status",
+    "État détaillé du catalogue et de la synchronisation des sources"
+  ],
+  "Estadísticas de obras, textos y PDF, sin duplicar el resumen de cobertura en el área de búsqueda.": [
+    "Statistics for works, texts and PDFs, without duplicating the coverage summary in the search area.",
+    "Statistiques des œuvres, textes et PDF, sans répéter le résumé de couverture dans la zone de recherche."
+  ],
+  "Estado sincronizado del catálogo e índices": [
+    "Synchronised catalogue and index status",
+    "État synchronisé du catalogue et des index"
+  ],
+  "Obras · autor y título": [
+    "Works · author and title",
+    "Œuvres · auteur et titre"
+  ],
+  "Autor u obra: Homero · Ἰλιάς · Cicero": [
+    "Author or work: Homer · Ἰλιάς · Cicero",
+    "Auteur ou œuvre : Homère · Ἰλιάς · Cicéron"
+  ],
+  "Palabra o frase: domus · λόγος · symmetria": [
+    "Word or phrase: domus · λόγος · symmetria",
+    "Mot ou expression : domus · λόγος · symmetria"
+  ],
+  "Buscar todos los libros de la biblioteca": [
+    "Search all books in the library",
+    "Rechercher dans tous les livres de la bibliothèque"
+  ],
+  "Cesariano · Cesarin · Palladio · Julio César · Ἰλιάς": [
+    "Cesariano · Cesarin · Palladio · Julius Caesar · Ἰλιάς",
+    "Cesariano · Cesarin · Palladio · Jules César · Ἰλιάς"
+  ],
+  "Lengua de búsqueda": [
+    "Search language",
+    "Langue de recherche"
+  ],
+  "Lengua: auto": [
+    "Language: auto",
+    "Langue : auto"
+  ],
+  "Latín": [
+    "Latin",
+    "Latin"
+  ],
+  "Griego": [
+    "Greek",
+    "Grec"
+  ],
+  "Hebreo": [
+    "Hebrew",
+    "Hébreu"
+  ],
+  "Castellano": [
+    "Spanish",
+    "Espagnol"
+  ],
+  "Inglés": [
+    "English",
+    "Anglais"
+  ],
+  "Francés": [
+    "French",
+    "Français"
+  ],
+  "Alemán": [
+    "German",
+    "Allemand"
+  ],
+  "Tipo de búsqueda": [
+    "Search type",
+    "Type de recherche"
+  ],
+  "Palabra": [
+    "Word",
+    "Mot"
+  ],
+  "Etimología": [
+    "Etymology",
+    "Étymologie"
+  ],
+  "Frase exacta": [
+    "Exact phrase",
+    "Expression exacte"
+  ],
+  "Sintaxis": [
+    "Syntax",
+    "Syntaxe"
+  ],
+  "Paralelos": [
+    "Parallels",
+    "Parallèles"
+  ],
+  "Analizar oración": [
+    "Analyse sentence",
+    "Analyser la phrase"
+  ],
+  "Grupo de palabras": [
+    "Word group",
+    "Groupe de mots"
+  ],
+  "Entrada léxica: lema, morfología, acepciones, etimología y concordancias.": [
+    "Lexical entry: lemma, morphology, meanings, etymology and concordances.",
+    "Entrée lexicale : lemme, morphologie, sens, étymologie et concordances."
+  ],
+  "Busca las formas documentadas del lema.": [
+    "Search documented forms of the lemma.",
+    "Rechercher les formes attestées du lemme."
+  ],
+  "Explora raíces y relaciones etimológicas.": [
+    "Explore roots and etymological relationships.",
+    "Explorer les racines et relations étymologiques."
+  ],
+  "Busca una frase exacta.": [
+    "Search for an exact phrase.",
+    "Rechercher une expression exacte."
+  ],
+  "Explora estructuras y relaciones sintácticas.": [
+    "Explore syntactic structures and relationships.",
+    "Explorer les structures et relations syntaxiques."
+  ],
+  "Consulta pasajes paralelos.": [
+    "Consult parallel passages.",
+    "Consulter les passages parallèles."
+  ],
+  "Analiza una oración.": [
+    "Analyse a sentence.",
+    "Analyser une phrase."
+  ],
+  "Busca un grupo de palabras.": [
+    "Search for a group of words.",
+    "Rechercher un groupe de mots."
+  ],
+  "Consulta el fraseario antiguo.": [
+    "Consult the ancient phrase collection.",
+    "Consulter le recueil de phrases antiques."
+  ],
+  "Derechos editoriales": [
+    "Editorial rights",
+    "Droits éditoriaux"
+  ],
+  "© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.": [
+    "© 2026 Editorial Sophia Lux · Arch. Diego Kurilo. All rights reserved.",
+    "© 2026 Editorial Sophia Lux · Arch. Diego Kurilo. Tous droits réservés."
+  ],
+  "Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.": [
+    "Rights in original materials, design and editorial contributions belong to their respective holders. Ancient texts, facsimiles, images and third-party resources retain their own legal status and licences.",
+    "Les droits sur les matériaux originaux, la conception et les contributions éditoriales appartiennent à leurs titulaires respectifs. Les textes anciens, fac-similés, images et ressources de tiers conservent leur statut juridique et leurs licences propres."
+  ]
+});
 const UI_PATTERNS=[
  [/^Ver (\d+) originales R2$/,(m,l)=>l==="en"?"View "+m[1]+" R2 originals":"Voir "+m[1]+" originaux R2"],
  [/^(\d+) obras\.$/,(m,l)=>m[1]+(l==="en"?" works.":" œuvres.")],
  [/^Siglo ([IVXLCDM]+) (a\. C\.|d\. C\.)$/,(m,l)=>l==="en"?"Century "+m[1]+" "+(m[2]==="a. C."?"BCE":"CE"):"Siècle "+m[1]+" "+(m[2]==="a. C."?"av. J.-C.":"apr. J.-C.")],
  [/^Buscar en todos los libros o una obra$/,(m,l)=>l==="en"?"Search all books or one work":"Rechercher dans tous les livres ou dans une œuvre"]
 ];
-const UI_SCOPE="main.library";
+const UI_SCOPE="main.library, footer[data-vdl-legal-notice]";
 const UI_SKIP="script,style,code,pre,blockquote,cite,dfn,abbr,[data-no-ui-i18n],.notranslate,:not(html)[translate=no],[lang=la],[lang=grc],[lang=he],[lang=arc],.scholarly-text,.passage-text,.reader-transcript,[data-original-language],#results,#classic-results,#bws-results";
 const uiOriginal=new WeakMap(),uiTranslated=new WeakMap();
 function uiText(value,l){
@@ -263,8 +465,8 @@ function uiPaint(){
   }
  }
  const attributes=[["placeholder"],["title"],["aria-label"]];
- for(const [attribute] of attributes)for(const element of document.querySelectorAll(UI_SCOPE+" ["+attribute+"],"+UI_SCOPE+"["+attribute+"]")){
-  if(element.closest(UI_SKIP))continue;
+ for(const [attribute] of attributes)for(const element of document.querySelectorAll("[placeholder],[title],[aria-label]")){
+  if(!element.closest(UI_SCOPE)||element.closest(UI_SKIP))continue;
   const key="data-bib-source-"+attribute;
   const current=element.getAttribute(attribute);
   if(!element.hasAttribute(key))element.setAttribute(key,current);
