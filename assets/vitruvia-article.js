@@ -42,19 +42,19 @@ function identityStrip(rows,token){
  if(prior?.dataset.qid===id)return;
  prior?.remove();
  const box=make("div",undefined,"article-byline");box.id="article-life-facts";box.dataset.qid=id;
- box.style.cssText="margin:.4rem 0 .6rem;line-height:1.55;font-size:.92rem";
+ box.classList.add("article-life-facts-grid");
  title.after(box);
  const unknown=phrase("No documentado","Not documented","Non documenté");
  const birth=phrase("Nacimiento","Birth","Naissance"),death=phrase("Fallecimiento","Death","Décès");
  const year=n=>Number.isFinite(n)?Math.abs(n)+(n<0?phrase(" a. C."," BCE"," av. J.-C."):""):"";
  function draw(b,d,bp="",dp="",occupation=""){
   box.replaceChildren();
-  const line=(label,value,place)=>{const p=make("div");p.append(make("strong",label+": "),document.createTextNode([value,place].filter(Boolean).join(" · ")||unknown));box.append(p)};
+  const line=(label,value,place)=>{const p=make("div",undefined,"article-life-fact");p.append(make("strong",label),make("span",[value,place].filter(Boolean).join(" · ")||unknown));box.append(p)};
   line(birth,b,bp);line(death,d,dp);
   if(occupation)line(phrase("Actividad","Occupation","Activité"),occupation,"");
   const a=href("https://www.wikidata.org/wiki/"+id,phrase("Datos biográficos · Wikidata","Biographical data · Wikidata","Données biographiques · Wikidata"));if(a)box.append(a);
  }
- draw(year(row.entityBirthYear),"");
+ draw(year(row.entityBirthYear),year(row.entityDeathYear));
  const lang=["es","en","fr"].includes(document.documentElement.lang)?document.documentElement.lang:"es";
  const cacheKey=id+"|"+lang;
  const get=async ids=>{
@@ -1364,7 +1364,7 @@ async function renderTopic(top,rows,query,token,person=null){
  const topicPlan=window.VitruviaDiscovery?.plan(query,{canonical:authority?.entityCanonical,kind:authority?.entityKind,authorityDescription:authority?.entityDescription})||{kind:"topic"};
  const quotation=String(query).trim().split(/\s+/).length>=4;
  const identified=(!quotation||authority||["person","object"].includes(topicPlan.kind))?null:(rows||[]).filter(r=>r.type==="passage"&&r.exactTextMatch&&r.workId).sort((a,b)=>(b.rating||0)-(a.rating||0))[0];
- const documentaryQuery=identified?.title?.split(" · ")[0]||person?.name||query;
+ const documentaryQuery=identified?.title?.split(" · ")[0]||authority?.entityCanonical||person?.name||query;
  reset(identified?.title||person?.name||query,phrase("Artículo enciclopédico · investigación documental","Thematic article · documentary research","Article thématique · recherche documentaire"),
   phrase("Dossier de investigación · síntesis y fuentes","Research dossier · synthesis and sources","Dossier de recherche · synthèse et sources"));
  const topic=normalized(query);
@@ -1423,14 +1423,14 @@ async function renderTopic(top,rows,query,token,person=null){
   paragraph("No se logró recuperar una síntesis enciclopédica extensa en esta consulta. Se muestran únicamente las fuentes comprobables, sin elaborar datos no respaldados.","article-note");
  }
  window.VitruviaAuthorReading?.render(rows,documentaryQuery,person);
+ refreshTopicSources(rows,documentaryQuery);buildContents();
  const contextSources=await appendObjectContext(topicPlan,token);
  if(token!==active)return;
- refreshTopicSources(rows,documentaryQuery);
- heading("VI · Imágenes y documentación visual");
+ heading(phrase("Imágenes y documentación visual","Images and visual documentation","Images et documentation visuelle"));
  paragraph("Las vistas previas documentales se presentan en la galería con enlaces a su procedencia, autor y licencia.","article-note");
  const galleryLink=href("#vitruvia-images","Consultar galería de imágenes documentadas");
  if(galleryLink)$("article-body").append(galleryLink);
- heading("VII · Otras fuentes para contrastar la investigación");
+ heading(phrase("Fuentes complementarias","Additional sources","Sources complémentaires"));
  const list=make("ul",undefined,"article-related");
  for(const row of sources.slice(0,14)){const li=make("li"),link=href(row.link,row.title);if(link)li.append(link);if(li.childNodes.length)list.append(li)}
  if(list.childNodes.length)$("article-body").append(list);

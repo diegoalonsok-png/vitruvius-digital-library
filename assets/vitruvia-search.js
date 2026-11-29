@@ -1745,7 +1745,7 @@ function authorityResult(identity){
   source:wikidataOnly?"Wikidata · datos enlazados":"Wikipedia ("+(identity.language||"es").toUpperCase()+")",
   pageid:wikidataOnly?null:identity.pageid,
   wikiLang:identity.language||"es",entityCanonical:name,entityKind:identity.kind,
-  entityBirthYear:identity.birthYear,entityInceptionYear:identity.inceptionYear,
+  entityBirthYear:identity.birthYear,entityDeathYear:identity.deathYear,entityInceptionYear:identity.inceptionYear,
   entityPublicationYear:identity.publicationYear,
   entityDescription:identity.authorityDescription||identity.description,
   entityHistorical:identity.kind==="person"&&Number.isFinite(identity.birthYear)&&identity.birthYear<1900,
@@ -1874,7 +1874,7 @@ async function search(){
  const academicEnabled=["all","external","ai"].includes(mode)&&!exactLocusRequest;
  $("results-heading").textContent=T().heading;$("result-state").textContent=T().waiting;
   $("result-list").setAttribute("aria-busy","true");
- $("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
+ if(!previewIdentity)$("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
  sourceLinks(generalQuery);
  let rows=[...onomasticonSubjectRows(q),...authorCatalogueRows(q),...associatedClassicalWorks(q),...classicalSubjectRows(q),
   ...(previewIdentity?[authorityResult(previewIdentity)]:[])];
