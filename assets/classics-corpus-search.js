@@ -284,7 +284,7 @@ async function indexSummary(q,{limit=12,translations=true}={}){
   const reader=work.reader||("classics-text-reader.html?work="+encodeURIComponent(work.id)+"&lang="+encodeURIComponent(work.lang));
   const link=reader.includes("{locus}")?reader.replace("{locus}",""):reader+(reader.includes("?")?"&":"?")+"q="+encodeURIComponent(word);
   rows.push({
-   type:"section",kind:"classic-index",workId:work.id,language:work.lang,
+   type:"section",kind:"classic-index",workId:({"vitruvius-recensio-la":"vitruvius","vitruvius-recensio-es":"vitruvius","vitruvius-recensio-fr":"vitruvius","vitruvius-theory-en":"vitruvius"})[work.id]||work.id,indexWorkId:work.id,language:work.lang,
    title:work.title+" · "+(languageName[work.lang]||work.lang)+" · "+hit.count+" coincidencias",
    workAuthor:work.author||"",
    author:(languageName[work.lang]||work.lang)+" · "+(work.attribution||"").slice(0,180),
@@ -456,6 +456,7 @@ function cached(kind,fn){
 async function searchPassages(terms,{limit=600,workId="",language="",languages=null,maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0,includeOCR=true}={}){
  const queries=[...new Set((Array.isArray(terms)?terms:[terms]).map(q=>String(q||"").trim()).filter(q=>/\p{L}/u.test(q)&&fold(q).length>=1))].slice(0,12);
  if(!queries.length)return [];
+ if(workId==="vitruvius-recensio-la"){workId="vitruvius";language="la"}
  const all=await registry(),hasGreek=queries.some(q=>/[Ͱ-Ͽἀ-῿]/u.test(q));
  /* Misma puerta: si se pidió una obra concreta no hay nada que filtrar. */
  const gate=workId?null:await indexGate(queries);
