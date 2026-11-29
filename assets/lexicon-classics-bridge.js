@@ -368,9 +368,9 @@ function showIndexedWorks(rows,registry=[]){
  }
  if(!groups.size){workSummary.hidden=true;return}
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
- const disclosure=make("details");disclosure.className="lx-work-catalogue";disclosure.open=true;
- const summary=make("summary","Obras localizadas por el índice preliminar · "+groups.size+" obras");disclosure.append(summary);
- const note=make("p","Filtrá únicamente por autor o título entre las obras localizadas para la palabra consultada. Frecuencia por edición; el índice preliminar no certifica el recuento literal completo.");
+ const disclosure=make("section");disclosure.className="lx-work-catalogue lx-work-catalogue-flat";
+ const summary=make("strong","Obras candidatas · "+groups.size);summary.className="lx-work-compact-title";
+ const note=make("p","El índice de raíces propone obras candidatas, no coincidencias literales verificadas. Al abrir una obra se buscan exclusivamente palabras completas. Filtrá por autor o título.");
  const toolbar=make("div");toolbar.className="lx-work-filter";
  const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
  const order=make("select");order.setAttribute("aria-label","Orden alfabético");for(const [v,t] of [["author","Autor A–Z"],["title","Obra A–Z"]]){const o=make("option",t);o.value=v;order.append(o)}
@@ -413,7 +413,7 @@ function showIndexedWorks(rows,registry=[]){
  const noteLabel=make("span","ⓘ");noteLabel.className="lx-work-index-info";noteLabel.tabIndex=0;
  noteLabel.title=note.textContent;noteLabel.setAttribute("aria-label",note.textContent);
  summary.title=note.textContent;
- compactBar.append(noteLabel,wordBox,toolbar);
+ compactBar.append(summary,noteLabel,wordBox,toolbar);
  disclosure.append(compactBar,empty,ol,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
 }
 function showLiteralRows(rows,editions){
@@ -511,7 +511,7 @@ async function selectLibraryWork(workId,meta=null){
   if(token!==serial)return;
   const diagnostic=window.ClassicsCorpusSearch.diagnostics?.()||{};
   let selected=specific.filter(row=>row.workId===workId);
-  if(meta?.editions?.length){try{const roots=await indexedWorkPassages(workId,term,registered);if(token!==serial)return;const known=new Set(selected.map(x=>[x.source,x.locus].join('|')));selected=selected.concat(roots.filter(x=>!known.has([x.source,x.locus].join('|'))));}catch(error){status.textContent="Error al recuperar la raíz: "+error.message;pending.textContent=status.textContent;if(!selected.length)return;}}
+  // Root index candidates are not literal attestations. Never append stem-only passages to a word search.
   selectedLiteralRows=selected;
   if(!selected.length){
    status.textContent=label+" · "+(diagnostic.failed||!diagnostic.loaded?"No se pudo verificar el texto original. No equivale a cero coincidencias.":"No se halló la forma literal «"+term+"» en las ediciones consultadas; el índice preliminar puede contar formas flexionadas o raíces.");
@@ -519,7 +519,7 @@ async function selectLibraryWork(workId,meta=null){
   }
   showLiteralRows(selected,currentEditions);
   const count=selected.reduce((n,r)=>n+(Number(r.hitsInPassage)||0),0);
-  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias mostradas (grafía exacta o raíz; ver etiqueta de edición) en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
+  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias literales mostradas en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
   const section=[...list.querySelectorAll(".lx-library-work-group")].find(e=>e.dataset.workId===workId);
   section?.scrollIntoView({behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});
   // Translations are populated by the existing per-passage reader; do not block original text on them.
