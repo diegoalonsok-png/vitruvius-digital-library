@@ -710,7 +710,50 @@ html[data-theme] body main.library .bibliotheca-color-options{
    Tools, work corpus, search registry, reader links and exports are untouched. */
 main.library .bibliotheca-resources-2026{display:none!important}
 </style>
-<style id="vdl-complete-search-results">body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-more:not([hidden]){display:block!important;margin:12px 0!important}body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-count{display:block!important}body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-plain-record{display:inline-block!important;font-size:13px;margin-right:14px;color:inherit!important;text-decoration:underline}body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-plain-status{display:block!important;font-size:12px;opacity:.85}</style></head>
+<style id="vdl-complete-search-results">body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-more:not([hidden]){display:block!important;margin:12px 0!important}body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-count{display:block!important}body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-plain-record{display:inline-block!important;font-size:13px;margin-right:14px;color:inherit!important;text-decoration:underline}body.bibliotheca-plain-list main.library #bibliotheca-work-search .bws-plain-status{display:block!important;font-size:12px;opacity:.85}</style><style id="bibliotheca-header-inline-final">
+/* Keep the navigation links in one uninterrupted, vertically centred row. */
+@media screen {
+ main.library nav.top.bibliotheca-nav-2026>.toplinks {
+  display:flex!important; flex-flow:row nowrap!important;
+  align-items:center!important; justify-content:flex-start!important;
+  gap:clamp(4px,1vw,16px)!important; min-width:0!important;
+  width:auto!important; white-space:nowrap!important;
+  overflow-x:auto!important; scrollbar-width:thin;
+ }
+ main.library nav.top.bibliotheca-nav-2026>.toplinks>a {
+  flex:0 0 auto!important; white-space:nowrap!important;
+  width:auto!important; margin:0!important;
+  padding:6px 5px!important; font-size:12px!important;
+ }
+ main.library nav.top.bibliotheca-nav-2026>.brand {
+  width:auto!important; flex:0 0 auto!important; white-space:nowrap!important;
+ }
+}
+@media screen and (min-width:850px) {
+ main.library nav.top.bibliotheca-nav-2026 {
+  display:flex!important; flex-flow:row nowrap!important;
+  align-items:center!important; justify-content:flex-start!important;
+  gap:clamp(10px,1.4vw,22px)!important; min-width:0!important;
+ }
+ main.library nav.top.bibliotheca-nav-2026>.toplinks {
+  flex:1 1 0%!important; order:0!important;
+ }
+ main.library nav.top.bibliotheca-nav-2026>.bibliotheca-top-tools {
+  flex:0 0 auto!important; flex-wrap:nowrap!important; order:0!important;
+  margin-left:auto;
+ }
+}
+@media screen and (max-width:849px) {
+ main.library nav.top.bibliotheca-nav-2026 {
+  display:flex!important; flex-flow:row wrap!important;
+  align-items:center!important; gap:8px 12px!important;
+ }
+ main.library nav.top.bibliotheca-nav-2026>.toplinks {
+  flex:1 0 100%!important; max-width:100%!important; order:3!important;
+ }
+}
+</style>
+</head>
 <body class="bibliotheca-plain-list"><a class="vdl-skip-link" href="#main-content">Saltar al contenido principal</a>
 <main class="library" id="main-content">
 <nav class="top bibliotheca-nav-2026" aria-label="Navegación de Bibliotheca">
