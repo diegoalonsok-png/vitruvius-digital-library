@@ -32,7 +32,13 @@ const nav=el("div");nav.className="lx-full-actions";const prev=makeButton("Anter
 const table=el("div"),detail=el("div");table.className="lx-full-table";catalogueDetails.append(table);panel.append(detail);
 for(const node of [filter,order])node.addEventListener("change",()=>{page=0;paint()});search.addEventListener("input",()=>{page=0;paint()});
 const css=el("style");css.textContent="#lx-full-concordance{margin:18px 0;padding:14px;border:1px solid #7777;border-radius:8px}#lx-full-concordance>summary{cursor:pointer;font:600 16px/1.5 system-ui}#lx-full-concordance p{line-height:1.6}#lx-full-concordance .lx-full-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}#lx-full-concordance input[type=text],#lx-full-concordance select{background:transparent;color:inherit;border:1px solid #888;border-radius:5px;padding:7px;max-width:100%}#lx-full-concordance progress{width:100%}#lx-full-concordance .lx-full-table{overflow:auto}#lx-full-concordance table{width:100%;border-collapse:collapse;font:14px/1.5 system-ui}#lx-full-concordance th,#lx-full-concordance td{padding:8px;border-bottom:1px solid #7775;text-align:start;vertical-align:top}#lx-full-concordance button:disabled{opacity:.5;cursor:default}#lx-full-concordance .lx-full-passage{padding:12px 0;border-bottom:1px solid #7775}";css.textContent+=" #lx-full-concordance table{font-size:16px}#lx-full-concordance .lx-full-actions input[placeholder]{flex:1;min-width:180px}";panel.append(css);bridge.querySelector(".lx-library-work-overview")?.before(panel);
-function syncQuery(){const v=q.value.trim();if(!v)return;if(/[\u0370-\u03ff\u1f00-\u1fff]/u.test(v)){latin.value=/^λογοσ$/u.test(v.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ"))?"logos":"";greek.value=v}else{latin.value=v;greek.value=/^logos$/i.test(v)?"λόγος":""}}
+function concordanceForms(value){
+ const v=String(value||"").trim(),key=v.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ");
+ const pairs={logos:"λόγος",symmetria:"συμμετρία",techne:"τέχνη",physis:"φύσις",kosmos:"κόσμος"};
+ for(const [la,grc] of Object.entries(pairs))if(key===la||key===grc.normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/g,"σ"))return {la,grc};
+ return /[\u0370-\u03ff\u1f00-\u1fff]/u.test(v)?{la:"",grc:v}:{la:v,grc:""};
+}
+function syncQuery(){const v=q.value.trim();if(!v)return;const forms=concordanceForms(v);latin.value=forms.la;greek.value=forms.grc}
 panel.addEventListener("toggle",()=>{if(panel.open&&!run&&!report)syncQuery()});
 q.addEventListener("input",()=>{if(!run)syncQuery()});
 window.addEventListener("vitruvia:lexicon-search",()=>{if(!run)syncQuery()});
@@ -43,7 +49,7 @@ function allWorks(){
  for(const r of records){const e=r.edition;if(!map.has(e.workId))map.set(e.workId,{id:e.workId,author:e.author,title:e.title,editions:[]});map.get(e.workId).editions.push(r)}
  return [...map.values()].sort((a,b)=>String(a.author||"").localeCompare(String(b.author||""),"es")||String(a.title||"").localeCompare(String(b.title||""),"es"));
 }
-function stateOf(w){if(!w.editions.length)return "sin edición original registrada para la consulta";if(w.editions.some(e=>e.count>0))return "coincidencias";if(w.editions.some(e=>e.status!=="verificada"))return "pendiente o no disponible";return "sin coincidencias verificadas"}
+function stateOf(w){if(!w.editions.length)return "sin edición examinada en las lenguas seleccionadas";if(w.editions.some(e=>e.count>0))return "coincidencias";if(w.editions.some(e=>e.status!=="verificada"))return "pendiente o no disponible";return "sin coincidencias verificadas"}
 function paint(){
  const norm=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ");const works=allWorks();catalogueTitle.textContent="Listado de obras · "+works.length+" registradas";
  const list=works.filter(w=>norm([w.author,w.title,w.id].join(" ")).includes(norm(search.value).trim())).sort((a,b)=>String(a[order.value]||"").localeCompare(String(b[order.value]||""),"es",{sensitivity:"base"})||String(a.title||"").localeCompare(String(b.title||""),"es")).filter(w=>filter.value==="all"||filter.value==="hits"&&w.editions.some(e=>e.count>0)||filter.value==="pending"&&stateOf(w)!=="coincidencias"&&stateOf(w)!=="sin coincidencias verificadas"||filter.value==="zero"&&stateOf(w)==="sin coincidencias verificadas");
@@ -68,7 +74,7 @@ function showDetail(record,offset=0){
 async function launch(){
  const forms={la:latin.value.trim(),grc:greek.value.trim()};if(!Object.values(forms).some(v=>v.length>=2)){status.textContent="Indicá al menos una forma de dos letras.";return}
  if(run)return;
- run=new AbortController();const signal=run.signal;records=[];catalogue=[];report={forms,translationLanguage:language.value,done:false,checked:0,total:0,failed:0};registrySource="";page=0;detail.replaceChildren();start.disabled=true;stop.disabled=false;status.textContent="Cargando registro de obras…";progress.value=0;filter.value="all";for(const b of [exportSummary,exportPassages,exportHtml,printReport,mail])b.disabled=true;paint();
+ run=new AbortController();const signal=run.signal;records=[];catalogue=[];report={forms,translationLanguage:language.value,done:false,checked:0,total:0,failed:0};registrySource="";page=0;detail.replaceChildren();start.disabled=true;stop.disabled=false;status.textContent="Cargando registro de obras…";progress.value=0;filter.value="hits";for(const b of [exportSummary,exportPassages,exportHtml,printReport,mail])b.disabled=true;paint();
  try{
   const c=await fetch("data/classics-corpus/coverage-audit.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);catalogue=Array.isArray(c?.works)?c.works:[];
   const result=await api.auditConcordance(forms,{translationLanguage:report.translationLanguage,signal,onStart(info){
