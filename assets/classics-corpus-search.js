@@ -602,6 +602,7 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true}={}
     if(Date.now()-lastYield>12){await pause();lastYield=Date.now()}
    }
    if(rows.length&&english){
+    const originalLoci=new Map();for(const p of d.passages){const locus=String(p.locus||"").trim();if(locus)originalLoci.set(locus,(originalLoci.get(locus)||0)+1)}
     for(const tr of englishByWork.get(e.workId)||[]){
      if(signal?.aborted)break;
      const ownedTr=!cache.has(tr.path);
@@ -614,7 +615,7 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true}={}
        if(map.has(locus)){map.delete(locus);duplicate.add(locus)}else if(!duplicate.has(locus))map.set(locus,p.text);
       }
       const label=[tr.sourceDescription,tr.path].filter(Boolean).join(" · ");
-      for(const row of rows)if(!row.translation&&map.has(row.locus.trim())){row.translation=map.get(row.locus.trim());row.translationSource=label}
+      for(const row of rows)if(!row.translation&&originalLoci.get(row.locus.trim())===1&&map.has(row.locus.trim())){row.translation=map.get(row.locus.trim());row.translationSource=label}
       if(rows.every(row=>row.translation))break;
      }catch{}finally{if(ownedTr)cache.delete(tr.path)}
      await pause();
