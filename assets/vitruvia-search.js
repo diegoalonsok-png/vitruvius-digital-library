@@ -1766,6 +1766,14 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ // Resolve unambiguous spelling variants of the library's principal author
+ // before lexical routing, authority lookup, corpus selection and ranking.
+ const authorKey=q.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
+ if(/^[a-z]{7,11}$/.test(authorKey)){
+  const names=["vitruvius","vitruvio","vitruve"];
+  const dist=(a,b)=>{let prev=Array.from({length:b.length+1},(_,i)=>i),older=null;for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+Number(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],older[j-2]+1)}older=prev;prev=row}return prev[b.length]};
+  if(!names.includes(authorKey)&&names.some(name=>dist(authorKey,name)===1))q=S.lang==="es"?"Vitruvio":S.lang==="fr"?"Vitruve":"Vitruvius";
+ }
  if(window.VitruviaDialogueUI?.contextIntent(q)){
   document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
   $("clear-search").hidden=false;$("expand-search-sources").hidden=true;$("answer").hidden=true;$("source-links").replaceChildren();window.VitruviaArticles?.begin?.(q);
