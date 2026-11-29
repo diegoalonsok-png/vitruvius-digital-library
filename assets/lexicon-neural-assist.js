@@ -33,17 +33,63 @@ function getFeedback(){try{return JSON.parse(localStorage.getItem(storageKey)||"
 function remember(q,id){try{if(!/^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,3}$/u.test(q)||q.length>80)return;const rows=getFeedback().filter(x=>x.term!==q||x.concept!==id);rows.push({term:q,concept:id,reviewed:false});localStorage.setItem(storageKey,JSON.stringify(rows.slice(-200)))}catch{}}
 function exportFeedback(){const blob=new Blob([JSON.stringify({schema:"lexicon-neural-feedback-v1",entries:getFeedback()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="lexicon-feedback-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 const aliases=c=>[...(c.la||[]),...(c.grc||[]),...Object.values(c.modern||{}).flat()];
-function button(word,concept,q,consent){const b=el("button",word);b.type="button";b.className="lx-library-button";b.style.margin="3px";b.onclick=()=>{if(consent.checked)remember(q,concept.id);input.value=word;input.dispatchEvent(new Event("input",{bubbles:true}));form.requestSubmit()};return b}
+// Related queries run in a separate region. Never mutate lx-q, submit the
+// primary form, or replace the original result list.
+function renderExcerpt(node,text){
+ for(const part of String(text||"").split(/(«[^»]+»)/gu)){
+  if(/^«[^»]+»$/u.test(part)){const mark=el("mark",part.slice(1,-1));mark.style.cssText="background:#f4d66b;color:#171717";node.append(mark)}
+  else node.append(document.createTextNode(part));
+ }
+}
+function addRelatedSearch(host,word,concept,q,consent){
+ const b=el("button",word);b.type="button";b.className="lx-library-button";b.style.margin="3px";
+ const target=el("div");target.hidden=true;target.setAttribute("aria-live","polite");
+ target.style.cssText="margin:6px 0 12px;padding:8px 12px;border-left:2px solid #a88b55";
+ let active=false,loaded=false;
+ b.setAttribute("aria-expanded","false");
+ b.onclick=async()=>{
+  if(!target.hidden){target.hidden=true;b.setAttribute("aria-expanded","false");return}
+  target.hidden=false;b.setAttribute("aria-expanded","true");
+  if(consent?.checked&&concept)remember(q,concept.id);
+  if(active||loaded)return;active=true;
+  target.replaceChildren(el("p","Searching indexed passages…"));
+  try{
+   const api=window.ClassicsCorpusSearch;if(!api?.searchPassages)throw Error("Corpus search unavailable");
+   const rows=await api.searchPassages(word,{limit:6,maxPerEdition:2,previewEditions:12,includeOCR:false});
+   if(!target.isConnected)return;
+   target.replaceChildren(el("strong","Related lexical matches · "+word));
+   const note=el("p",rows.length?"Preview of indexed passages, not an exhaustive concordance. These results are separate from the original search.":"No exact match in this limited preview. This does not establish absence from the corpus.");
+   target.append(note);
+   for(const row of rows.slice(0,6)){
+    const article=el("article");article.style.cssText="padding:6px 0;border-top:1px solid #8884";
+    const title=[row.author,row.title,row.locus].filter(Boolean).join(" · ");
+    const link=el("a",title||"Indexed passage");
+    try{const u=new URL(row.link,location.href);if(!["http:","https:"].includes(u.protocol))throw Error("Unsafe URL");link.href=u.href;link.target="_blank";link.rel="noopener"}catch{}
+    const p=el("p");renderExcerpt(p,row.excerpt);article.append(link,p);target.append(article);
+    const raw=String(row.originalText||""),term=String(row.term||word),folded=norm(term);
+    const hit=[...raw.matchAll(/[\\p{L}\\p{M}]+/gu)].find(m=>norm(m[0])===folded);
+    if(hit&&["la","grc"].includes(row.language)){
+     const preview=window.LexiconAutoPassageTranslation?.compact?.(raw,hit.index,hit.index+hit[0].length);
+     if(preview?.text)window.LexiconAutoPassageTranslation?.mount(article,{text:preview.text,source:row.language,term});
+    }
+   }
+   const full=el("a","Open full Lexicon search ↗"),url=new URL(location.href);
+   url.searchParams.set("q",word);url.searchParams.set("mode","palabra");full.href=url.href;full.target="_blank";full.rel="noopener";target.append(full);loaded=true;
+  }catch(e){target.replaceChildren(el("p","Related search unavailable. The original search is unaffected. Select the term again to retry."))}
+  finally{active=false}
+ };
+ host.append(b,target);
+}
 async function run(value){
  const q=String(value||"").trim(),key=norm(q);if(key===last)return;last=key;const version=++serial;panel.hidden=true;panel.replaceChildren();
  if(!key||q.length>220)return;
  const parsed=analyzeQuery(q);
  if(["compare","define"].includes(parsed.intent)){
   const heading=el("strong",parsed.intent==="compare"?"Compare concepts · separate verified searches":"Lexical question · suggested search");
-  panel.append(heading,el("p","Open each term in Lexicon to inspect real passages. This is query assistance, not a generated scholarly answer."));
+  panel.append(heading,el("p","Select a term to inspect its indexed passages here without losing the original search. This is query assistance, not a generated scholarly answer."));
   if(parsed.context)panel.append(el("small","Requested context: "+parsed.context+" · apply author/work filters to the results."));
   for(const term of parsed.terms){
-   const a=el("a",term);const url=new URL(location.href);url.searchParams.set("q",term);url.searchParams.set("mode","palabra");a.href=url.href;a.target=parsed.intent==="compare"?"_blank":"_self";a.rel="noopener";a.style.cssText="display:inline-block;margin:4px 12px 4px 0;font-weight:600;color:inherit";panel.append(a);
+   addRelatedSearch(panel,term,null,q,null);
   }
   panel.hidden=false;return;
  }
@@ -55,12 +101,12 @@ async function run(value){
  if(!matches.length)return;
  const title=el("strong",neural?"Related concepts · neural suggestions":"Related concepts · documented Conceptus");panel.append(title);
  const consent=el("input");consent.type="checkbox";const label=el("label"," Save selected suggestions on this device for review");label.prepend(consent);
- const note=el("p",neural?"Suggestions only; the original query and verified corpus results remain unchanged.":"Documented semantic equivalents; not identical meanings in every context.");
+ const note=el("p",neural?"Neural suggestions can be checked against indexed passages here. The original query and verified corpus results remain unchanged.":"Documented semantic equivalents; not identical meanings in every context.");
  note.style.cssText="margin:4px 0;color:inherit;opacity:.8";panel.append(note);
  let count=0;
  for(const concept of matches.slice(0,3)){
   const line=el("div");line.append(el("span",(concept.id||"")+" · "));
-  for(const w of [...new Set([...(concept.la||[]),...(concept.grc||[])])].filter(w=>norm(w)!==key).slice(0,6)){line.append(button(w,concept,q,consent));count++}
+  for(const w of [...new Set([...(concept.la||[]),...(concept.grc||[])])].filter(w=>norm(w)!==key).slice(0,6)){addRelatedSearch(line,w,concept,q,consent);count++}
   panel.append(line);
  }
  if(!count){panel.replaceChildren();return}
