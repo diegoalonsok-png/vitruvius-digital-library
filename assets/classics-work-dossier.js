@@ -344,7 +344,7 @@ function renderCriticalAuthority(dest,w,d){
  dest.append(html("p","cwd-muted","Fuente, testigo material, versión, recensión y lectura conjetural se documentan por separado. Un enlace externo no acredita aval institucional ni derechos de reproducción."));
 }
 function renderEditions(dest,w,d){
- section(dest,"Versiones, ediciones y acceso a la lectura");
+ const readingHeading=section(dest,"Versiones, ediciones y acceso a la lectura");readingHeading.id="cwd-reading-sources";
  const editions=d.texts.get(w.id)||[];
  if(editions.length){
   row(dest,"Versiones indexadas en el corpus",editions.length+" (no necesariamente ediciones críticas diferentes)");
@@ -706,6 +706,17 @@ function renderAcademicAudit(root,w,d){
  sec.append(html("p","cwd-muted","El inventario distingue texto, edición impresa y códice. No se certifica obra íntegra ni cotejo crítico sin contrastar la edición y sus límites."));
  root.append(sec);
 }
+// Resolve only actual registered reading routes, preserving the selected edition.
+function directReading(w,d){
+ const entries=(d.texts.get(w.id)||[]).filter(e=>N(e.reader)&&safe(e.reader));
+ const e=entries.find(e=>e.language===w.language)||entries.find(e=>e.language==="en")||entries[0];
+ if(e)return {url:e.reader,kind:"text"};
+ const local=N(w.reading?.url);
+ if(local&&safe(local)&&/^classics-text-reader(?:\.html)?\?/i.test(local))return {url:local,kind:"text"};
+ const pdf=[w.pdf?.url,...(w.pdfEditions||[]).map(e=>e.url)].find(v=>N(v)&&safe(v));
+ if(pdf)return {url:pdf,kind:"pdf"};
+ return null;
+}
 function renderInto(target,id,opts={}){
  if(!target)return Promise.resolve(null);
  if(window.EditorialWorkRecords?.has(id))return window.EditorialWorkRecords.render(target,id);
@@ -736,7 +747,11 @@ function renderInto(target,id,opts={}){
   const permalink=new URL("classics-work-record.html",location.href);permalink.searchParams.set("work",w.id);
   const tools=html("p","cwd-links");
   addA(tools,"Ficha permanente de la obra ↗",permalink.href);
-  addA(tools,"Buscar en Bibliotheca ↗","bibliotheca-graeca-latina.html?work="+encodeURIComponent(w.id));
+  const reading=directReading(w,d);
+  const locale=document.documentElement.lang?.slice(0,2)||"en";
+  const labels=locale==="es"?["Leer obra en Bibliotheca ↗","Abrir edición PDF ↗","Consultar fuentes de la obra ↗"]:locale==="fr"?["Lire l’œuvre dans Bibliotheca ↗","Ouvrir l’édition PDF ↗","Consulter les sources de l’œuvre ↗"]:["Read work in Bibliotheca ↗","Open PDF edition ↗","Consult sources for this work ↗"];
+  if(reading)addA(tools,labels[reading.kind==="pdf"?1:0],reading.url);
+  else addA(tools,labels[2],"#cwd-reading-sources");
   head.append(tools);
   target.append(head);
   section(target,"Contexto histórico, género y atribución");
