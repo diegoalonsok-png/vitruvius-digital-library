@@ -2630,7 +2630,7 @@ body.vitruvia-reading .hero .semantic-coverage{margin:8px 0!important}
 #search-topic-rail .vr-rail-card details{margin-top:8px}
 #search-topic-rail .vr-rail-card summary{cursor:pointer;font-weight:600}
 </style>
-<script defer src="assets/vitruvia-topic-rail.js?v=20261129-independent-lyrics-v4"></script>
+<script defer src="assets/vitruvia-topic-rail.js?v=20261129-cultural-batches-v5"></script>
 
 <style id="vr-remove-inline-contents-20261129">#vitruvia-article .article-inline-contents{display:none!important}</style>
 
@@ -2671,6 +2671,24 @@ window.addEventListener("vitruvia:search",e=>{if(e.detail?.fastLocal){seq++;curr
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="vr-continuous-documentary-rail">
+@media screen and (min-width:1100px){
+body #main-content:has(>#search-topic-rail:not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,30%)!important;grid-template-rows:auto minmax(0,1fr);gap:0 clamp(18px,2vw,36px);align-items:start}
+body #main-content:has(>#search-topic-rail:not([hidden])) > .hero{grid-column:1;grid-row:1;min-width:0}
+body #main-content:has(>#search-topic-rail:not([hidden])) > #results{grid-column:1;grid-row:2;min-width:0}
+body #main-content:has(>#search-topic-rail:not([hidden])) > nav{grid-column:1/-1}
+body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) > #search-topic-rail,body #main-content:has(>#search-topic-rail:not([hidden])) > #search-topic-rail{display:block!important;grid-column:2;grid-row:1/3;align-self:start!important;position:sticky!important;inset:12px auto auto!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin}
+body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) #vitruvia-article .article-grid,body #main-content:has(>#search-topic-rail:not([hidden])) #vitruvia-article .article-grid{display:block!important;grid-template-columns:none!important}
+body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) #results .results-grid,body #main-content:has(>#search-topic-rail:not([hidden])) #results .results-grid{display:block!important;grid-template-columns:none!important}
+body #main-content:has(>#search-topic-rail:not([hidden])) #vitruvia-context{width:100%!important;max-width:none!important;border-left:0!important}
+body.vr-fast-local #main-content > #search-topic-rail:not([hidden]){display:block!important}
+}
+#search-topic-rail .vr-rail-more{display:block;width:100%;margin:10px 0 16px;padding:8px 10px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:center}
+#search-topic-rail .vr-rail-more:hover,#search-topic-rail .vr-rail-more:focus-visible{background:rgba(145,145,145,.14)}
+#search-topic-rail .vr-rail-card img{max-height:290px;width:100%;object-fit:contain;object-position:center}
+#search-topic-rail .vr-rail-further{margin-top:22px}
+@media screen and (max-width:1099px){body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])){display:block!important}body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) > #search-topic-rail,body #main-content > #search-topic-rail:not([hidden]){position:relative!important;inset:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
 </body></html>
 
 
