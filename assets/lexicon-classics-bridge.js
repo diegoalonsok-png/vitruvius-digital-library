@@ -361,7 +361,7 @@ function showIndexedWorks(rows,registry=[]){
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
  const disclosure=make("details");disclosure.className="lx-work-catalogue";disclosure.open=true;
  const summary=make("summary","Obras localizadas por el índice preliminar · "+groups.size+" obras");disclosure.append(summary);
- const note=make("p","Frecuencia por edición, no suma de originales y traducciones. Seleccioná una obra para leer sus pasajes. El índice preliminar no certifica el recuento literal completo.");
+ const note=make("p","Filtrá únicamente por autor o título entre las obras localizadas para la palabra consultada. Frecuencia por edición; el índice preliminar no certifica el recuento literal completo.");
  const toolbar=make("div");toolbar.className="lx-work-filter";
  const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
  const order=make("select");order.setAttribute("aria-label","Orden alfabético");for(const [v,t] of [["author","Autor A–Z"],["title","Obra A–Z"]]){const o=make("option",t);o.value=v;order.append(o)}
@@ -369,10 +369,11 @@ function showIndexedWorks(rows,registry=[]){
  toolbar.append(search,order,prev,counter,next);
  const ol=make("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
  const norm=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase().replace(/ς/g,"σ");
+ const empty=make("p","No se encontraron obras con ese autor o título entre las coincidencias de la palabra consultada. Probá otro nombre o consultá Todas las obras en Concordancia completa.");empty.setAttribute("role","status");empty.hidden=true;
  let page=0;const size=10;
  function paint(){
-  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>norm([id,g.title,g.author,...g.editions.map(e=>e.author)].join(" ")).includes(term)).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
-  const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(page+1)+" / "+(max+1)+" · "+entries.length+" obras";prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;
+  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>{const author=norm(g.author),title=norm(g.title);return !term||author.includes(term)||title.includes(term)}).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
+  const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+entries.length+" de "+groups.size+" obras";prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
    a.href="#lx-library-passages";a.addEventListener("click",event=>{event.preventDefault();void selectLibraryWork(id)});
@@ -399,7 +400,7 @@ function showIndexedWorks(rows,registry=[]){
  action("Correo",()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(title+"\nAdjuntar manualmente el informe descargado desde Lexicon.")});
  action("Pasajes y traducciones · concordancia completa",()=>{window.VitruviaFullConcordance?.startFromSearch()});
  const wordBox=make("div");wordBox.className="lx-work-filter";const word=make("input");word.type="search";word.value=query;word.placeholder="Buscar otra palabra…";word.setAttribute("aria-label","Buscar otra palabra en las obras");const go=make("button","Buscar palabra");go.type="button";go.className="lx-library-button";const submitWord=()=>{const value=word.value.trim();if(!value)return;input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("lx-form")?.requestSubmit();if(!document.getElementById("lx-form"))void execute("literal")};go.addEventListener("click",submitWord);word.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitWord()}});wordBox.append(word,go);
- disclosure.append(note,wordBox,toolbar,ol,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
+ disclosure.append(note,wordBox,toolbar,empty,ol,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
 }
 function showLiteralRows(rows,editions){
  list.replaceChildren();
