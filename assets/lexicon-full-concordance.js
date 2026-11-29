@@ -76,10 +76,10 @@ async function launch(){
    for(const b of [exportSummary,exportPassages,exportHtml,mail])b.disabled=false;status.textContent="0/"+report.total+" ediciones · "+allWorks().length+" obras registradas. Comenzando la verificación textual…";paint();
   },onEdition(info){
    records[report.positions.get(editionKey(info.edition))]=info;report.checked=info.checked;report.failed=info.failed;progress.value=info.checked;
-   status.textContent=info.checked+"/"+info.total+" ediciones examinadas · "+info.failed+" no disponibles. Se puede exportar un informe parcial.";
+   status.textContent=info.checked+"/"+info.total+" ediciones examinadas · "+new Set(records.filter(r=>r.count>0).map(r=>r.edition.workId)).size+" obras con coincidencias verificadas · "+info.failed+" no disponibles. Se puede exportar un informe parcial.";
    if(Date.now()-lastPaint>650){lastPaint=Date.now();paint()}
   }});
-  report.done=!result.cancelled&&result.checked===result.total;status.textContent=(result.cancelled?"Búsqueda detenida; informe parcial.":"Recorrido terminado.")+" "+result.checked+"/"+result.total+" ediciones examinadas; "+result.failed+" no disponibles."+(registrySource==="fallback"?" Registro de respaldo: cobertura incompleta.":"");
+  report.done=!result.cancelled&&result.checked===result.total;status.textContent=(result.cancelled?"Búsqueda detenida; informe parcial.":"Recorrido terminado.")+" "+result.checked+"/"+result.total+" ediciones examinadas; "+new Set(records.filter(r=>r.count>0).map(r=>r.edition.workId)).size+" obras con coincidencias verificadas; "+result.failed+" no disponibles."+(registrySource==="fallback"?" Registro de respaldo: cobertura incompleta.":"");
  }catch(e){status.textContent="No se pudo completar el recorrido: "+e.message}
  finally{run=null;start.disabled=false;stop.disabled=true;paint()}
 }
