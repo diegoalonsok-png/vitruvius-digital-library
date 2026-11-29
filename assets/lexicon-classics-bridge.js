@@ -352,6 +352,16 @@ function groupByWork(rows){
   String(groups.get(a)[0]?.author||"").localeCompare(String(groups.get(b)[0]?.author||""),"es")||
   String(groups.get(a)[0]?.title||"").localeCompare(String(groups.get(b)[0]?.title||""),"es"));
 }
+function workSearchRank(query,author,title,aliases=""){
+ if(!query)return 1;
+ const tokens=query.split(/\s+/).filter(Boolean),fields=[author,title,aliases];
+ if(!tokens.every(t=>fields.some(f=>f.includes(t))))return -1;
+ if(fields.some(f=>f===query))return 5;
+ if(fields.some(f=>f.startsWith(query)))return 4;
+ if(fields.some(f=>f.includes(query)))return 3;
+ if(fields.some(f=>tokens.every(t=>f.includes(t))))return 2;
+ return 1;
+}
 function showIndexedWorks(rows,registry=[]){
  workSummary.replaceChildren();
  if(!Array.isArray(rows)||!rows.length){workSummary.hidden=true;return}
@@ -373,15 +383,17 @@ function showIndexedWorks(rows,registry=[]){
  const note=make("p","El índice propone obras/ediciones candidatas, no coincidencias literales verificadas. La búsqueda consulta "+Object.values(directCorpusTerms(input.value.trim())).join(" / ")+(isLogosQuery(input.value.trim())?"; Vitruvio también por su equivalente latino ratio (no literal griego)":"")+". Los recuentos por edición no se suman como obras distintas. Filtrá por autor o título.");
  const toolbar=make("div");toolbar.className="lx-work-filter";
  const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
- const order=make("select");order.setAttribute("aria-label","Orden alfabético");for(const [v,t] of [["author","Autor A–Z"],["title","Obra A–Z"]]){const o=make("option",t);o.value=v;order.append(o)}
+
  const prev=make("button","Anterior"),next=make("button","Siguiente"),counter=make("span");prev.type=next.type="button";prev.className=next.className="lx-library-button";
- toolbar.append(search,order,prev,counter,next);
+ toolbar.append(search,prev,counter,next);
  const ol=make("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
  const norm=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase().replace(/ς/g,"σ");
  const empty=make("p","No se encontraron obras con ese autor o título entre las coincidencias de la palabra consultada. Probá otro nombre o consultá Todas las obras en Concordancia completa.");empty.setAttribute("role","status");empty.hidden=true;
  let page=0;const size=10;
  function paint(){
-  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>{const author=norm(g.author),title=norm(g.title),aliases=isVitruviusWork(id,g)?"vitruvio vitruvius vitruve marcus vitruvius pollio marco vitruvio polion de architectura":"";const terms=term.split(/\s+/).filter(Boolean);return terms.every(t=>author.includes(t)||title.includes(t)||aliases.includes(t))}).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
+  const term=norm(search.value).trim();
+  const rank=([id,g])=>workSearchRank(term,norm(g.author),norm(g.title),isVitruviusWork(id,g)?"vitruvio vitruvius vitruve marcus vitruvius pollio marco vitruvio polion de architectura":"");
+  const entries=[...groups].filter(x=>rank(x)>=0).sort((a,b)=>rank(b)-rank(a)||String(a[1].author||a[1].title).localeCompare(String(b[1].author||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
   const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+(entries.length?page*size+1:0)+"–"+Math.min((page+1)*size,entries.length)+" de "+entries.length;prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;ol.style.setProperty('--lx-catalogue-rows',String(Math.max(1,Math.ceil(Math.min(size,Math.max(0,entries.length-page*size))/2))));empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
@@ -390,7 +402,7 @@ function showIndexedWorks(rows,registry=[]){
    li.append(a,counts);ol.append(li);
   }
  }
- const applyFilter=()=>{page=0;paint()};search.addEventListener("input",applyFilter);search.addEventListener("search",applyFilter);search.addEventListener("change",applyFilter);search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilter()}});order.addEventListener("change",()=>{page=0;paint()});prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
+ const applyFilter=()=>{page=0;paint()};search.addEventListener("input",applyFilter);search.addEventListener("search",applyFilter);search.addEventListener("change",applyFilter);search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilter()}});prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
  const exports=make("div");exports.className="lx-work-filter";
  const action=(label,fn)=>{const b=make("button",label);b.type="button";b.className="lx-library-button";b.addEventListener("click",fn);exports.append(b);return b};
  const query=input.value.trim();
