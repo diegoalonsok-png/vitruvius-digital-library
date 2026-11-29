@@ -77,10 +77,10 @@ function showDetail(record,offset=0){
   renderOriginal(p,preview.start,preview.end);
   if(preview.after)p.append(document.createTextNode(" …"));
   a.append(p);
-  window.LexiconAutoPassageTranslation?.mount(a,{text:preview.text,source:record.edition.language,term:report.forms[record.edition.language]});
+  window.LexiconAutoPassageTranslation?.mount(a,{text:preview.text,source:record.edition.language,term:hits.length?hits.slice(0,4).map(([x,y])=>row.text.slice(x,y)):report.forms[record.edition.language],work:record.edition.workId});
   if(preview.before||preview.after){const full=el("details"),original=el("p");original.className="lx-library-excerpt";original.lang=p.lang;full.append(el("summary","Read full original passage"),original);full.addEventListener("toggle",()=>{if(full.open&&!original.hasChildNodes())renderOriginal(original,0,row.text.length)});a.append(full)}
   const editorial=el("details");editorial.append(el("summary","Editorial translation and academic sources"));
-  const translation=el("p",row.translation||"Sin traducción documentada para este locus.");translation.className=row.translation?"lx-library-translation-text":"lx-library-translation-note";translation.lang=row.translationLanguage||report.translationLanguage||"en";if(row.translation)window.LexiconAutoPassageTranslation?.highlight?.(translation,row.translation,report.forms[record.edition.language],record.edition.language,translation.lang);editorial.append(translation,el("small",row.translationSource||row.source));a.append(editorial);detail.append(a);
+  const translation=el("p",row.translation||"Sin traducción documentada para este locus.");translation.className=row.translation?"lx-library-translation-text":"lx-library-translation-note";translation.lang=row.translationLanguage||report.translationLanguage||"en";if(row.translation)void window.LexiconAutoPassageTranslation?.improveHighlight?.(translation,row.translation,hits.length?hits.slice(0,4).map(([x,y])=>row.text.slice(x,y)):report.forms[record.edition.language],record.edition.language,translation.lang,record.edition.workId);editorial.append(translation,el("small",row.translationSource||row.source));a.append(editorial);detail.append(a);
  }
 }
 async function launch(){
