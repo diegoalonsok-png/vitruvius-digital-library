@@ -412,9 +412,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
   <div class="eyebrow">BIBLIOTHECA VITRUVII · LEXICON GRAECO-LATINUM · INSTRUMENTUM PHILOLOGICUM</div>
   <h1>Vitruvia</h1>
   <span class="lx-sub">Lexicon</span>
-  <p class="lead" data-i18n>Buscador exclusivo de léxico, sintaxis y frases del mundo antiguo. Consulta palabras griegas y latinas —con su lema, morfología, acepciones y etimología, el latín arcaico y los equivalentes hebreos— y los pasajes de los autores antiguos donde se usan, con referencias canónicas verificables. Toda palabra latina, griega, castellana, inglesa, francesa o alemana recibe su árbol etimológico, y los personajes históricos se buscan por su nombre griego y latino.</p>
-
-   <div class="search-wrap">
+  <div class="search-wrap">
    <form class="searchform" id="lx-form" autocomplete="off" role="search">
     <span class="icon-search" aria-hidden="true">⌕</span>
     <input id="lx-q" type="search" spellcheck="false" placeholder="λόγος · symmetria · anthropos · &quot;arma virumque&quot; · @domus · aedi*" aria-label="Buscar palabra, frase o patrón">
@@ -422,6 +420,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
     <button type="submit" class="lx-search-feedback-motion" data-i18n>Buscar ↗</button>
    </form>
   </div>
+  <p class="lead" data-i18n>Buscador exclusivo de léxico, sintaxis y frases del mundo antiguo. Consulta palabras griegas y latinas —con su lema, morfología, acepciones y etimología, el latín arcaico y los equivalentes hebreos— y los pasajes de los autores antiguos donde se usan, con referencias canónicas verificables. Toda palabra latina, griega, castellana, inglesa, francesa o alemana recibe su árbol etimológico, y los personajes históricos se buscan por su nombre griego y latino.</p>
   <div class="tabs" id="lx-tabs" role="group" aria-label="Tipo de búsqueda"></div>
   <p class="explain" id="lx-mode-note"></p>
   <div class="lx-options">
@@ -1008,4 +1007,23 @@ html[data-theme=light]{--lx-passage-ink:#232628;--lx-translation-ink:#272b2d}
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="lx-compact-search-first">
+/* Keep the actual search field above the fold on initial entry. */
+.site-shell>.nav{padding-block:12px!important;row-gap:8px!important}
+.site-shell>.nav .navlinks{gap:4px 14px!important;row-gap:4px!important}
+.site-shell>.nav .navlinks a{padding-block:2px!important;line-height:1.35!important}
+#main-content>.hero{padding:24px 0 28px!important;align-items:start!important;gap:clamp(22px,3vw,44px)!important}
+#main-content>.hero h1{font-size:clamp(54px,5.4vw,88px)!important;line-height:.98!important;margin:9px 0 3px!important}
+#main-content>.hero .lx-sub{font-size:clamp(13px,1.3vw,19px)!important;margin:0 0 15px 5px!important}
+#main-content>.hero .search-wrap{margin:0 0 13px!important}
+#main-content>.hero>div>.lead{font-size:14px!important;line-height:1.6!important;max-width:85ch;margin:0 0 12px!important}
+#main-content>.hero>.featured{align-self:start;padding-top:12px}
+@media(max-width:700px){
+ .site-shell>.nav{padding-block:8px!important}
+ .site-shell>.nav .navlinks{gap:4px 9px!important}
+ #main-content>.hero{padding:16px 0 20px!important}
+ #main-content>.hero h1{font-size:clamp(48px,11vw,68px)!important}
+ #main-content>.hero .eyebrow{font-size:9px!important}
+}
+</style>
 </body></html>
