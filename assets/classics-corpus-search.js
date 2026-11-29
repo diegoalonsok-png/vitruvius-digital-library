@@ -460,7 +460,7 @@ async function searchPassages(terms,{limit=600,workId="",language="",maxPerEditi
  /* Misma puerta: si se pidió una obra concreta no hay nada que filtrar. */
  const gate=workId?null:await indexGate(queries);
  const eligible=all.filter(e=>throughGate(gate,e)&&(!workId||e.workId===workId)&&(!language||e.language===language)&&
-  (e.format!=="remote-json-passages"||(e.language==="grc"?(hasGreek||e.workId===workId)&&window.ClassicsOffsiteGreek?.mightContain(e,queries):e.language==="la"?(!hasGreek||e.workId===workId)&&window.ClassicsOffsiteLatin?.mightContain(e,queries):false)));
+  (e.format!=="remote-json-passages"||(e.language==="grc"?(hasGreek||e.workId===workId)&&window.ClassicsOffsiteGreek?.mightContain(e,queries):e.language==="la"?(queries.some(q=>!/[Ͱ-Ͽἀ-῿]/u.test(q))||e.workId===workId)&&window.ClassicsOffsiteLatin?.mightContain(e,queries):false)));
  /* Esta vía la usan las concordancias que se piden completas: la puerta del
     índice descarta ediciones donde la raíz no está —eso no pierde nada— pero
     NO se acota el número de ediciones salvo que quien llama lo pida con
