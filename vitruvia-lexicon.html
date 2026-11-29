@@ -451,7 +451,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
    <button type="button" data-q="house" data-mode="etimologia">house</button>
    <button type="button" data-q="√בנה">√בנה</button>
   </div>
-  <div id="lx-themes-home"></div>
+  
  </div>
  <aside class="featured" aria-label="Sententia del día y herramientas">
   <div class="featured-copy">
@@ -487,7 +487,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
 
 
 <section class="results" id="results" aria-live="polite">
- <div class="section-head"><h2 id="lx-head-title" data-i18n>Resultados</h2>
+ <div class="section-head" hidden><h2 id="lx-head-title" data-i18n>Resultados</h2>
   <div class="lx-controls">
    <div class="lx-reading-size-control" role="group" aria-label="Tamaño de lectura"><button type="button" id="lx-reading-smaller" aria-label="Reducir tamaño del texto">A−</button><output id="lx-reading-size" aria-live="polite">22 px</output><button type="button" id="lx-reading-larger" aria-label="Aumentar tamaño del texto">A+</button></div>
    <label for="lx-only-vitruvius" class="lx-vitruvio-only" style="display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:600 12px/1.5 system-ui,sans-serif"><input id="lx-only-vitruvius" type="checkbox" style="width:18px;height:18px;accent-color:#b79b63"> Solo Vitruvio</label>
@@ -1099,14 +1099,13 @@ body .pwa-install-button{display:none!important}
 #results .sidebar:not(:has(#lx-side-extra:not(:empty))){display:none!important}
 </style>
 <style id="lx-no-empty-results-space">
-/* Results grow only with real content, never with a reserved blank height. */
-#main-content>.hero{padding-bottom:10px!important}
-#results{min-height:0!important;height:auto!important;padding:12px 0 18px!important;margin:0!important}
+/* No standalone Results header or reserved space, even when the input contains a query. */
+#main-content>.hero{padding-bottom:8px!important}
+#results{min-height:0!important;height:auto!important;padding:8px 0!important;margin:0!important}
+#results>.section-head{display:none!important}
 #results .results-grid{min-height:0!important}
 #results .results-grid:not(:has(#lx-results:not(:empty),#lx-side-extra:not(:empty))){display:none!important}
-/* With no search and no rendered content, also collapse the result heading.
-   Existing entries, asynchronous corpus results and explicit searches stay visible. */
-body:has(#lx-q:placeholder-shown) #results:not(:has(#lx-results:not(:empty),#lx-side-extra:not(:empty),#lx-entry:not([hidden]):not(:empty),#lx-encyclopedia:not([hidden]):not(:empty),#lx-antiguedad-resultados:not([hidden]):not(:empty),.lx-library-list:not(:empty),.lx-library-work-overview:not([hidden]),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
+#results:not(:has(#lx-results:not(:empty),#lx-side-extra:not(:empty),#lx-entry:not([hidden]):not(:empty),#lx-encyclopedia:not([hidden]):not(:empty),#lx-antiguedad-resultados:not([hidden]):not(:empty),.lx-library-list:not(:empty),.lx-library-work-overview:not([hidden]),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
 </style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
