@@ -515,6 +515,7 @@ async function songAlbumRelations(root,topic,valid){
   const tracks=(payload?.results||[]).filter(x=>x.wrapperType==='track'&&x.kind==='song'&&x.trackName&&x.artistName&&aliases.has(normalizeArtist(x.artistName))&&x.trackViewUrl&&x.collectionName)
    .sort((a,b)=>String(a.releaseDate||'9999').localeCompare(String(b.releaseDate||'9999')));
   const seen=new Set(),verified=tracks.filter(x=>{const key=normalized(x.trackName)+'|'+normalized(x.collectionName);if(seen.has(key))return false;seen.add(key);return true}).slice(0,30);
+  window.dispatchEvent(new CustomEvent("vitruvia:tracks",{detail:{query:artistName,tracks:verified.map(t=>({title:t.trackName,artist:t.artistName,album:t.collectionName,url:t.trackViewUrl,albumUrl:t.collectionViewUrl}))}}));
   status.textContent=verified.length?L('Grabaciones y álbumes documentados en Apple Music/iTunes. La fecha puede corresponder a una reedición.','Recordings and albums documented by Apple Music/iTunes; dates may refer to reissues.','Enregistrements et albums attestés par Apple Music/iTunes ; dates parfois celles des rééditions.'):L('No se encontraron asociaciones verificables entre canciones y álbumes en el catálogo consultado.','No reliable song-to-album associations were returned.','Aucune relation chanson-album fiable retrouvée.');
   const stack=el('div','web-dossier-stack');section.append(stack);
   for(const track of verified){
