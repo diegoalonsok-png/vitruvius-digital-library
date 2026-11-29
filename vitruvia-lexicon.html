@@ -854,13 +854,13 @@ html[data-theme=light] .lx-attestations .lx-attestation-row{border-bottom-color:
 <script defer src="assets/bibliotheca-offsite-latin.js?v=20261110-macrobius-7books-v4"></script>
 <script defer src="assets/vitruvia-philology.js?v=20261111-filologia-v1"></script><script defer src="assets/classics-lexical-index.js?v=20261129-partial-coverage-v2"></script><script src="assets/classics-corpus-search.js?v=20261129-recensio-alias-v5" defer></script>
 <script src="assets/hiero-render.js?v=20261109-quadrats-v1" defer></script><script src="assets/lexicon-hiero-enhance.js?v=20261109-v1" defer></script><script src="assets/academic-inline-translation.js?v=20261129-fast-preview-v3" defer></script><script defer src="assets/lexicon-auto-passage-translation.js?v=20261129-inflected-highlight-v4"></script><script src="assets/lexicon-ngram-engine.js?v=20261116-comparatio-ngrams-v1" defer></script>
-<script src="assets/vitruvia-lexicon.js?v=20261129-etym-actions-row-v1" defer></script>
+<script src="assets/vitruvia-lexicon.js?v=20261129-greek-inline-works-v1" defer></script>
 <script defer src="assets/lexicon-neural-assist.js?v=20261129-clean-interface-v4"></script>
 <script src="assets/lexicon-free-selection.js?v=20261113-seleccion-libre-v1" defer></script>
 <script src="assets/scholarly-query-tools.js?v=20261111-lexicon-citation-controls-v1" defer></script>
 <script src="assets/classical-lexicon.js?v=20261112-externo" defer></script>
 <script defer src="assets/classics-lexical-popup.js?v=20261129-context-only"></script>
-<script defer src="assets/sitio-integrado.js?v=20261112-atlas"></script><script defer src="assets/sentido-bibliotheca.js?v=20261112-sentido2"></script><script src="assets/lexicon-classics-bridge.js?v=20261129-inflected-highlight-v4" defer></script>
+<script defer src="assets/sitio-integrado.js?v=20261112-atlas"></script><script defer src="assets/sentido-bibliotheca.js?v=20261112-sentido2"></script><script src="assets/lexicon-classics-bridge.js?v=20261129-greek-inline-works-v1" defer></script>
 <script defer src="assets/lexicon-xlsx-export.js?v=20261129-v1"></script>
 <script defer src="assets/lexicon-full-concordance.js?v=20261129-inflected-highlight-v4"></script>
 <script defer src="assets/lexicon-philosophical-context.js?v=20261129-en-rounded-v2"></script>
@@ -1149,6 +1149,25 @@ html.lx-active-research #lx-primary-search{padding-bottom:8px!important}
 #results>#lx-antiguedad-resultados:empty,#lx-classics-bridge .lx-library-work-overview:empty,
 #lx-classics-bridge .lx-library-list:empty{display:none!important;margin:0!important;padding:0!important;min-height:0!important}
 #main-content>#etymologicum{padding-top:12px!important}
+</style>
+<style id="lx-inline-greek-and-works">
+#lx-entry .lx-greek-correlates{display:inline;font:inherit;color:inherit}
+#lx-entry .lx-greek-correlates button{font:inherit!important;background:none!important;border:0!important;padding:0!important;color:inherit;cursor:pointer}
+#lx-entry .lx-greek-correlates button:hover{text-decoration:underline}
+#lx-entry .lx-greek-correlates .lx-greek-suggestion{font-size:.5em;margin-left:.5em;color:inherit;opacity:.8}
+#lx-classics-bridge .lx-work-catalogue[open]{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:6px 12px}
+#lx-classics-bridge .lx-work-catalogue>summary{font:600 13px/1.35 system-ui!important;padding:4px 0!important;white-space:nowrap}
+#lx-classics-bridge .lx-work-compact-bar{display:flex;align-items:center;gap:6px;min-width:0}
+#lx-classics-bridge .lx-work-compact-bar .lx-work-filter{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0!important;min-width:0}
+#lx-classics-bridge .lx-work-compact-bar .lx-work-filter:first-of-type{flex:0 1 190px}
+#lx-classics-bridge .lx-work-compact-bar .lx-work-filter:last-of-type{flex:1 1 auto}
+#lx-classics-bridge .lx-work-compact-bar input{width:90px!important;min-width:45px!important;flex:1 1 90px!important}
+#lx-classics-bridge .lx-work-compact-bar input,#lx-classics-bridge .lx-work-compact-bar select,#lx-classics-bridge .lx-work-compact-bar button{box-sizing:border-box;min-height:32px!important;padding:5px 7px!important;font:12px/1.3 system-ui!important;white-space:nowrap}
+#lx-classics-bridge .lx-work-compact-bar span{white-space:nowrap;font-size:12px}
+#lx-classics-bridge .lx-work-index-info{cursor:help;opacity:.8}
+#lx-classics-bridge .lx-work-catalogue[open]>ol,#lx-classics-bridge .lx-work-catalogue[open]>p,#lx-classics-bridge .lx-work-catalogue[open]>.lx-work-filter{grid-column:1/-1}
+@media(max-width:1100px){#lx-classics-bridge .lx-work-catalogue[open]{grid-template-columns:minmax(0,1fr)}#lx-classics-bridge .lx-work-compact-bar,#lx-classics-bridge .lx-work-compact-bar .lx-work-filter{flex-wrap:wrap}#lx-classics-bridge .lx-work-compact-bar .lx-work-filter:first-of-type{flex:1 1 180px}}
+@media(max-width:560px){#lx-classics-bridge .lx-work-catalogue>summary{white-space:normal}#lx-classics-bridge .lx-work-compact-bar .lx-work-filter{flex-basis:100%!important}}
 </style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
