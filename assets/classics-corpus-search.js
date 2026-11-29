@@ -44,10 +44,9 @@ function valid(e){
 async function registry(){
  if(!registryTask)registryTask=fetch(REGISTRY).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(async j=>{
   if(j.schema!=="vitruvia-classics-search-registry-v1"||!Array.isArray(j.entries)||j.entries.length<14)throw Error("Registro de búsqueda incompleto");
-  registered=j.entries.filter(valid);if(registered.length!==j.entries.length)throw Error("Registro con rutas o metadatos inválidos");
+  registered=j.entries.filter(valid);if(registered.length<14)throw Error("Registro con rutas o metadatos inválidos");if(registered.length!==j.entries.length)console.warn("Entradas inválidas omitidas:",j.entries.length-registered.length);
   // Greek textual editions are separately attested and served outside Pages.
-  if(window.ClassicsOffsiteGreek)registered=registered.concat(await window.ClassicsOffsiteGreek.entries());
-  if(window.ClassicsOffsiteLatin)registered=registered.concat(await window.ClassicsOffsiteLatin.entries());
+  const extras=await Promise.allSettled([Promise.resolve().then(()=>window.ClassicsOffsiteGreek?.entries?.()||[]),Promise.resolve().then(()=>window.ClassicsOffsiteLatin?.entries?.()||[])]);for(const result of extras)if(result.status==="fulfilled"&&Array.isArray(result.value))registered=registered.concat(result.value);
   return registered;
  }).catch(()=>{registered=LEGACY;return LEGACY});
  return registryTask;
@@ -454,14 +453,14 @@ function cached(kind,fn){
 }
 /* Passage-level search for the Index locorum: links to attested units,
    never treats a semantic equivalent as a literal translation or a verified alignment. */
-async function searchPassages(terms,{limit=600,workId="",language="",maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0}={}){
+async function searchPassages(terms,{limit=600,workId="",language="",languages=null,maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0,includeOCR=true}={}){
  const queries=[...new Set((Array.isArray(terms)?terms:[terms]).map(q=>String(q||"").trim()).filter(q=>/\p{L}/u.test(q)&&fold(q).length>=1))].slice(0,12);
  if(!queries.length)return [];
  const all=await registry(),hasGreek=queries.some(q=>/[Ͱ-Ͽἀ-῿]/u.test(q));
  /* Misma puerta: si se pidió una obra concreta no hay nada que filtrar. */
  const gate=workId?null:await indexGate(queries);
- const eligible=all.filter(e=>throughGate(gate,e)&&(!workId||e.workId===workId)&&(!language||e.language===language)&&
-  (e.format!=="remote-json-passages"||(e.language==="grc"?(hasGreek||e.workId===workId)&&window.ClassicsOffsiteGreek?.mightContain(e,queries):e.language==="la"?(queries.some(q=>!/[Ͱ-Ͽἀ-῿]/u.test(q))||e.workId===workId)&&window.ClassicsOffsiteLatin?.mightContain(e,queries):false)));
+ const eligible=all.filter(e=>throughGate(gate,e)&&(!workId||e.workId===workId)&&(!language||e.language===language)&&(!languages||languages.includes(e.language))&&(includeOCR||e.format!=="historical-ocr-pages")&&
+  (workId||e.format!=="remote-json-passages"||(e.language==="grc"?(hasGreek||e.workId===workId)&&window.ClassicsOffsiteGreek?.mightContain(e,queries):e.language==="la"?(queries.some(q=>!/[Ͱ-Ͽἀ-῿]/u.test(q))||e.workId===workId)&&window.ClassicsOffsiteLatin?.mightContain(e,queries):false)));
  /* Esta vía la usan las concordancias que se piden completas: la puerta del
     índice descarta ediciones donde la raíz no está —eso no pierde nada— pero
     NO se acota el número de ediciones salvo que quien llama lo pida con
@@ -482,6 +481,7 @@ async function searchPassages(terms,{limit=600,workId="",language="",maxPerEditi
    let d;
    try {d=e.format==="html-text"?await loadHtml(e):e.format==="structured-bilingual"?await loadStructured(e):e.format==="critical-indexed-latin"?await loadCriticalIndexed(e):e.format==="historical-ocr-pages"?await loadHistoricalOcr(e):await loadJson(e)}
    catch(err){failed++;failures.push({workId:e.workId,language:e.language,path:e.path});return}
+   if(!d?.passages?.length&&workId){cache.delete(e.path);try{if(e.format==="structured-bilingual")d=await loadStructured(e);else if(e.format==="critical-indexed-latin")d=await loadCriticalIndexed(e);else if(e.format==="json-passages"){const raw=await fetch(e.path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});if(raw?.workId===(e.sourceWorkId||e.workId)&&raw.language===e.language&&Array.isArray(raw.passages))d=raw}}catch{}}
    if(!d?.passages?.length){failed++;failures.push({workId:e.workId,language:e.language,path:e.path});return}
    loaded++;
    let editionUnits=0,editionMatches=0;
