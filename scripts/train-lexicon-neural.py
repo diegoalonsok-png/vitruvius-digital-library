@@ -62,27 +62,56 @@ def metric(w,b,rows):
     with torch.no_grad():
         ranks=(x@w.T+b).argsort(dim=1,descending=True)
         return {'top1':float((ranks[:,0]==y).float().mean()),'top3':float((ranks[:,:3]==y[:,None]).any(1).float().mean()),'n':len(rows)}
+def variants(word):
+    # Deterministic single-edit examples, never generated from test aliases for training.
+    if len(word)<4: return []
+    middle=len(word)//2
+    options=[word[:middle]+word[middle+1:],
+             word[:middle]+word[middle]*2+word[middle+1:],
+             word[:middle-1]+word[middle]+word[middle-1]+word[middle+1:]]
+    return sorted(set(v for v in options if v!=word and len(v)>=3 and '  ' not in v))
+def augmented(train,val):
+    known={a for a,_ in train+val}
+    test_variants={v for a,_ in val for v in variants(a)}
+    candidates={}
+    for a,i in train:
+        for v in variants(a):
+            if v not in known and v not in test_variants:
+                candidates.setdefault(v,set()).add(i)
+    return train+[(v,next(iter(ids))) for v,ids in sorted(candidates.items()) if len(ids)==1]
+def noisy_test(train,val):
+    forbidden={a for a,_ in train+val}
+    candidates={}
+    for a,i in val:
+        for v in variants(a):
+            if v not in forbidden: candidates.setdefault(v,set()).add(i)
+    return [(v,next(iter(ids))) for v,ids in sorted(candidates.items()) if len(ids)==1]
+def nearest_metric(x,y,rows):
+    vx,vy=tensors(rows)
+    nearest=(vx@x.T).argsort(dim=1,descending=True)
+    base1=base3=0
+    for indices,target in zip(nearest.tolist(),vy.tolist()):
+        ranked=list(dict.fromkeys(y[i].item() for i in indices))
+        base1+=ranked[0]==target;base3+=target in ranked[:3]
+    return {'top1':base1/len(rows),'top3':base3/len(rows),'n':len(rows)}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',default='data/lexicon/neural-model.json');p.add_argument('--report',default='data/lexicon/neural-report.json');p.add_argument('--epochs',type=int,default=180);args=p.parse_args()
     torch.manual_seed(SEED);random.seed(SEED);torch.set_num_threads(1)
     labels,train,val=load()
     if len(val)<20 or len(labels)<3: raise SystemExit('Insufficient independent validation')
-    x,y=tensors(train)
+    base_x,base_y=tensors(train)
+    expanded=augmented(train,val)
+    x,y=tensors(expanded)
     model=nn.Linear(DIM,len(labels));opt=torch.optim.AdamW(model.parameters(),lr=.025,weight_decay=.01)
     for epoch in range(args.epochs):
         for batch in torch.randperm(len(y)).split(64):
             opt.zero_grad();loss=nn.functional.cross_entropy(model(x[batch]),y[batch]);loss.backward();opt.step()
     w,b=model.weight.detach(),model.bias.detach()
     score=metric(w,b,val)
-    # Lexical nearest-neighbour baseline; prevent publishing a weaker neural candidate.
-    vx,vy=tensors(val)
-    nearest=(vx@x.T).argsort(dim=1,descending=True)
-    # Rank distinct concepts in similarity order, not duplicate aliases.
-    base1=base3=0
-    for indices,target in zip(nearest.tolist(),vy.tolist()):
-        ranked=list(dict.fromkeys(y[i].item() for i in indices))
-        base1+=ranked[0]==target;base3+=target in ranked[:3]
-    baseline={'top1':base1/len(val),'top3':base3/len(val),'n':len(val)}
+    baseline=nearest_metric(base_x,base_y,val)
+    noise=noisy_test(expanded,val)
+    noisy_score=metric(w,b,noise) if noise else None
+    noisy_baseline=nearest_metric(base_x,base_y,noise) if noise else None
     out=ROOT/args.output; report=ROOT/args.report
     old=None
     if out.exists():
@@ -90,10 +119,12 @@ def main():
         if previous.get('labels')==labels and previous.get('dim')==DIM:
             old=metric(torch.tensor(previous['weights']),torch.tensor(previous['bias']),val)
     accepted=score['top3']>=max(.25,baseline['top3'],old['top3'] if old else 0) and score['top1']>=max(.15,baseline['top1'],old['top1'] if old else 0)
+    if noisy_score:
+        accepted=accepted and noisy_score['top1']>=noisy_baseline['top1'] and noisy_score['top3']>=noisy_baseline['top3']
     # Equal scores do not trigger new model versions.
     if old and score['top1']<=old['top1']+1e-7 and score['top3']<=old['top3']+1e-7: accepted=False
     report.parent.mkdir(parents=True,exist_ok=True)
-    report.write_text(json.dumps({'schema':'lexicon-neural-report-v1','training_examples':len(train),'validation':score,'baseline':baseline,'previous':old,'promoted':accepted,'limitations':'Held-out Conceptus aliases; not a benchmark of full-text retrieval or complex questions.'},indent=2)+'\n',encoding='utf-8')
+    report.write_text(json.dumps({'schema':'lexicon-neural-report-v1','training_examples':len(train),'augmented_examples':len(expanded),'validation':score,'baseline':baseline,'typo_validation':noisy_score,'typo_baseline':noisy_baseline,'previous':old,'promoted':accepted,'limitations':'Held-out Conceptus aliases; not a benchmark of full-text retrieval or complex questions.'},indent=2)+'\n',encoding='utf-8')
     print(report.read_text())
     if accepted:
         payload={'schema':'lexicon-neural-v1','dim':DIM,'labels':labels,'weights':[[round(v,6) for v in row] for row in w.tolist()],'bias':[round(v,6) for v in b.tolist()]}
