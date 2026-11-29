@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1235,
+ "count": 1239,
  "works": 922,
  "entries": [
   {
@@ -3972,6 +3972,19 @@
    "workId": "cts-tlg0014-tlg014",
    "author": "Demóstenes",
    "title": "On the Navy-Boards",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg014-en-18606432fd30cfae.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg014&lang=en&edition=18606432fd30cfae",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg014.perseus-eng2",
+   "sha256": "18606432fd30cfaeb0aa8f4ae06a50f2d68127615c5e7acd0625a04004cd4155",
+   "passages": 43
+  },
+  {
+   "workId": "cts-tlg0014-tlg014",
+   "author": "Demóstenes",
+   "title": "On the Navy-Boards",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg014-grc-7e8c595ed3cb933f.json",
@@ -3980,6 +3993,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0014.tlg014.perseus-grc2",
    "sha256": "7e8c595ed3cb933f5aa837d069ced1ef5a0bea81a796e9ca98ea173fc0e6d6bd",
    "passages": 41
+  },
+  {
+   "workId": "cts-tlg0014-tlg015",
+   "author": "Demóstenes",
+   "title": "For the Liberty of the Rhodians",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg015-en-217fa1ce01b9baff.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg015&lang=en&edition=217fa1ce01b9baff",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg015.perseus-eng2",
+   "sha256": "217fa1ce01b9baff128efe382ca46ab3ddcc9020d0fdb0fd51f7b220b2c5822a",
+   "passages": 35
   },
   {
    "workId": "cts-tlg0014-tlg015",
@@ -3998,6 +4024,19 @@
    "workId": "cts-tlg0014-tlg016",
    "author": "Demóstenes",
    "title": "For the People of Megalopolis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg016-en-4b5b4283960fcf0e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg016&lang=en&edition=4b5b4283960fcf0e",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg016.perseus-eng2",
+   "sha256": "4b5b4283960fcf0ea318779300dc603f506520058203b8f278068614ca66bba5",
+   "passages": 33
+  },
+  {
+   "workId": "cts-tlg0014-tlg016",
+   "author": "Demóstenes",
+   "title": "For the People of Megalopolis",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg016-grc-d91035fd49794aed.json",
@@ -4006,6 +4045,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0014.tlg016.perseus-grc2",
    "sha256": "d91035fd49794aed391f150c17e57c5923936979fc24762d0e8e4c62d912bb62",
    "passages": 32
+  },
+  {
+   "workId": "cts-tlg0014-tlg017",
+   "author": "Demóstenes",
+   "title": "On the Treaty with Alexander",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg017-en-315e3b7e81946ec1.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0014-tlg017&lang=en&edition=315e3b7e81946ec1",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg017.perseus-eng2",
+   "sha256": "315e3b7e81946ec19055987ced0a4c794c485d36ba2b8852bb66677a65c590b9",
+   "passages": 31
   },
   {
    "workId": "cts-tlg0014-tlg017",

@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-28T18:33:07.221329+00:00",
+ "generated": "2026-11-29T00:52:34.749418+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2219,6 +2219,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg013-en-b7a9f2b337de2230.json",
    "indexSha256": "b7a9f2b337de22303a19df344e9d5fcd14480d70adbf209893cbd12946575a7b"
+  },
+  {
+   "workId": "cts-tlg0014-tlg014",
+   "author": "Demóstenes",
+   "title": "On the Navy-Boards",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg014-en-18606432fd30cfae.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg014-en-18606432fd30cfae.json",
+   "sha256": "18606432fd30cfaeb0aa8f4ae06a50f2d68127615c5e7acd0625a04004cd4155",
+   "passages": 43,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg014/tlg0014.tlg014.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg014.perseus-eng2",
+   "sourceSha256": "bebf7c66a03f18ad240d84208c8f9b91cc9815136f8e4dcd5b3682810309c657",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/bebf7c66a03f18ad240d84208c8f9b91cc9815136f8e4dcd5b3682810309c657.xml",
+   "translators": [
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1930,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg014-en-ec3d88246440502a.json",
+   "indexSha256": "ec3d88246440502a72190f73edb2be6a644951523001540f926cb3007d681a10"
+  },
+  {
+   "workId": "cts-tlg0014-tlg015",
+   "author": "Demóstenes",
+   "title": "For the Liberty of the Rhodians",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg015-en-217fa1ce01b9baff.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg015-en-217fa1ce01b9baff.json",
+   "sha256": "217fa1ce01b9baff128efe382ca46ab3ddcc9020d0fdb0fd51f7b220b2c5822a",
+   "passages": 35,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg015/tlg0014.tlg015.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg015.perseus-eng2",
+   "sourceSha256": "1927385d35e9794e29452917192d7f95ecf07cfea7f10868055e0fa10aa56ddc",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1927385d35e9794e29452917192d7f95ecf07cfea7f10868055e0fa10aa56ddc.xml",
+   "translators": [
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1930,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg015-en-12b5ff157d09fd33.json",
+   "indexSha256": "12b5ff157d09fd336541583e7267a26b2928147666e545bf7dd44865eb6e8364"
+  },
+  {
+   "workId": "cts-tlg0014-tlg016",
+   "author": "Demóstenes",
+   "title": "For the People of Megalopolis",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg016-en-4b5b4283960fcf0e.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg016-en-4b5b4283960fcf0e.json",
+   "sha256": "4b5b4283960fcf0ea318779300dc603f506520058203b8f278068614ca66bba5",
+   "passages": 33,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg016/tlg0014.tlg016.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg016.perseus-eng2",
+   "sourceSha256": "c47c8a86f276eca195f9d8fd67a105d1945438e1df7c942d642cb157c8257c4c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c47c8a86f276eca195f9d8fd67a105d1945438e1df7c942d642cb157c8257c4c.xml",
+   "translators": [
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1930,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg016-en-9823d96d185d744f.json",
+   "indexSha256": "9823d96d185d744f8d2a4af63911bf1fd9071c3e620b163139261578c4ff7bd0"
+  },
+  {
+   "workId": "cts-tlg0014-tlg017",
+   "author": "Demóstenes",
+   "title": "On the Treaty with Alexander",
+   "language": "en",
+   "filename": "cts-tlg0014-tlg017-en-315e3b7e81946ec1.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0014-tlg017-en-315e3b7e81946ec1.json",
+   "sha256": "315e3b7e81946ec19055987ced0a4c794c485d36ba2b8852bb66677a65c590b9",
+   "passages": 31,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg017/tlg0014.tlg017.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg017.perseus-eng2",
+   "sourceSha256": "a1e643ccdca6658e9c210b33bf38cd0805431ede5483f5995f8101d45e1dfa0f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a1e643ccdca6658e9c210b33bf38cd0805431ede5483f5995f8101d45e1dfa0f.xml",
+   "translators": [
+    "James Herbert Vince"
+   ],
+   "publicationYear": 1930,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0014-tlg017-en-71eb435f8882dc7a.json",
+   "indexSha256": "71eb435f8882dc7a6c404218e75af1d518ecc2e7a97ab00d9293904aa0a2addd"
   }
  ],
  "lastDeferred": [
