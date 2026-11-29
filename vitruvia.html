@@ -2630,7 +2630,7 @@ body.vitruvia-reading .hero .semantic-coverage{margin:8px 0!important}
 #search-topic-rail .vr-rail-card details{margin-top:8px}
 #search-topic-rail .vr-rail-card summary{cursor:pointer;font-weight:600}
 </style>
-<script defer src="assets/vitruvia-topic-rail.js?v=20261129-occupation-priority-v6"></script>
+<script defer src="assets/vitruvia-topic-rail.js?v=20261129-sticky-viewport-v7"></script>
 
 <style id="vr-remove-inline-contents-20261129">#vitruvia-article .article-inline-contents{display:none!important}</style>
 
@@ -2690,6 +2690,28 @@ body.vr-fast-local #main-content > #search-topic-rail:not([hidden]){display:bloc
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="vr-rail-viewport-fix">
+@media screen and (min-width:1100px){
+/* overflow-x:hidden computes overflow-y:auto and traps sticky positioning
+   in an ancestor that does not scroll. Clip horizontal spill instead. */
+html:has(#search-topic-rail:not([hidden])),
+html:has(#search-topic-rail:not([hidden])) body{overflow-x:clip!important;overflow-y:visible!important}
+body:has(#search-topic-rail:not([hidden])) .site-shell,
+body:has(#search-topic-rail:not([hidden])) #main-content{overflow:visible!important}
+body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) > #search-topic-rail,
+body #main-content:has(>#search-topic-rail:not([hidden])) > #search-topic-rail{
+ position:sticky!important;top:84px!important;right:auto!important;bottom:auto!important;left:auto!important;
+ align-self:start!important;max-height:calc(100vh - 96px)!important;max-height:calc(100dvh - 96px)!important;
+ overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:stable;overscroll-behavior-y:contain;
+ padding-bottom:16px!important;
+}
+html[data-theme=light] #search-topic-rail{color:#232923;border-left-color:#d4d1c9;scrollbar-color:#aaa69d transparent}
+html[data-theme=light] #search-topic-rail .vr-rail-card,
+html[data-theme=light] #search-topic-rail .vr-rail-section h3{border-color:#d9d6ce}
+html[data-theme=light] #search-topic-rail .vr-rail-card a{color:#233e34}
+html[data-theme=light] #search-topic-rail .vr-rail-card small{color:#454d48;opacity:1}
+}
+</style>
 </body></html>
 
 
