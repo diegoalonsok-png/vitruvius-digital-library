@@ -30,7 +30,7 @@ async function entities(list){
  const data=await get('https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',ids:unique.join('|'),props:'labels|aliases|descriptions|claims|sitelinks',languages:'es|en|fr',format:'json',origin:'*'}));
  return data?.entities||{};
 }
-const relationships={architect:['P84','P287'],author:['P50'],music:['P175'],composer:['P86'],visual:['P170','P110','P14574'],cinema:['P57','P58','P162','P161'],general:['P50','P84','P86','P170','P175','P57','P287','P61','P178']};
+const relationships={architect:['P84','P287'],author:['P50'],music:['P175','P86','P50','P161','P57','P162','P58'],composer:['P86','P50','P175','P161','P57','P162'],visual:['P170','P110','P14574'],cinema:['P57','P58','P162','P161'],general:['P50','P84','P86','P170','P175','P57','P287','P61','P178']};
 async function related(id,kind,offset=0){
  const properties=[...new Set([...(relationships[kind]||relationships.general),'P50','P170','P86','P175','P110','P84'])];
  const page=Math.max(0,Math.min(2000,Number(offset)||0));
