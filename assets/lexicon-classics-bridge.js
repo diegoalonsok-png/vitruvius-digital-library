@@ -15,7 +15,7 @@ const button=document.createElement("button");button.type="button";button.textCo
 button.className="lx-library-button";
 const semantic=document.createElement("button");semantic.type="button";semantic.textContent="Buscar conceptos documentados";semantic.className="lx-library-button";
 const status=document.createElement("p");status.setAttribute("role","status");status.className="lx-library-status";
-const list=document.createElement("div");list.className="lx-library-list";
+const list=document.createElement("div");list.className="lx-library-list";list.id="lx-library-passages";list.tabIndex=-1;
 const workSummary=document.createElement("section");workSummary.className="lx-library-work-overview";
 workSummary.hidden=true;workSummary.setAttribute("aria-label","Libros que contienen la palabra y frecuencias por edición");
 const controls=document.createElement("div");controls.className="lx-library-actions";controls.append(button,semantic);
@@ -450,20 +450,25 @@ function showLiteralRows(rows,editions){
  list.append(fragment);
 }
 
-async function indexedWorkPassages(workId,term){
- const api=window.VitruviaClassicsIndex, phil=window.VitruviaPhilology;
- if(!api||!phil)return [];
- const result=await api.lookup(term,{translations:false});
- const hits=(result.hits||[]).filter(h=>(h.work.id==="vitruvius-recensio-la"?"vitruvius":h.work.id)===workId);
+function rootMatches(text,term,lang,phil){
+ const script=lang==="grc"?"greek":"latin",stem=phil.stem(term,script);
+ if(!stem)return [];
+ return [...String(text||"").matchAll(/[\p{L}\p{M}]+/gu)].filter(m=>phil.stem(m[0],script)===stem);
+}
+async function indexedWorkPassages(workId,term,registered){
+ const phil=window.VitruviaPhilology;
+ if(!phil)return [];
  const out=[];
- for(const hit of hits){
-  const rows=await api.concordance({...result,hits:[hit]},{works:1,perWork:Math.max(1,hit.passages.length),window:160});
-  for(const row of rows){
-   const excerpt=row.left+row.hit+row.right;
-   const forms=[...excerpt.matchAll(/[\p{L}\p{M}]+/gu)].map(m=>m[0]).filter(word=>phil.stem(word,row.language==="grc"?"greek":"latin")===result.stem);
-   if(!forms.length)continue;
-   const link="classics-text-reader.html?work="+encodeURIComponent(workId)+"&lang="+encodeURIComponent(row.language)+"&locus="+encodeURIComponent(row.locus)+"&q="+encodeURIComponent(forms[0]);
-   out.push({workId,author:hit.work.author||"",title:hit.work.title,language:row.language,edition:"Índice de raíz · fragmento verificado",source:hit.work.file,locus:row.locus,term:forms[0],hitsInPassage:forms.length,excerpt,link,attribution:hit.work.attribution||"",rootMatch:true});
+ for(const e of registered.filter(e=>["la","grc"].includes(e.language)&&e.format==="json-passages")){
+  if(!/^(?:data\/classics-corpus\/[a-z0-9-]+\.json|https:\/\/libros\.vitruvius-digital-library\.org\/corpus\/[a-z0-9-]+\.json)$/.test(e.path))continue;
+  const res=await fetch(e.path);if(!res.ok)throw Error("HTTP "+res.status+" · "+e.path);
+  const doc=await res.json();
+  if(doc.workId!==(e.sourceWorkId||workId)||doc.language!==e.language||!Array.isArray(doc.passages))throw Error("Edición no concordante");
+  for(const p of doc.passages){
+   const text=String(p.text||""),hits=rootMatches(text,term,e.language,phil);
+   if(!hits.length)continue;
+   const first=hits[0],link=e.reader+(e.reader.includes("?")?"&":"?")+"locus="+encodeURIComponent(p.locus)+"&q="+encodeURIComponent(first[0]);
+   out.push({workId,author:e.author,title:e.title,language:e.language,edition:"Raíz indexada · texto original",source:e.path,locus:String(p.locus),term:first[0],hitsInPassage:hits.length,excerpt:text,originalText:text,link,attribution:e.sourceDescription||"",rootMatch:true});
   }
  }
  return out;
@@ -480,6 +485,7 @@ async function selectLibraryWork(workId,meta=null){
  status.textContent="Recuperando todos los pasajes de "+label+"…";
  list.replaceChildren();
  const pending=document.createElement("p");pending.className="lx-library-meta";pending.textContent=status.textContent;list.append(pending);
+ list.scrollIntoView({block:"start",behavior:"auto"});list.focus({preventScroll:true});
  try{
   const editions=await registeredEditions();if(token!==serial)return;
   currentEditions=editions;
@@ -494,7 +500,7 @@ async function selectLibraryWork(workId,meta=null){
   if(token!==serial)return;
   const diagnostic=window.ClassicsCorpusSearch.diagnostics?.()||{};
   let selected=specific.filter(row=>row.workId===workId);
-  if(meta?.editions?.length){try{const roots=await indexedWorkPassages(workId,term);if(token!==serial)return;const known=new Set(selected.map(x=>[x.source,x.locus].join('|')));selected=selected.concat(roots.filter(x=>!known.has([x.source,x.locus].join('|'))));}catch{}}
+  if(meta?.editions?.length){try{const roots=await indexedWorkPassages(workId,term,registered);if(token!==serial)return;const known=new Set(selected.map(x=>[x.source,x.locus].join('|')));selected=selected.concat(roots.filter(x=>!known.has([x.source,x.locus].join('|'))));}catch(error){status.textContent="Error al recuperar la raíz: "+error.message;pending.textContent=status.textContent;if(!selected.length)return;}}
   selectedLiteralRows=selected;
   if(!selected.length){
    status.textContent=label+" · "+(diagnostic.failed||!diagnostic.loaded?"No se pudo verificar el texto original. No equivale a cero coincidencias.":"No se halló la forma literal «"+term+"» en las ediciones consultadas; el índice preliminar puede contar formas flexionadas o raíces.");
