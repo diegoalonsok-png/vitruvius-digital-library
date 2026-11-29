@@ -287,6 +287,7 @@ async function indexSummary(q,{limit=12,translations=true}={}){
   rows.push({
    type:"section",kind:"classic-index",workId:work.id,language:work.lang,
    title:work.title+" · "+(languageName[work.lang]||work.lang)+" · "+hit.count+" coincidencias",
+   workAuthor:work.author||work.attribution?.split(" · ")[0]||"",
    author:(languageName[work.lang]||work.lang)+" · "+(work.attribution||"").slice(0,180),
    excerpt:hit.count+" apariciones de la raíz consultada"+(hit.per10k!==null?" · "+hit.per10k+" por cada 10.000 palabras":"")+
     ". El pasaje citado se lee de la edición al abrirla; el índice registra la presencia, no el texto.",
@@ -570,7 +571,7 @@ async function combinedSearch(q,{limit=6,semantic=false}={}){
 
 /* Explicit full concordance: no preview caps or stem gate. Original editions
    are scanned in bounded batches; English is attached only at a unique locus. */
-async function auditConcordance(forms,{onStart,onEdition,signal,english=true}={}){
+async function auditConcordance(forms,{onStart,onEdition,signal,english=true,translationLanguage=english?"en":""}={}){
  const all=await registry();
  const originals=all.filter(e=>["la","grc"].includes(e.language)&&e.format!=="historical-ocr-pages");
  const targets=originals.filter(e=>String(forms[e.language]||"").trim().length>=2);
@@ -579,8 +580,9 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true}={}
  const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
  const loadEdition=e=>e.format==="html-text"?loadHtml(e):e.format==="structured-bilingual"?loadStructured(e):e.format==="critical-indexed-latin"?loadCriticalIndexed(e):loadJson(e);
  const timeLimit=async(task)=>{let timer;try{return await Promise.race([task,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),45000)})])}finally{clearTimeout(timer)}};
+ const trLang=["en","es","fr","de","it","pt"].includes(translationLanguage)?translationLanguage:"";
  const englishByWork=new Map();
- if(english)for(const e of all)if(e.language==="en"&&["json-passages","remote-json-passages","structured-bilingual"].includes(e.format)){
+ if(trLang)for(const e of all)if(e.language===trLang&&["json-passages","remote-json-passages","structured-bilingual"].includes(e.format)){
   if(!englishByWork.has(e.workId))englishByWork.set(e.workId,[]);
   englishByWork.get(e.workId).push(e);
  }
@@ -588,7 +590,7 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true}={}
  let checked=0,failed=0;
  async function examine(e){
   const owned=!cache.has(e.path);
-  let rows=[],status="verificada",translationStatus=english?"sin traducción inglesa por locus":"no solicitada";
+  let rows=[],status="verificada",translationStatus=trLang?"sin traducción documentada por locus":"no solicitada";
   try{
    const d=await timeLimit(loadEdition(e));
    if(!d?.passages?.length)throw Error("Texto no disponible");
@@ -601,7 +603,7 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true}={}
     if(hits.length)rows.push({locus:String(p.locus||""),count:hits.length,text:p.text,translation:"",translationSource:"",source:d.attribution||e.sourceDescription||""});
     if(Date.now()-lastYield>12){await pause();lastYield=Date.now()}
    }
-   if(rows.length&&english){
+   if(rows.length&&trLang){
     const originalLoci=new Map();for(const p of d.passages){const locus=String(p.locus||"").trim();if(locus)originalLoci.set(locus,(originalLoci.get(locus)||0)+1)}
     for(const tr of englishByWork.get(e.workId)||[]){
      if(signal?.aborted)break;
@@ -615,7 +617,7 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true}={}
        if(map.has(locus)){map.delete(locus);duplicate.add(locus)}else if(!duplicate.has(locus))map.set(locus,p.text);
       }
       const label=[tr.sourceDescription,tr.path].filter(Boolean).join(" · ");
-      for(const row of rows)if(!row.translation&&originalLoci.get(row.locus.trim())===1&&map.has(row.locus.trim())){row.translation=map.get(row.locus.trim());row.translationSource=label}
+      for(const row of rows)if(!row.translation&&originalLoci.get(row.locus.trim())===1&&map.has(row.locus.trim())){row.translation=map.get(row.locus.trim());row.translationSource=label;row.translationLanguage=trLang}
       if(rows.every(row=>row.translation))break;
      }catch{}finally{if(ownedTr)cache.delete(tr.path)}
      await pause();
