@@ -1445,7 +1445,7 @@ function academicEvidenceClass(row){
 /* Rank only records that passed the provenance gate. A neural score
  * cannot promote an encyclopedia into academic evidence. Preserve the
  * existing documentary/source hierarchy; change relevance within it. */
-async function refineAcademicResults(query,rows,signal){
+async function refineAcademicResults(query,rows,signal,{budget=16}={}){
  const model=window.VitruviaAI;
  if(!model?.rank||signal.aborted)return null;
  const candidates=[],seen=new Set();
@@ -1459,9 +1459,9 @@ async function refineAcademicResults(query,rows,signal){
  }
  candidates.sort((a,b)=>b.priority-a.priority);
  if(!candidates.length)return null;
- const ranked=await model.rank(query,candidates.slice(0,48),{limit:32,candidates:40});
+ const ranked=await model.rank(query,candidates.slice(0,budget),{limit:budget,candidates:budget});
  if(signal.aborted||ranked.mode!=="neural")return null;
- return new Map(ranked.rows.map((r,i)=>[r.doc.id,Math.max(0,32-i)*12]));
+ return new Map(ranked.rows.map((r,i)=>[r.doc.id,Math.max(0,budget-i)*12]));
 }
 // Bibliographic catalogue records by an identified author are useful even when
 // the work is a novel rather than an academic monograph. This is not peer review.
@@ -1912,6 +1912,7 @@ async function search(){
  // Load their tools in parallel with the first identity; do not restart the query.
  const expanded=S.expandedFor===q||["all","external","ai","concept"].includes(S.mode);
  const broadQuestion=window.VitruviaQuestionIntent?.isBroadQuestion(q)===true;
+ const aiCoreReady=["all","ai"].includes(S.mode)?window.VitruviaFeatures?.load("research-core").catch(()=>{}):null;
  const researchReady=expanded?window.VitruviaFeatures?.load(broadQuestion?"research-core":"research").catch(()=>{}):null;
  const expandedButton=$("expand-search-sources");
  if(expandedButton){expandedButton.hidden=expanded;expandedButton.disabled=false;}
@@ -1930,6 +1931,7 @@ async function search(){
  timingState.dataset.searchId=String(id);
  timingState.dataset.searchQuery=q;
  delete timingState.dataset.firstResultMs;delete timingState.dataset.completeMs;
+ timingState.dataset.bm25="pending";timingState.dataset.e5="not-requested";timingState.dataset.torchRank=window.VitruviaTorchRank?.version||"unavailable";
  $("result-state").textContent="Identificando el tema y preparando fuentes académicas…";
  $("result-list").setAttribute("aria-busy","true");
  $("result-list").replaceChildren(node("div","empty","Cargando ficha y testimonios documentados…"));
@@ -2077,12 +2079,20 @@ async function search(){
     rows:[...linked,...portals],warnings:value.warning?[value.warning]:[]};
   }).catch(e=>({name:"Catálogos de manuscritos no disponibles",rows:[],warnings:[String(e.message||e)]})));
  }
- if(["all","ai"].includes(mode)&&window.VitruviaAI){
+ if(["all","ai"].includes(mode)){
   const method=mode==="ai"&&$("ai-method")?.value==="neural"?"neural":"bm25";
-  pending.push(window.VitruviaAI.search(q,{method,targetedOnly:mode==="all",learning:!S.privateMode}).then(v=>({
+  const aiJob=async()=>{
+   if(!window.VitruviaAI){let timer;try{await Promise.race([aiCoreReady||Promise.resolve(),new Promise(resolve=>{timer=setTimeout(resolve,8000)})])}finally{clearTimeout(timer)}}
+   if(searchSignal.aborted)return {mode:"cancelled",rows:[]};
+   if(!window.VitruviaAI?.search)throw Error("BM25/E5 module unavailable");
+   const v=await window.VitruviaAI.search(q,{method,targetedOnly:mode==="all",learning:!S.privateMode});
+   if(id===S.searchId&&!searchSignal.aborted){timingState.dataset.bm25=v.mode==="not-targeted"?"not-targeted":v.mode==="empty"?"empty":"ran";if(method==="neural")timingState.dataset.e5=v.mode==="neural"?"ran":"fallback"}
+   return v;
+  };
+  pending.push(aiJob().then(v=>({
    name:v.mode==="not-targeted"?"":v.mode==="neural"?"E5 + BM25 · orden neuronal experimental":v.method==="bm25"?"BM25 · recuperación académica calibrada":v.mode==="bm25-fallback"?"BM25 · E5 no disponible":"Búsqueda de documentos",
    rows:v.rows||[],warnings:v.warning?[v.warning]:[]
-  })).catch(e=>({name:"Modo IA · índice no disponible",rows:[],warnings:[String(e.message||e)]})));
+  })).catch(e=>{if(id===S.searchId&&!searchSignal.aborted)timingState.dataset.bm25="unavailable";return {name:"Modo IA · índice no disponible",rows:[],warnings:[String(e.message||e)]}}));
  }
  // Resolve the subject independently of matching catalog titles.
  // Wikipedia titles and redirects supply canonical names for external retrieval.
@@ -2258,9 +2268,6 @@ async function search(){
   else if(/sin respuesta|no disponible/.test(value.name))sourceWarnings.push(value.name);
  })));
  clearTimeout(updateTimer);
- if(id===S.searchId&&mode==="all"&&$("ai-method")?.value==="neural"&&!searchSignal.aborted){
-  try{const refined=await refineAcademicResults(q,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal);if(id===S.searchId&&!searchSignal.aborted&&refined)S.semanticRanks=refined;}catch{}
- }
  if(id===S.searchId){
   remoteFinished=true;S.searchComplete=!!S.ready;
   const failed=sourceWarnings.length;
@@ -2269,6 +2276,23 @@ async function search(){
    `Búsqueda finalizada · ${completed-failed}/${pending.length} fuentes respondieron${failed?" · algunas fuentes no disponibles":""}`;
   display(rows,q,phase);
   $("result-state").title=sourceWarnings.join("; ");
+  // Deliver lexical results first. E5 is an asynchronous refinement of vetted
+  // candidates, never a prerequisite for a first result. No automatic download
+  // in private mode or on data-saving connections. Exact fast lexical and
+  // reading routes are handled above.
+  const explicitE5=$("ai-method")?.value==="neural";
+  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion||originalQuery.trim().split(/\s+/).length>=3);
+  if(["all","ai"].includes(mode)&&(explicitE5||autoE5)&&!(mode==="ai"&&explicitE5)&&!searchSignal.aborted){
+   timingState.dataset.e5="pending";
+   void (async()=>{
+    try{
+     const refined=await refineAcademicResults(originalQuery,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal,{budget:explicitE5?32:16});
+     if(id!==S.searchId||searchSignal.aborted)return;
+     timingState.dataset.e5=refined?.size?"ran":"fallback";
+     if(refined?.size){S.semanticRanks=refined;display(rows,q,phase);timingState.title=sourceWarnings.join("; ")}
+    }catch{if(id===S.searchId&&!searchSignal.aborted)timingState.dataset.e5="fallback"}
+   })();
+  }
  }
 }
 function language(lang){S.lang=I18N[lang]?lang:"es";document.documentElement.lang=S.lang;
