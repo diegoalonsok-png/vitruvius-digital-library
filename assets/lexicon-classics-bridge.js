@@ -22,7 +22,7 @@ const controls=document.createElement("div");controls.className="lx-library-acti
 const translationLabel=document.createElement("label");translationLabel.className="lx-library-translation-label";
 translationLabel.textContent="Traducción del pasaje · ";
 const translationSelect=document.createElement("select");
-translationSelect.id="lx-library-translation-lang";
+translationSelect.id="lx-library-translation-lang";translationSelect.setAttribute("data-content-language","");
 translationSelect.setAttribute("aria-label","Idioma para traducir los pasajes de la obra seleccionada");
 for(const [code,name] of [["es","Español"],["en","English"],["fr","Français"]]){
  const option=document.createElement("option");option.value=code;option.textContent=name;translationSelect.append(option);
@@ -40,8 +40,8 @@ parent.append(title,note,readerEvidence,controls,workSummary,status,list);
 styles.textContent+="\n#lx-classics-bridge .lx-library-work-overview{margin:14px 0 18px;padding:10px 0;border-block:1px solid #454549}#lx-classics-bridge .lx-library-work-overview[hidden]{display:none!important}#lx-classics-bridge .lx-library-work-overview h4{font:500 17px/1.4 Georgia,serif;color:inherit;margin:0 0 7px}#lx-classics-bridge .lx-library-work-overview ol{margin:6px 0 0;padding-left:25px;columns:2;column-gap:30px}#lx-classics-bridge .lx-library-work-overview li{break-inside:avoid;margin:0 0 8px;font:13px/1.5 Georgia,serif}#lx-classics-bridge .lx-library-work-overview li a{font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:#777;text-underline-offset:3px}#lx-classics-bridge .lx-library-work-overview li small{display:block;color:#aaa;font:11px/1.5 system-ui}#lx-classics-bridge .lx-library-work-overview p{margin:5px 0;color:#a6a6aa;font:12px/1.55 system-ui}#lx-classics-bridge .lx-library-excerpt{color:#a5a5a8;line-height:1.7}html[data-theme=light] #lx-classics-bridge .lx-library-excerpt{color:#53565a}html[data-theme=light] #lx-classics-bridge .lx-library-work-overview li small{color:#606065}@media(max-width:720px){#lx-classics-bridge .lx-library-work-overview ol{columns:1}}";
 styles.textContent+="\\n#lx-classics-bridge .lx-reader-attestation{padding:14px 16px;margin:12px 0 16px;border:1px solid #8e826b;border-left:4px solid #d6b67e;border-radius:8px;background:#242322;color:#f5f2eb}#lx-classics-bridge .lx-reader-attestation h4{margin:0 0 8px;font:600 17px/1.4 Georgia,serif}#lx-classics-bridge .lx-reader-attestation p{margin:6px 0;font:14px/1.7 Georgia,serif}#lx-classics-bridge .lx-reader-attestation mark{background:#f5d46b;color:#211900;padding:1px 3px;border-radius:3px}#lx-classics-bridge .lx-reader-attestation a{color:#f1d094;margin-right:12px;font:12px/1.6 system-ui}#lx-classics-bridge .lx-reader-attestation small{font:12px/1.6 system-ui;color:#d0c9bb}";
 const grid=results.closest(".results-grid");
-const dictionaries=document.getElementById("lx-dictionaries");
-if(dictionaries?.parentNode)dictionaries.parentNode.insertBefore(parent,dictionaries);
+const anchor=document.getElementById("lx-encyclopedia");
+if(anchor?.parentNode)anchor.parentNode.insertBefore(parent,anchor);
 else if(grid)grid.parentNode.insertBefore(parent,grid);
 else results.parentNode.insertBefore(parent,results);
 let serial=0;
@@ -282,50 +282,10 @@ function markedExcerpt(node,excerpt,language){
   node.append(mark);
  }
 }
-/* Panel desplegable documentado para el término seleccionado en este locus. */
-function attachWordDictionary(excerpt,card,row){
- if(!["la","grc"].includes(row.language))return;
- let panel=null,selected=null;
- excerpt.addEventListener("click",event=>{
-  const selection=window.getSelection?.();if(selection&&!selection.isCollapsed&&selection.toString().trim())return;
-  const wordButton=event.target.closest?.("button.lx-library-word");
-  if(!wordButton||!excerpt.contains(wordButton))return;
-  const word=wordButton.dataset.word||wordButton.textContent;
-  if(!word)return;
-  if(selected===wordButton&&panel?.isConnected){
-   panel.open=!panel.open;
-   wordButton.setAttribute("aria-expanded",String(panel.open));
-   return;
-  }
-  if(selected)selected.removeAttribute("aria-expanded");
-  selected=wordButton;
-  if(panel)panel.remove();
-  panel=document.createElement("details");panel.className="lx-library-dictionary";panel.open=true;
-  panel.id="lx-library-dict-"+Math.random().toString(36).slice(2,10);
-  const summary=document.createElement("summary");
-  summary.textContent=(row.language==="grc"?"Diccionario griego":"Diccionario latino")+" · "+word+" · "+(row.locus||"pasaje");
-  const content=document.createElement("div");
-  const footer=document.createElement("div");footer.className="lx-library-dictionary-footer";
-  const full=document.createElement("a");full.href="vitruvia-lexicon.html?"+new URLSearchParams({q:word,mode:"palabra",lang:row.language});
-  full.textContent="Abrir análisis completo en Lexicon ↗";
-  footer.append(full);
-  panel.append(summary,content,footer);
-  excerpt.insertAdjacentElement("afterend",panel);
-  wordButton.setAttribute("aria-controls",panel.id);
-  wordButton.setAttribute("aria-expanded","true");
-  panel.addEventListener("toggle",()=>{if(selected===wordButton)wordButton.setAttribute("aria-expanded",String(panel.open))});
-  const lex=window.ClassicalLexicon;
-  if(!lex?.renderPanel){
-   content.textContent="El diccionario integrado no está disponible. Consulta la ficha completa de Lexicon.";
-   return;
-  }
-  void lex.renderPanel(content,word,{lang:row.language,work:row.workId,online:true}).catch(()=>{
-   if(content.isConnected)content.textContent="No se pudo recuperar la entrada. Consulta el repertorio académico mediante el enlace.";
-  });
- });
-}
+/* The shared contextual dictionary owns word clicks; result cards never mount a second panel. */
 function addResult(row,editions){
  const card=document.createElement("article");card.className="lx-library-result";
+ if(row.workId)card.dataset.work=row.workId;if(row.locus)card.dataset.locus=row.locus;
  const top=document.createElement("p");top.className="lx-library-meta";
  top.textContent=[row.language?.toUpperCase(),row.edition,row.ocr?"OCR histórico, no cotejado":""].filter(Boolean).join(" · ");
  const passage=document.createElement("a");passage.className="lx-library-result-link";
@@ -335,7 +295,6 @@ function addResult(row,editions){
  count.textContent=" · "+row.hitsInPassage+" coincidencia"+(row.hitsInPassage===1?"":"s")+" en este pasaje";
  const excerpt=document.createElement("p");excerpt.className="lx-library-excerpt";excerpt.lang=row.language==="grc"?"grc":row.language==="la"?"la":row.language||"";
  if(!markedOriginalPassage(excerpt,row))markedExcerpt(excerpt,row.excerpt,row.language);
- attachWordDictionary(excerpt,card,row);
  const source=document.createElement("p");source.className="lx-library-meta";
  source.textContent="Fuente digital: "+(row.attribution||row.source||"Registro sin atribución detallada");
  const copy=document.createElement("button");copy.type="button";copy.className="lx-library-cite-button";
