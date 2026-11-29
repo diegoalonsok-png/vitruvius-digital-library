@@ -409,7 +409,12 @@ function showIndexedWorks(rows,registry=[]){
  action("Correo",()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(title+"\nAdjuntar manualmente el informe descargado desde Lexicon.")});
  action("Pasajes y traducciones · concordancia completa",()=>{window.VitruviaFullConcordance?.startFromSearch()});
  const wordBox=make("div");wordBox.className="lx-work-filter";const word=make("input");word.type="search";word.value=query;word.placeholder="Buscar otra palabra…";word.setAttribute("aria-label","Buscar otra palabra en las obras");const go=make("button","Buscar palabra");go.type="button";go.className="lx-library-button";const submitWord=()=>{const value=word.value.trim();if(!value)return;input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("lx-form")?.requestSubmit();if(!document.getElementById("lx-form"))void execute("literal")};go.addEventListener("click",submitWord);word.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitWord()}});wordBox.append(word,go);
- disclosure.append(note,wordBox,toolbar,empty,ol,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
+ const compactBar=make("div");compactBar.className="lx-work-compact-bar";
+ const noteLabel=make("span","ⓘ");noteLabel.className="lx-work-index-info";noteLabel.tabIndex=0;
+ noteLabel.title=note.textContent;noteLabel.setAttribute("aria-label",note.textContent);
+ summary.title=note.textContent;
+ compactBar.append(noteLabel,wordBox,toolbar);
+ disclosure.append(compactBar,empty,ol,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
 }
 function showLiteralRows(rows,editions){
  list.replaceChildren();
