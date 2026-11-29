@@ -1768,7 +1768,7 @@ async function search(){
  const originalQuery=q;
  const compoundQuestion=window.VitruviaClassicalResearch?.plan(q);
  const lexicalQuestion=compoundQuestion||window.VitruviaSemanticAnswers?.lexicalPlan(q);
- const semanticQuestion=lexicalQuestion||(!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null);
+ let semanticQuestion=lexicalQuestion||(!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null);
  if(lexicalQuestion){
   const term=lexicalQuestion.subject;
   document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
@@ -1792,7 +1792,9 @@ async function search(){
   list.setAttribute("aria-busy","false");state.dataset.completeMs=String(ms);state.textContent=rows.length?"Consulta documental finalizada":"Sin evidencia recuperada en esta consulta";
   const snapshot={query:term,rows,academicRows:rows,complete:true,searchId:id,lexical:true};
   window.VitruviaSearchSnapshot=snapshot;window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
-  return;
+  if(rows.length||lexicalQuestion.language!=="auto"||compoundQuestion)return;
+  semanticQuestion={kind:"definition",subject:term,question:originalQuery};
+  S.searchComplete=false;
  }
  if(semanticQuestion)q=semanticQuestion.subject;
  const localConceptRows=window.VitruviaEntityResolver?.documentedConceptRows?.(q,S.lang)||[];

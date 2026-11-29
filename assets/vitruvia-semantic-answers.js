@@ -35,13 +35,14 @@ const patterns=[
 function lexicalPlan(raw){
  const q=clean(raw),n=fold(q);
  const greek=/\b(?:griego|griega|greek|grec|grecque)\b/.test(n),latin=/\b(?:latin|latino|latina|latine)\b/.test(n);
- if(!greek&&!latin)return null;
+ // Language is optional: exact attested entries determine it, not a guessed Latin default.
  if(!/\b(?:signific\w*|definici\w*|etimologi\w*|traduc\w*|meaning|mean|definition|etymology|sens|traduction)\b/.test(n))return null;
  let term=q.match(/(?:palabra|t[eé]rmino|vocablo|word|term|mot)\s+["“«']?([\p{L}\p{M}]+)["”»']?(?:\s+(?:en|in)\s+(?:lat[ií]n|griego|latin|greek))?$/iu)?.[1];
  if(!term)term=q.match(/(?:significa|significado\s+(?:de|del)|definici[oó]n\s+de|meaning\s+of|sens\s+de|etimolog[ií]a\s+de)\s+["“«']?([\p{L}\p{M}]+)["”»']?\s+(?:en|in)\s+(?:lat[ií]n|griego|latin|greek)$/iu)?.[1];
  if(!term)term=q.match(/(?:significa|significado|definici[oó]n|meaning|etimolog[ií]a|sens)\s+(?:en\s+)?(?:lat[ií]n|latin[oa]|grieg[oa]|latin|greek|grec)\s+(?:de\s+)?["“«']?([\p{L}\p{M}]+)["”»']?$/iu)?.[1];
+ if(!term&&!greek&&!latin)term=q.match(/^(?:(?:cu[aá]l es el|qu[eé] es el)\s+significado\s+(?:de|del)|qu[eé] significa|significado\s+(?:de|del)|definici[oó]n\s+de|etimolog[ií]a\s+de|what does|what is the meaning of|meaning of|definition of|que signifie)\s+(?:(?:la|el|the)\s+)?(?:(?:palabra|t[eé]rmino|vocablo|word|term|mot)\s+)?["“«']?([\p{L}\p{M}]+)["”»']?(?:\s+mean)?$/iu)?.[1];
  if(!term)return null;
- return {kind:"lexical",subject:term,language:greek?"grc":"la",question:q};
+ return {kind:"lexical",subject:term,language:greek?"grc":latin?"la":"auto",question:q};
 }
 const lexFold=x=>fold(x).replace(/ς/g,"σ");
 function lexicalRecord(entry,language,locale="es"){
@@ -55,13 +56,40 @@ function lexicalRecord(entry,language,locale="es"){
  [term+": "+gloss+".",locale==="es"?entry.pos:null,locale==="es"?entry.senses?.[0]:null,locale==="es"?entry.vitruvian:null,entry.verified===false?(el?"Preliminary editorial gloss; check the original context.":fr?"Glose éditoriale provisoire ; vérifier le contexte.":"Glosa editorial preliminar; comprobar el contexto original."):null].filter(Boolean).join(" ");
  return {type:"topic",title:term,excerpt:body,source:isSym?"Vitruvio · De architectura I.2.4 · V514":"Vitruvia · Lexicon",link:isSym?"symmetria-en-vitruvio.html#locus-1-2-4":localLink,lexicalEvidence:true,verifiedPrimary:isSym,meta:entry.pos||"",rating:9000};
 }
-async function lookupLexical(p,locale,signal){
- if(p.language==="la"&&["symmetria","symmetriae","symmetriam","symmetriarum"].includes(lexFold(p.subject)))return lexicalRecord({lemma:"symmetria",es:"conmensurabilidad",en:"commensurability",fr:"commensurabilité",pos:"Sustantivo femenino"},p.language,locale);
- const data=await root.VitruviaData?.json("data/latin-lexicon.json",{signal,timeoutMs:2800});
+
+function matchEtymology(data,subject,language="auto"){
+ const key=lexFold(subject);
+ return (data?.entries||[]).filter(e=>["la","grc"].includes(e.l)&&(language==="auto"||language===e.l)&&[e.id,e.lemma,e.tr].filter(Boolean).some(x=>lexFold(x)===key));
+}
+function sharedLexicalRecord(entry,context,locale,latinData){
+ const en=locale==="en",fr=locale==="fr",lang=entry.l;
+ const l=latinData?.entries?.find(x=>lexFold(x.lemma)===lexFold(entry.lemma));
+ const philosophical=(context?.entries||[]).find(x=>x.id===entry.id);
+ const localized=en?philosophical?.en?.summary:fr?null:philosophical?.summary;
+ const gloss=localized||(en?l?.en:fr?l?.fr:null);
+ const senses=(entry.sens||[]).filter(Boolean).join(" ");
+ const body=[entry.head||entry.lemma,lang==="grc"?(en?"Ancient Greek.":fr?"Grec ancien.":"Griego antiguo."):(en?"Latin.":fr?"Latin.":"Latín."),gloss||(en||fr?(en?"Editorial senses (Spanish): ":"Sens éditoriaux (espagnol) : ")+senses:senses),
+ (!en&&!fr&&entry.etym)?entry.etym:null,
+ entry.la?.length?(en?"Latin equivalents or related words (see entry): ":fr?"Équivalents ou mots latins apparentés (voir la fiche) : ":"Equivalentes o términos latinos relacionados (según la ficha): ")+entry.la.map(x=>x.w).join(", ")+".":null,
+ entry.loci?.[0]?.c?(en?"Textual reference: ":fr?"Référence textuelle : ":"Referencia textual: ")+entry.loci[0].c+".":null].filter(Boolean).join(" ");
+ return {type:"topic",title:entry.lemma,excerpt:body,source:"Vitruvia Lexicon · Etymologicum"+(entry.refs?.length?" · "+entry.refs.slice(0,2).join("; "):""),link:"vitruvia-lexicon.html?q="+encodeURIComponent(entry.lemma)+"&mode=palabra",lexicalEvidence:true,lexicalLanguage:lang,meta:entry.morph||"",rating:9000};
+}
+async function lookupShared(p,locale,signal){
+ const load=(url)=>Promise.resolve(root.VitruviaData?.json(url,{signal,timeoutMs:1900})).catch(()=>null);
+ const [etym,context,latin]=await Promise.all([load("data/lexicon/etymologicum.json"),load("data/lexicon/philosophical-context.json"),load("data/latin-lexicon.json")]);
+ if(signal?.aborted)return null;
+ const entries=matchEtymology(etym,p.subject,p.language);
+ if(entries.length===1)return sharedLexicalRecord(entries[0],context,locale,latin);
+ if(entries.length>1)return {type:"topic",title:p.subject,excerpt:entries.map(e=>sharedLexicalRecord(e,context,locale,latin).excerpt).join("\n\n"),link:"vitruvia-lexicon.html?q="+encodeURIComponent(p.subject),source:"Vitruvia Lexicon · Etymologicum",lexicalEvidence:true,rating:9000};
  const key=lexFold(p.subject);
- const entry=(data?.entries||[]).find(e=>p.language==="grc"?e.greek&&lexFold(e.greek)===key:[e.lemma,...(e.forms||[])].some(x=>lexFold(x)===key));
- if(!entry)return null;
- return lexicalRecord(p.language==="grc"?{...entry,lemma:entry.greek}:entry,p.language,locale);
+ const local=(latin?.entries||[]).find(e=>(p.language==="grc"?[e.greek]:p.language==="la"?[e.lemma,...(e.forms||[])]:[e.lemma,e.greek,...(e.forms||[])]).filter(Boolean).some(x=>lexFold(x)===key));
+ if(local){const greek=p.language==="grc"||p.language==="auto"&&local.greek&&lexFold(local.greek)===key;return lexicalRecord(greek?{...local,lemma:local.greek}:local,greek?"grc":"la",locale)}
+ return null;
+}
+
+async function lookupLexical(p,locale,signal){
+ if((p.language==="la"||p.language==="auto")&&["symmetria","symmetriae","symmetriam","symmetriarum"].includes(lexFold(p.subject)))return lexicalRecord({lemma:"symmetria",es:"conmensurabilidad",en:"commensurability",fr:"commensurabilité",pos:"Sustantivo femenino"},p.language,locale);
+ return lookupShared(p,locale,signal);
 }
 
 function plan(raw){
@@ -105,7 +133,7 @@ function selectEvidence(rows,query,kind="topic"){
 }
 function concise(r){const text=excerptOf(r);if(text.length<=800)return text;const cut=text.slice(0,800),last=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("。"));return last>250?cut.slice(0,last+1):cut.replace(/\s+\S*$/,"")+"…"}
 
-root.VitruviaSemanticAnswers={plan,valueList,selectEvidence,concise,safeLink,lexicalPlan,lexicalRecord,lookupLexical};
+root.VitruviaSemanticAnswers={plan,valueList,selectEvidence,concise,safeLink,lexicalPlan,lexicalRecord,lookupLexical,matchEtymology,sharedLexicalRecord};
 if(typeof document==="undefined")return;
 let active=null,seq=0,lastId="",panel=null,renderKey="";
 const L=(es,en,fr)=>({en,fr})[document.documentElement.lang]||es;
@@ -126,7 +154,7 @@ function begin(detail){
  const token=++seq;lastId="";renderKey="";
  const q=String(detail?.query||"").trim();
  const existing=q?root.VitruviaQuestionIntent?.plan(q):null;
- const handled=existing?.kind==="reading"||!!existing?.occupation||!!existing?.reviewed;
+ const handled=!detail?.lexical&&(existing?.kind==="reading"||!!existing?.occupation||!!existing?.reviewed);
  active=q&&!handled?{...(detail.semanticQuestion||{kind:"topic",subject:existing?.topic||q}),query:q,token}:null;
  const host=document.getElementById("vr-answer-slot");if(!host)return;
  panel=document.getElementById("vr-semantic-answer");if(!panel){panel=el("section");panel.id="vr-semantic-answer";panel.setAttribute("aria-live","polite");host.prepend(panel)}
