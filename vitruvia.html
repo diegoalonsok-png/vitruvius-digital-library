@@ -1247,6 +1247,10 @@ body.vr-fast-local #results .results-grid>.sidebar{display:none!important}
 .vr-fast-passage>a{font:600 16px/1.4 Georgia,serif;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){.vr-fast-parallel{grid-template-columns:1fr;gap:12px}}
 </style>
+<style id="vitruvia-hide-engine-diagnostics">
+/* Keep the engine controls in the DOM for search and localization, but remove the technical panel from the public interface. */
+html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semantic-scope-note,#semantic-coverage){display:none!important;margin:0!important;padding:0!important}
+</style>
 </head><body><a class="vdl-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div class="site-shell">
 <header class="nav"><a class="logo-small" href="vitruvia.html" aria-label="Vitruvia — inicio del buscador">Vitruvia<span class="logo-dot" aria-hidden="true">.</span></a>
