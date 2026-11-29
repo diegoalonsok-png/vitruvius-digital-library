@@ -1458,6 +1458,14 @@ async function refineAcademicResults(query,rows,signal){
  if(signal.aborted||ranked.mode!=="neural")return null;
  return new Map(ranked.rows.map((r,i)=>[r.doc.id,Math.max(0,32-i)*12]));
 }
+// Bibliographic catalogue records by an identified author are useful even when
+// the work is a novel rather than an academic monograph. This is not peer review.
+function verifiedCreatorCatalogue(row,identity){
+ if(identity?.kind!=="person"||!/^Q[0-9]+$/.test(identity.wikidataId||""))return false;
+ if(row.type!=="openlibrary"||row.source!=="Open Library"||!/^https:\/\/openlibrary\.org\/works\/OL\d+W$/.test(row.link||""))return false;
+ const names=[identity.canonical,identity.catalogName,identity.originalCanonical,...(identity.aliases||[])].map(norm).filter(n=>n.length>=4&&n.split(" ").length>1);
+ return String(row.author||"").split(",").some(a=>names.includes(norm(a)));
+}
 function display(rows,query,phase){
  // No se eliminan resultados por umbrales de coincidencia en el título:
  // los textos, alias, autores y metadatos documentales también cuentan.
@@ -1466,7 +1474,7 @@ function display(rows,query,phase){
  const historySuggestion=classicalSubjectRows(query).length>0;
  const userAsksBusiness=/\b(?:pizzeria|pizza|restaurante|restaurant|hotel|bar|cafe|cafeteria|tienda|comercio)\b/i.test(norm(query));
  const commercialTitle=/\b(?:pizzeria|pizzaria|pizza|restaurante|restaurant|hotel|hostal|hostel|cafeteria|cafe|bar|tienda|boutique)\b/i;
- const relevantRows=contextualRows.filter(row=>(window.VitruviaSourceModel?.acceptsBook(row)??!["googlebook","openlibrary"].includes(row?.type))&&verifiedPersonEvidence(row,query,S.identifiedSubject)&&
+ const relevantRows=contextualRows.filter(row=>((window.VitruviaSourceModel?.acceptsBook(row)??!["googlebook","openlibrary"].includes(row?.type))||verifiedCreatorCatalogue(row,S.identifiedSubject))&&verifiedPersonEvidence(row,query,S.identifiedSubject)&&
   (window.VitruviaEntityResolver?.academicCandidate?.(query,row)??true)&&(!historySuggestion||userAsksBusiness||!commercialTitle.test(norm(row.title||""))));
  const torch=window.VitruviaTorchRank,torchQuery=torch?.prepare(query);
  const scored=relevantRows.filter(r=>r&&r.title&&(
