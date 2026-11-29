@@ -453,7 +453,7 @@ function cached(kind,fn){
 }
 /* Passage-level search for the Index locorum: links to attested units,
    never treats a semantic equivalent as a literal translation or a verified alignment. */
-async function searchPassages(terms,{limit=600,workId="",language="",maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0}={}){
+async function searchPassages(terms,{limit=600,workId="",language="",maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0}={}){
  const queries=[...new Set((Array.isArray(terms)?terms:[terms]).map(q=>String(q||"").trim()).filter(q=>/\p{L}/u.test(q)&&fold(q).length>=1))].slice(0,12);
  if(!queries.length)return [];
  const all=await registry(),hasGreek=queries.some(q=>/[Ͱ-Ͽἀ-῿]/u.test(q));
@@ -465,7 +465,12 @@ async function searchPassages(terms,{limit=600,workId="",language="",maxPerEditi
     índice descarta ediciones donde la raíz no está —eso no pierde nada— pero
     NO se acota el número de ediciones salvo que quien llama lo pida con
     maxEditions. Una concordancia anunciada como completa debe serlo. */
- const targets=maxEditions?boundTargets(gate,eligible,maxEditions/2):eligible;
+ let targets=maxEditions?boundTargets(gate,eligible,maxEditions/2):eligible;
+ if(previewEditions>0){
+  const key=e=>e.workId+"|"+e.language+"|"+e.path;
+  const ranked=targets.slice().sort((a,b)=>(gate?.counts.get(key(b))||0)-(gate?.counts.get(key(a))||0));
+  targets=ranked.slice(0,Math.max(1,Math.floor(previewEditions)));
+ }
  // Search the probable original language first, but do not omit translations
  // or other editions. This makes Latin aedes/domus and Greek λόγος visible early.
  const preferred=hasGreek?"grc":/^[\\p{Script=Latin}\\p{M}\\s-]+$/u.test(queries[0])?"la":null;
