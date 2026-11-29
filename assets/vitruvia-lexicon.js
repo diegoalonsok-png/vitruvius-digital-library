@@ -265,7 +265,7 @@ function syncSearchLanguageSelector(){
 function renderTabs(){
  syncSearchLanguageSelector();
  const box=$("#lx-tabs");box.replaceChildren();
- for(const [k,m] of Object.entries(MODES)){const b=document.createElement("button");b.type="button";b.className="tab";b.dataset.mode=k;b.textContent=T(m.label);b.setAttribute("aria-pressed",String(S.mode===k));b.addEventListener("click",()=>{S.mode=k;renderTabs();if(S.q)run()});box.append(b)}
+ for(const [k,m] of Object.entries(MODES)){const b=document.createElement("button");b.type="button";b.className="tab";b.dataset.mode=k;b.textContent=T(m.label);b.setAttribute("aria-pressed",String(S.mode===k));b.addEventListener("click",()=>{S.mode=k;S.expanded=false;$("#lx-expanded-search")?.setAttribute("aria-pressed","false");renderTabs();const q=$("#lx-q").value.trim();if(q||k==="sententiae")void run();else{setState(T(m.help));$("#lx-q").focus({preventScroll:true})}});box.append(b)}
  const hi=S.ui==="en"?0:S.ui==="fr"?1:-1;$("#lx-mode-note").textContent=hi<0?MODES[S.mode].help:(MODE_I18N[S.mode]?.[hi]||MODES[S.mode].help);
 }
 
@@ -385,7 +385,7 @@ async function run(push=true){
  syncSearchLanguageSelector();
  let q=$("#lx-q").value.trim();
  S.q=q;S.page=0;S.result=null;S.sorted=[];++hitsRenderRevision;setState("Buscando…");$("#lx-state").dataset.query=q;delete $("#lx-state").dataset.completeQuery;
- if(["palabra","lema"].includes(S.mode))window.dispatchEvent(new CustomEvent("vitruvia:lexicon-search",{detail:{query:q,mode:S.mode,language:S.lang}}));
+ window.dispatchEvent(new CustomEvent("vitruvia:lexicon-search",{detail:{query:q,mode:S.mode,language:S.lang}}));
  if(S.expanded)window.VitruviaEncyclopedia?.update(q.replace(/^[@~]/,""),{ancient:["palabra","lema","etimologia"].includes(S.mode)});
  if(S.expanded)renderOldestEvidence(q);
  const list=$("#lx-results");list.replaceChildren();$("#lx-entry").replaceChildren();$("#lx-entry").hidden=true;$("#lx-side-extra").replaceChildren();
@@ -395,7 +395,7 @@ async function run(push=true){
  if(!q&&S.mode!=="sententiae"){setState("Escriba una palabra, una frase o un patrón.");return}
  try{
   if(["palabra","frase","grupo","lema"].includes(S.mode)&&!/["\[@*?~#=√]/.test(q)){const c=parseCitation(q);if(c)return openCitation(c,q)}
-  if(S.mode==="grupo"||(S.mode==="palabra"&&/,/.test(q)&&!/["\[@*?~#=:√]/.test(q)))return renderGroupSearch(q);
+  if(S.mode==="grupo"||(S.mode==="palabra"&&/,/.test(q)&&!/["\[@*?~#=:√]/.test(q)))return await renderGroupSearch(q,isCurrent);
   if(S.mode==="palabra"&&S.lang==="auto"&&/^[\p{L}' -]+$/u.test(q)&&q.split(/\s+/).length>=2&&!GREEK.test(q)&&!HEBREW.test(q)){const ws=q.split(/\s+/);const cs=await Promise.all(ws.map(findConcept));if(cs.filter(Boolean).length>=1&&ws.some((w,i)=>cs[i]&&Object.values(cs[i].modern).flat().some(m=>fold(m)===fold(w))))return renderGroupSearch(q)}
   if(/^(=|sem:)/i.test(q))return renderSemantic(q.replace(/^(=|sem:)\s*/i,""));
   if(/^#/.test(q))return renderTheme(q.slice(1));
@@ -429,11 +429,11 @@ async function run(push=true){
     return;
    }
   }
-  if(S.mode==="sententiae")return renderSententiae(q);
-  if(S.mode==="etimologia")return renderEtymSearch(q);
-  if(["es","en","fr","de"].includes(S.lang)){const concepts=await conceptus();if(!isCurrent())return;const mapped=exactModernConcept(q,concepts,CONC_ALIASES);if(mapped)return renderModernEquivalents(q,mapped,isCurrent);return renderModernWord(q,S.lang,isCurrent);}
-  if(S.mode==="analizar")return analyzeSentence(q);
-  if(S.mode==="paralelos")return parallels(q);
+  if(S.mode==="sententiae"){if(!S.sent)S.sent=await load("data/lexicon/sententiae.json");if(!isCurrent())return;return renderSententiae(q)}
+  if(S.mode==="etimologia"){if(!S.etym)S.etym=await load("data/lexicon/etymologicum.json");if(!isCurrent())return;return await renderEtymSearch(q)}
+  if(["palabra","lema"].includes(S.mode)&&["es","en","fr","de"].includes(S.lang)&&!GREEK.test(q)&&!HEBREW.test(q)){const concepts=await conceptus();if(!isCurrent())return;const mapped=exactModernConcept(q,concepts,CONC_ALIASES);if(mapped)return renderModernEquivalents(q,mapped,isCurrent);return renderModernWord(q,S.lang,isCurrent);}
+  if(S.mode==="analizar")return await analyzeSentence(q,isCurrent);
+  if(S.mode==="paralelos")return await parallels(q,isCurrent);
   if(S.mode==="palabra"&&S.lang==="auto"){
    const concepts=await conceptus();if(!isCurrent())return;
    const mapped=exactModernConcept(q,concepts,CONC_ALIASES);
@@ -478,7 +478,7 @@ async function run(push=true){
  }catch(err){console.error(err);if(isCurrent())setState("No se pudo completar la búsqueda: "+err.message)}
  if(isCurrent())$("#lx-state").dataset.completeQuery=q;
 }
-function resolveLang(q){if(S.lang!=="auto")return S.lang;const rest=q.replace(/\[[^\]]*\]/g,"").replace(/\b(NEAR\/\d+)\b|\.\.\d+/g,"");if(/\[/.test(q)&&!/[a-z]/i.test(rest.replace(/[^\p{L}]/gu,"")))return "grc";return detectLang(rest)}
+function resolveLang(q){if(["la","grc","he"].includes(S.lang))return S.lang;const rest=q.replace(/\[[^\]]*\]/g,"").replace(/\b(NEAR\/\d+)\b|\.\.\d+/g,"");if(/\[/.test(q)&&!/[a-z]/i.test(rest.replace(/[^\p{L}]/gu,"")))return "grc";return detectLang(rest)}
 function fillWorks(D){const sel=$("#lx-work");const cur=S.work;sel.replaceChildren(el("option",{value:""},"Todas las obras"));for(const [id,w] of Object.entries(D.corpus.works).sort((a,b)=>(CHRONO[a[0]]??0)-(CHRONO[b[0]]??0)))sel.append(el("option",{value:id,selected:id===cur},`${w.author} · ${w.title}`));if(!D.corpus.works[cur]){S.work="";sel.value=""}const only=$("#lx-only-vitruvius");if(only)only.checked=S.work==="vitruvius"}
 
 let hitsRenderRevision=0;
@@ -1952,17 +1952,17 @@ async function resolveGroupWord(w){
    else{const nf=nearestForm(La,w);if(nf){out.la.add(nf);out.via.push(`${T("corregido")}: ${w} → ${nf}`)}}}}
  return out;
 }
-async function renderGroupSearch(q){
+async function renderGroupSearch(q,isCurrent=()=>true){
  const raw=q.split(/[,;|\s]+/).map(x=>x.trim()).filter(Boolean);if(!raw.length)return;
  const items=raw.map(x=>({sign:x[0]==="+"?"+":x[0]==="-"?"-":"",w:x.replace(/^[+-]/,"")})).filter(x=>x.w);
  setState(T("Resolviendo el grupo de palabras…"));
- const R=await Promise.all(items.map(async it=>({...it,...await resolveGroupWord(it.w)})));
+ const R=await Promise.all(items.map(async it=>({...it,...await resolveGroupWord(it.w)})));if(!isCurrent())return;
  const box=$("#lx-entry");box.hidden=false;
  box.replaceChildren(el("header",{class:"lx-entry-head"},el("div",{class:"article-kicker"},"LEXICON · GRUPO DE PALABRAS"),el("h2",{},items.map(x=>x.sign+x.w).join(" · ")),el("p",{class:"article-byline"},T("Cada término se busca por lema (todas sus formas) en el corpus latino y griego; la concordancia conjunta reúne los pasajes donde aparece cualquiera de ellos."))));
  const table=el("table",{class:"lx-table"},el("thead",{},el("tr",{},...[T("Término"),T("Resolución"),T("Lengua"),T("Lema"),T("Pasajes"),T("Obras principales")].map(h=>el("th",{},h)))));const tb=el("tbody",{});table.append(tb);box.append(table);
  const per={la:new Map(),grc:new Map()};const req={la:[],grc:[]},exc={la:[],grc:[]};const rows=new Map();
  for(const r of R){let any=false;
-  for(const l of ["la","grc"]){const terms=[...r[l]];if(!terms.length)continue;const D=await lang(l,true);
+  for(const l of ["la","grc"]){const terms=[...r[l]];if(!terms.length)continue;const D=await lang(l,true);if(!isCurrent())return;
    for(const t of terms){const rk=l+"\u0000"+t+"\u0000"+r.sign;if(rows.has(rk)){const td=rows.get(rk);td.append(" · "+r.sign+r.w);any=true;continue}
     const parsed=parseQuery(GREEK.test(t)||l==="la"?t:t,"palabra");if(parsed.steps.length===1&&parsed.steps[0].term.type==="form")parsed.steps[0].term={type:"lemma",v:t,fallback:true};
     let res=execute(D,parsed,{lemmatize:true,variants:true,work:S.work,defaultGap:6});if(!res.hits.length)res=execute(D,parseQuery(t,"palabra"),{lemmatize:true,variants:true,work:S.work,defaultGap:6});
@@ -2405,10 +2405,10 @@ function renderSententiae(q){
 }
 
 /* ---------- Analizador de frases ---------- */
-async function analyzeSentence(q){
+async function analyzeSentence(q,isCurrent=()=>true){
  const l=resolveLang(q);const list=$("#lx-results");
  if(l==="he"){setState("El análisis morfológico local cubre griego y latín. Para el hebreo bíblico se ofrecen las equivalencias del Etymologicum.");return renderHebrew(q)}
- const D=await lang(l);const words=[...q.matchAll(TOKEN)].map(m=>m[0]);
+ const D=await lang(l);if(!isCurrent())return;const words=[...q.matchAll(TOKEN)].map(m=>m[0]);
  setState(`Análisis de ${words.length} palabra${words.length===1?"":"s"} · ${l==="grc"?"griego":"latín"} · lematización automática: verifíquese cada análisis en contexto.`);
  const table=el("table",{class:"lx-table"},el("thead",{},el("tr",{},el("th",{},"#"),el("th",{},"Forma"),el("th",{},"Lema"),el("th",{},"Morfología"),el("th",{},"Glosa"),el("th",{},"Frec."))));
  const tb=el("tbody");table.append(tb);const inter=el("div",{class:"lx-interlinear",lang:l});const rows=[];
@@ -2435,10 +2435,10 @@ async function lemmaPostings(D){
  for(const [k,docs] of D.post){const an=analyses(D,k);const lems=an.length?[...new Set(an.map(a=>a[0]))]:[k];for(const lem of lems){if(STOP[D.l].has(fold(lemmaDisplay(lem))))continue;let s=lp.get(lem);if(!s){s=new Set();lp.set(lem,s)}docs.forEach(d=>s.add(d))}}
  D._lemmaPost=lp;return lp;
 }
-async function parallels(q){
+async function parallels(q,isCurrent=()=>true){
  const l=resolveLang(q);if(l==="he")return renderHebrew(q);
- const D=await lang(l);setState("Calculando paralelos por lemas compartidos…");
- const lp=await lemmaPostings(D);const N=D.corpus.passages.length;
+ const D=await lang(l);if(!isCurrent())return;setState("Calculando paralelos por lemas compartidos…");
+ const lp=await lemmaPostings(D);if(!isCurrent())return;const N=D.corpus.passages.length;
  const qLems=new Set();for(const m of q.matchAll(TOKEN)){const k=fold(m[0]);if(STOP[l].has(k)||k.length<3)continue;const an=analyses(D,k);(an.length?an.map(a=>a[0]):[k]).forEach(x=>{if(lp.has(x))qLems.add(x)})}
  if(qLems.size<2){setState("Se necesitan al menos dos palabras significativas reconocidas para buscar paralelos.");return}
  const score=new Map(),shared=new Map();
