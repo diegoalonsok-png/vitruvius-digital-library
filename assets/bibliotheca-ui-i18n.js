@@ -429,6 +429,228 @@ Object.assign(UI_TRANSLATIONS,{
     "Les droits sur les matériaux originaux, la conception et les contributions éditoriales appartiennent à leurs titulaires respectifs. Les textes anciens, fac-similés, images et ressources de tiers conservent leur statut juridique et leurs licences propres."
   ]
 });
+Object.assign(UI_TRANSLATIONS,{
+  "Navegación de Bibliotheca": [
+    "Bibliotheca navigation",
+    "Navigation de Bibliotheca"
+  ],
+  "Buscador de Vitruvia Lexicon": [
+    "Vitruvia Lexicon search",
+    "Recherche Vitruvia Lexicon"
+  ],
+  "Inicio": [
+    "Home",
+    "Accueil"
+  ],
+  "Idioma": [
+    "Language",
+    "Langue"
+  ],
+  "Idioma de la interfaz": [
+    "Interface language",
+    "Langue de l’interface"
+  ],
+  "Cambiar a modo oscuro": [
+    "Switch to dark mode",
+    "Passer au mode sombre"
+  ],
+  "Cambiar a modo claro": [
+    "Switch to light mode",
+    "Passer au mode clair"
+  ],
+  "☾ Oscuro": [
+    "☾ Dark",
+    "☾ Sombre"
+  ],
+  "☀ Claro": [
+    "☀ Light",
+    "☀ Clair"
+  ],
+  "Fondo": [
+    "Background",
+    "Arrière-plan"
+  ],
+  "Elegir color de fondo": [
+    "Choose background colour",
+    "Choisir la couleur de fond"
+  ],
+  "Color de la página": [
+    "Page colour",
+    "Couleur de la page"
+  ],
+  "Grafito": [
+    "Graphite",
+    "Graphite"
+  ],
+  "Azul oscuro": [
+    "Dark blue",
+    "Bleu foncé"
+  ],
+  "Gris pizarra": [
+    "Slate grey",
+    "Gris ardoise"
+  ],
+  "Sepia": [
+    "Sepia",
+    "Sépia"
+  ],
+  "Enviar palabras y frases al análisis de Lexicon": [
+    "Send words and phrases to Lexicon",
+    "Envoyer des mots et expressions à Lexicon"
+  ],
+  "Destino de la consulta": [
+    "Search destination",
+    "Destination de la recherche"
+  ],
+  "Texto · Lexicon": [
+    "Text · Lexicon",
+    "Texte · Lexicon"
+  ],
+  "Obras · catálogo": [
+    "Works · catalogue",
+    "Œuvres · catalogue"
+  ],
+  "Una palabra o frase, por ejemplo: domus": [
+    "A word or phrase, e.g. domus",
+    "Un mot ou une expression, par exemple : domus"
+  ],
+  "Palabra o frase": [
+    "Word or phrase",
+    "Mot ou expression"
+  ],
+  "Filtros": [
+    "Filters",
+    "Filtres"
+  ],
+  "Buscar ↗": [
+    "Search ↗",
+    "Rechercher ↗"
+  ],
+  "Accesos directos a filtros de búsqueda": [
+    "Search filter shortcuts",
+    "Raccourcis des filtres de recherche"
+  ],
+  "Modos filológicos y localización de pasajes": [
+    "Philological modes and passage location",
+    "Modes philologiques et localisation des passages"
+  ],
+  "Tipo de consulta": [
+    "Query type",
+    "Type de requête"
+  ],
+  "Tipo de búsqueda en Bibliotheca": [
+    "Bibliotheca search type",
+    "Type de recherche dans Bibliotheca"
+  ],
+  "Palabra o frase en los textos": [
+    "Word or phrase in texts",
+    "Mot ou expression dans les textes"
+  ],
+  "Lema y formas flexionadas documentadas": [
+    "Lemma and documented inflections",
+    "Lemme et formes fléchies attestées"
+  ],
+  "Concepto multilingüe · equivalencias documentadas": [
+    "Multilingual concept · documented equivalents",
+    "Concept multilingue · équivalences attestées"
+  ],
+  "Palabra en párrafos y loci": [
+    "Word in paragraphs and loci",
+    "Mot dans les paragraphes et loci"
+  ],
+  "Restringir por locus (opcional)": [
+    "Restrict by locus (optional)",
+    "Restreindre par locus (facultatif)"
+  ],
+  "Filtrar loci de los resultados": [
+    "Filter result loci",
+    "Filtrer les loci des résultats"
+  ],
+  "Filtros filológicos del corpus": [
+    "Philological corpus filters",
+    "Filtres philologiques du corpus"
+  ],
+  "Orden del catálogo": [
+    "Catalogue order",
+    "Ordre du catalogue"
+  ],
+  "Ordenar obras clásicas": [
+    "Sort classical works",
+    "Trier les œuvres classiques"
+  ],
+  "Autor · título (A–Z)": [
+    "Author · title (A–Z)",
+    "Auteur · titre (A–Z)"
+  ],
+  "Título (A–Z)": [
+    "Title (A–Z)",
+    "Titre (A–Z)"
+  ],
+  "Obra": [
+    "Work",
+    "Œuvre"
+  ],
+  "Todos los libros indexados": [
+    "All indexed books",
+    "Tous les livres indexés"
+  ],
+  "Época": [
+    "Period",
+    "Époque"
+  ],
+  "Filtrar por época de composición": [
+    "Filter by composition period",
+    "Filtrer par période de composition"
+  ],
+  "Todas las épocas": [
+    "All periods",
+    "Toutes les périodes"
+  ],
+  "Materia / género": [
+    "Subject / genre",
+    "Matière / genre"
+  ],
+  "Filtrar por materia y género literario": [
+    "Filter by subject and literary genre",
+    "Filtrer par matière et genre littéraire"
+  ],
+  "Todas las materias": [
+    "All subjects",
+    "Toutes les matières"
+  ],
+  "Index auctorum et operum · catálogo alfabético permanente de obras clásicas": [
+    "Index auctorum et operum · permanent alphabetical catalogue of classical works",
+    "Index auctorum et operum · catalogue alphabétique permanent des œuvres classiques"
+  ],
+  "· consultable sin JavaScript · fichas por autor y obra": [
+    "· available without JavaScript · records by author and work",
+    "· consultable sans JavaScript · notices par auteur et œuvre"
+  ],
+  "Obras con original griego o latino indexado · fichas HTML": [
+    "Works with indexed Greek or Latin originals · HTML records",
+    "Œuvres avec original grec ou latin indexé · notices HTML"
+  ],
+  "Catálogo por autor y título; orden cronológico opcional por fecha aproximada de composición, nunca por datación del manuscrito ni de la edición.": [
+    "Catalogue by author and title; optional chronological order by approximate composition date, never by manuscript or edition date.",
+    "Catalogue par auteur et titre ; ordre chronologique facultatif selon la date approximative de composition, jamais celle du manuscrit ou de l’édition."
+  ],
+  "Cargando el registro de obras indexadas…": [
+    "Loading the register of indexed works…",
+    "Chargement du registre des œuvres indexées…"
+  ],
+  "Estudiar etimología en Lexicon": [
+    "Study etymology in Lexicon",
+    "Étudier l’étymologie dans Lexicon"
+  ],
+  "Párrafos encontrados": [
+    "Matching paragraphs",
+    "Paragraphes trouvés"
+  ],
+  "Exportar resultados": [
+    "Export results",
+    "Exporter les résultats"
+  ]
+});
 const UI_PATTERNS=[
  [/^Ver (\d+) originales R2$/,(m,l)=>l==="en"?"View "+m[1]+" R2 originals":"Voir "+m[1]+" originaux R2"],
  [/^(\d+) obras\.$/,(m,l)=>m[1]+(l==="en"?" works.":" œuvres.")],
@@ -465,7 +687,7 @@ function uiPaint(){
   }
  }
  const attributes=[["placeholder"],["title"],["aria-label"]];
- for(const [attribute] of attributes)for(const element of document.querySelectorAll("[placeholder],[title],[aria-label]")){
+ for(const [attribute] of attributes)for(const element of document.querySelectorAll("["+attribute+"]")){
   if(!element.closest(UI_SCOPE)||element.closest(UI_SKIP))continue;
   const key="data-bib-source-"+attribute;
   const current=element.getAttribute(attribute);
