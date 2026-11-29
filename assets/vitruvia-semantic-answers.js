@@ -24,38 +24,79 @@ function valueList(kind,f){
  if(kind==="birthPlace")return f.birthPlace?.label&&!/^Q\d+$/.test(f.birthPlace.label)?[f.birthPlace.label]:[];
  return (Array.isArray(f[kind])?f[kind]:[]).map(x=>x?.label).filter(x=>x&&!/^Q\d+$/.test(x));
 }
-root.VitruviaSemanticAnswers={plan,valueList};
+
+const stop=new Set("el la los las un una de del al en por para con y o a es fue era son fueron quien quienes que cual cuales como cuando donde why how what who the of in and for is was are to le les des du et est sur".split(" "));
+const norm=x=>fold(x).replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const tokens=x=>norm(x).split(" ").filter(t=>t.length>1&&!stop.has(t));
+function excerptOf(r){return String(r?.fullExtract||r?.excerpt||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim()}
+function safeLink(x){return typeof x==="string"&&(/^(https?:\/\/[^/\s]+(?:\/|$)|(?:\.\/)?[a-z0-9_-]+\.html(?:[?#]|$))/i.test(x))&&!/[\u0000-\u001f]/.test(x)}
+function selectEvidence(rows,query,kind="topic"){
+ const q=tokens(query),qn=q.join(" ");if(!q.length)return [];
+ return (rows||[]).map(r=>{
+  if(!r?.title||!safeLink(r.link)||excerptOf(r).length<25)return null;
+  if(/\b(?:restaurant|restaurante|hotel|pizzeria|cafeteria|tienda|shopping)\b/.test(norm([r.title,r.meta].join(" ")))&&!q.some(x=>["restaurant","restaurante","hotel","pizzeria","cafeteria","tienda","shopping"].includes(x)))return null;
+  const names=[r.title,r.entityCanonical,...(Array.isArray(r.aliases)?r.aliases:[])].map(x=>tokens(x).join(" ")).filter(Boolean);
+  const exact=names.includes(qn);
+  const titleSet=new Set(tokens([r.title,r.entityCanonical,r.author].join(" ")));
+  const textSet=new Set(tokens([r.title,r.author,excerptOf(r)].join(" ")));
+  const coverage=q.filter(t=>textSet.has(t)).length/q.length;
+  const fullTitle=q.every(t=>titleSet.has(t));
+  const preferred=(r.preferredWiki||r.preferredAuthority)&&/^Q\d+$/.test(r.wikidataId||"");
+  const strong=!!(r.documentedConcept||preferred&&fullTitle||exact);
+  if(!strong&&!(coverage>=.75&&q.length>=2||fullTitle))return null;
+  if(!strong&&kind==="definition")return null;
+  const document=["passage","manuscript","edition","book","apparatus","topic","museum","authority"].includes(r.type);
+  return {row:r,strong,score:(strong?100:0)+(exact?50:0)+(preferred?35:0)+(fullTitle?15:0)+(document?4:0)+coverage*20};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score).filter((x,i,a)=>a.findIndex(y=>y.row.link===x.row.link)===i).slice(0,3);
+}
+function concise(r){const text=excerptOf(r);if(text.length<=800)return text;const cut=text.slice(0,800),last=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("。"));return last>250?cut.slice(0,last+1):cut.replace(/\s+\S*$/,"")+"…"}
+
+root.VitruviaSemanticAnswers={plan,valueList,selectEvidence,concise,safeLink};
 if(typeof document==="undefined")return;
-let active=null,seq=0,lastId="",panel=null;
+let active=null,seq=0,lastId="",panel=null,renderKey="";
 const L=(es,en,fr)=>({en,fr})[document.documentElement.lang]||es;
 function el(tag,txt){const n=document.createElement(tag);if(txt)n.textContent=txt;return n}
-function show(title,body,url,source){
- if(!panel)return;panel.replaceChildren(el("h3",title),el("p",body));
- if(url){const a=el("a",source);a.href=url;a.target="_blank";a.rel="noopener noreferrer";panel.append(a)}
+function show(title,body,url,source,more=[]){
+ if(!panel)return;
+ const key=JSON.stringify([title,body,url,source,more.map(x=>x.row.link)]);if(key===renderKey)return;renderKey=key;
+ panel.replaceChildren(el("h3",title),el("p",body));
+ const links=el("div");links.className="vr-answer-sources";
+ const add=(href,label)=>{if(!safeLink(href))return;const a=el("a",label);a.href=href;if(/^https?:\/\//i.test(href)){a.target="_blank";a.rel="noopener noreferrer"}links.append(a)};
+ if(url)add(url,source||L("Fuente","Source","Source"));
+ for(const item of more){const r=item.row;if(r.link!==url)add(r.link,(r.source||r.author||L("Fuente","Source","Source"))+" · "+r.title)}
+ if(links.childNodes.length)panel.append(links);
 }
 function begin(detail){
- const token=++seq;lastId="";active=detail?.semanticQuestion?{...detail.semanticQuestion,query:detail.query,token}:null;
- const host=document.getElementById("results");if(!host)return;
- if(!panel){panel=el("section");panel.id="vr-semantic-answer";panel.setAttribute("aria-live","polite");host.prepend(panel)}
- panel.hidden=!active;if(active)show(L("Respuesta documentada","Documented answer","Réponse documentée"),L("Buscando evidencia para responder…","Finding evidence…","Recherche de preuves…"));
+ const token=++seq;lastId="";renderKey="";
+ const q=String(detail?.query||"").trim();
+ const existing=q?root.VitruviaQuestionIntent?.plan(q):null;
+ const handled=existing?.kind==="reading"||!!existing?.occupation||!!existing?.reviewed;
+ active=q&&!handled?{...(detail.semanticQuestion||{kind:"topic",subject:existing?.topic||q}),query:q,token}:null;
+ const host=document.getElementById("vr-answer-slot");if(!host)return;
+ panel=document.getElementById("vr-semantic-answer");if(!panel){panel=el("section");panel.id="vr-semantic-answer";panel.setAttribute("aria-live","polite");host.prepend(panel)}
+ document.body.classList.toggle("vr-unified-answer",!!active);
+ panel.hidden=!active;if(active)show(L("Respuesta de Vitruvia","Vitruvia answer","Réponse de Vitruvia"),L("Buscando información relacionada…","Finding relevant information…","Recherche d’informations pertinentes…"));
 }
 function receive(snapshot){
  const a=active;if(!a||snapshot?.query!==a.query)return;
- const rows=snapshot.rows||[],identity=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&/^Q\d+$/.test(r.wikidataId||""));
- if(a.kind==="definition"){
-  const hit=identity||rows.find(r=>r.documentedConcept&&r.link);
-  const excerpt=String(hit?.fullExtract||hit?.excerpt||"").trim();
-  if(hit&&excerpt&&hit.link){const text=excerpt.split(/\n/).find(x=>x.trim().length>35)||excerpt;show(L("Respuesta documentada","Documented answer","Réponse documentée"),text.length>700?text.slice(0,700).replace(/\s+\S*$/,"")+"…":text,hit.link,hit.source||hit.author||"Fuente");lastId=hit.wikidataId||hit.link;return}
+ const rows=snapshot.rows||[];
+ const evidence=selectEvidence(rows,a.subject,a.kind);
+ const identity=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&/^Q\d+$/.test(r.wikidataId||""));
+ if(a.kind==="definition"||a.kind==="topic"){
+  // A resolved authority has already passed the subject resolver, including spelling variants.
+  const hit=identity&&safeLink(identity.link)&&excerptOf(identity).length>=25?{row:identity,strong:true}:evidence[0];
+  if(hit){const r=hit.row;show(hit.strong?L("Respuesta de Vitruvia","Vitruvia answer","Réponse de Vitruvia"):L("Información relacionada · respuesta parcial","Related information · partial answer","Informations liées · réponse partielle"),concise(r),r.link,r.source||r.author||r.title,evidence.slice(0,3));lastId=r.wikidataId||r.link;return}
+  if(snapshot.complete&&!lastId)show(L("Sin evidencia suficiente","Insufficient evidence","Preuves insuffisantes"),L("No encontré una respuesta verificable para esta consulta. Podés revisar los resultados disponibles o reformular la pregunta.","No verified answer found. Review available results or rephrase the question.","Aucune réponse vérifiable. Consultez les résultats ou reformulez la question."));return
  }
- if(!identity||a.kind==="definition"){if(snapshot.complete&&!lastId)show(L("Evidencia insuficiente","Insufficient evidence","Preuves insuffisantes"),L("No se recuperó evidencia verificable para responder. Consultá las fuentes que siguen.","No verified evidence was retrieved. See the sources below.","Aucune preuve vérifiable retrouvée. Consultez les sources ci-dessous."));return}
+ if(!identity){if(snapshot.complete&&!lastId)show(L("Evidencia insuficiente","Insufficient evidence","Preuves insuffisantes"),L("No se recuperó una identidad verificable. Consultá las fuentes que siguen.","No verified identity was retrieved. See the sources below.","Aucune identité vérifiable retrouvée."));return}
  if(lastId===identity.wikidataId)return;lastId=identity.wikidataId;
- const token=a.token,label=identity.entityCanonical||identity.title,source="https://www.wikidata.org/wiki/"+identity.wikidataId;
+ const token=a.token,requestedId=identity.wikidataId,label=identity.entityCanonical||identity.title,source="https://www.wikidata.org/wiki/"+identity.wikidataId;
  if(document.getElementById("search-privacy")?.getAttribute("aria-pressed")==="true"){show(L("Consulta privada","Private search","Recherche privée"),L("No se realiza una consulta adicional de datos.","No additional fact lookup.","Aucune recherche factuelle supplémentaire."));return}
  Promise.resolve(root.VitruviaUnderstand?.facts(identity.wikidataId,document.documentElement.lang)).then(f=>{
- if(token!==seq||!active)return;const values=valueList(a.kind,f);
+ if(token!==seq||!active||lastId!==requestedId)return;const values=valueList(a.kind,f);
  if(values.length)show(a.kind==="works"?L("Obras destacadas registradas (no exhaustivo)","Recorded notable works (not exhaustive)","Œuvres notables (non exhaustif)"):L("Dato documentado","Documented fact","Fait documenté"),label+": "+values.join(" · "),source,"Wikidata · "+identity.wikidataId);
  else show(L("Evidencia insuficiente","Insufficient evidence","Preuves insuffisantes"),L("La ficha de autoridad no aporta un dato verificable.","No verified value in the authority record.","Aucune valeur vérifiable dans la notice."),source,"Wikidata");
- }).catch(()=>{if(token===seq)show(L("Fuente no disponible","Source unavailable","Source indisponible"),L("Los demás resultados siguen disponibles.","Other results remain available.","Les autres résultats restent disponibles."),source,"Wikidata")});
+ }).catch(()=>{if(token===seq&&lastId===requestedId)show(L("Fuente no disponible","Source unavailable","Source indisponible"),L("Los demás resultados siguen disponibles.","Other results remain available.","Les autres résultats restent disponibles."),source,"Wikidata")});
 }
 root.addEventListener("vitruvia:search",e=>begin(e.detail));root.addEventListener("vitruvia:results",e=>receive(e.detail));root.addEventListener("vitruvia:clear",()=>begin(null));
 })(window);

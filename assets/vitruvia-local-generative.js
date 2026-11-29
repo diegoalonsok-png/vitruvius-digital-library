@@ -12,9 +12,11 @@ const panel=el('section');panel.id='vr-local-ai';panel.hidden=true;
 panel.style.cssText='margin:18px 0;padding:16px;border:1px solid var(--line,#777);border-radius:9px;color:inherit';
 const heading=el('h3'),notice=el('p'),button=el('button'),status=el('p'),answer=el('div'),refs=el('ol'),trail=el('div');
 button.type='button';button.className='tab';status.setAttribute('role','status');answer.style.whiteSpace='pre-wrap';answer.style.lineHeight='1.65';refs.style.overflowWrap='anywhere';
-panel.append(heading,notice,button,trail,status,answer,refs);article.before(panel);
+panel.append(heading,notice,button,trail,status,answer,refs);
+const advanced=el('details');advanced.id='vr-neural-options';const advancedLabel=el('summary',L('Advanced local AI','IA neuronal avanzada','IA neuronale avancée'));advanced.append(advancedLabel,panel);article.before(advanced);
 let enginePromise=null,engine=null,enabled=false,working=false,pending=null,sequence=0,snapshot=null,lastKey='',activeKey='',timer=0;
 function labels(){
+ advancedLabel.textContent=L('Advanced local AI','IA neuronal avanzada','IA neuronale avancée');
  heading.textContent=L('AI research · experimental','Investigación con IA · experimental','Recherche IA · expérimentale');
  notice.textContent=L('Local language model. First use may download hundreds of MB or more. Requires compatible WebGPU. AI mode sends complementary search terms to Wikipedia and Crossref unless private search is on. Generated text may be wrong; check the source records.','Modelo de lenguaje local. El primer uso puede descargar cientos de MB o más. Requiere WebGPU compatible. El modo IA envía búsquedas complementarias a Wikipedia y Crossref salvo en consulta privada. La síntesis puede contener errores; consultar las fuentes.','Modèle local. Premier usage : téléchargement potentiellement important. WebGPU compatible requis. Des recherches complémentaires sont envoyées à Wikipedia et Crossref sauf en mode privé. Vérifier la synthèse dans les sources.');
  button.textContent=enabled?L('Disable AI','Desactivar IA','Désactiver IA'):L('Enable local AI','Activar IA local','Activer IA locale');

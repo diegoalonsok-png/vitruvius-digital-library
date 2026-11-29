@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const window={};new Function("window",readFileSync("assets/vitruvia-semantic-answers.js","utf8"))(window);
+const a=window.VitruviaSemanticAnswers;
+const rows=[{"title":"Frank Lloyd Wright","type":"wikipedia","preferredWiki":true,"wikidataId":"Q1","link":"https://example.org/wright","excerpt":"Frank Lloyd Wright fue un arquitecto estadounidense, conocido por su obra."},{"title":"Frank Lloyd Wright Restaurant","link":"https://example.org/restaurant","excerpt":"Frank Lloyd Wright Restaurant es un establecimiento comercial."},{"title":"Otro","link":"javascript:alert(1)","excerpt":"Frank Lloyd Wright fue un arquitecto estadounidense."}];
+assert.equal(a.selectEvidence(rows,"Frank Lloyd Wright").length,1);assert.equal(a.selectEvidence(rows,"Frank Lloyd Wright")[0].strong,true);assert.equal(a.selectEvidence(rows,"Palladio").length,0);
+assert.equal(a.selectEvidence([{title:"De architectura",author:"Vitruvio",type:"book",link:"lector-bilingue.html?edition=x",excerpt:"Tratado de arquitectura de la antigüedad clásica."}],"De architectura").length,1);
+assert.equal(a.selectEvidence([{title:"Restaurante Platón",link:"https://example.org/rest",excerpt:"Restaurante Platón es un lugar para comer."}],"Platón").length,0);
+const html=readFileSync("vitruvia.html","utf8");assert.ok(html.indexOf('id="vr-answer-slot"')<html.indexOf('id="vr-search-options"'));assert.equal(html.match(/id="vr-question-answer"/g).length,1);
+console.log("PASS: unified answer layout and source selection");
