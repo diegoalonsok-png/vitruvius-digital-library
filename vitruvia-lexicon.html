@@ -92,7 +92,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 .featured-number{color:#747474;font-size:12px}
 .metrics{display:flex;flex-wrap:wrap;gap:22px;padding:21px 0;border-top:1px solid #303030;border-bottom:1px solid #303030;color:#888;font-size:12px}
 .metrics b{color:#ddd;font-size:17px;font-weight:400;margin-right:6px}
-.results{padding:40px 0 60px;min-height:300px}
+.results{padding:12px 0 18px;min-height:0}
 .section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 14px}
 .section-head h2{font:400 clamp(26px,3vw,39px) Georgia,serif;margin:0}
 .section-head .lx-controls{display:flex;gap:8px;flex-wrap:wrap}
@@ -1097,6 +1097,16 @@ body .pwa-install-button{display:none!important}
 #lx-classics-bridge:not(:has(.lx-library-work-overview:not([hidden]),.lx-library-list:not(:empty),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
 #results .results-grid:not(:has(#lx-side-extra:not(:empty))){grid-template-columns:minmax(0,1fr)!important}
 #results .sidebar:not(:has(#lx-side-extra:not(:empty))){display:none!important}
+</style>
+<style id="lx-no-empty-results-space">
+/* Results grow only with real content, never with a reserved blank height. */
+#main-content>.hero{padding-bottom:10px!important}
+#results{min-height:0!important;height:auto!important;padding:12px 0 18px!important;margin:0!important}
+#results .results-grid{min-height:0!important}
+#results .results-grid:not(:has(#lx-results:not(:empty),#lx-side-extra:not(:empty))){display:none!important}
+/* With no search and no rendered content, also collapse the result heading.
+   Existing entries, asynchronous corpus results and explicit searches stay visible. */
+body:has(#lx-q:placeholder-shown) #results:not(:has(#lx-results:not(:empty),#lx-side-extra:not(:empty),#lx-entry:not([hidden]):not(:empty),#lx-encyclopedia:not([hidden]):not(:empty),#lx-antiguedad-resultados:not([hidden]):not(:empty),.lx-library-list:not(:empty),.lx-library-work-overview:not([hidden]),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
 </style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
