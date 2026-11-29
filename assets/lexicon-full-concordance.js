@@ -68,7 +68,7 @@ function showDetail(record,offset=0){
   const p=el("p");p.className="lx-library-excerpt";p.lang=record.edition.language;
   const hits=window.ClassicalLexicon?.find(row.text,report.forms[record.edition.language],{prefix:false})||[];let at=0;
   for(const [x,y] of hits){p.append(document.createTextNode(row.text.slice(at,x)));const mark=el("mark"),b=el("button",row.text.slice(x,y));b.type="button";b.className="lx-library-word";b.lang=p.lang;mark.className="lx-library-highlight";mark.append(b);p.append(mark);at=y}p.append(document.createTextNode(row.text.slice(at)));a.append(p);
-  const translation=el("p",row.translation||"Sin traducción documentada para este locus.");translation.className=row.translation?"lx-library-translation-text":"lx-library-translation-note";translation.lang=row.translationLanguage||report.translationLanguage||"en";a.append(translation,el("small",row.translationSource||row.source));detail.append(a);
+  const translation=el("p",row.translation||"Sin traducción documentada para este locus.");translation.className=row.translation?"lx-library-translation-text":"lx-library-translation-note";translation.lang=row.translationLanguage||report.translationLanguage||"en";a.append(translation,el("small",row.translationSource||row.source));window.LexiconAutoPassageTranslation?.mount(a,{text:row.text,source:record.edition.language});detail.append(a);
  }
 }
 async function launch(){
