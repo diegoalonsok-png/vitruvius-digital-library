@@ -1766,6 +1766,17 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ if(window.VitruviaDialogueUI?.contextIntent(q)){
+  document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
+  $("clear-search").hidden=false;$("expand-search-sources").hidden=true;$("answer").hidden=true;$("source-links").replaceChildren();window.VitruviaArticles?.begin?.(q);
+  const state=$("result-state"),list=$("result-list");list.replaceChildren();list.setAttribute("aria-busy","false");
+  state.textContent="Falta identificar el referente";state.dataset.searchId=String(id);state.dataset.searchQuery=q;delete state.dataset.firstResultMs;state.dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));S.searchComplete=true;
+  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode}));
+  const snapshot={query:q,rows:[],academicRows:[],complete:true,searchId:id};
+  window.VitruviaSearchSnapshot=snapshot;
+  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,originalQuery,semanticQuestion:{kind:"missing-context",subject:q,question:q}}}));
+  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));return;
+ }
  const compoundQuestion=window.VitruviaClassicalResearch?.plan(q);
  const lexicalQuestion=compoundQuestion||window.VitruviaSemanticAnswers?.lexicalPlan(q);
  let semanticQuestion=lexicalQuestion||(!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null);

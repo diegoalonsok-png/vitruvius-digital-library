@@ -4,7 +4,7 @@
 <script defer src="assets/vitruvia-data.js?v=20261111-responsive-literal-v1"></script>
 <!-- Los tres indices del catalogo (836 KB) ya no se precargan: competian con
      el texto y los estilos por el ancho de banda antes del primer pintado.
-     assets/vitruvia-search.js?v=20261129-shared-lexicon-v7 los pide en cuanto el navegador queda libre, o
+     assets/vitruvia-search.js?v=20261129-context-guard-v8 los pide en cuanto el navegador queda libre, o
      antes si el lector toca el campo de busqueda o llega con ?q= en la URL.
      Los recuentos se muestran mientras tanto desde la instantanea
      precalculada por scripts/build-vitruvia-metrics.mjs. -->
@@ -1034,7 +1034,7 @@ html[data-theme=light] #vitruvia-welcome .welcome-examples a:hover{background:#e
 }
 .hero .featured #featured-title.featured-title-break{overflow-wrap:anywhere!important}
 </style>
-<link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261129-shared-lexicon-v7" fetchpriority="high">
+<link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261129-context-guard-v8" fetchpriority="high">
 <link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261129-latin-concepts-v1" fetchpriority="high">
 <style id="vitruvia-academic-accessibility">.vdl-skip-link{position:absolute;left:14px;top:-80px;z-index:99999;padding:9px 15px;border:2px solid #e1bb74;border-radius:7px;background:#181818;color:#fff;font:600 14px system-ui,sans-serif}.vdl-skip-link:focus{top:12px}.semantic-coverage{max-width:850px;margin:10px 0 16px;border:1px solid #666;border-radius:8px;padding:8px 15px;color:inherit;font:13px/1.55 system-ui,sans-serif}.semantic-coverage summary{cursor:pointer;font-weight:600}.semantic-coverage p{margin:9px 0}.semantic-coverage a{color:inherit;text-decoration:underline;text-underline-offset:3px}.semantic-coverage :is(summary,a):focus-visible{outline:3px solid #c6a266;outline-offset:3px}</style><link rel="stylesheet" href="assets/unified-books-discovery.css?v=20261115-v1">
 <style id="vitruvia-footer-no-columns-v1">.footer .footer-columns{display:none!important} .footer .wrap:has(a[href="instalar-apps.html"]){display:none!important}.footer .footer-legal{width:100%;max-width:100%;margin:0 auto}</style>
@@ -1504,9 +1504,9 @@ html body .hero #search-form #query::selection{
 <script defer src="assets/vitruvia-egypt-dossier.js?v=20261127-primary-texts-v4"></script>
 <script defer src="assets/vitruvia-question-intent.js?v=20261128-library-first-v1"></script>
 <script defer src="assets/vitruvia-classical-research.js?v=20261129-v1"></script>
-<script src="assets/vitruvia-semantic-answers.js?v=20261129-shared-lexicon-v7" defer></script>
-<script src="assets/vitruvia-dialogue-ui.js?v=20261129-conversation-v2" defer></script>
-<script src="assets/vitruvia-search.js?v=20261129-shared-lexicon-v7" defer></script>
+<script src="assets/vitruvia-semantic-answers.js?v=20261129-context-guard-v8" defer></script>
+<script src="assets/vitruvia-dialogue-ui.js?v=20261129-context-guard-v8" defer></script>
+<script src="assets/vitruvia-search.js?v=20261129-context-guard-v8" defer></script>
 <script defer src="assets/vitruvia-local-generative.js?v=20261129-advanced-v2"></script>
 <script src="assets/vitruvia-result-filters.js?v=20261111-humanities-restored-v4" defer></script>
 

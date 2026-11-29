@@ -3,6 +3,7 @@
 const clean=s=>String(s||"").trim().replace(/^[¿¡\s]+|[?!.;\s]+$/g,"").trim();
 const fold=s=>clean(s).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 const patterns=[
+ ["firstWork",/^(?:cu[aá]l (?:fue|es|era) (?:la primera obra|el primer libro|la primera novela|el primer edificio|la primera composici[oó]n|la primera pel[ií]cula|el primer cuadro) de|primera obra de|qu[eé] obra (?:escribi[oó]|realiz[oó]|compuso) primero)\s+(.+)$/i,/^what was the first work of (.+)$/i],
  ["birth",/^(?:cu[aá]ndo naci[oó]|fecha de nacimiento de)\s+(.+)$/i,/^when was (.+?) born$/i,/^quand est n[eé]e?\s+(.+)$/i],
  ["death",/^(?:cu[aá]ndo (?:muri[oó]|falleci[oó])|fecha de (?:muerte|fallecimiento) de)\s+(.+)$/i,/^when did (.+?) die$/i],
  ["birthPlace",/^d[oó]nde naci[oó]\s+(.+)$/i,/^where was (.+?) born$/i],
@@ -122,6 +123,7 @@ const tokens=x=>norm(x).split(" ").filter(t=>t.length>1&&!stop.has(t));
 function excerptOf(r){return String(r?.fullExtract||r?.excerpt||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim()}
 function safeLink(x){return typeof x==="string"&&(/^(https?:\/\/[^/\s]+(?:\/|$)|(?:\.\/)?[a-z0-9_-]+\.html(?:[?#]|$))/i.test(x))&&!/[\u0000-\u001f]/.test(x)}
 function selectEvidence(rows,query,kind="topic"){
+ if(root.VitruviaDialogueUI?.contextIntent(query))return [];
  const q=tokens(query),qn=q.join(" ");if(!q.length)return [];
  return (rows||[]).map(r=>{
   if(!r?.title||!safeLink(r.link)||excerptOf(r).length<25)return null;
@@ -142,7 +144,16 @@ function selectEvidence(rows,query,kind="topic"){
 }
 function concise(r){const text=excerptOf(r);if(text.length<=800)return text;const cut=text.slice(0,800),last=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("。"));return last>250?cut.slice(0,last+1):cut.replace(/\s+\S*$/,"")+"…"}
 
-root.VitruviaSemanticAnswers={plan,valueList,selectEvidence,concise,safeLink,lexicalPlan,lexicalRecord,lookupLexical,matchEtymology,sharedLexicalRecord};
+function earliestDatedWork(rows,question=""){
+ const n=fold(question);
+ const kind=/\b(libro|novela)\b/.test(n)?"book":/\bedificio\b/.test(n)?"building":/\bpelicula\b/.test(n)?"film":/\bcuadro\b/.test(n)?"painting":null;
+ const valid=(rows||[]).filter(r=>/^Q\d+$/.test(r?.id||"")&&r.label&&!/^Q\d+$/.test(r.label)&&/^-?\d{1,16}(?:-\d\d-\d\d)?$/.test(r.date||"")&&["author","architect","creator","director","composer","performer"].includes(r.role)&&(!kind||r.kind===kind)&&(!/\bcomposicion\b/.test(n)||r.role==="composer"));
+ const order=r=>{const m=r.date.match(/^(-?\d+)(?:-(\d\d)-(\d\d))?$/);return Number(m[1])*10000+Number(m[2]||0)*100+Number(m[3]||0)};
+ valid.sort((a,b)=>order(a)-order(b));
+ if(!valid.length)return [];
+ const y=valid[0].date.match(/^-?\d+/)[0];return valid.filter(r=>r.date.match(/^-?\d+/)[0]===y).slice(0,4);
+}
+root.VitruviaSemanticAnswers={plan,valueList,selectEvidence,concise,safeLink,lexicalPlan,lexicalRecord,lookupLexical,matchEtymology,sharedLexicalRecord,earliestDatedWork};
 if(typeof document==="undefined")return;
 let active=null,seq=0,lastId="",panel=null,renderKey="";
 const L=(es,en,fr)=>({en,fr})[document.documentElement.lang]||es;
@@ -173,6 +184,10 @@ function begin(detail){
 function receive(snapshot){
  const a=active;if(!a||snapshot?.query!==a.query)return;
  const rows=snapshot.rows||[];
+ if(a.kind==="missing-context"){
+  show(L("Necesito identificar el referente","Which person or subject?","De quel sujet s’agit-il ?"),L("¿De quién o de qué hablás? Indicá el nombre para poder responder sin confundirlo con otro tema.","Please name the subject so I can answer about the right topic.","Indiquez le sujet pour éviter toute confusion."));
+  return;
+ }
  if(a.kind==="classical-research"){
   if(rows.length){
    panel.replaceChildren(el("h3",L("Investigación comparativa","Comparative research","Recherche comparative")));
@@ -200,6 +215,18 @@ function receive(snapshot){
  if(lastId===identity.wikidataId)return;lastId=identity.wikidataId;
  const token=a.token,requestedId=identity.wikidataId,label=identity.entityCanonical||identity.title,source="https://www.wikidata.org/wiki/"+identity.wikidataId;
  if(document.getElementById("search-privacy")?.getAttribute("aria-pressed")==="true"){show(L("Consulta privada","Private search","Recherche privée"),L("No se realiza una consulta adicional de datos.","No additional fact lookup.","Aucune recherche factuelle supplémentaire."));return}
+ if(a.kind==="firstWork"){
+  show(L("Buscando obras fechadas","Finding dated works","Recherche d’œuvres datées"),label);
+  let timer;
+  Promise.race([Promise.resolve(root.VitruviaUnderstand?.works(requestedId,document.documentElement.lang)),new Promise(resolve=>{timer=setTimeout(()=>resolve([]),12500)})]).then(items=>{
+   if(token!==seq||!active||lastId!==requestedId)return;
+   const found=earliestDatedWork(items,a.question);
+   if(found.length){const first=found[0],year=first.date.match(/^-?\d+/)[0];const date=year.startsWith("-")?year.slice(1)+L(" a. C."," BCE"," av. J.-C."):year;
+    show(L("Obra más temprana entre las registradas","Earliest work among retrieved records","Œuvre la plus ancienne parmi les notices retrouvées"),label+": "+found.map(x=>x.label).join(" · ")+" ("+date+"). "+L("Es la más temprana entre las obras fechadas recuperadas; no prueba que haya sido su primera obra.","This is the earliest among retrieved dated works, not proof of their first work.","Il s’agit de la plus ancienne œuvre datée retrouvée, non d’une première œuvre attestée."),"https://www.wikidata.org/wiki/"+first.id,"Wikidata · "+first.label,found.slice(1).map(x=>({row:{link:"https://www.wikidata.org/wiki/"+x.id,title:x.label,source:"Wikidata"}})));
+   }else show(L("Cronología no verificada","Chronology not verified","Chronologie non vérifiée"),L("No pude recuperar obras fechadas suficientes para establecer cuál fue la primera.","Insufficient dated works were retrieved to establish the first.","Les œuvres datées retrouvées ne suffisent pas à établir la première."),source,"Wikidata");
+  }).catch(()=>{if(token===seq&&lastId===requestedId)show(L("Fuente no disponible","Source unavailable","Source indisponible"),L("No se pudo consultar la cronología.","Chronology unavailable.","Chronologie indisponible."),source,"Wikidata")}).finally(()=>clearTimeout(timer));
+  return;
+ }
  Promise.resolve(root.VitruviaUnderstand?.facts(identity.wikidataId,document.documentElement.lang)).then(f=>{
  if(token!==seq||!active||lastId!==requestedId)return;const values=valueList(a.kind,f);
  if(values.length)show(a.kind==="works"?L("Obras destacadas registradas (no exhaustivo)","Recorded notable works (not exhaustive)","Œuvres notables (non exhaustif)"):L("Dato documentado","Documented fact","Fait documenté"),label+": "+values.join(" · "),source,"Wikidata · "+identity.wikidataId);

@@ -1,8 +1,21 @@
 /* Small session-only conversational context. No paid API, no persistent history. */
 (function(root){"use strict";
 const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[¿?¡!.,;:]+/g," ").replace(/\s+/g," ").trim();
+function contextIntent(question){
+ const n=norm(question).replace(/^y /,"");
+ if(/^(?:(?:cual|que) (?:fue|es|era) su primer[ao]? (?:obra|libro|novela|edificio|composicion|pelicula|cuadro)|(?:cual|que) (?:fue|es) la primera obra (?:que (?:escribio|realizo|compuso|pinto|proyecto))|su primer[ao]? (?:obra|libro|novela|edificio|composicion|pelicula|cuadro)|what was (?:his|her|their) first (?:work|book|novel|film|building))$/.test(n))return "firstWork";
+ if(/^(?:cuando nacio|en que ano nacio|cuando fue su nacimiento|cuando murio|cuando fallecio|en que ano murio|en que ano fallecio|donde nacio|donde murio|donde fallecio|sus obras|que (?:obras|libros) escribio|(?:cuales|que) (?:son|fueron) sus (?:obras|libros|composiciones)(?: mas (?:importantes|conocidas|destacadas))?|when was (?:he|she) born|when did (?:he|she) die|where was (?:he|she) born)$/.test(n))return "known";
+ if(/^(?:cual|cuales|que|quien|quienes|como|cuando|donde|por que|cuanto|what|who|when|where|how)\b/.test(n)&&/\b(?:su|sus|el mismo|ella misma|his|her|their|its)\b/.test(n))return "unresolved";
+ return null;
+}
 function expand(question,subject,privateMode=false){
  const q=String(question||"").trim(),n=norm(q).replace(/^y /,"");if(!subject||privateMode||!q)return q;
+ if(contextIntent(q)==="firstWork"){
+  const kind=n.match(/\b(libro|novela|edificio|composicion|pelicula|cuadro|book|novel|film|building)\b/)?.[1];
+  const labels={libro:"primer libro",novela:"primera novela",edificio:"primer edificio",composicion:"primera composición",pelicula:"primera película",cuadro:"primer cuadro",book:"primer libro",novel:"primera novela",film:"primera película",building:"primer edificio"};
+  return "¿Cuál fue "+(kind?(labels[kind].startsWith("primera")?"la ":"el ")+labels[kind] :"la primera obra")+" de "+subject+"?";
+ }
+ if(/^(?:donde murio|donde fallecio)$/.test(n))return "¿Dónde murió "+subject+"?";
  if(/^(?:cuando nacio|en que ano nacio|cuando fue su nacimiento)$/.test(n))return "¿Cuándo nació "+subject+"?";
  if(/^(?:cuando murio|cuando fallecio|en que ano murio|en que ano fallecio)$/.test(n))return "¿Cuándo murió "+subject+"?";
  if(/^donde nacio$/.test(n))return "¿Dónde nació "+subject+"?";
@@ -10,7 +23,7 @@ function expand(question,subject,privateMode=false){
  if(/^(?:when was (?:he|she) born|when did (?:he|she) die|where was (?:he|she) born)$/.test(n))return n.includes("die")?"When did "+subject+" die?":n.startsWith("where")?"Where was "+subject+" born?":"When was "+subject+" born?";
  return q;
 }
-root.VitruviaDialogueUI={expand};
+root.VitruviaDialogueUI={expand,contextIntent};
 if(typeof document==="undefined")return;
 const $=id=>document.getElementById(id),form=$("vr-followup-form"),input=$("vr-followup-input"),bubble=$("vr-query-bubble"),strip=$("vr-answer-images");
 if(!form||!input||!bubble||!strip)return;
@@ -42,9 +55,10 @@ const privacy=()=>$("search-privacy")?.getAttribute("aria-pressed")==="true";
 function reset(){subject="";current="";imageKey="";pendingFollowup=null;clearHistory();bubble.hidden=true;form.hidden=true;strip.hidden=true;strip.replaceChildren();input.value="";if(bar)bar.hidden=true;if(original)original.open=true;if(docs)docs.open=true;document.body.classList.remove("vr-tools-visible")}
 root.addEventListener("vitruvia:search",e=>{
  const next=String(e.detail?.query||"");
- if(!pendingFollowup&&next!==current)clearHistory();
+ const wasFollowup=!!pendingFollowup;
+ if(!wasFollowup&&next!==current)clearHistory();
  const display=pendingFollowup||e.detail?.originalQuery||e.detail?.semanticQuestion?.question||next;pendingFollowup=null;
- current=next;subject="";imageKey="";strip.hidden=true;strip.replaceChildren();bubble.textContent=display;bubble.hidden=!current;form.hidden=!current;if(bar)bar.hidden=!current;
+ current=next;if(!wasFollowup||!contextIntent(display))subject="";imageKey="";strip.hidden=true;strip.replaceChildren();bubble.textContent=display;bubble.hidden=!current;form.hidden=!current;if(bar)bar.hidden=!current;
  if(current){setTools(false);if(docs)docs.open=!!document.body.classList.contains("vr-direct-reading")||!!document.querySelector('.tab[data-mode="site"][aria-pressed="true"],.tab[data-mode="concept"][aria-pressed="true"]')}
 });
 root.addEventListener("vitruvia:results",e=>{
