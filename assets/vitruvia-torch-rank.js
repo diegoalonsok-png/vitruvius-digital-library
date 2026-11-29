@@ -24,4 +24,31 @@ function score(p,row){
 }
 function boost(p,row){if(!p.q.length||!row?.title)return 0;return Math.round((score(p,row)-.5)*360)}
 window.VitruviaTorchRank={prepare,score,boost,readable,version:"torch-linear-semantic-v1"};
+const host=document.getElementById("vr-direct-classics-links");if(!host)return;
+let current="",lastRows=[],lastSignature="";
+const labels={en:["Read the work","Read De architectura · Latin and translation","Read original text","Browse work in Bibliotheca"],es:["Leer la obra","Leer De architectura · latín y traducción","Leer texto original","Consultar obra en Bibliotheca"],fr:["Lire l’œuvre","Lire De architectura · latin et traduction","Lire le texte original","Consulter l’œuvre dans Bibliotheca"]};
+function renderLinks(){
+ const lang=document.documentElement.lang||"en",L=labels[lang]||labels.en;
+ const subject=norm(window.VitruviaEntityResolver?.subject(current)||current);
+ const out=[],seen=new Set();
+ const add=(title,href)=>{if(!href||seen.has(href)||!/^(?:lector-bilingue\.html|classics-text-reader\.html|bibliotheca-graeca-latina\.html|corpus\/|documents\/)[^\s]*$/i.test(href))return;seen.add(href);out.push({title,href})};
+ if(/^(?:vitruvio|vitruvius|vitruve|marco vitruvio polion|marcus vitruvius pollio|de architectura|los diez libros de arquitectura|the ten books on architecture)$/.test(subject)){
+  add(L[1],"lector-bilingue.html?edition="+({es:"recensio-es",en:"theory-en",fr:"recensio-fr"}[lang]||"theory-en"));
+ }
+ for(const row of lastRows){
+  if(row.type!=="book"||!row.workId||!row.curatedAcademic&&row.source!=="Bibliotheca Graeca et Latina")continue;
+  const names=[row.title,row.author,...(row.aliases||[])].map(norm);
+  if(!names.some(n=>n===subject||n.startsWith(subject+" ")&&subject.length>=5))continue;
+  for(const reading of row.originalReadings||[])add(L[2]+" · "+row.title,reading.url);
+  for(const v of row.links||[])if(/^(?:corpus\/|lector-bilingue\.html|classics-text-reader\.html)/.test(v.url||""))add(v.label||L[2],v.url);
+ }
+ const items=out.slice(0,6),sig=JSON.stringify([lang,items]);if(sig===lastSignature)return;lastSignature=sig;host.replaceChildren();host.hidden=!items.length;
+ if(!items.length)return;const h=document.createElement("strong");h.textContent=L[0];host.append(h);
+ for(const item of items){const a=document.createElement("a");a.href=item.href;a.textContent=item.title;host.append(a)}
+}
+window.addEventListener("vitruvia:search",e=>{current=e.detail?.query||"";lastRows=[];renderLinks()});
+window.addEventListener("vitruvia:results",e=>{if(e.detail?.query!==current)return;lastRows=e.detail?.rows||[];renderLinks()});
+window.addEventListener("vitruvia:clear",()=>{current="";lastRows=[];renderLinks()});
+new MutationObserver(renderLinks).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+
 })();
