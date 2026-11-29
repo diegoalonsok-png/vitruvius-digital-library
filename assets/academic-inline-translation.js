@@ -86,10 +86,10 @@ function translationLooksUnchanged(original,translated,source,target){
  }
  return false;
 }
-async function providerMyMemory(fragment,source,target){
+async function providerMyMemory(fragment,source,target,timeout=7500){
  const lang=source==="grc"?"el":source==="hbo"?"he":source;
  const query=new URLSearchParams({q:fragment,langpair:lang+"|"+target,mt:"1"});
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7500);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
  try{
   const response=await fetch("https://api.mymemory.translated.net/get?"+query,{
    method:"GET",mode:"cors",cache:"no-store",referrerPolicy:"no-referrer",signal:controller.signal
@@ -105,10 +105,10 @@ async function providerMyMemory(fragment,source,target){
   return {text:value.trim(),provider:"MyMemory / Translated"};
  }finally{clearTimeout(timer)}
 }
-async function providerAlternate(fragment,source,target){
+async function providerAlternate(fragment,source,target,timeout=7500){
  const lang=source==="grc"?"el":source==="hbo"?"he":source;
  const query=new URLSearchParams({client:"gtx",sl:lang,tl:target,dt:"t",q:fragment});
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7500);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
  try{
   const response=await fetch("https://translate.googleapis.com/translate_a/single?"+query,{
    mode:"cors",cache:"no-store",referrerPolicy:"no-referrer",signal:controller.signal
@@ -245,5 +245,25 @@ async function translate(text,source,target){
  if(!result||!result.text||translationLooksUnchanged(original,result.text,source,target))throw Error("El proveedor no entregó una traducción válida");
  cache.set(key,result);return result;
 }
-window.VitruviaInlineTranslation=Object.freeze({attach,translate,chunkForTest:chunks,bytesForTest:utfBytes});
+// Fast path for Lexicon's short, automatically displayed public excerpts only.
+// One direct request at a time per excerpt; no multi-stage fallback or long passage splitting.
+async function translatePreview(text,source,target){
+ const original=String(text||"").trim();
+ if(!["la","grc"].includes(source)||!TARGETS.includes(target)||!original||utfBytes(original)>MAX_PART_BYTES)throw Error("Preview exceeds translation bounds");
+ const key=[source,target,original].join("|");
+ const existing=cache.get(key);if(existing&&!existing.partial)return existing;
+ // The alternate route avoids waiting for a slow or exhausted MyMemory quota first.
+ for(const provider of [providerAlternate,providerMyMemory]){
+  try{
+   const result=await provider(original,source,target,3200);
+   if(result?.text&&!translationLooksUnchanged(original,result.text,source,target)){
+    const complete={...result,partial:false};cache.set(key,complete);
+    if(cache.size>250)cache.delete(cache.keys().next().value);
+    return complete;
+   }
+  }catch{}
+ }
+ throw Error("Preview translation unavailable");
+}
+window.VitruviaInlineTranslation=Object.freeze({attach,translate,translatePreview,chunkForTest:chunks,bytesForTest:utfBytes});
 })();
