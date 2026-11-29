@@ -31,7 +31,7 @@ const nav=el("div");nav.className="lx-full-actions";const prev=makeButton("Anter
 const table=el("div"),detail=el("div");table.className="lx-full-table";panel.append(table,detail);
 filter.addEventListener("change",()=>{page=0;paint()});
 const css=el("style");css.textContent="#lx-full-concordance{margin:18px 0;padding:14px;border:1px solid #7777;border-radius:8px}#lx-full-concordance>summary{cursor:pointer;font:600 16px/1.5 system-ui}#lx-full-concordance p{line-height:1.6}#lx-full-concordance .lx-full-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}#lx-full-concordance input[type=text],#lx-full-concordance select{background:transparent;color:inherit;border:1px solid #888;border-radius:5px;padding:7px;max-width:100%}#lx-full-concordance progress{width:100%}#lx-full-concordance .lx-full-table{overflow:auto}#lx-full-concordance table{width:100%;border-collapse:collapse;font:14px/1.5 system-ui}#lx-full-concordance th,#lx-full-concordance td{padding:8px;border-bottom:1px solid #7775;text-align:start;vertical-align:top}#lx-full-concordance button:disabled{opacity:.5;cursor:default}#lx-full-concordance .lx-full-passage{padding:12px 0;border-bottom:1px solid #7775}";panel.append(css);bridge.querySelector(".lx-library-work-overview")?.before(panel);
-function syncQuery(){const v=q.value.trim();if(!v)return;if(/[\u0370-\u03ff\u1f00-\u1fff]/u.test(v)){latin.value="";greek.value=v}else{latin.value=v;greek.value=v.toLowerCase()==="logos"?"λόγος":""}}
+function syncQuery(){const v=q.value.trim();if(!v)return;if(/[\u0370-\u03ff\u1f00-\u1fff]/u.test(v)){latin.value=/^λογοσ$/u.test(v.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ"))?"logos":"";greek.value=v}else{latin.value=v;greek.value=/^logos$/i.test(v)?"λόγος":""}}
 panel.addEventListener("toggle",()=>{if(panel.open&&!run&&!report)syncQuery()});
 q.addEventListener("input",()=>{if(!run)syncQuery()});
 window.addEventListener("vitruvia:lexicon-search",()=>{if(!run)syncQuery()});
@@ -66,14 +66,14 @@ function showDetail(record,offset=0){
 async function launch(){
  const forms={la:latin.value.trim(),grc:greek.value.trim()};if(!Object.values(forms).some(v=>v.length>=2)){status.textContent="Indicá al menos una forma de dos letras.";return}
  if(run)return;
- run=new AbortController();const signal=run.signal;records=[];catalogue=[];report={forms,english:english.checked,done:false,checked:0,total:0,failed:0};registrySource="";page=0;detail.replaceChildren();start.disabled=true;stop.disabled=false;status.textContent="Cargando registro de obras…";progress.value=0;
+ run=new AbortController();const signal=run.signal;records=[];catalogue=[];report={forms,english:english.checked,done:false,checked:0,total:0,failed:0};registrySource="";page=0;detail.replaceChildren();start.disabled=true;stop.disabled=false;status.textContent="Cargando registro de obras…";progress.value=0;filter.value="all";for(const b of [exportSummary,exportPassages,exportHtml,mail])b.disabled=true;paint();
  try{
   const c=await fetch("data/classics-corpus/coverage-audit.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);catalogue=Array.isArray(c?.works)?c.works:[];
   const result=await api.auditConcordance(forms,{english:report.english,signal,onStart(info){
    registrySource=info.registrySource;report.total=info.editions.length;progress.max=Math.max(1,report.total);records=info.editions.map(edition=>({edition,status:"pendiente",count:null,rows:[]}));const positions=new Map(records.map((r,i)=>[editionKey(r.edition),i]));report.positions=positions;
    // Include registry-only titles even when their original language is not requested.
    const known=new Set(catalogue.map(w=>w.id));for(const e of info.allEditions)if(!known.has(e.workId)){known.add(e.workId);catalogue.push({id:e.workId,author:e.author,title:e.title})}
-   for(const b of [exportSummary,exportPassages,exportHtml,mail])b.disabled=false;paint();
+   for(const b of [exportSummary,exportPassages,exportHtml,mail])b.disabled=false;status.textContent="0/"+report.total+" ediciones · "+allWorks().length+" obras registradas. Comenzando la verificación textual…";paint();
   },onEdition(info){
    records[report.positions.get(editionKey(info.edition))]=info;report.checked=info.checked;report.failed=info.failed;progress.value=info.checked;
    status.textContent=info.checked+"/"+info.total+" ediciones examinadas · "+info.failed+" no disponibles. Se puede exportar un informe parcial.";
@@ -101,5 +101,6 @@ function downloadReport(){
  for(const r of records.filter(r=>r.rows.length)){parts.push("<h3>"+esc(r.edition.author+" · "+r.edition.title+" · "+r.edition.path)+"</h3>");for(const p of r.rows)parts.push("<article><h4>"+esc(p.locus)+" · "+p.count+"</h4><p>"+esc(p.text)+"</p><p>"+esc(p.translation||"Sin traducción inglesa documentada")+"</p><small>"+esc(p.source+" · "+p.translationSource)+"</small></article>")}
  parts.push("</html>");save(parts,"text/html;charset=utf-8","vitruvia-concordancia.html");
 }
+window.VitruviaFullConcordance=Object.freeze({startFromSearch(){panel.open=true;panel.scrollIntoView({block:"start",behavior:"auto"});if(run)return;syncQuery();void launch()}});
 function sendSummary(){if(!report)return;location.href="mailto:?subject="+encodeURIComponent("Concordancia Vitruvia Lexicon")+"&body="+encodeURIComponent(reportLabel()+"\nAdjuntar manualmente los archivos CSV o HTML descargados desde Lexicon.")}
 })();
