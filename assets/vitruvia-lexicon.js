@@ -1142,7 +1142,7 @@ async function appendIndependentDefinition(box,word,language,lemmas=[],{suggest=
  const keys=[word,...lemmas.map(lemmaDisplay)];
  try{if(!S.etym)S.etym=await load("data/lexicon/etymologicum.json")}catch{}
  if(!active())return false;
- let entry=findCurated(keys);if(entry?.l!==language)entry=null;
+ let entry=(S.etym?.entries||[]).find(e=>e.l===language&&fold(e.lemma)===fold(word))||findCurated(keys);if(entry?.l!==language)entry=null;
  let possible=false;
  if(!entry&&suggest&&language==="la"&&fold(word)==="numem"){
   entry=findCurated(["numen"]);possible=!!entry;
