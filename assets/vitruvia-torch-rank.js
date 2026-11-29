@@ -2,7 +2,7 @@
  * preferences (2560 train / 640 holdout). Browser inference, no network,
  * no user query retention, no generative assertions. Not a live benchmark. */
 (()=>{"use strict";
-const W=[4.328818321228027,2.3920114040374756,2.9763221740722656,2.8436849117279053,1.3469353914260864,1.5159982442855835,-0.18259145319461823,1.3517612218856812,-0.33280646800994873,3.8672118186950684,-4.563866138458252],B=-6.193129539489746;
+const W=[3.591265916824341,0.766498327255249,2.7830448150634766,6.826137065887451,1.8336180448532104,1.4881283044815063,-0.21374540030956268,3.9281675815582275,-0.17113633453845978,0.2774456739425659,-3.707343816757202],B=-5.950647830963135;
 const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const stop=new Set("de del la las los el un una que con por para como cual quien sobre donde es en a y o the of or and to in le des les sur du et what who was is read leer lire libros books livres works obras oeuvre oeuvres biografia biography bibliografia bibliography".split(" "));
 const toks=s=>[...new Set(norm(s).split(" ").filter(x=>x.length>=2&&!stop.has(x)))];
