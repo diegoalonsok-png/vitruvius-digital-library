@@ -1,0 +1,131 @@
+{
+  "schema": "vitruvia-philosophical-context-v1",
+  "entries": [
+    {
+      "id": "logos",
+      "aliases": [
+        "logos",
+        "lógos",
+        "λόγος",
+        "λογος"
+      ],
+      "title": "λόγος · lógos",
+      "summary": "Palabra, discurso, explicación, razón y, en determinadas escuelas, principio racional. El sentido depende del autor y del locus; no todos los usos tienen alcance metafísico.",
+      "readings": [
+        {
+          "author": "Heráclito de Éfeso",
+          "dates": "c. 540–480 a. C.",
+          "period": "Presocráticos",
+          "meaning": "El lógos remite a una comprensión común que no depende de la opinión privada. Su relación con el orden del mundo admite interpretaciones distintas: discurso verdadero, estructura común o principio de inteligibilidad.",
+          "reference": "Fragmentos DK 22 B1, B2 y B50",
+          "url": "https://users.manchester.edu/Facstaff/SSNaragon/Ancient%20Philosophy/Texts/Texts.htm"
+        },
+        {
+          "author": "Platón",
+          "dates": "c. 427–347 a. C.",
+          "period": "Filosofía clásica",
+          "meaning": "Explicación racional o exposición de aquello que se conoce. El Teeteto examina si el juicio verdadero acompañado de lógos constituye conocimiento, sin dar por resuelto el problema.",
+          "reference": "Teeteto 201c–210a",
+          "url": "https://plato.stanford.edu/entries/plato-theaetetus/"
+        },
+        {
+          "author": "Aristóteles",
+          "dates": "384–322 a. C.",
+          "period": "Filosofía clásica",
+          "meaning": "Facultad de articular razones y comunicar juicios sobre lo justo y lo injusto, fundamental para la comunidad política.",
+          "reference": "Política I.2, 1253a9–18",
+          "url": "https://iep.utm.edu/aristotle-politics/"
+        },
+        {
+          "author": "Escuela estoica",
+          "dates": "Desde c. 300 a. C.",
+          "period": "Helenismo",
+          "meaning": "Razón activa que organiza la naturaleza; principio inmanente del cosmos. La doctrina se reconstruye a partir de testimonios antiguos y no debe confundirse sin más con Heráclito.",
+          "reference": "Diógenes Laercio, Vidas VII.134–136",
+          "url": "https://plato.stanford.edu/entries/stoicism/"
+        },
+        {
+          "author": "Filón de Alejandría",
+          "dates": "c. 20 a. C.–50 d. C.",
+          "period": "Filosofía judeohelenística",
+          "meaning": "El lógos divino se relaciona con el modelo inteligible de la creación y con la mediación entre Dios y el mundo.",
+          "reference": "De opificio mundi 20, 24–25",
+          "url": "https://seop.illc.uva.nl/entries/philo/"
+        },
+        {
+          "author": "Evangelio según Juan",
+          "dates": "Finales del siglo I (datación aproximada)",
+          "period": "Cristianismo primitivo",
+          "meaning": "El Logos preexiste a la creación y se hace carne; en la tradición latina se traduce como Verbum. Es un uso teológico específico, no una definición universal del término.",
+          "reference": "Juan 1:1–3, 1:14",
+          "url": "https://www.biblegateway.com/passage/?search=John%201%3A1-14&version=VULGATE"
+        },
+        {
+          "author": "Plotino",
+          "dates": "204/205–270 d. C.",
+          "period": "Neoplatonismo",
+          "meaning": "Principio racional que expresa el orden inteligible en el mundo sensible, dependiente de la actividad del Intelecto y el Alma; no se identifica simplemente con el Uno.",
+          "reference": "Enéadas III.2.4",
+          "url": "https://classics.mit.edu/Plotinus/enneads.3.third.html"
+        },
+        {
+          "author": "G. W. F. Hegel",
+          "dates": "1770–1831",
+          "period": "Recepción moderna · idealismo alemán",
+          "meaning": "En su lectura retrospectiva de Heráclito, interpreta la unidad de los contrarios como antecedente de la especulación dialéctica. Es una recepción moderna, no una equivalencia léxica antigua.",
+          "reference": "Lecciones sobre la historia de la filosofía, sección Heráclito",
+          "url": "https://www.gutenberg.org/cache/epub/51635/pg51635-images.html"
+        }
+      ]
+    },
+    {
+      "id": "decor",
+      "aliases": [
+        "decor",
+        "decorum",
+        "decoro"
+      ],
+      "title": "decor · decoro",
+      "summary": "Conveniencia y propiedad de una forma o conducta; en arquitectura, adecuación a condiciones y usos.",
+      "readings": [
+        {
+          "author": "Cicerón",
+          "dates": "106–43 a. C.",
+          "period": "Filosofía romana",
+          "meaning": "El decorum pertenece al ámbito de lo moralmente apropiado y de la conducta conforme a la naturaleza humana.",
+          "reference": "De officiis I.93–96",
+          "url": "https://www.gutenberg.org/ebooks/47001"
+        },
+        {
+          "author": "Vitruvio",
+          "dates": "Siglo I a. C.",
+          "period": "Teoría de la arquitectura romana",
+          "meaning": "El decor exige adecuar la obra a criterios reconocidos de uso, costumbre y naturaleza. No se reduce al ornamento.",
+          "reference": "De architectura I.2.5–7",
+          "url": "https://vitruvius-digital-library.org/vitruvia-lexicon?q=decor&mode=palabra&lang=la"
+        }
+      ]
+    },
+    {
+      "id": "symmetria",
+      "aliases": [
+        "symmetria",
+        "συμμετρία",
+        "simetria",
+        "simetría"
+      ],
+      "title": "συμμετρία · symmetria",
+      "summary": "Conmensuración y correspondencia de medidas; no equivale necesariamente a simetría especular.",
+      "readings": [
+        {
+          "author": "Vitruvio",
+          "dates": "Siglo I a. C.",
+          "period": "Teoría de la arquitectura romana",
+          "meaning": "Relación mensurable de las partes entre sí y con el conjunto a partir de una unidad de referencia.",
+          "reference": "De architectura I.2.4, III.1.1",
+          "url": "https://vitruvius-digital-library.org/vitruvia-lexicon?q=symmetria&mode=palabra&lang=la"
+        }
+      ]
+    }
+  ]
+}
