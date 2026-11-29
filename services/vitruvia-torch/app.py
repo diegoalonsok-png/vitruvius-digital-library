@@ -1,5 +1,7 @@
 """Optional Vitruvia PyTorch inference service. No model downloads by default."""
 import os
+import json
+from pathlib import Path
 import re
 import threading
 from functools import lru_cache
@@ -18,6 +20,9 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 class Source(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     excerpt: str = Field(min_length=1, max_length=2000)
+    url: str = Field(default="", max_length=2048)
+    author: str = Field(default='', max_length=200)
+    locus: str = Field(default='', max_length=120)
 
 class ResearchRequest(BaseModel):
     question: str = Field(min_length=1, max_length=600)
@@ -106,5 +111,74 @@ def research(body: ResearchRequest):
                 "engine": "pytorch", "embedding_model": EMBED_MODEL, "chat_model": CHAT_MODEL}
     except Exception:
         raise HTTPException(503, "Local model unavailable or inference failed; consult service logs")
+    finally:
+        LOCK.release()
+
+
+# Single server-side semantic retrieval path. Index files are provisioned outside
+# GitHub, on the inference host, from the authorized documentary corpus.
+class Turn(BaseModel):
+    question: str = Field(min_length=1, max_length=600)
+    answer: str = Field(max_length=5000)
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=600)
+    language: str = Field(default="en", pattern="^(es|en|fr)$")
+    history: list[Turn] = Field(default_factory=list, max_length=3)
+
+@lru_cache(maxsize=1)
+def documentary_index():
+    root = Path(os.environ["VITRUVIA_INDEX_DIR"])
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    if manifest["embedding_model"] != EMBED_MODEL:
+        raise ValueError("Index model mismatch")
+    records = [Source.model_validate(json.loads(line)) for line in
+               (root / "sources.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    matrix = torch.load(root / "vectors.pt", map_location="cpu", weights_only=True)
+    if not isinstance(matrix, torch.Tensor) or matrix.ndim != 2 or len(records) != matrix.shape[0] or not records:
+        raise ValueError("Invalid index")
+    if not torch.isfinite(matrix).all() or any(not re.match(r"^https?://[^/\\s]+", r.url) for r in records):
+        raise ValueError("Invalid evidence or vectors")
+    return records, torch.nn.functional.normalize(matrix.float(), dim=1)
+
+@app.post("/api/vitruvia/ask")
+def ask(body: AskRequest):
+    if not LOCK.acquire(blocking=False):
+        raise HTTPException(503, "Neural engine busy")
+    try:
+        records, matrix = documentary_index()
+        # Only previous questions provide context, not unverified generated answers.
+        context = " ".join(t.question for t in body.history[-2:])
+        queries = ["query: " + body.question]
+        if context:
+            queries.append("query: " + context + " " + body.question)
+        vectors = torch.nn.functional.normalize(embeddings(queries).float().cpu(), dim=1)
+        scores = matrix @ vectors.T
+        score = scores[:, 0] if len(queries) == 1 else .8 * scores[:, 0] + .2 * scores[:, 1]
+        if not torch.isfinite(score).all():
+            raise ValueError("Invalid scores")
+        # E5 scores are similarities, not calibrated probabilities. Deployment
+        # must supply an empirically calibrated threshold rather than guess.
+        threshold = float(os.environ["VITRUVIA_MIN_SIMILARITY"])
+        if not -1 <= threshold <= 1:
+            raise ValueError("Invalid threshold")
+        chosen, seen = [], set()
+        for i in torch.topk(score, min(40, len(records))).indices.tolist():
+            if score[i].item() < threshold:
+                break
+            item = records[i]
+            key = (item.url, item.locus, item.excerpt)
+            if key in seen:
+                continue
+            seen.add(key)
+            chosen.append(item)
+            if len(chosen) == 8:
+                break
+        # Extractive organization: no second generative model, no fabricated synthesis.
+        return {"engine": "pytorch", "status": "retrieved" if chosen else "insufficient",
+                "answer": None, "sources": [item.model_dump() for item in chosen],
+                "embedding_model": EMBED_MODEL, "coverage": len(records)}
+    except Exception as exc:
+        raise HTTPException(503, "Semantic index or model unavailable") from exc
     finally:
         LOCK.release()
