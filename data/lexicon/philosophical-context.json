@@ -18,7 +18,14 @@
           "period": "Presocráticos",
           "meaning": "El lógos remite a una comprensión común que no depende de la opinión privada. Su relación con el orden del mundo admite interpretaciones distintas: discurso verdadero, estructura común o principio de inteligibilidad.",
           "reference": "Fragmentos DK 22 B1, B2 y B50",
-          "url": "https://users.manchester.edu/Facstaff/SSNaragon/Ancient%20Philosophy/Texts/Texts.htm"
+          "url": "https://users.manchester.edu/Facstaff/SSNaragon/Ancient%20Philosophy/Texts/Texts.htm",
+          "en": {
+            "author": "Heraclitus of Ephesus",
+            "dates": "c. 540–480 BCE",
+            "period": "Presocratic philosophy",
+            "meaning": "Logos points to a common understanding beyond private opinion. Its relationship to the world's order admits different interpretations: true discourse, shared structure, or a principle of intelligibility.",
+            "reference": "Fragments DK 22 B1, B2 and B50"
+          }
         },
         {
           "author": "Platón",
@@ -26,7 +33,14 @@
           "period": "Filosofía clásica",
           "meaning": "Explicación racional o exposición de aquello que se conoce. El Teeteto examina si el juicio verdadero acompañado de lógos constituye conocimiento, sin dar por resuelto el problema.",
           "reference": "Teeteto 201c–210a",
-          "url": "https://plato.stanford.edu/entries/plato-theaetetus/"
+          "url": "https://plato.stanford.edu/entries/plato-theaetetus/",
+          "en": {
+            "author": "Plato",
+            "dates": "c. 427–347 BCE",
+            "period": "Classical philosophy",
+            "meaning": "A rational account or explanation of what is known. The Theaetetus examines whether true judgment accompanied by logos constitutes knowledge, without settling the question.",
+            "reference": "Theaetetus 201c–210a"
+          }
         },
         {
           "author": "Aristóteles",
@@ -34,7 +48,14 @@
           "period": "Filosofía clásica",
           "meaning": "Facultad de articular razones y comunicar juicios sobre lo justo y lo injusto, fundamental para la comunidad política.",
           "reference": "Política I.2, 1253a9–18",
-          "url": "https://iep.utm.edu/aristotle-politics/"
+          "url": "https://iep.utm.edu/aristotle-politics/",
+          "en": {
+            "author": "Aristotle",
+            "dates": "384–322 BCE",
+            "period": "Classical philosophy",
+            "meaning": "The capacity to articulate reasons and communicate judgments about justice and injustice, fundamental to political community.",
+            "reference": "Politics I.2, 1253a9–18"
+          }
         },
         {
           "author": "Escuela estoica",
@@ -42,7 +63,14 @@
           "period": "Helenismo",
           "meaning": "Razón activa que organiza la naturaleza; principio inmanente del cosmos. La doctrina se reconstruye a partir de testimonios antiguos y no debe confundirse sin más con Heráclito.",
           "reference": "Diógenes Laercio, Vidas VII.134–136",
-          "url": "https://plato.stanford.edu/entries/stoicism/"
+          "url": "https://plato.stanford.edu/entries/stoicism/",
+          "en": {
+            "author": "Stoic school",
+            "dates": "From c. 300 BCE",
+            "period": "Hellenistic philosophy",
+            "meaning": "Active reason ordering nature; an immanent principle of the cosmos. The doctrine is reconstructed from ancient testimonies and should not simply be identified with Heraclitus.",
+            "reference": "Diogenes Laertius, Lives VII.134–136"
+          }
         },
         {
           "author": "Filón de Alejandría",
@@ -50,7 +78,14 @@
           "period": "Filosofía judeohelenística",
           "meaning": "El lógos divino se relaciona con el modelo inteligible de la creación y con la mediación entre Dios y el mundo.",
           "reference": "De opificio mundi 20, 24–25",
-          "url": "https://seop.illc.uva.nl/entries/philo/"
+          "url": "https://seop.illc.uva.nl/entries/philo/",
+          "en": {
+            "author": "Philo of Alexandria",
+            "dates": "c. 20 BCE–50 CE",
+            "period": "Hellenistic Jewish philosophy",
+            "meaning": "The divine Logos relates to the intelligible model of creation and mediation between God and the world.",
+            "reference": "De opificio mundi 20, 24–25"
+          }
         },
         {
           "author": "Evangelio según Juan",
@@ -58,7 +93,14 @@
           "period": "Cristianismo primitivo",
           "meaning": "El Logos preexiste a la creación y se hace carne; en la tradición latina se traduce como Verbum. Es un uso teológico específico, no una definición universal del término.",
           "reference": "Juan 1:1–3, 1:14",
-          "url": "https://www.biblegateway.com/passage/?search=John%201%3A1-14&version=VULGATE"
+          "url": "https://www.biblegateway.com/passage/?search=John%201%3A1-14&version=VULGATE",
+          "en": {
+            "author": "Gospel according to John",
+            "dates": "Late first century (approximate)",
+            "period": "Early Christianity",
+            "meaning": "The Logos precedes creation and becomes flesh; Latin tradition renders it as Verbum. This is a specific theological use, not a universal definition.",
+            "reference": "John 1:1–3, 1:14"
+          }
         },
         {
           "author": "Plotino",
@@ -66,7 +108,14 @@
           "period": "Neoplatonismo",
           "meaning": "Principio racional que expresa el orden inteligible en el mundo sensible, dependiente de la actividad del Intelecto y el Alma; no se identifica simplemente con el Uno.",
           "reference": "Enéadas III.2.4",
-          "url": "https://classics.mit.edu/Plotinus/enneads.3.third.html"
+          "url": "https://classics.mit.edu/Plotinus/enneads.3.third.html",
+          "en": {
+            "author": "Plotinus",
+            "dates": "204/205–270 CE",
+            "period": "Neoplatonism",
+            "meaning": "A rational principle expressing intelligible order in the sensible world, dependent on Intellect and Soul; it is not simply identical with the One.",
+            "reference": "Enneads III.2.4"
+          }
         },
         {
           "author": "G. W. F. Hegel",
@@ -74,9 +123,20 @@
           "period": "Recepción moderna · idealismo alemán",
           "meaning": "En su lectura retrospectiva de Heráclito, interpreta la unidad de los contrarios como antecedente de la especulación dialéctica. Es una recepción moderna, no una equivalencia léxica antigua.",
           "reference": "Lecciones sobre la historia de la filosofía, sección Heráclito",
-          "url": "https://www.gutenberg.org/cache/epub/51635/pg51635-images.html"
+          "url": "https://www.gutenberg.org/cache/epub/51635/pg51635-images.html",
+          "en": {
+            "author": "G. W. F. Hegel",
+            "dates": "1770–1831",
+            "period": "Modern reception · German idealism",
+            "meaning": "In his retrospective reading of Heraclitus, Hegel interprets the unity of opposites as a precursor to speculative dialectic. This is modern reception, not an ancient lexical equivalence.",
+            "reference": "Lectures on the History of Philosophy, Heraclitus"
+          }
         }
-      ]
+      ],
+      "en": {
+        "title": "λόγος · lógos",
+        "summary": "Word, discourse, account, reason and, in certain schools, a rational principle. Its sense depends on the author and passage; not every use is metaphysical."
+      }
     },
     {
       "id": "decor",
@@ -94,7 +154,14 @@
           "period": "Filosofía romana",
           "meaning": "El decorum pertenece al ámbito de lo moralmente apropiado y de la conducta conforme a la naturaleza humana.",
           "reference": "De officiis I.93–96",
-          "url": "https://www.gutenberg.org/ebooks/47001"
+          "url": "https://www.gutenberg.org/ebooks/47001",
+          "en": {
+            "author": "Cicero",
+            "dates": "106–43 BCE",
+            "period": "Roman philosophy",
+            "meaning": "Decorum concerns morally appropriate conduct consistent with human nature.",
+            "reference": "De officiis I.93–96"
+          }
         },
         {
           "author": "Vitruvio",
@@ -102,9 +169,20 @@
           "period": "Teoría de la arquitectura romana",
           "meaning": "El decor exige adecuar la obra a criterios reconocidos de uso, costumbre y naturaleza. No se reduce al ornamento.",
           "reference": "De architectura I.2.5–7",
-          "url": "https://vitruvius-digital-library.org/vitruvia-lexicon?q=decor&mode=palabra&lang=la"
+          "url": "https://vitruvius-digital-library.org/vitruvia-lexicon?q=decor&mode=palabra&lang=la",
+          "en": {
+            "author": "Vitruvius",
+            "dates": "First century BCE",
+            "period": "Roman architectural theory",
+            "meaning": "Decor requires the work to conform to recognized criteria of use, custom and nature. It is not merely ornament.",
+            "reference": "De architectura I.2.5–7"
+          }
         }
-      ]
+      ],
+      "en": {
+        "title": "decor · propriety",
+        "summary": "Propriety and appropriateness of form or conduct; in architecture, fitness to conditions and uses."
+      }
     },
     {
       "id": "symmetria",
@@ -123,9 +201,20 @@
           "period": "Teoría de la arquitectura romana",
           "meaning": "Relación mensurable de las partes entre sí y con el conjunto a partir de una unidad de referencia.",
           "reference": "De architectura I.2.4, III.1.1",
-          "url": "https://vitruvius-digital-library.org/vitruvia-lexicon?q=symmetria&mode=palabra&lang=la"
+          "url": "https://vitruvius-digital-library.org/vitruvia-lexicon?q=symmetria&mode=palabra&lang=la",
+          "en": {
+            "author": "Vitruvius",
+            "dates": "First century BCE",
+            "period": "Roman architectural theory",
+            "meaning": "A measurable relationship of parts to each other and to the whole, based on a common unit.",
+            "reference": "De architectura I.2.4, III.1.1"
+          }
         }
-      ]
+      ],
+      "en": {
+        "title": "συμμετρία · symmetria",
+        "summary": "Commensurability and correspondence of measures; not necessarily mirror symmetry."
+      }
     }
   ]
 }
