@@ -505,15 +505,15 @@ async function execute(mode="literal"){
    const onProgress=progress=>{
     if(token!==serial||!progress?.rows?.length)return;
     const now=Date.now();
-    if(now-lastPaint<250&&progress.checked<progress.total)return;
+    if(now-lastPaint<650&&progress.checked<progress.total)return;
     lastPaint=now;
     currentLiteralRows=progress.rows.slice(0,160);
     showLiteralRows(currentLiteralRows,currentEditions);
     status.textContent="Pasajes literales verificados: "+currentLiteralRows.length+
      " · ediciones examinadas: "+progress.checked+"/"+progress.total+
-     ". La búsqueda continúa; el listado de obras permanece arriba.";
+     ". Vista rápida; el recorrido completo se inicia en Concordancia completa.";
    };
-   const rows=await window.ClassicsCorpusSearch.searchPassages(q,{limit:160,maxPerEdition:12,language:greek?"grc":"",onProgress});
+   const rows=await window.ClassicsCorpusSearch.searchPassages(q,{limit:160,maxPerEdition:12,previewEditions:48,language:greek?"grc":"",onProgress});
    if(token!==serial)return;
    /* El resumen por edición se sustituye por los pasajes verificados, pero las
       fichas de la frase se conservan: son un hallazgo distinto y más preciso. */
@@ -527,7 +527,8 @@ async function execute(mode="literal"){
    const diagnostic=window.ClassicsCorpusSearch.diagnostics?.()||{};
    status.textContent=rows.length?
     rows.length+" pasajes mostrados de "+editionCount+" ediciones indexadas, con referencia y término resaltado. La lista tiene un límite de visualización; el recuento por lema de Lexicon se calcula por separado.":
-    "No se encontraron pasajes con esta grafía literal en las ediciones consultadas. Esto no equivale a ausencia del lema o de sus formas flexionadas.";
+    "No se encontraron pasajes con esta grafía literal en la vista rápida. El recorrido completo puede recuperar otros pasajes.";
+   status.textContent+=" Vista rápida: hasta 48 ediciones consultadas; para todo el catálogo, abrir Concordancia completa.";
    if(diagnostic.failed)status.textContent+=" "+diagnostic.failed+" fuentes no pudieron cargarse; el resultado puede ser incompleto.";
   }
  }catch(error){if(token===serial)status.textContent="No se pudo completar la búsqueda: "+String(error.message||error)}
