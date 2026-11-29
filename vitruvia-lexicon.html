@@ -1128,6 +1128,28 @@ html.lx-active-research #lx-primary-search{padding-bottom:8px!important}
 .site-shell>.nav .navtools{grid-column:2!important;grid-row:1!important;justify-self:end!important;flex-wrap:wrap!important}
 @media(max-width:880px){.site-shell>.nav{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}.site-shell>.nav .navtools{grid-column:1!important;grid-row:2!important;justify-self:stretch!important;justify-content:flex-start!important}}
 </style>
+<style id="lx-remove-horizontal-separators">
+/* Clean the main reading flow without removing tree branches or text highlights. */
+#main-content>section,
+#main-content>#results,
+#results>#lx-entry,
+#results>#lx-encyclopedia,
+#results>#lx-antiguedad-resultados,
+#results>.results-grid,
+#lx-classics-bridge.lx-library-bridge,
+#lx-classics-bridge .lx-library-work-overview,
+#lx-classics-bridge .lx-library-work-group,
+#lx-classics-bridge .lx-library-result,
+#results .result-card,
+#results .lx-auto-passage{
+ border-top:0!important;border-bottom:0!important;
+}
+#main-content>hr,#results>hr,#lx-classics-bridge>hr{display:none!important}
+#results>#lx-entry:empty,#results>#lx-encyclopedia:empty,
+#results>#lx-antiguedad-resultados:empty,#lx-classics-bridge .lx-library-work-overview:empty,
+#lx-classics-bridge .lx-library-list:empty{display:none!important;margin:0!important;padding:0!important;min-height:0!important}
+#main-content>#etymologicum{padding-top:12px!important}
+</style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
 #lx-tabs,#lx-mode-note,.hero .lx-options,#lx-qb,#sb-panel,#lx-metrics,#lx-study-guide,#lx-technical-terms{display:none!important}
