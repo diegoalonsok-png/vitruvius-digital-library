@@ -1203,12 +1203,19 @@ html body .hero #search-form #query::selection{
 </style>
 <style id="vr-landing-search-first-20261129">
 @media screen{
+/* One wordmark at a time: the large original hero logo on the landing page,
+   the compact home link only when the search results hide the hero title. */
+html body:not(.vitruvia-reading) header.nav .logo-small{display:none!important}
+html body:not(.vitruvia-reading) header.nav{padding:12px 0!important;gap:14px!important}
+html body:not(.vitruvia-reading) header.nav .navlinks{flex:1;min-width:0}
+@media(max-width:700px){html body:not(.vitruvia-reading) header.nav .navtools{grid-column:1/-1;grid-row:1;justify-content:flex-end;flex-wrap:wrap}html body:not(.vitruvia-reading) header.nav .navlinks{grid-column:1/-1;grid-row:2}}
+
 /* The search control is above the introduction in DOM order, even without JS.
    Align the two columns at the top; avoid centering a very tall landing hero. */
 html body:not(.vitruvia-reading) .hero{padding:20px 0 28px!important;align-items:start!important;gap:clamp(18px,3vw,48px)!important;min-height:0!important}
 html body:not(.vitruvia-reading) .hero>div:first-child{min-width:0;align-self:start!important}
 html body:not(.vitruvia-reading) .hero .eyebrow{margin:0 0 4px!important;font-size:10px!important}
-html body:not(.vitruvia-reading) .hero h1{font-size:clamp(48px,5vw,84px)!important;line-height:1!important;margin:4px 0 14px!important}
+html body:not(.vitruvia-reading) .hero h1{font-size:clamp(62px,7vw,108px)!important;line-height:.95!important;margin:4px 0 12px!important}
 html body:not(.vitruvia-reading) .hero .search-wrap{margin:0 0 14px!important;width:100%;max-width:100%;min-width:0}
 html body:not(.vitruvia-reading) .hero .lead{font-size:clamp(14px,1.15vw,17px)!important;line-height:1.55!important;margin:0 0 12px!important;max-width:72ch!important}
 html body:not(.vitruvia-reading) .hero .pwa-front-entry{margin:0 0 12px}
@@ -1216,12 +1223,12 @@ html body:not(.vitruvia-reading) .hero .featured{align-self:start!important;just
 body.vitruvia-reading .hero .pwa-front-entry{display:none!important}
 @media(max-width:700px){
 html body:not(.vitruvia-reading) .hero{padding:12px 0 22px!important;gap:20px!important}
-html body:not(.vitruvia-reading) .hero h1{font-size:48px!important;margin:4px 0 10px!important}
+html body:not(.vitruvia-reading) .hero h1{font-size:clamp(56px,12vw,76px)!important;margin:4px 0 10px!important}
 html body:not(.vitruvia-reading) .hero .search-wrap{margin-bottom:10px!important}
 }
 @media(max-height:650px){
 html body:not(.vitruvia-reading) .hero{padding-top:8px!important}
-html body:not(.vitruvia-reading) .hero h1{font-size:48px!important;margin:2px 0 8px!important}
+html body:not(.vitruvia-reading) .hero h1{font-size:clamp(52px,6vw,80px)!important;margin:2px 0 8px!important}
 }
 }
 </style>
