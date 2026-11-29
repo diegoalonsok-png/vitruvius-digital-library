@@ -243,7 +243,7 @@ function vitruvianLinks(locus){
 }
 
 /* ---------- Estado e interfaz ---------- */
-const S={q:"",mode:"palabra",lang:"auto",work:"",page:0,result:null,D:null,ui:"es",etym:null,sent:null,phil:null,lastEntry:null};
+const S={q:"",mode:"palabra",lang:"auto",work:"",page:0,result:null,D:null,ui:"en",etym:null,sent:null,phil:null,lastEntry:null};
 function setState(t){const el=$("#lx-state");if(el)el.textContent=t}
 const MODES={
  palabra:{label:"Palabra",help:"Ficha léxica: lema, morfología, acepciones, etimología, formas atestiguadas, distribución por autor y concordancia. Acepta formas flexionadas, transliteración (anthropos → ἄνθρωπος), comodines (aedi*) y aproximación (~simetria)."},
