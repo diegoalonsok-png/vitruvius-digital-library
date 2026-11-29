@@ -55,10 +55,6 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 .hero .lx-sub{display:block;font:400 clamp(15px,1.6vw,24px)/1 Arial,Helvetica,sans-serif;letter-spacing:.46em;text-transform:uppercase;color:#a9a9a9;margin:0 0 26px 10px}
 .hero .lx-sub span{font-size:.55em;letter-spacing:.12em;color:#777;margin-left:10px;vertical-align:middle}
 .lead{color:#aaa;font-size:clamp(15px,1.4vw,18px);line-height:1.72;max-width:60ch;margin:0 0 28px}
-.lx-search-lang{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 12px}
-.lx-search-lang label{color:#a9a9a9;font:12px Arial,Helvetica,sans-serif}
-.lx-search-lang select{max-width:100%;min-width:185px}
-@media(max-width:560px){.lx-search-lang{align-items:stretch;gap:8px}.lx-search-lang label{width:100%}.lx-search-lang select{flex:1;min-width:0}}
 .search-wrap{position:relative}
 .searchform{display:flex;align-items:center;gap:8px;border:1px solid #373737;border-radius:45px;padding:5px 7px 5px 18px;min-height:56px;background:#181818;color:#e8e8e6;box-shadow:0 7px 26px #0003}
 .searchform:focus-within{border-color:#666}
@@ -417,10 +413,7 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
   <h1>Vitruvia</h1>
   <span class="lx-sub">Lexicon</span>
   <p class="lead" data-i18n>Buscador exclusivo de léxico, sintaxis y frases del mundo antiguo. Consulta palabras griegas y latinas —con su lema, morfología, acepciones y etimología, el latín arcaico y los equivalentes hebreos— y los pasajes de los autores antiguos donde se usan, con referencias canónicas verificables. Toda palabra latina, griega, castellana, inglesa, francesa o alemana recibe su árbol etimológico, y los personajes históricos se buscan por su nombre griego y latino.</p>
-  <div class="lx-search-lang">
-    <label for="lx-lang-quick">Lengua de búsqueda</label>
-    <select id="lx-lang-quick" data-content-language aria-label="Lengua de búsqueda sobre el buscador" title="Lengua de búsqueda"><option value="auto">Lengua: auto</option><option value="la">Latín</option><option value="grc">Griego</option><option value="he">Hebreo</option><option value="es">Castellano</option><option value="en">Inglés</option><option value="fr">Francés</option><option value="de">Alemán</option></select>
-   </div>
+
    <div class="search-wrap">
    <form class="searchform" id="lx-form" autocomplete="off" role="search">
     <span class="icon-search" aria-hidden="true">⌕</span>
