@@ -124,7 +124,14 @@ async function lookupTitle(title,lang){
 /* Multiword names: each meaningful token must match an entire name token
    with small typo tolerance; one shared first name is never sufficient. */
 function fullNameMatch(input,candidate){
- const a=norm(input).split(" ").filter(Boolean),b=norm(candidate).replace(/\s*\([^)]*\)\s*$/,"").split(" ").filter(Boolean);
+ const cleanCandidate=String(candidate||"").replace(/\s*\([^)]*\)\s*$/,"");
+ const a=norm(input).split(" ").filter(Boolean),b=norm(cleanCandidate).split(" ").filter(Boolean);
+ const x=a.join(""),y=b.join("");
+ const numbers=words=>words.filter(w=>/^\d+$|^[ivxlcdm]{1,5}$/.test(w)).join(" ");
+ const size=Math.max(x.length,y.length),d=distance(x,y);
+ if(x&&x===y)return true;
+ if(size>=8&&numbers(a)===numbers(b)&&d<=2&&1-d/size>=.86&&
+  (a.some(w=>w.length>=4&&b.includes(w))||d===1&&size>=10))return true;
  // Un título mucho más largo que el nombre buscado (una obra sobre la persona) no es la persona.
  if(b.length>a.length+2)return false;
  if(a.length<2)return nameSimilarity(input,candidate)>0;
@@ -151,9 +158,11 @@ async function searchTitle(q,lang,suggest=true){
  const d=await get(mediaWiki(lang,{action:"query",list:"search",srsearch:q,srlimit:"8",srprop:"snippet",srinfo:"suggestion|rewrittenquery",utf8:"1"}));
  const hits=d.query?.search||[];
  const matches=hits.filter(x=>!/(?:desambiguaci[oó]n|disambiguation)/i.test(x.title)).map((x,index)=>({x,index,score:nameSimilarity(q,x.title)})).filter(x=>x.score>0&&fullNameMatch(q,x.x.title)).sort((a,b)=>b.score-a.score||a.index-b.index);
- if(matches[0]){
-  const page=await lookupTitle(matches[0].x.title,lang);
-  return page?{...page,spellingMatch:norm(q)!==norm(page.canonical)?q:null}:null;
+ for(const match of matches.slice(0,3)){
+  if(!academicCandidate(q,{title:match.x.title}))continue;
+  try{const page=await lookupTitle(match.x.title,lang);
+   if(page&&academicCandidate(q,page))return {...page,spellingMatch:norm(q)!==norm(page.canonical)?q:null};
+  }catch{}
  }
  // Broad semantic fallback: Wikipedia fuzzy titles, but validate the full
  // multiword identity before using the result as a person's name.
@@ -161,7 +170,7 @@ async function searchTitle(q,lang,suggest=true){
   try{
    const d2=await get(mediaWiki(lang,{action:"opensearch",search:q,limit:"12",namespace:"0",profile:"fuzzy"}));
    const titles=Array.isArray(d2)?d2[1]||[]:[];
-   const candidate=titles.find(name=>fullNameMatch(q,name));
+   const candidate=titles.find(name=>fullNameMatch(q,name)&&academicCandidate(q,{title:name}));
    if(candidate){
     const page=await lookupTitle(candidate,lang);
     if(page)return {...page,spellingMatch:norm(q)===norm(page.canonical)?null:q};
@@ -179,7 +188,7 @@ async function searchTitle(q,lang,suggest=true){
   }))));
   const names=candidates.flatMap(result=>result.status==="fulfilled"?
    (result.value.query?.search||[]).map(x=>x.title):[]);
-  const matched=[...new Set(names)].find(name=>fullNameMatch(q,name));
+  const matched=[...new Set(names)].find(name=>fullNameMatch(q,name)&&academicCandidate(q,{title:name}));
   if(matched){
    const page=await lookupTitle(matched,lang);
    if(page)return {...page,spellingMatch:norm(q)===norm(page.canonical)?null:q};
@@ -417,10 +426,12 @@ async function resolve(query,preferredLang="es"){
  }
  // Wikidata has aliases such as "Virgen María" for the historical figure.
  // Direct page-title matching on another language can instead return a DJ.
+ const earlyWiki=norm(q).includes(" ")?searchTitle(q,lang).catch(()=>null):null;
  try{
   const authority=await authorityCandidates(q,lang,creatorIntent(query),query);
   if(authority&&(!personRole||authority.kind==="person"))return await localize(authority,lang);
  }catch{}
+ if(earlyWiki){const hit=await earlyWiki;if(hit&&academicCandidate(query,hit)&&(!personRole||(await completeIdentity(hit)).kind==="person"))return await localize(hit,lang);}
  const langs=[...new Set([lang,"es","en"])];
  for(const language of langs){
   try{
@@ -451,7 +462,8 @@ function resolveFast(query,preferredLang="es"){
  if(!fastCache.has(key)){
   // Exact titles and documented redirects need one text-only request. The full
   // authority/disambiguation pipeline remains in the explicit expanded search.
-  const literary=canonicalLiteraryTitle(query);const task=lookupTitle(literary||q,literary?'es':lang).then(x=>x&&academicCandidate(query,x)?x:null).catch(()=>null);
+  const literary=canonicalLiteraryTitle(query);const task=lookupTitle(literary||q,literary?'es':lang).catch(()=>null).then(x=>x&&academicCandidate(query,x)?x:searchTitle(literary||q,literary?'es':lang).catch(()=>null)).then(x=>x&&academicCandidate(query,x)?x:null);
+  task.then(x=>{if(!x&&fastCache.get(key)===task)fastCache.delete(key)});
   fastCache.set(key,task);if(fastCache.size>80)fastCache.delete(fastCache.keys().next().value);
  }
  return fastCache.get(key);
