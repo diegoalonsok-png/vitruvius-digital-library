@@ -372,7 +372,7 @@ function showIndexedWorks(rows,registry=[]){
  const empty=make("p","No se encontraron obras con ese autor o título entre las coincidencias de la palabra consultada. Probá otro nombre o consultá Todas las obras en Concordancia completa.");empty.setAttribute("role","status");empty.hidden=true;
  let page=0;const size=10;
  function paint(){
-  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>{const author=norm(g.author),title=norm(g.title);return !term||author.includes(term)||title.includes(term)}).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
+  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>{const author=norm(g.author),title=norm(g.title);const terms=term.split(/\s+/).filter(Boolean);return terms.every(t=>author.includes(t)||title.includes(t))}).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
   const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+entries.length+" de "+groups.size+" obras";prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
@@ -381,7 +381,7 @@ function showIndexedWorks(rows,registry=[]){
    li.append(a,counts);ol.append(li);
   }
  }
- search.addEventListener("input",()=>{page=0;paint()});order.addEventListener("change",()=>{page=0;paint()});prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
+ const applyFilter=()=>{page=0;paint()};search.addEventListener("input",applyFilter);search.addEventListener("search",applyFilter);search.addEventListener("change",applyFilter);search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilter()}});order.addEventListener("change",()=>{page=0;paint()});prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
  const exports=make("div");exports.className="lx-work-filter";
  const action=(label,fn)=>{const b=make("button",label);b.type="button";b.className="lx-library-button";b.addEventListener("click",fn);exports.append(b);return b};
  const query=input.value.trim();
