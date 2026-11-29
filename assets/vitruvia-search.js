@@ -1468,13 +1468,14 @@ function display(rows,query,phase){
  const commercialTitle=/\b(?:pizzeria|pizzaria|pizza|restaurante|restaurant|hotel|hostal|hostel|cafeteria|cafe|bar|tienda|boutique)\b/i;
  const relevantRows=contextualRows.filter(row=>(window.VitruviaSourceModel?.acceptsBook(row)??!["googlebook","openlibrary"].includes(row?.type))&&verifiedPersonEvidence(row,query,S.identifiedSubject)&&
   (window.VitruviaEntityResolver?.academicCandidate?.(query,row)??true)&&(!historySuggestion||userAsksBusiness||!commercialTitle.test(norm(row.title||""))));
+ const torch=window.VitruviaTorchRank,torchQuery=torch?.prepare(query);
  const scored=relevantRows.filter(r=>r&&r.title&&(
   !["wikipedia","wikidata"].includes(r.type)||r.preferredWiki||r.preferredAuthority||
   queryTokens(query).length<2||entityEvidence(r,query)
  )&&(!["passage","book","edition","manuscript","preface","section"].includes(r.type)||
   documentarySubjectEvidence(r,query)||r.aiEvidence&&(r.aiSemantic||r.aiCalibrated)&&academicEvidenceClass(r)==="document"))
   // Compute expensive evidence scores once per row, rather than on every sort comparison.
-  .map(row=>({row,rank:(row.rating||0)+titleMatch(row,query)+(S.mode==="ai"&&row.aiEvidence?2800:0)+(S.semanticRanks?.get(scholarlyRecordKey(row))||0)}))
+  .map(row=>({row,rank:(row.rating||0)+titleMatch(row,query)+(S.mode==="ai"&&row.aiEvidence?2800:0)+(S.semanticRanks?.get(scholarlyRecordKey(row))||0)+(torchQuery?torch.boost(torchQuery,row):0)}))
   .sort((a,b)=>b.rank-a.rank).map(item=>item.row);
  const deduped=[],seen=new Set();
  for(const r of scored){
