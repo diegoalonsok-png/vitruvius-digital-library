@@ -1766,7 +1766,8 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
- const lexicalQuestion=window.VitruviaSemanticAnswers?.lexicalPlan(q);
+ const compoundQuestion=window.VitruviaClassicalResearch?.plan(q);
+ const lexicalQuestion=compoundQuestion||window.VitruviaSemanticAnswers?.lexicalPlan(q);
  const semanticQuestion=lexicalQuestion||(!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null);
  if(lexicalQuestion){
   const term=lexicalQuestion.subject;
@@ -1780,13 +1781,16 @@ async function search(){
   history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:originalQuery,mode:S.mode}));
   window.VitruviaSearchSnapshot={query:term,rows:[],complete:false,searchId:id,lexical:true};
   window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:term,semanticQuestion,originalQuery,lexical:true}}));
-  let row=null,timer;try{row=await Promise.race([window.VitruviaSemanticAnswers.lookupLexical(lexicalQuestion,S.lang,searchSignal),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),3000)})])}catch{}finally{clearTimeout(timer)}
+  let rows=[],timer;try{
+   const job=compoundQuestion?window.VitruviaClassicalResearch.execute(compoundQuestion,S.lang,searchSignal):window.VitruviaSemanticAnswers.lookupLexical(lexicalQuestion,S.lang,searchSignal).then(row=>row?[row]:[]);
+   rows=await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>resolve([]),compoundQuestion?6500:3000)})]);
+  }catch{}finally{clearTimeout(timer)}
   if(id!==S.searchId||searchSignal.aborted)return;
   S.searchComplete=true;const ms=Math.round(performance.now()-S.searchStarted);
-  if(row){const article=node("article","result-card"),title=node("h3",null,row.title),p=node("p",null,row.excerpt),a=node("a",null,row.source);a.href=row.link;article.append(title,p,a);list.append(article);S.firstResultAt=ms;state.dataset.firstResultMs=String(ms)}
+  if(rows.length){for(const row of rows){const article=node("article","result-card"),title=node("h3",null,row.title),p=node("p",null,row.excerpt),a=node("a",null,row.source);a.href=row.link;article.append(title,p,a);list.append(article)}S.firstResultAt=ms;state.dataset.firstResultMs=String(ms)}
   else {const a=node("a",null,"Lexicon");a.href="vitruvia-lexicon.html?q="+encodeURIComponent(term);list.append(a)}
-  list.setAttribute("aria-busy","false");state.dataset.completeMs=String(ms);state.textContent=row?"Consulta léxica finalizada":"Sin entrada local · consultar Lexicon";
-  const snapshot={query:term,rows:row?[row]:[],academicRows:row?[row]:[],complete:true,searchId:id,lexical:true};
+  list.setAttribute("aria-busy","false");state.dataset.completeMs=String(ms);state.textContent=rows.length?"Consulta documental finalizada":"Sin evidencia recuperada en esta consulta";
+  const snapshot={query:term,rows,academicRows:rows,complete:true,searchId:id,lexical:true};
   window.VitruviaSearchSnapshot=snapshot;window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
   return;
  }

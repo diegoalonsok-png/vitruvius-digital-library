@@ -65,6 +65,7 @@ async function lookupLexical(p,locale,signal){
 }
 
 function plan(raw){
+ const compound=root.VitruviaClassicalResearch?.plan(raw);if(compound)return compound;
  const lex=lexicalPlan(raw);if(lex)return lex;
  const q=clean(raw).replace(/^(?:por favor[, ]+|(?:me )?pod[eé]s decir(?:me)?\s+|(?:me )?puedes decir(?:me)?\s+|quisiera saber\s+)/i,"");if(!q||q.length>180)return null;
  for(const [kind,...rules] of patterns)for(const re of rules){const m=q.match(re);if(!m)continue;
@@ -135,6 +136,14 @@ function begin(detail){
 function receive(snapshot){
  const a=active;if(!a||snapshot?.query!==a.query)return;
  const rows=snapshot.rows||[];
+ if(a.kind==="classical-research"){
+  if(rows.length){
+   panel.replaceChildren(el("h3",L("Investigación comparativa","Comparative research","Recherche comparative")));
+   for(const r of rows){const section=el("div");section.className="vr-research-answer-section";section.append(el("h4",r.title),el("p",r.excerpt));if(safeLink(r.link)){const link=el("a",r.source);link.href=r.link;section.append(link)}panel.append(section)}
+   lastId=rows[0].link;
+  }else if(snapshot.complete)show(L("Investigación no concluyente","Inconclusive research","Recherche non concluante"),L("No se recuperaron suficientes testimonios en el tiempo disponible.","Not enough evidence was retrieved in the time available.","Les témoignages récupérés sont insuffisants."));
+  return;
+ }
  if(a.kind==="lexical"){
   const r=rows.find(x=>x.lexicalEvidence);
   if(r){show(L("Significado documentado","Documented meaning","Sens documenté"),r.excerpt,r.link,r.source);lastId=r.link}
