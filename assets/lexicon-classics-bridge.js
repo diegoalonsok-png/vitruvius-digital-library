@@ -138,7 +138,7 @@ function appendTranslation(card,row,editions){
   const translated=info?.map?.get(String(row.locus||"").trim());
   if(translated){
    const passage=document.createElement("p");passage.className="lx-library-translation-text";
-   passage.lang=language;if(window.LexiconAutoPassageTranslation?.highlight)window.LexiconAutoPassageTranslation.highlight(passage,translated,row.term||row.matchedTerm||currentQuery,row.language,language);else passage.textContent=translated;
+   passage.lang=language;if(window.LexiconAutoPassageTranslation?.highlight)void window.LexiconAutoPassageTranslation.improveHighlight(passage,translated,row.term||row.matchedTerm||currentQuery,row.language,language,row.workId,()=>passage.isConnected);else passage.textContent=translated;
    block.append(passage);
    const provenance=document.createElement("p");provenance.className="lx-library-translation-note";
    provenance.textContent="Traducción editorial identificada por obra y locus compartido; la equivalencia léxica y la crítica textual requieren cotejo. "+(info.edition?.sourceDescription||"");
@@ -314,7 +314,7 @@ function addResult(row,editions){
   try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(text);copy.textContent="Referencia copiada";}
   catch{window.prompt("Copiar referencia y pasaje:",text)}
  });
- card.append(passage,count,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:display,source:row.language,term:hit?.[0]||row.term||row.matchedTerm||currentQuery});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);card.append(source,copy,editionConnections(row,editions));list.append(card);
+ card.append(passage,count,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:display,source:row.language,term:[hit?.[0]||marked?.[1]||row.term||row.matchedTerm||currentQuery],work:row.workId});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);card.append(source,copy,editionConnections(row,editions));list.append(card);
 }
 function addSummaryResult(row){
  const card=document.createElement("article");card.className="lx-library-result";
