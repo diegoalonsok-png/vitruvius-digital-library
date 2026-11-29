@@ -351,8 +351,10 @@ function showIndexedWorks(rows,registry=[]){
  if(!Array.isArray(rows)||!rows.length){workSummary.hidden=true;return}
  const groups=new Map(),metadata=new Map(),seen=new Set();
  for(const e of registry){if(e.workId&&!metadata.has(e.workId))metadata.set(e.workId,e)}
- for(const row of rows){
+ const kurilo=registry.find(e=>e.workId==="vitruvius"&&e.language==="la"&&e.edition==="recensio-es");if(kurilo)metadata.set("vitruvius",{...kurilo,title:"De architectura · Latin text, Kurilo V514"});
+ for(let row of rows){
   if(!row.workId||!Number.isFinite(row.count)||row.count<=0)continue;
+  if(row.workId==="vitruvius-recensio-la")row={...row,workId:"vitruvius"};
   const identity=[row.workId,row.language,row.source||row.link,row.count].join("|");if(seen.has(identity))continue;seen.add(identity);
   const meta=metadata.get(row.workId);
   if(!groups.has(row.workId))groups.set(row.workId,{title:meta?.title||String(row.title||row.workId).replace(/\s*·\s*[^·]+\s*·\s*\d+\s+coincidencias\s*$/i,""),author:meta?.author||row.workAuthor||"",editions:[]});
@@ -448,6 +450,7 @@ function showLiteralRows(rows,editions){
  list.append(fragment);
 }
 async function selectLibraryWork(workId,meta=null){
+ if(workId==="vitruvius-recensio-la")workId="vitruvius";
  const term=input.value.trim();
  if(!workId||!term||typeof window.ClassicsCorpusSearch?.searchPassages!=="function")return;
  const token=++serial;
