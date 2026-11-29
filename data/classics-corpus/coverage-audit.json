@@ -4,17 +4,17 @@
   "scope": "Se auditan exclusivamente 271 fichas de obras del catálogo local; no es un censo universal de literatura grecolatina.",
   "method": "Cruce de fichas bibliográficas, vínculos locales, corpus legible, registro de búsqueda y testimonios manuscritos; sin OCR ni verificación externa de los enlaces.",
   "counts": {
-    "cataloguedWorks": 823,
+    "cataloguedWorks": 836,
     "catalogueStatuses": {
       "lectura-local-completa": 22,
-      "lectura-local-parcial": 737,
+      "lectura-local-parcial": 750,
       "repertoriado-busqueda-externa": 12,
       "pendiente-de-incorporar": 2,
       "fuente-externa-identificada": 50
     },
-    "locallyReadableClaims": 759,
-    "indexedTextVersions": 1078,
-    "indexedDistinctWorks": 794,
+    "locallyReadableClaims": 772,
+    "indexedTextVersions": 1091,
+    "indexedDistinctWorks": 807,
     "manuscriptWitnesses": 107
   },
   "works": [
@@ -14679,6 +14679,201 @@
       ],
       "indexedTextFiles": [
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg013",
+      "author": "Corpus hipocrático",
+      "title": "Jusjurandum",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg013-grc-6db7f0051587af28.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0557-tlg004",
+      "author": "Epicteto (por Arriano)",
+      "title": "Gnomology (Books 1-2)",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0557-tlg004-grc-401d50784ab85060.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0557-tlg005",
+      "author": "Epicteto (por Arriano)",
+      "title": "Gnomology (Books 3-4)",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0557-tlg005-grc-1e11cef2ff96b65b.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg011",
+      "author": "Corpus hipocrático",
+      "title": "Vectiarius",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg011-grc-a9a7498960c93ed8.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg024b",
+      "author": "Corpus hipocrático",
+      "title": "De natura pueri",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg024b-grc-4b5a3f36803691e5.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg025",
+      "author": "Corpus hipocrático",
+      "title": "De affectionibus",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg025-grc-b216cdbe94cf4235.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg024a",
+      "author": "Corpus hipocrático",
+      "title": "De genitura",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg024a-grc-d52aca7b832ea0a6.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg026",
+      "author": "Corpus hipocrático",
+      "title": "De locis in homine",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg026-grc-856a3637fc04bf3d.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg027",
+      "author": "Corpus hipocrático",
+      "title": "De morbo sacro",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg027-grc-c9e8227213941efa.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0627-tlg028",
+      "author": "Corpus hipocrático",
+      "title": "De ulceribus",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg028-grc-1b2761b5badbca62.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0031-tlg010",
+      "author": "Nuevo Testamento",
+      "title": "Ephesians",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg010-grc-acec31286c1435d7.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0031-tlg009",
+      "author": "Nuevo Testamento",
+      "title": "Galatians",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-grc-c42bfafd4da73322.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0031-tlg011",
+      "author": "Nuevo Testamento",
+      "title": "Philippians",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg011-grc-52a7758b034f8195.json"
       ],
       "manuscriptRecords": 0,
       "hasManuscriptRecord": false

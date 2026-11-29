@@ -1,10 +1,10 @@
 {
  "schema": "vdl-classics-expansion-manifest-v1",
- "generated": "2026-11-28T23:43:52.600935+00:00",
+ "generated": "2026-11-29T07:34:08.476225+00:00",
  "discovery": {
-  "sourceRecords": 1327,
-  "alreadyIndexedCatalogueWorks": 731,
-  "pendingGroups": 1269,
+  "sourceRecords": 1314,
+  "alreadyIndexedCatalogueWorks": 744,
+  "pendingGroups": 1256,
   "policy": "Una obra bibliográfica, múltiples ediciones identificadas por URN y hash; sin sustituir ni duplicar archivos",
   "githubTextFiles": 450,
   "githubUnregisteredFiles": 14,
@@ -32318,6 +32318,558 @@
    "characters": 115116,
    "bytes": 390652,
    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg013",
+   "author": "Corpus hipocrático",
+   "title": "Jusjurandum",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "Ὅρκος",
+     "titleLanguage": "grc",
+     "author": "Hippocrates",
+     "editors": [
+      "William Henry Samuel Jones"
+     ],
+     "bibliography": "Hippocrates Hippocrates William Henry Samuel Jones London William Heinemann Ltd. Cambridge, MA Harvard University Press 1923 1 Loeb Classical Library Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg013.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg013/tlg0627.tlg013.perseus-grc2.xml",
+     "sourceSha256": "d7beee3130329759913b5a570975382d87a5a3b6ede7e6665e6d690f66920719",
+     "sourceReferences": [
+      "https://archive.org/details/hippocrates01hippuoft/hippocrates01hippuoft/page/298/mode/2up"
+     ],
+     "publicationYear": "1923",
+     "publisher": "William Heinemann Ltd.",
+     "publicationPlace": "London",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d7beee3130329759913b5a570975382d87a5a3b6ede7e6665e6d690f66920719.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg013-grc-6db7f0051587af28.json",
+   "sha256": "6db7f0051587af28739ba7f2261c4e22c228bf496ccb3665f7edef0f198da280",
+   "passages": 1,
+   "characters": 1610,
+   "bytes": 5276,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg013-grc-6db7f0051587af28.json"
+  },
+  {
+   "workId": "cts-tlg0557-tlg004",
+   "author": "Epicteto (por Arriano)",
+   "title": "Gnomology (Books 1-2)",
+   "language": "grc",
+   "dating": "c. 50–c. 135 d. C.",
+   "sources": [
+    {
+     "title": "Gnomologium Epicteteum (e Stobaei libris 1-2)",
+     "titleLanguage": "lat",
+     "author": "Epictetus",
+     "editors": [
+      "Heinrich Schenkl"
+     ],
+     "bibliography": "Epicteti Dissertationes ab Arriano digestae Epictetus Heinrich Schenkl Leipzig B. G. Teubner 1916 The Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0557.tlg004.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg004/tlg0557.tlg004.perseus-grc2.xml",
+     "sourceSha256": "4d50d1a14215d319a408178223d4b1589ada7f2b33c7c80096067124c4258d6d",
+     "sourceReferences": [
+      "https://archive.org/details/ldpd_10922736_000/page/596"
+     ],
+     "publicationYear": "1916",
+     "publisher": "B. G. Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4d50d1a14215d319a408178223d4b1589ada7f2b33c7c80096067124c4258d6d.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0557-tlg004-grc-401d50784ab85060.json",
+   "sha256": "401d50784ab8506059930214ec71f02d2211b7d97a3f945b6f1e3c98ce6af0b3",
+   "passages": 11,
+   "characters": 1782,
+   "bytes": 7099,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0557-tlg004-grc-401d50784ab85060.json"
+  },
+  {
+   "workId": "cts-tlg0557-tlg005",
+   "author": "Epicteto (por Arriano)",
+   "title": "Gnomology (Books 3-4)",
+   "language": "grc",
+   "dating": "c. 50–c. 135 d. C.",
+   "sources": [
+    {
+     "title": "Gnomologium Epicteteum (e Stobaei libris 3-4)",
+     "titleLanguage": "lat",
+     "author": "Epictetus",
+     "editors": [
+      "Heinrich Schenkl"
+     ],
+     "bibliography": "Epicteti Dissertationes ab Arriano digestae Epictetus Heinrich Schenkl Leipzig B. G. Teubner 1916 The Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0557.tlg005.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg005/tlg0557.tlg005.perseus-grc2.xml",
+     "sourceSha256": "170ef65f2f1693e77fe25341c88581bcef41d616a87c95d79f286c8340ec6108",
+     "sourceReferences": [
+      "https://archive.org/details/ldpd_10922736_000/page/598"
+     ],
+     "publicationYear": "1916",
+     "publisher": "B. G. Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/170ef65f2f1693e77fe25341c88581bcef41d616a87c95d79f286c8340ec6108.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0557-tlg005-grc-1e11cef2ff96b65b.json",
+   "sha256": "1e11cef2ff96b65bf4368a54a2b6b78e132a16cda5cbab0bf77284ef9ca4c16b",
+   "passages": 68,
+   "characters": 11868,
+   "bytes": 35889,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0557-tlg005-grc-1e11cef2ff96b65b.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg011",
+   "author": "Corpus hipocrático",
+   "title": "Vectiarius",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "Μοχλικός",
+     "titleLanguage": "grc",
+     "author": "Hippocrates",
+     "editors": [
+      "Émile Littré"
+     ],
+     "bibliography": "Oeuvres complètes d’Hippocrate Hippocrates Émile Littré Amsterdam Adolf M. Hakkert 1961 4 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg011.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg011/tlg0627.tlg011.perseus-grc2.xml",
+     "sourceSha256": "47f4df067a59c3c4f64184050bc442ab8a6a4058aed3180a379c02bec1fb1ab1",
+     "sourceReferences": [
+      "https://archive.org/details/oeuvrescomplte04hippuoft/page/340/mode/2up"
+     ],
+     "publicationYear": "1961",
+     "publisher": "Adolf M. Hakkert",
+     "publicationPlace": "Amsterdam",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/47f4df067a59c3c4f64184050bc442ab8a6a4058aed3180a379c02bec1fb1ab1.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg011-grc-a9a7498960c93ed8.json",
+   "sha256": "a9a7498960c93ed89e27ef355615857de767b0fdfc84dbfccb4557783b433f8b",
+   "passages": 85,
+   "characters": 31093,
+   "bytes": 75475,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg011-grc-a9a7498960c93ed8.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg024b",
+   "author": "Corpus hipocrático",
+   "title": "De natura pueri",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "De natura pueri",
+     "titleLanguage": "lat",
+     "author": "Hippocrates",
+     "editors": [
+      "Émile Littré"
+     ],
+     "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 7 486-542 1851 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg024b.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg024b/tlg0627.tlg024b.1st1K-grc1.xml",
+     "sourceSha256": "71d8ff9e2ecff0329fb0ce3b7cb14edf187b76268b483831f87c6f123704e27b",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/ucm.532135422x?urlappend=%3Bseq=538"
+     ],
+     "publicationYear": "1851",
+     "publisher": "Baillière",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/71d8ff9e2ecff0329fb0ce3b7cb14edf187b76268b483831f87c6f123704e27b.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg024b-grc-4b5a3f36803691e5.json",
+   "sha256": "4b5a3f36803691e56593dce3289751c935b670ed0fc86be82d28d42e7fe9e5b9",
+   "passages": 21,
+   "characters": 42276,
+   "bytes": 90490,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg024b-grc-4b5a3f36803691e5.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg025",
+   "author": "Corpus hipocrático",
+   "title": "De affectionibus",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "De affectionibus",
+     "titleLanguage": "lat",
+     "author": "Hippocrates",
+     "editors": [
+      "Émile Littré"
+     ],
+     "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 6 208-270 1849 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg025.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg025/tlg0627.tlg025.1st1K-grc1.xml",
+     "sourceSha256": "607a980c162327a2398b25752a78e6adf79029160092ec8694afc9e81ac7ac5d",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/ucm.5321352149?urlappend=%3Bseq=216"
+     ],
+     "publicationYear": "1849",
+     "publisher": "Baillière",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/607a980c162327a2398b25752a78e6adf79029160092ec8694afc9e81ac7ac5d.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg025-grc-b216cdbe94cf4235.json",
+   "sha256": "b216cdbe94cf4235bf19bdf94fa80e3676a547aa9d275ca01ced540e916db684",
+   "passages": 62,
+   "characters": 45219,
+   "bytes": 101995,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg025-grc-b216cdbe94cf4235.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg024a",
+   "author": "Corpus hipocrático",
+   "title": "De genitura",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "De genitura",
+     "titleLanguage": "lat",
+     "author": "Hippocrates",
+     "editors": [
+      "Émile Littré"
+     ],
+     "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 7 470-484 1851 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg024a.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg024a/tlg0627.tlg024a.1st1K-grc1.xml",
+     "sourceSha256": "8ee562ba9637854cafc73a5c4a02ef0482a6f98ab53381d10993257ecd42bc0a",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/ucm.532135422x?urlappend=%3Bseq=522"
+     ],
+     "publicationYear": "1851",
+     "publisher": "Baillière",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8ee562ba9637854cafc73a5c4a02ef0482a6f98ab53381d10993257ecd42bc0a.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg024a-grc-d52aca7b832ea0a6.json",
+   "sha256": "d52aca7b832ea0a6a1c646aa252095af3ee54a4dec4001d35a11201bbf733f1e",
+   "passages": 14,
+   "characters": 11378,
+   "bytes": 26949,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg024a-grc-d52aca7b832ea0a6.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg026",
+   "author": "Corpus hipocrático",
+   "title": "De locis in homine",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "De locis in homine",
+     "titleLanguage": "lat",
+     "author": "Hippocrates",
+     "editors": [
+      "Émile Littré"
+     ],
+     "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 6 276-348 1849 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg026.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg026/tlg0627.tlg026.1st1K-grc1.xml",
+     "sourceSha256": "57e25564ef92e024dd88ea3679f3609e4cfa5f33b7a6481d3afc336e9222a53f",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/ucm.5321352149?urlappend=%3Bseq=284"
+     ],
+     "publicationYear": "1849",
+     "publisher": "Baillière",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/57e25564ef92e024dd88ea3679f3609e4cfa5f33b7a6481d3afc336e9222a53f.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg026-grc-856a3637fc04bf3d.json",
+   "sha256": "856a3637fc04bf3dd4d71d8a24d1c019df48d9a93835a9cdc60da5d3015435d1",
+   "passages": 48,
+   "characters": 51451,
+   "bytes": 112862,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg026-grc-856a3637fc04bf3d.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg027",
+   "author": "Corpus hipocrático",
+   "title": "De morbo sacro",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "Περὶ ἱερῆς νούσου",
+     "titleLanguage": "grc",
+     "author": "Hippocrates",
+     "editors": [
+      "Émile Littré"
+     ],
+     "bibliography": "Oeuvres complètes d’Hippocrate Hippocrates Émile Littré Amsterdam Adolf M. Hakkert 1961 6 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg027.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg027/tlg0627.tlg027.perseus-grc2.xml",
+     "sourceSha256": "0f98bf6cddc9f332d131cfcf99c59f736c0f39e5336eadc4552fa40cf2b3e581",
+     "sourceReferences": [
+      "https://archive.org/details/oeuvrescomplte06hippuoft/page/352/mode/2up"
+     ],
+     "publicationYear": "1961",
+     "publisher": "Adolf M. Hakkert",
+     "publicationPlace": "Amsterdam",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0f98bf6cddc9f332d131cfcf99c59f736c0f39e5336eadc4552fa40cf2b3e581.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg027-grc-c9e8227213941efa.json",
+   "sha256": "c9e8227213941efa0a0cf0b0fb864859ee8aab8b5ee9a6b51887a44a75a1b225",
+   "passages": 37,
+   "characters": 28869,
+   "bytes": 64205,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg027-grc-c9e8227213941efa.json"
+  },
+  {
+   "workId": "cts-tlg0627-tlg028",
+   "author": "Corpus hipocrático",
+   "title": "De ulceribus",
+   "language": "grc",
+   "dating": "composición y atribuciones debatidas",
+   "sources": [
+    {
+     "title": "Περὶ ἑλκῶν",
+     "titleLanguage": "grc",
+     "author": "Hippocrates",
+     "editors": [
+      "Émile Littré"
+     ],
+     "bibliography": "Oeuvres complètes d’Hippocrate Hippocrates Émile Littré Amsterdam Adolf M. Hakkert 1961 6 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0627.tlg028.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg028/tlg0627.tlg028.perseus-grc2.xml",
+     "sourceSha256": "4ebebd8292fb3593d22a84e60ade56590dd76f3d4131abc2c6a65adc991bf572",
+     "sourceReferences": [
+      "https://archive.org/details/oeuvrescomplte06hippuoft/page/400/mode/2up"
+     ],
+     "publicationYear": "1961",
+     "publisher": "Adolf M. Hakkert",
+     "publicationPlace": "Amsterdam",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4ebebd8292fb3593d22a84e60ade56590dd76f3d4131abc2c6a65adc991bf572.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0627-tlg028-grc-1b2761b5badbca62.json",
+   "sha256": "1b2761b5badbca6299d8b4f79761a97e772d741dc9ce10fcdf89a1a3e5997912",
+   "passages": 55,
+   "characters": 21042,
+   "bytes": 51469,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg028-grc-1b2761b5badbca62.json"
+  },
+  {
+   "workId": "cts-tlg0031-tlg010",
+   "author": "Nuevo Testamento",
+   "title": "Ephesians",
+   "language": "grc",
+   "dating": "s. I d. C.",
+   "sources": [
+    {
+     "title": "Ἐφεσίους",
+     "titleLanguage": "grc",
+     "author": "New Testament",
+     "editors": [
+      "Brooke Foss Westcott",
+      "Fenton John Anthony Hort"
+     ],
+     "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0031.tlg010.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg010/tlg0031.tlg010.perseus-grc2.xml",
+     "sourceSha256": "a2d2d441c97ee2461978b1c4e8d0c25b64177ff4b4fa5bdc127a6aeb861ea7e2",
+     "sourceReferences": [
+      "https://archive.org/details/newtestamentinor00west_0/page/428/mode/2up",
+      "https://archive.org/details/newtestamentino00west"
+     ],
+     "publicationYear": "1882-1892",
+     "publisher": "Harper and Brothers",
+     "publicationPlace": "New York",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a2d2d441c97ee2461978b1c4e8d0c25b64177ff4b4fa5bdc127a6aeb861ea7e2.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0031-tlg010-grc-acec31286c1435d7.json",
+   "sha256": "acec31286c1435d757a1c04d406f9a5f73293d31ffa7c1dcf1596940c248978d",
+   "passages": 156,
+   "characters": 14588,
+   "bytes": 55750,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg010-grc-acec31286c1435d7.json"
+  },
+  {
+   "workId": "cts-tlg0031-tlg009",
+   "author": "Nuevo Testamento",
+   "title": "Galatians",
+   "language": "grc",
+   "dating": "s. I d. C.",
+   "sources": [
+    {
+     "title": "Γαλάτας",
+     "titleLanguage": "grc",
+     "author": "New Testament",
+     "editors": [
+      "Brooke Foss Westcott",
+      "Fenton John Anthony Hort"
+     ],
+     "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0031.tlg009.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg009/tlg0031.tlg009.perseus-grc2.xml",
+     "sourceSha256": "931d675ec33209d2257da37b9deec0ed9da4be9aee35d90cff22f01a550a4a7b",
+     "sourceReferences": [
+      "https://archive.org/details/newtestamentinor00west_0/page/420/mode/2up",
+      "https://archive.org/details/newtestamentino00west"
+     ],
+     "publicationYear": "1882-1892",
+     "publisher": "Harper and Brothers",
+     "publicationPlace": "New York",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/931d675ec33209d2257da37b9deec0ed9da4be9aee35d90cff22f01a550a4a7b.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0031-tlg009-grc-c42bfafd4da73322.json",
+   "sha256": "c42bfafd4da73322a135ea68937c5d48da3a602d77d53d42dbf16911c576e763",
+   "passages": 150,
+   "characters": 13599,
+   "bytes": 52714,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-grc-c42bfafd4da73322.json"
+  },
+  {
+   "workId": "cts-tlg0031-tlg011",
+   "author": "Nuevo Testamento",
+   "title": "Philippians",
+   "language": "grc",
+   "dating": "s. I d. C.",
+   "sources": [
+    {
+     "title": "Φιλιππηνίους",
+     "titleLanguage": "grc",
+     "author": "New Testament",
+     "editors": [
+      "Brooke Foss Westcott",
+      "Fenton John Anthony Hort"
+     ],
+     "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0031.tlg011.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg011/tlg0031.tlg011.perseus-grc2.xml",
+     "sourceSha256": "87ac9c5ac3e4df765a2b36c4f304cff04feab9ac77c8ed4d3e5cf1768509235c",
+     "sourceReferences": [
+      "https://archive.org/details/newtestamentinor00west_0/page/438/mode/2up",
+      "https://archive.org/details/newtestamentino00west"
+     ],
+     "publicationYear": "1882-1892",
+     "publisher": "Harper and Brothers",
+     "publicationPlace": "New York",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/87ac9c5ac3e4df765a2b36c4f304cff04feab9ac77c8ed4d3e5cf1768509235c.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0031-tlg011-grc-52a7758b034f8195.json",
+   "sha256": "52a7758b034f819549ddff867a48ef68e49dcf59da8ac881bdfcc94b6987f07a",
+   "passages": 105,
+   "characters": 9808,
+   "bytes": 38133,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg011-grc-52a7758b034f8195.json"
   }
  ],
  "githubPreserved": [
@@ -35523,6 +36075,34 @@
  ],
  "deferred": [
   {
+   "workId": "ovid-remedia-amoris",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi005/phi0959.phi005.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "ovid-ex-ponto",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi009/phi0959.phi009.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "ovid-fasti",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi007/phi0959.phi007.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "ovid-heroides",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi002/phi0959.phi002.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
    "workId": "seneca-de-clementia",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi014/phi1017.phi014.perseus-lat2.xml"
@@ -35530,9 +36110,16 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "virgil-georgica",
+   "workId": "virgil-aeneid",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "ovid-tristia",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi008/phi0959.phi008.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -35553,16 +36140,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "virgil-aeneid",
+   "workId": "virgil-georgica",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0478-phi003",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0478/phi003/phi0478.phi003.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -35574,9 +36154,23 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
+   "workId": "cts-phi0478-phi003",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0478/phi003/phi0478.phi003.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
    "workId": "cts-phi0893-phi002",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi002/phi0893.phi002.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi0959-phi010",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi010/phi0959.phi010.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -35595,9 +36189,16 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi0959-phi010",
+   "workId": "cts-phi1014-phi001",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi010/phi0959.phi010.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi001/phi1014.phi001.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1014-phi004",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi004/phi1014.phi004.perseus-lat1.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -35616,23 +36217,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi1014-phi004",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi004/phi1014.phi004.perseus-lat1.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
    "workId": "cts-phi1017-phi011",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi011/phi1017.phi011.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi1014-phi001",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi001/phi1014.phi001.perseus-lat1.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -35644,13 +36231,6 @@
    "reason": "Lengua TEI discrepante o sin acreditar: la"
   },
   {
-   "workId": "cts-phi1017-phi013",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi013/phi1017.phi013.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
    "workId": "horace-ars-poetica",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi006/phi0893.phi006.perseus-lat2.xml"
@@ -35658,9 +36238,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "horace-epodi",
+   "workId": "cts-phi1017-phi013",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi003/phi0893.phi003.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi013/phi1017.phi013.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -35668,6 +36248,13 @@
    "workId": "horace-epistulae",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi005/phi0893.phi005.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "horace-epodi",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi003/phi0893.phi003.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -35682,41 +36269,6 @@
    "workId": "horace-sermones",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi004/phi0893.phi004.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "lucretius",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0550/phi001/phi0550.phi001.perseus-lat1.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "livy",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat5.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid-ars-amatoria",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi004/phi0959.phi004.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid-ex-ponto",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi009/phi0959.phi009.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   }
