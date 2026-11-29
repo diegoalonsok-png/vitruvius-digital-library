@@ -1035,7 +1035,7 @@ html[data-theme=light] #vitruvia-welcome .welcome-examples a:hover{background:#e
 .hero .featured #featured-title.featured-title-break{overflow-wrap:anywhere!important}
 </style>
 <link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261128-academic-homonyms-v1" fetchpriority="high">
-<link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261128-academic-homonyms-v1" fetchpriority="high">
+<link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261129-name-recovery-v2" fetchpriority="high">
 <style id="vitruvia-academic-accessibility">.vdl-skip-link{position:absolute;left:14px;top:-80px;z-index:99999;padding:9px 15px;border:2px solid #e1bb74;border-radius:7px;background:#181818;color:#fff;font:600 14px system-ui,sans-serif}.vdl-skip-link:focus{top:12px}.semantic-coverage{max-width:850px;margin:10px 0 16px;border:1px solid #666;border-radius:8px;padding:8px 15px;color:inherit;font:13px/1.55 system-ui,sans-serif}.semantic-coverage summary{cursor:pointer;font-weight:600}.semantic-coverage p{margin:9px 0}.semantic-coverage a{color:inherit;text-decoration:underline;text-underline-offset:3px}.semantic-coverage :is(summary,a):focus-visible{outline:3px solid #c6a266;outline-offset:3px}</style><link rel="stylesheet" href="assets/unified-books-discovery.css?v=20261115-v1">
 <style id="vitruvia-footer-no-columns-v1">.footer .footer-columns{display:none!important} .footer .wrap:has(a[href="instalar-apps.html"]){display:none!important}.footer .footer-legal{width:100%;max-width:100%;margin:0 auto}</style>
 <style id="vitruvia-identity-panel-removal-v1">
@@ -1450,7 +1450,7 @@ html body .hero #search-form #query::selection{
 <script src="assets/documentary-relevance.js?v=20261109-unicode-precision-2" defer></script>
 <script src="assets/vitruvia-optical-reader.js?v=20261127-optical-v1" defer></script>
 <script src="assets/vitruvia-article.js?v=20261127-biographical-identity-v2" defer></script>
-<script src="assets/vitruvia-entity-resolver.js?v=20261128-academic-homonyms-v1" defer></script>
+<script src="assets/vitruvia-entity-resolver.js?v=20261129-name-recovery-v2" defer></script>
 
 
 
@@ -2515,6 +2515,23 @@ body.vr-direct-reading #vr-question-answer:not([hidden]){display:block!important
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
 </footer>
+<style id="vr-search-no-overlap-20261129">
+@media screen{
+body.vitruvia-reading .nav{position:relative!important;top:auto!important}
+body.vitruvia-reading .hero{position:relative!important;inset:auto!important;display:block!important;clear:both!important;min-height:0!important;height:auto!important;padding:16px 0 18px!important;margin:0!important;overflow:visible!important}
+body.vitruvia-reading .hero>div:first-child{position:relative!important;inset:auto!important;min-width:0!important;width:100%!important;max-width:100%!important}
+body.vitruvia-reading .hero :is(.eyebrow,h1,.lead,.ai-platforms,.suggestions,.academic-pills,.featured,.explain),body.vitruvia-reading .metrics{display:none!important}
+body.vitruvia-reading .hero .search-wrap{position:relative!important;inset:auto!important;max-width:790px!important;margin:0 auto!important;transform:none!important;isolation:auto!important;z-index:auto!important}
+body.vitruvia-reading .hero .searchform{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;box-sizing:border-box!important;min-height:48px!important}
+body.vitruvia-reading .hero .tabs{position:relative!important;inset:auto!important;justify-content:center!important;margin:10px auto 0!important;flex-wrap:wrap!important}
+body.vitruvia-reading .search-suggestions:not([hidden]){position:relative!important;inset:auto!important;margin-top:6px!important;max-height:36vh!important;z-index:auto!important}
+body.vitruvia-reading #results{position:relative!important;inset:auto!important;clear:both!important;margin-top:0!important;padding-top:16px!important;min-width:0}
+body.vitruvia-reading #vitruvia-article{scroll-margin-top:18px!important}
+body.vitruvia-reading #vitruvia-article .article-body p:not(.article-note){max-width:78ch;text-align:left;hyphens:none}
+body.vitruvia-reading #vitruvia-article .article-body h3{font-weight:600;letter-spacing:-.015em}
+#vitruvia-article .article-inline-contents{max-width:78ch;margin:16px 0 25px;padding:12px 16px;border:1px solid rgba(145,145,145,.35);border-radius:4px}
+}
+</style>
 </body></html>
 
 
