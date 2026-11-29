@@ -49,7 +49,7 @@ function candidates(term,source,target){
  const words=matches.flatMap(x=>x.modern[target]||[]);
  if(source==="la"&&["domus","domum","domo","domui","domuum","domibus","domos"].includes(key))
   words.push(...({es:["casa","hogar","vivienda","morada"],en:["house","home","dwelling"],fr:["maison","demeure","foyer"]}[target]||[]));
- if(source==="grc"&&["λογος","λογον","λογου","λογω","λογοι","λογων","λογους","λογοις"].includes(key))
+ if(source==="grc"&&["λογος","λογον","λογου","λογω","λογοι","λογων","λογους","λογοις"].map(norm).includes(key))
   words.push(...({es:["palabra","discurso","razón","verbo","relato"],en:["word","speech","reason","account","discourse"],fr:["mot","parole","raison","discours","verbe"]}[target]||[]));
  const forms=new Set();
  for(const word of words){
