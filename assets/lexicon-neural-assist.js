@@ -16,6 +16,18 @@ function concepts(){return conceptTask??=read("data/lexicon/conceptus.json").the
 function bucket(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.codePointAt(0),16777619)>>>0;return h%256}
 function features(s){const a=Array.from("^"+norm(s)+"$"),v=new Float64Array(256);for(const n of [2,3,4])for(let i=0;i+n<=a.length;i++)v[bucket(a.slice(i,i+n).join(""))]++;const mag=Math.sqrt(v.reduce((sum,x)=>sum+x*x,0))||1;return v.map(x=>x/mag)}
 function infer(m,q){const v=features(q),scores=m.weights.map((row,i)=>row.reduce((s,x,j)=>s+x*v[j],m.bias[i]));const max=Math.max(...scores),sum=scores.reduce((s,x)=>s+Math.exp(x-max),0);return scores.map((x,i)=>({concept:m.labels[i],score:Math.exp(x-max)/sum})).sort((a,b)=>b.score-a.score)}
+// Recognize only bounded, explicit query templates. Never treat extracted words as evidence.
+function analyzeQuery(value){
+ const q=String(value||"").normalize("NFC").trim().replace(/^[¿¡]+|[?!.]+$/gu,"").trim();
+ const word="[\\p{L}\\p{M}][\\p{L}\\p{M}’'-]{0,79}";
+ const compare=new RegExp("^(?:qu[eé] relaci[oó]n (?:existe|hay) entre|qu[eé] diferencias? (?:existen?|hay) entre|diferencias? entre|comparar|compare|difference between|relationship between|diff[eé]rences? entre|comparer)\\s+(?:la palabra |le mot |the word )?("+word+")\\s+(?:latina? |griega? )?(?:y|and|et|con|with|versus|vs\\.?)\\s+(?:la palabra |the word |le mot )?("+word+")(?:\\s+(?:en|in|chez|dans)\\s+(.{1,80}))?$","iu");
+ const m=q.match(compare);
+ if(m)return {intent:"compare",terms:[m[1],m[2]],context:m[3]||""};
+ const define=new RegExp("^(?:cu[aá]l es el significado (?:latino |griego )?de|qu[eé] significa|significado de|meaning of|what does|what is the meaning of|que signifie|quel est le sens de)\\s+(?:la palabra |el t[eé]rmino |the word |le mot |du mot )?("+word+")(?:\\s+mean)?$","iu");
+ const d=q.match(define);if(d)return {intent:"define",terms:[d[1]],context:""};
+ if(new RegExp("^"+word+"$","u").test(q))return {intent:"word",terms:[q],context:""};
+ return {intent:"unknown",terms:[],context:""};
+}
 const storageKey="vdl-lexicon-neural-feedback-v1";
 function getFeedback(){try{return JSON.parse(localStorage.getItem(storageKey)||"[]")}catch{return []}}
 function remember(q,id){try{if(!/^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,3}$/u.test(q)||q.length>80)return;const rows=getFeedback().filter(x=>x.term!==q||x.concept!==id);rows.push({term:q,concept:id,reviewed:false});localStorage.setItem(storageKey,JSON.stringify(rows.slice(-200)))}catch{}}
@@ -24,7 +36,18 @@ const aliases=c=>[...(c.la||[]),...(c.grc||[]),...Object.values(c.modern||{}).fl
 function button(word,concept,q,consent){const b=el("button",word);b.type="button";b.className="lx-library-button";b.style.margin="3px";b.onclick=()=>{if(consent.checked)remember(q,concept.id);input.value=word;input.dispatchEvent(new Event("input",{bubbles:true}));form.requestSubmit()};return b}
 async function run(value){
  const q=String(value||"").trim(),key=norm(q);if(key===last)return;last=key;const version=++serial;panel.hidden=true;panel.replaceChildren();
- if(!key||q.length>120||!/^\p{L}[\p{L}\p{M}\s'’\-]*$/u.test(q))return;
+ if(!key||q.length>220)return;
+ const parsed=analyzeQuery(q);
+ if(["compare","define"].includes(parsed.intent)){
+  const heading=el("strong",parsed.intent==="compare"?"Compare concepts · separate verified searches":"Lexical question · suggested search");
+  panel.append(heading,el("p","Open each term in Lexicon to inspect real passages. This is query assistance, not a generated scholarly answer."));
+  if(parsed.context)panel.append(el("small","Requested context: "+parsed.context+" · apply author/work filters to the results."));
+  for(const term of parsed.terms){
+   const a=el("a",term);const url=new URL(location.href);url.searchParams.set("q",term);url.searchParams.set("mode","palabra");a.href=url.href;a.target=parsed.intent==="compare"?"_blank":"_self";a.rel="noopener";a.style.cssText="display:inline-block;margin:4px 12px 4px 0;font-weight:600;color:inherit";panel.append(a);
+  }
+  panel.hidden=false;return;
+ }
+ if(parsed.intent!=="word"&&!/^\p{L}[\p{L}\p{M}\s'’\-]*$/u.test(q))return;
  const cs=await concepts();if(version!==serial)return;
  const exact=cs.filter(c=>aliases(c).some(a=>norm(a)===key));
  let matches=exact,neural=false;
@@ -48,5 +71,5 @@ async function run(value){
 form.addEventListener("submit",()=>void run(input.value));
 window.addEventListener("vitruvia:lexicon-search",e=>void run(e.detail?.query||input.value));
 const initial=new URLSearchParams(location.search).get("q");if(initial)void run(initial);
-window.LexiconNeuralAssist=Object.freeze({infer,features});
+window.LexiconNeuralAssist=Object.freeze({infer,features,analyzeQuery});
 })();
