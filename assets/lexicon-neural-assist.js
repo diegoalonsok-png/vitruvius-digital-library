@@ -65,13 +65,21 @@ function addRelatedSearch(host,word,concept,q,consent){
     const title=[row.author,row.title,row.locus].filter(Boolean).join(" · ");
     const link=el("a",title||"Indexed passage");
     try{const u=new URL(row.link,location.href);if(!["http:","https:"].includes(u.protocol))throw Error("Unsafe URL");link.href=u.href;link.target="_blank";link.rel="noopener"}catch{}
-    const p=el("p");renderExcerpt(p,row.excerpt);article.append(link,p);target.append(article);
+    const p=el("p");article.append(link,p);target.append(article);
     const raw=String(row.originalText||""),term=String(row.term||word),folded=norm(term);
-    const hit=[...raw.matchAll(/[\\p{L}\\p{M}]+/gu)].find(m=>norm(m[0])===folded);
-    if(hit&&["la","grc"].includes(row.language)){
-     const preview=window.LexiconAutoPassageTranslation?.compact?.(raw,hit.index,hit.index+hit[0].length);
-     if(preview?.text)window.LexiconAutoPassageTranslation?.mount(article,{text:preview.text,source:row.language,term});
-    }
+    const hit=[...raw.matchAll(/[\p{L}\p{M}]+/gu)].find(m=>norm(m[0])===folded);
+    const preview=hit&&["la","grc"].includes(row.language)?window.LexiconAutoPassageTranslation?.compact?.(raw,hit.index,hit.index+hit[0].length):null;
+    if(preview?.text){
+     if(preview.before)p.append(document.createTextNode("… "));
+     let at=0;
+     for(const match of preview.text.matchAll(/[\p{L}\p{M}]+/gu)){
+      if(norm(match[0])!==folded)continue;
+      p.append(document.createTextNode(preview.text.slice(at,match.index)));
+      const mark=el("mark",match[0]);mark.style.cssText="background:#f4d66b;color:#171717";p.append(mark);at=match.index+match[0].length;
+     }
+     p.append(document.createTextNode(preview.text.slice(at)+(preview.after?" …":"")));
+     window.LexiconAutoPassageTranslation?.mount(article,{text:preview.text,source:row.language,term});
+    }else renderExcerpt(p,row.excerpt);
    }
    const full=el("a","Open full Lexicon search ↗"),url=new URL(location.href);
    url.searchParams.set("q",word);url.searchParams.set("mode","palabra");full.href=url.href;full.target="_blank";full.rel="noopener";target.append(full);loaded=true;
