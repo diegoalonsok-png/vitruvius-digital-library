@@ -37,6 +37,8 @@ parent.append(styles);
 const readerEvidence=document.createElement("section");readerEvidence.className="lx-reader-attestation";readerEvidence.hidden=true;
 readerEvidence.setAttribute("aria-label","Testimonio textual del lector de origen");
 parent.append(title,note,readerEvidence,controls,workSummary,status,list);
+styles.textContent+="#lx-classics-bridge .lx-work-catalogue>summary{cursor:pointer;font:600 17px/1.5 system-ui;padding:6px 0}#lx-classics-bridge .lx-work-filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}#lx-classics-bridge .lx-work-filter input,#lx-classics-bridge .lx-work-filter select{border:1px solid #777;border-radius:6px;padding:8px 10px;background:transparent;color:inherit;font:14px system-ui}#lx-classics-bridge .lx-work-filter input{flex:1;min-width:180px}#lx-classics-bridge .lx-work-filter span{font:13px system-ui}#lx-classics-bridge .lx-work-catalogue ol{columns:1!important}#lx-classics-bridge .lx-work-catalogue li{font:16px/1.55 Georgia,serif;margin:0 0 10px}#lx-classics-bridge .lx-work-catalogue li small{font:13px/1.5 system-ui}#lx-classics-bridge .lx-work-filter button:disabled{opacity:.45;cursor:default}";
+
 styles.textContent+="\n#lx-classics-bridge .lx-library-work-overview{margin:14px 0 18px;padding:10px 0;border-block:1px solid #454549}#lx-classics-bridge .lx-library-work-overview[hidden]{display:none!important}#lx-classics-bridge .lx-library-work-overview h4{font:500 17px/1.4 Georgia,serif;color:inherit;margin:0 0 7px}#lx-classics-bridge .lx-library-work-overview ol{margin:6px 0 0;padding-left:25px;columns:2;column-gap:30px}#lx-classics-bridge .lx-library-work-overview li{break-inside:avoid;margin:0 0 8px;font:13px/1.5 Georgia,serif}#lx-classics-bridge .lx-library-work-overview li a{font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:#777;text-underline-offset:3px}#lx-classics-bridge .lx-library-work-overview li small{display:block;color:#aaa;font:11px/1.5 system-ui}#lx-classics-bridge .lx-library-work-overview p{margin:5px 0;color:#a6a6aa;font:12px/1.55 system-ui}#lx-classics-bridge .lx-library-excerpt{color:#a5a5a8;line-height:1.7}html[data-theme=light] #lx-classics-bridge .lx-library-excerpt{color:#53565a}html[data-theme=light] #lx-classics-bridge .lx-library-work-overview li small{color:#606065}@media(max-width:720px){#lx-classics-bridge .lx-library-work-overview ol{columns:1}}";
 styles.textContent+="\\n#lx-classics-bridge .lx-reader-attestation{padding:14px 16px;margin:12px 0 16px;border:1px solid #8e826b;border-left:4px solid #d6b67e;border-radius:8px;background:#242322;color:#f5f2eb}#lx-classics-bridge .lx-reader-attestation h4{margin:0 0 8px;font:600 17px/1.4 Georgia,serif}#lx-classics-bridge .lx-reader-attestation p{margin:6px 0;font:14px/1.7 Georgia,serif}#lx-classics-bridge .lx-reader-attestation mark{background:#f5d46b;color:#211900;padding:1px 3px;border-radius:3px}#lx-classics-bridge .lx-reader-attestation a{color:#f1d094;margin-right:12px;font:12px/1.6 system-ui}#lx-classics-bridge .lx-reader-attestation small{font:12px/1.6 system-ui;color:#d0c9bb}";
 const grid=results.closest(".results-grid");
@@ -349,25 +351,34 @@ function showIndexedWorks(rows){
  const groups=new Map();
  for(const row of rows){
   if(!row.workId||!Number.isFinite(row.count)||row.count<=0)continue;
-  if(!groups.has(row.workId))groups.set(row.workId,{title:String(row.title||row.workId).replace(/\s*·\s*[^·]+\s*·\s*\d+\s+coincidencias\s*$/i,""),editions:[]});
+  if(!groups.has(row.workId))groups.set(row.workId,{title:String(row.title||row.workId).replace(/\s*·\s*[^·]+\s*·\s*\d+\s+coincidencias\s*$/i,""),author:row.workAuthor||"",editions:[]});
   groups.get(row.workId).editions.push(row);
  }
  if(!groups.size){workSummary.hidden=true;return}
- const heading=document.createElement("h4");heading.textContent="Obras localizadas por el índice preliminar · "+groups.size+" obra"+(groups.size===1?"":"s");
- const note=document.createElement("p");note.textContent="Frecuencia de la raíz en cada edición; no se suman textos originales y traducciones. Debajo figuran los párrafos con coincidencias literales verificadas.";
- const ol=document.createElement("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
- for(const [id,g] of [...groups].sort((a,b)=>a[1].title.localeCompare(b[1].title,"es"))){
-  const li=document.createElement("li"),a=document.createElement("a"),counts=document.createElement("small");
-  const preferred=g.editions.find(e=>["la","grc"].includes(e.language))||g.editions[0];
-  a.href="#lx-library-passages";a.textContent=g.title||id;
-  a.setAttribute("aria-label","Mostrar pasajes verificados de "+(g.title||id));
-  a.addEventListener("click",event=>{event.preventDefault();void selectLibraryWork(id)});
-  const order=["la","grc","es","en","fr","it","de","pt"];
-  counts.textContent=g.editions.slice().sort((a,b)=>order.indexOf(a.language)-order.indexOf(b.language))
-   .map(v=>(langs[v.language]||v.language)+": "+v.count).join(" · ");
-  li.append(a,counts);ol.append(li);
+ const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
+ const disclosure=make("details");disclosure.className="lx-work-catalogue";disclosure.open=groups.size<=12;
+ const summary=make("summary","Obras localizadas por el índice preliminar · "+groups.size+" obras");disclosure.append(summary);
+ const note=make("p","Frecuencia por edición, no suma de originales y traducciones. Seleccioná una obra para leer sus pasajes. El índice preliminar no certifica el recuento literal completo.");
+ const toolbar=make("div");toolbar.className="lx-work-filter";
+ const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
+ const order=make("select");order.setAttribute("aria-label","Orden alfabético");for(const [v,t] of [["author","Autor A–Z"],["title","Obra A–Z"]]){const o=make("option",t);o.value=v;order.append(o)}
+ const prev=make("button","Anterior"),next=make("button","Siguiente"),counter=make("span");prev.type=next.type="button";prev.className=next.className="lx-library-button";
+ toolbar.append(search,order,prev,counter,next);
+ const ol=make("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
+ const norm=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase().replace(/ς/g,"σ");
+ let page=0;const size=24;
+ function paint(){
+  const term=norm(search.value).trim();const entries=[...groups].filter(([id,g])=>norm([id,g.title,g.author,...g.editions.map(e=>e.author)].join(" ")).includes(term)).sort((a,b)=>String(a[1][order.value]||a[1].title).localeCompare(String(b[1][order.value]||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
+  const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(page+1)+" / "+(max+1)+" · "+entries.length+" obras";prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;
+  for(const [id,g] of entries.slice(page*size,page*size+size)){
+   const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
+   a.href="#lx-library-passages";a.addEventListener("click",event=>{event.preventDefault();void selectLibraryWork(id)});
+   counts.textContent=g.editions.map(v=>(langs[v.language]||v.language)+": "+v.count).join(" · ");
+   li.append(a,counts);ol.append(li);
+  }
  }
- workSummary.append(heading,note,ol);workSummary.hidden=false;
+ search.addEventListener("input",()=>{page=0;paint()});order.addEventListener("change",()=>{page=0;paint()});prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
+ disclosure.append(note,toolbar,ol);workSummary.append(disclosure);workSummary.hidden=false;paint();
 }
 function showLiteralRows(rows,editions){
  list.replaceChildren();
