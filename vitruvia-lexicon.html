@@ -1105,7 +1105,23 @@ body .pwa-install-button{display:none!important}
 #results>.section-head{display:none!important}
 #results .results-grid{min-height:0!important}
 #results .results-grid:not(:has(#lx-results:not(:empty),#lx-side-extra:not(:empty))){display:none!important}
-#results:not(:has(#lx-results:not(:empty),#lx-side-extra:not(:empty),#lx-entry:not([hidden]):not(:empty),#lx-encyclopedia:not([hidden]):not(:empty),#lx-antiguedad-resultados:not([hidden]):not(:empty),.lx-library-list:not(:empty),.lx-library-work-overview:not([hidden]),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
+#results:not(:has(#lx-word-tree:not([hidden]):not(:empty),#lx-results:not(:empty),#lx-side-extra:not(:empty),#lx-entry:not([hidden]):not(:empty),#lx-encyclopedia:not([hidden]):not(:empty),#lx-antiguedad-resultados:not([hidden]):not(:empty),.lx-library-list:not(:empty),.lx-library-work-overview:not([hidden]),#lx-full-concordance:not([hidden]),.lx-reader-attestation:not([hidden]))){display:none!important}
+</style>
+<style id="lx-compact-active-search">
+/* During research, the editorial sidebar must not determine the height of the header. */
+body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero,
+body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero{
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:0!important;padding-bottom:0!important;
+}
+body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero>.featured,
+body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero>.featured{display:none!important}
+body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero .lead,
+body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero .lead{max-width:none!important;margin-bottom:10px!important}
+body:has(#lx-q:not(:placeholder-shown)) #main-content>.hero .suggestions,
+body:has(#lx-word-tree:not([hidden]):not(:empty)) #main-content>.hero .suggestions{margin-bottom:0!important}
+#results #lx-word-tree{margin-top:4px!important}
+#results #lx-word-tree[hidden]{display:none!important}
 </style>
 <style id="lx-clean-search-options">
 /* Keep advanced search logic available; remove redundant visible controls and panels. */
