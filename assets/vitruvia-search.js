@@ -1777,9 +1777,65 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
  }catch{$("result-state").textContent="No se pudieron ampliar las fuentes. Vuelva a intentarlo.";button.disabled=false}
  finally{button.removeAttribute("aria-busy")}
 });
+/* Fast lexical lane. Exact indexed terms do not launch the generic external
+ * fan-out. The full documentary search remains an explicit expansion. */
+function renderFastLexicon(entry,query,id){
+ const lang=S.lang==="fr"?"fr":S.lang==="es"?"es":"en";
+ const L=(en,es,fr)=>lang==="en"?en:lang==="fr"?fr:es;
+ const list=$("result-list"),state=$("result-state");
+ document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
+ $("clear-search").hidden=false;$("answer").hidden=true;
+ const expand=$("expand-search-sources");expand.hidden=false;expand.disabled=false;
+ expand.textContent=L("Expand sources","Ampliar fuentes","Élargir les sources");
+ $("source-links").replaceChildren();
+ window.VitruviaArticles?.begin?.(query);
+ $("results-heading").textContent=L("Lexical results","Resultados léxicos","Résultats lexicaux");
+ list.replaceChildren();list.setAttribute("aria-busy","false");
+ const isGreek=/[\u0370-\u03ff\u1f00-\u1fff]/u.test(query);
+ const title=entry.headword||entry.lemma;
+ const glossary=node("article","result-card vr-fast-lexical");
+ glossary.append(node("h3",null,title),node("p","kind",isGreek?L("Greek equivalent · Latin entry","Equivalente griego · entrada latina","Équivalent grec · entrée latine"):L("Latin · Lexicon","Latín · Lexicon","Latin · Lexicon")));
+ const gloss=entry[lang]||entry.es;
+ glossary.append(node("p",null,(entry[lang]?"":L("Spanish gloss: ","","Glose espagnole : "))+gloss));
+ if(entry.greek)glossary.append(node("p",null,L("Greek equivalent: ","Equivalente griego: ","Équivalent grec : ")+entry.greek));
+ if(lang==="es"&&entry.note)glossary.append(node("p",null,entry.note));
+ if(entry.preliminary)glossary.append(node("p","meta-line",L("Preliminary editorial gloss; consult the source.","Glosa editorial preliminar; consultar la fuente.","Glose éditoriale provisoire ; consulter la source.")));
+ const lex=node("a",null,L("Open Lexicon · all indexed works","Abrir Lexicon · todas las obras indexadas","Ouvrir Lexicon · toutes les œuvres indexées"));
+ lex.href="vitruvia-lexicon.html?q="+encodeURIComponent(isGreek?query:entry.lemma)+"&mode=palabra";glossary.append(lex);list.append(glossary);
+ const edition=window.VitruviaFastLexicon.edition(lang);
+ const rows=[{type:"topic",title:entry.lemma,excerpt:gloss,source:"Vitruvia · Lexicon",link:lex.href,lexicalEvidence:true,lexicalLanguage:"la",rating:10000}];
+ if(entry.passages.length){
+  list.append(node("h3",null,L("Vitruvius · De architectura — Latin and translation","Vitruvio · De architectura — latín y traducción","Vitruve · De architectura — latin et traduction")));
+  list.append(node("p","meta-line",L("Matching loci in the indexed Latin text: ","Loci coincidentes en el texto latino indexado: ","Loci correspondants dans le texte latin indexé : ")+entry.count+" · "+L("preview excerpts","extractos de vista previa","extraits d’aperçu")));
+  for(const p of entry.passages){
+   const card=node("article","result-card vr-fast-passage"),a=node("a",null,"De architectura · "+p.locus);
+   a.href="lector-bilingue.html?edition="+edition+"&locus="+encodeURIComponent(p.locus);
+   const cols=node("div","vr-fast-parallel"),left=node("div"),right=node("div");
+   left.append(node("strong",null,L("Latin · V297","Latín · V297","Latin · V297")),node("p",null,p.latin));
+   const tr=p[lang],fallback=p.en||p.es;
+   right.append(node("strong",null,tr?({en:"English · V297",es:"Castellano · V514",fr:"Français · V554"})[lang]:L("Available preview · English","Vista previa disponible · inglés","Aperçu disponible · anglais")));
+   if(tr||fallback)right.append(node("p",null,tr||fallback));
+   if(!tr){const full=node("a",null,L("Read the selected edition","Leer la edición seleccionada","Lire l’édition sélectionnée"));full.href=a.href;right.append(full)}
+   cols.append(left,right);card.append(a,cols);list.append(card);
+   rows.push({type:"passage",title:"De architectura · "+p.locus,author:"Vitruvius",locus:p.locus,edition:"theory-en",latin:p.latin,translation:p.en||"",translationLanguage:"en",excerpt:p.latin,source:"Kurilo V297 · excerpt",link:"lector-bilingue.html?edition=theory-en&locus="+encodeURIComponent(p.locus),rating:9000,curatedAcademic:true});
+  }
+ }
+ S.searchComplete=true;S.semanticRanks=null;
+ state.dataset.searchId=String(id);state.dataset.searchQuery=query;
+ const ms=Math.round(performance.now()-S.searchStarted);S.firstResultAt=ms;
+ state.dataset.firstResultMs=String(ms);state.dataset.completeMs=String(ms);
+ state.textContent=L("Local index · ready","Índice local · listo","Index local · prêt");state.title="";
+ history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:query,mode:S.mode}));
+ const snapshot={query,rows,academicRows:rows,complete:true,searchId:id,lexical:true,fastLocal:true};
+ window.VitruviaSearchSnapshot=snapshot;
+ window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query,originalQuery:query,lexical:true,fastLocal:true}}));
+ window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
+}
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
+ if(fastEntry){renderFastLexicon(fastEntry,q,id);return;}
  if(window.VitruviaDialogueUI?.contextIntent(q)){
   document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
   $("clear-search").hidden=false;$("expand-search-sources").hidden=true;$("answer").hidden=true;$("source-links").replaceChildren();window.VitruviaArticles?.begin?.(q);
@@ -2516,7 +2572,7 @@ paintMetricSnapshot();
    de eventos no cambia: `vitruvia:catalogue-core` sigue emitiéndose igual,
    sólo un instante más tarde. */
 function bootCatalogue(){
- if(initialQuery)return load();
+ if(initialQuery&&!window.VitruviaFastLexicon?.lookup(initialQuery))return load();
  return new Promise(resolve=>{
   let started=false;
   const begin=()=>{if(started)return;started=true;resolve(load())};
