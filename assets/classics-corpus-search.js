@@ -287,7 +287,7 @@ async function indexSummary(q,{limit=12,translations=true}={}){
   rows.push({
    type:"section",kind:"classic-index",workId:work.id,language:work.lang,
    title:work.title+" · "+(languageName[work.lang]||work.lang)+" · "+hit.count+" coincidencias",
-   workAuthor:work.author||work.attribution?.split(" · ")[0]||"",
+   workAuthor:work.author||"",
    author:(languageName[work.lang]||work.lang)+" · "+(work.attribution||"").slice(0,180),
    excerpt:hit.count+" apariciones de la raíz consultada"+(hit.per10k!==null?" · "+hit.per10k+" por cada 10.000 palabras":"")+
     ". El pasaje citado se lee de la edición al abrirla; el índice registra la presencia, no el texto.",
