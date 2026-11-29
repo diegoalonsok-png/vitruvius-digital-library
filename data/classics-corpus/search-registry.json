@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-11-29",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1282,
+ "count": 1286,
  "works": 961,
  "entries": [
   {
@@ -4744,6 +4744,19 @@
    "workId": "cts-tlg0017-tlg006",
    "author": "Iseo",
    "title": "On the Estate of Philoctemon",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg006-en-92aa3ef392b358ac.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0017-tlg006&lang=en&edition=92aa3ef392b358ac",
+   "sourceDescription": "Traducción humana acreditada: Edward Seymour Forster; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg006.perseus-eng2",
+   "sha256": "92aa3ef392b358ac85fa6d05728427d3c0f5384b5dd4c964830ef530b2ad0704",
+   "passages": 78
+  },
+  {
+   "workId": "cts-tlg0017-tlg006",
+   "author": "Iseo",
+   "title": "On the Estate of Philoctemon",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg006-grc-0de906608c16f426.json",
@@ -4752,6 +4765,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0017.tlg006.perseus-grc2",
    "sha256": "0de906608c16f4266f9dbfadb62e4394c47d08f4195f6d0962f4fd80b7e01a45",
    "passages": 78
+  },
+  {
+   "workId": "cts-tlg0017-tlg007",
+   "author": "Iseo",
+   "title": "On The Estate of Apollodorus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg007-en-169d80cbd0142671.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0017-tlg007&lang=en&edition=169d80cbd0142671",
+   "sourceDescription": "Traducción humana acreditada: Edward Seymour Forster; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg007.perseus-eng2",
+   "sha256": "169d80cbd01426719add98adbfb5ab6c3660a2e045f2497af8f13b3a0f7e7985",
+   "passages": 58
   },
   {
    "workId": "cts-tlg0017-tlg007",
@@ -4770,6 +4796,19 @@
    "workId": "cts-tlg0017-tlg008",
    "author": "Iseo",
    "title": "On The Estate of Ciron",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg008-en-e7ad988fb135ca91.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0017-tlg008&lang=en&edition=e7ad988fb135ca91",
+   "sourceDescription": "Traducción humana acreditada: Edward Seymour Forster; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg008.perseus-eng2",
+   "sha256": "e7ad988fb135ca913f9ebdb42b5bb4f4405a45f30583f3024bec7f4af6fbd9ab",
+   "passages": 58
+  },
+  {
+   "workId": "cts-tlg0017-tlg008",
+   "author": "Iseo",
+   "title": "On The Estate of Ciron",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg008-grc-950fef732bd33eae.json",
@@ -4778,6 +4817,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0017.tlg008.perseus-grc2",
    "sha256": "950fef732bd33eaea870244de105ff22994805c10eff6fce5bdb6d30710a72e5",
    "passages": 58
+  },
+  {
+   "workId": "cts-tlg0017-tlg012",
+   "author": "Iseo",
+   "title": "On Behalf of Euphiletus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg012-en-529bca9b34595191.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0017-tlg012&lang=en&edition=529bca9b34595191",
+   "sourceDescription": "Traducción humana acreditada: Edward Seymour Forster; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg012.perseus-eng2",
+   "sha256": "529bca9b34595191608ee547d5d6b0b40ed352b81eda67fdaeba493cb43b48a4",
+   "passages": 15
   },
   {
    "workId": "cts-tlg0017-tlg012",

@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-29T09:31:20.555758+00:00",
+ "generated": "2026-11-29T18:55:41.260387+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2404,6 +2404,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg002-en-6e77f560195ae17d.json",
    "indexSha256": "6e77f560195ae17dda4cb60e1e9581b837e3f2cb041d5f0ceeebc19766634974"
+  },
+  {
+   "workId": "cts-tlg0017-tlg006",
+   "author": "Iseo",
+   "title": "On the Estate of Philoctemon",
+   "language": "en",
+   "filename": "cts-tlg0017-tlg006-en-92aa3ef392b358ac.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg006-en-92aa3ef392b358ac.json",
+   "sha256": "92aa3ef392b358ac85fa6d05728427d3c0f5384b5dd4c964830ef530b2ad0704",
+   "passages": 78,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0017/tlg006/tlg0017.tlg006.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg006.perseus-eng2",
+   "sourceSha256": "dbd12f5ccbbea4fe6bcfd4512d4eb65ab8ba73b4388a2fb7307da9ea511686b1",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/dbd12f5ccbbea4fe6bcfd4512d4eb65ab8ba73b4388a2fb7307da9ea511686b1.xml",
+   "translators": [
+    "Edward Seymour Forster"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg006-en-4062973bf850a3ed.json",
+   "indexSha256": "4062973bf850a3ed40416a07ba4a92d4b4bf8088d353c923eb9dd232f4b8127c"
+  },
+  {
+   "workId": "cts-tlg0017-tlg007",
+   "author": "Iseo",
+   "title": "On The Estate of Apollodorus",
+   "language": "en",
+   "filename": "cts-tlg0017-tlg007-en-169d80cbd0142671.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg007-en-169d80cbd0142671.json",
+   "sha256": "169d80cbd01426719add98adbfb5ab6c3660a2e045f2497af8f13b3a0f7e7985",
+   "passages": 58,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0017/tlg007/tlg0017.tlg007.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg007.perseus-eng2",
+   "sourceSha256": "7d926492b58d1a8ec98c3de2c5da5e4a8debf015f911ba05a3e2a34d58ea4990",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/7d926492b58d1a8ec98c3de2c5da5e4a8debf015f911ba05a3e2a34d58ea4990.xml",
+   "translators": [
+    "Edward Seymour Forster"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg007-en-98338215027c9f71.json",
+   "indexSha256": "98338215027c9f71d7df74f9d08b8e41d4acec19318af08504eb0103137e0992"
+  },
+  {
+   "workId": "cts-tlg0017-tlg008",
+   "author": "Iseo",
+   "title": "On The Estate of Ciron",
+   "language": "en",
+   "filename": "cts-tlg0017-tlg008-en-e7ad988fb135ca91.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg008-en-e7ad988fb135ca91.json",
+   "sha256": "e7ad988fb135ca913f9ebdb42b5bb4f4405a45f30583f3024bec7f4af6fbd9ab",
+   "passages": 58,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0017/tlg008/tlg0017.tlg008.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg008.perseus-eng2",
+   "sourceSha256": "547e445f9fbf265d3ea2b5713b68ee2f9a770f8d2311466c6655fe8464d78488",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/547e445f9fbf265d3ea2b5713b68ee2f9a770f8d2311466c6655fe8464d78488.xml",
+   "translators": [
+    "Edward Seymour Forster"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg008-en-c5c5d777fea428eb.json",
+   "indexSha256": "c5c5d777fea428ebd9c4367ac1b80bf34d11ace0874412fa7baeb640dad60306"
+  },
+  {
+   "workId": "cts-tlg0017-tlg012",
+   "author": "Iseo",
+   "title": "On Behalf of Euphiletus",
+   "language": "en",
+   "filename": "cts-tlg0017-tlg012-en-529bca9b34595191.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0017-tlg012-en-529bca9b34595191.json",
+   "sha256": "529bca9b34595191608ee547d5d6b0b40ed352b81eda67fdaeba493cb43b48a4",
+   "passages": 15,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0017/tlg012/tlg0017.tlg012.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0017.tlg012.perseus-eng2",
+   "sourceSha256": "21e9b7a3b24af2e0c3da7f54c2db08291734ff884e25df9a45cc8c2f738e01de",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/21e9b7a3b24af2e0c3da7f54c2db08291734ff884e25df9a45cc8c2f738e01de.xml",
+   "translators": [
+    "Edward Seymour Forster"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg012-en-c391bf17539626d7.json",
+   "indexSha256": "c391bf17539626d75025871b882749a17e1d0dc89f47456373ecf81ed2103794"
   }
  ],
  "lastDeferred": [
