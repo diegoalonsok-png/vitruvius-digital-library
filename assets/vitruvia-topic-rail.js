@@ -26,13 +26,25 @@ function node(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textCont
 function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature="";return}
  const L=labels[lang()]||labels.es,authority=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&r.wikidataId);
  const groups=collect(rows,works,query,authority?.entityCanonical||authority?.title);
- const next=JSON.stringify([query,lang(),groups,complete]);if(next===signature)return;signature=next;
+ const sources=(window.VitruviaSemanticAnswers?.selectEvidence(rows,authority?.entityCanonical||query)||[]).filter(x=>x.strong).map(x=>x.row);
+ const primary=authority&&url(authority.link)?authority:sources[0];
+ const next=JSON.stringify([query,lang(),groups,complete,primary?.title,primary?.image,primary?.entityBirthYear,primary?.entityDeathYear,sources.map(x=>x.link)]);if(next===signature)return;signature=next;
  rail.replaceChildren(node("h2",L[0],"vr-rail-heading"));
  let count=0;
+ const summary=[primary,...sources].filter(x=>x&&url(x.link)).filter((x,i,a)=>a.findIndex(y=>y.link===x.link)===i).slice(0,2);
+ for(const row of summary){
+  const card=node("div",null,"vr-rail-card vr-rail-source"),a=node("a",row.title,"vr-rail-title");a.href=url(row.link);a.target="_blank";a.rel="noopener noreferrer";
+  if(/^https:\/\/(?:upload\.wikimedia\.org\/|commons\.wikimedia\.org\/wiki\/Special:FilePath\/)/i.test(row.image||"")){const im=node("img");im.src=row.image;im.alt=row.title;im.loading="lazy";im.decoding="async";im.addEventListener("error",()=>im.remove(),{once:true});card.append(im)}
+  card.append(node("small",row.source||row.author||""),a);
+  const years=[row.entityBirthYear,row.entityDeathYear].filter(Number.isFinite).map(String).join(" – ");if(years)card.append(node("small",years));
+  const excerpt=String(row.excerpt||"").replace(/<[^>]*>/g," ").trim();if(excerpt)card.append(node("small",excerpt.slice(0,125)+(excerpt.length>125?"…":"")));
+  rail.append(card);count++;
+ }
+ let remaining=2;
  for(const [i,key] of ["books","music","plans"].entries()){
-  if(!groups[key].length)continue;count+=groups[key].length;
+  if(!groups[key].length||remaining<=0)continue;const limited=groups[key].slice(0,remaining);remaining-=limited.length;count+=limited.length;
   const section=node("section",null,"vr-rail-section");section.append(node("h3",L[i+1]));
-  for(const item of groups[key]){
+  for(const item of limited){
    const card=node("div",null,"vr-rail-card"),a=node("a",item.title,"vr-rail-title");a.href=item.href;
    if(new URL(item.href).origin!==location.origin){a.target="_blank";a.rel="noopener noreferrer"}
    if(item.image){const img=node("img");img.src=item.image+(item.image.includes("?")?"&":"?")+"width=120";img.alt="";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove(),{once:true});card.append(img)}
@@ -41,6 +53,7 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
    section.append(card);
   }rail.append(section);
  }if(!count)rail.append(node("p",complete?L[5]:L[4],"vr-rail-status"));
+ if(count){const more=node("a",lang()==="en"?"Show all":lang()==="fr"?"Tout afficher":"Mostrar todo","vr-rail-more");more.href="#results";rail.append(more)}
 }
 function start(q){query=String(q||"").trim();identity="";rows=[];works=[];complete=false;render()}
 function results(s){if(!s?.query)return;if(s.query!==query)start(s.query);rows=s.rows||[];complete=!!s.complete;

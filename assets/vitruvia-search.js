@@ -1789,7 +1789,7 @@ async function search(){
   S.searchComplete=true;
   window.VitruviaSearchSnapshot={query:q,rows:[],complete:true,searchId:id};
   history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode}));
-  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q}}));
+  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,originalQuery}}));
   window.VitruviaQuestionIntent?.showReading?.(q);
   return;
  }
@@ -1807,7 +1807,7 @@ async function search(){
  // Mostrar la ficha inicial sin esperar bibliotecas extensas ni APIs secundarias.
  document.body.classList.add("vitruvia-reading");
  window.VitruviaSearchSnapshot={query:q,rows:[]};
- window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,semanticQuestion}}));
+ window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,semanticQuestion,originalQuery}}));
  const contextualRetrieval=window.VitruviaConversation?.retrievalQuery(q)||q;
  if(contextualRetrieval!==q)questionPlan={...questionPlan,kind:"followup",topic:contextualRetrieval,queries:[]};
  $("clear-search").hidden=false;
