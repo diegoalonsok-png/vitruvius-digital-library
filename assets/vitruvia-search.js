@@ -1765,6 +1765,9 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 });
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
+ const originalQuery=q;
+ const localConceptRows=window.VitruviaEntityResolver?.documentedConceptRows?.(q,S.lang)||[];
+ q=window.VitruviaEntityResolver?.canonicalConcept?.(q)||q;
  S.semanticRanks=null;
  let questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
  const aiStatus=$("ai-status");if(aiStatus){aiStatus.hidden=true;aiStatus.textContent="";}
@@ -1819,15 +1822,16 @@ async function search(){
  $("result-list").replaceChildren(node("div","empty","Cargando ficha y testimonios documentados…"));
  $("answer").hidden=true;
  window.VitruviaArticles?.begin?.(q);
- history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode,...(["all","ai"].includes(S.mode)&&$("ai-method").value==="neural"?{engine:"e5"}:{})}));
+ history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:originalQuery,mode:S.mode,...(["all","ai"].includes(S.mode)&&$("ai-method").value==="neural"?{engine:"e5"}:{})}));
  // Start authority lookup immediately, in parallel with loading the large
  // static catalogue; the main results are still rendered in the usual place.
  const earlyIdentity=!questionPlan&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
   ["all","wiki","external","ai"].includes(S.mode)&&window.VitruviaEntityResolver?
   (expanded?window.VitruviaEntityResolver.resolve(q,S.lang):window.VitruviaEntityResolver.resolveFast(q,S.lang)).catch(()=>null):null;
  // Give the academically documented historical subject priority over fuzzy matches.
- const academicPrimary=questionPlan?null:primaryAcademicSubject(q);
+ const academicPrimary=questionPlan?null:primaryAcademicSubject(q)||localConceptRows[0];
  if(academicPrimary)applyFeatured(academicPrimary,9500,q,q);
+ if(localConceptRows.length)display(localConceptRows,q,"Referencia patrimonial documentada · ampliando fuentes");
  // The catalogue remains necessary for reading its actual manuscripts.
  let previewIdentity=null;
  if(earlyIdentity){
@@ -1874,9 +1878,9 @@ async function search(){
  const academicEnabled=["all","external","ai"].includes(mode)&&!exactLocusRequest;
  $("results-heading").textContent=T().heading;$("result-state").textContent=T().waiting;
   $("result-list").setAttribute("aria-busy","true");
- if(!previewIdentity)$("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
+ if(!previewIdentity&&!localConceptRows.length)$("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
  sourceLinks(generalQuery);
- let rows=[...onomasticonSubjectRows(q),...authorCatalogueRows(q),...associatedClassicalWorks(q),...classicalSubjectRows(q),
+ let rows=[...localConceptRows,...onomasticonSubjectRows(q),...authorCatalogueRows(q),...associatedClassicalWorks(q),...classicalSubjectRows(q),
   ...(previewIdentity?[authorityResult(previewIdentity)]:[])];
  if(rows.length)display(rows,q,T().searching);
  // Los repertorios auxiliares actualizan la misma búsqueda sin disparar

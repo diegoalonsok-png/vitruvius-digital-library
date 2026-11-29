@@ -22,6 +22,24 @@ function canonicalLiteraryTitle(query){
  return /^(?:el |don )?quijote(?: de la mancha)?$/.test(q)?'Don Quijote de la Mancha':null;
 }
 
+// Documented Latin / vernacular variants; never collapse an explicitly named location.
+function canonicalConcept(query){
+ const key=norm(query).replace(/^(?:(?:que es|que significa|what is|qu est ce que) )?(?:el |la |the |le )?/,"");
+ if(/^(?:sanc?ta ?sanc?torum|sanctum ?sanc?torum|santo de los santos|holy of holies)$/.test(key))return "Sanctasanctórum";
+ return null;
+}
+function documentedConceptRows(query,lang="es"){
+ if(!canonicalConcept(query))return [];
+ const en=lang==="en",fr=lang==="fr";
+ const source="https://tesauros.cultura.gob.es/tesauros/bienesculturales/1196027.html";
+ return [{type:"topic",title:"Sanctasanctórum · Sancta sanctorum",entityCanonical:"Sanctasanctórum",aliases:["Sanctum sanctorum","Santo de los Santos","Holy of Holies"],curatedAcademic:true,documentedConcept:true,
+ author:"Ministerio de Cultura de España · Tesauros del Patrimonio Cultural",source:"Ministerio de Cultura de España",link:source,rating:8500,
+ excerpt:en?"The innermost and most sacred part of the biblical Tabernacle and the Temple in Jerusalem, separated from the holy place by a veil.":fr?"Partie la plus intérieure et la plus sacrée du Tabernacle et du Temple de Jérusalem, séparée du sanctuaire par un voile.":"Recinto interior más sagrado del tabernáculo bíblico y del Templo de Jerusalén, separado del lugar santo por un velo.",
+ meta:en?"Religious architecture · institutional terminology":fr?"Architecture religieuse · terminologie institutionnelle":"Arquitectura religiosa · terminología patrimonial"},
+ {type:"topic",title:"Sancta Sanctorum · "+(en?"Lateran chapel, Rome":fr?"Chapelle du Latran, Rome":"Capilla de Letrán, Roma"),curatedAcademic:true,aliases:["Sanctasanctórum","Sancta sanctorum"],rating:7000,source:"Archibasílica de San Juan de Letrán",author:"Archibasílica de San Juan de Letrán",link:"https://www.basilicasangiovanni.va/es/san-giovanni-in-laterano/scala-santa/il-sancta-sanctorum.html",
+ excerpt:en?"A distinct architectural site: the former private papal chapel dedicated to Saint Lawrence.":fr?"Un lieu distinct : ancienne chapelle privée des papes, dédiée à saint Laurent.":"Otra acepción arquitectónica: capilla privada de los papas dedicada a san Lorenzo.",meta:"Roma · Scala Santa"}];
+}
+
 // Bounded spelling tolerance for whole names, including adjacent transpositions.
 // A page merely mentioning the words is never enough to identify the subject.
 function distance(a,b){
@@ -90,6 +108,7 @@ function entityMetadata(entity){
 // Remove generic *intent* expressions but do not hard-code personalities.
 const clean=q=>{
  const full=String(q||"").trim();
+ const concept=canonicalConcept(full);if(concept)return concept;
  // Search intent is separated from the referenced person or work, not erased
  // from the original query that drives vertical filters (books, music, plans).
  // Multilingual prefixes are matched only when followed by a meaningful subject.
@@ -174,6 +193,17 @@ async function searchTitle(q,lang,suggest=true){
    if(page&&academicCandidate(q,page))return {...page,spellingMatch:norm(q)!==norm(page.canonical)?q:null};
   }catch{}
  }
+ // Try source-provided spelling suggestions and article-free variants before
+ // expensive partial-name probes. Still require full-title similarity.
+ const correction=d.query?.searchinfo?.suggestion||d.query?.searchinfo?.rewrittenquery;
+ const bare=norm(q).replace(/^(?:el|la|los|las|the|les) /,"");
+ if(suggest){
+  const alternatives=[correction,bare!==norm(q)?bare:null].filter(x=>typeof x==="string"&&norm(x)!==norm(q));
+  for(const alt of [...new Set(alternatives)]){
+   if(alt!==bare&&!fullNameMatch(bare,alt))continue;
+   try{const page=await searchTitle(alt,lang,false);if(page&&academicCandidate(q,page))return {...page,spellingMatch:q}}catch{}
+  }
+ }
  // Broad semantic fallback: Wikipedia fuzzy titles, but validate the full
  // multiword identity before using the result as a person's name.
  if(norm(q).split(" ").length>=2){
@@ -204,11 +234,7 @@ async function searchTitle(q,lang,suggest=true){
    if(page)return {...page,spellingMatch:norm(q)===norm(page.canonical)?null:q};
   }
  }
- const correction=d.query?.searchinfo?.suggestion||d.query?.searchinfo?.rewrittenquery;
- if(suggest&&typeof correction==='string'&&norm(correction)!==norm(q)&&nameSimilarity(q,correction)>0){
-  const page=await searchTitle(correction,lang,false);
-  return page?{...page,spellingMatch:q}:null;
- }
+
  return null;
 }
 async function localize(identity,lang){
@@ -407,6 +433,7 @@ async function resolve(query,preferredLang="es"){
  const q=clean(query);
  if(!q||q.length>130)return null;
  const lang=["es","en","fr"].includes(preferredLang)?preferredLang:"es";
+ const concept=canonicalConcept(query);if(concept){try{const hit=await lookupTitle(concept,"es");if(hit&&academicCandidate(query,hit))return await localize({...hit,spellingMatch:norm(query)!==norm(concept)?query:null},lang)}catch{}return null;}
  const literary=canonicalLiteraryTitle(query);if(literary){try{const work=await lookupTitle(literary,"es");if(work&&academicCandidate(query,work))return await localize(work,lang)}catch{}}
  // Consultas sobre una persona histórica: el sujeto y el atributo se separan.
  // La provincia, el liceo o el municipio homónimo no son respuestas a "político/militar".
@@ -478,7 +505,7 @@ function resolveFast(query,preferredLang="es"){
  }
  return fastCache.get(key);
 }
-window.VitruviaEntityResolver={subject:clean,academicCandidate,canonicalLiteraryTitle,resolveFast,resolve(q,lang="es"){
+window.VitruviaEntityResolver={subject:clean,academicCandidate,canonicalLiteraryTitle,canonicalConcept,documentedConceptRows,resolveFast,resolve(q,lang="es"){
  // The same name with a requested discipline can denote a different entity.
  const key=norm(q)+":"+lang;
  if(!cache.has(key)){

@@ -1361,6 +1361,7 @@ function appendDocumentedLegacy(rows,query){
 
 async function renderTopic(top,rows,query,token,person=null){
  const authority=rows.find(r=>r.preferredWiki||r.preferredAuthority);
+ const localConcept=rows.find(r=>r.documentedConcept);
  const topicPlan=window.VitruviaDiscovery?.plan(query,{canonical:authority?.entityCanonical,kind:authority?.entityKind,authorityDescription:authority?.entityDescription})||{kind:"topic"};
  const quotation=String(query).trim().split(/\s+/).length>=4;
  const identified=(!quotation||authority||["person","object"].includes(topicPlan.kind))?null:(rows||[]).filter(r=>r.type==="passage"&&r.exactTextMatch&&r.workId).sort((a,b)=>(b.rating||0)-(a.rating||0))[0];
@@ -1382,9 +1383,9 @@ async function renderTopic(top,rows,query,token,person=null){
  if(wiki?.preferredWiki&&wiki.title)$("article-title").textContent=wiki.title;
  const verifiedAuthority=rows.find(r=>r.preferredAuthority&&r.wikidataId);
  if(!wiki&&verifiedAuthority?.title)$("article-title").textContent=verifiedAuthority.title;
- const preview=wiki?.excerpt||verifiedAuthority?.excerpt||verifiedAuthority?.entityDescription||"";
+ const preview=wiki?.excerpt||localConcept?.excerpt||verifiedAuthority?.excerpt||verifiedAuthority?.entityDescription||"";
  const previewNode=preview&&!identified?make("p",preview,"article-lead article-subject-preview"):null;
- if(previewNode)$("article-body").append(previewNode);
+ if(previewNode){$("article-body").append(previewNode);if(localConcept&&!wiki){const ref=href(localConcept.link,localConcept.source);if(ref)$("article-body").append(ref);}}
  const profilePromise=wanted==="es"?biographyProfile(person?.name||query).catch(()=>null):Promise.resolve(null);
  const dataPromise=identified?Promise.resolve(null):wiki?.fullExtract?Promise.resolve({extract:wiki.fullExtract,fullurl:wiki.link,title:wiki.title,lang:wiki.wikiLang}):wiki?wikiSummary(wiki).then(d=>d?{...d,lang:wiki.wikiLang}:null):topicWikiData(verifiedAuthority?.entityCanonical||person?.name||query);
  const data=await dataPromise.catch(()=>null);
@@ -1916,7 +1917,7 @@ function render(rows,q,person=null,options={}){
  const exact=found.find(x=>x.type==="passage"&&x.exactTextMatch&&x.workId);
  // While source discovery runs, do not start a duplicate encyclopedia search for
  // every partial result. Local result cards remain usable throughout.
- if(options.progressive&&!options.final&&!specialized&&!wiki&&!exact&&!found.some(x=>x.preferredAuthority))return;
+ if(options.progressive&&!options.final&&!specialized&&!wiki&&!exact&&!found.some(x=>x.preferredAuthority||x.documentedConcept))return;
  const key=atenHymn?JSON.stringify(["aten-hymn",q,wanted]):JSON.stringify([q,wanted,person?.id,specialized?top:null,wiki?[wiki.pageid,wiki.wikiLang,wiki.fullExtract||wiki.excerpt]:null,exact?.link]);
  if(key===renderedKey||key===renderingKey){
   identityStrip(found,active);
