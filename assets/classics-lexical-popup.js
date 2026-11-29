@@ -62,7 +62,7 @@ const title=root.querySelector("#classics-lexical-popup-title");
 const contents=root.querySelector(".cl-popup-content");
 const close=root.querySelector(".cl-popup-close");
 let current=0,lastFocus=null;
-const supported=new Set(["la","grc"]);
+const supported=new Set(inLexiconViewer?["la","grc","he"]:["la","grc"]);
 let quickLexiconPromise=null;
 function quickLexicon(){
  if(!quickLexiconPromise)quickLexiconPromise=fetch("data/lexicon/etymologicum.json",{cache:"force-cache"})
@@ -203,7 +203,7 @@ async function openMark(mark,explicitWord){
   (passages||classicalOriginal);
  const passageText=phraseRoot?.innerText||phraseRoot?.textContent||"";
  const foldedWord=fold(word);
- const occurrences=(passageText.match(/[\\p{L}\\p{M}ʼ’'-]+/gu)||[])
+ const occurrences=(passageText.match(/[\p{L}\p{M}ʼ’'-]+/gu)||[])
   .filter(token=>fold(token)===foldedWord).length;
  const frequency=el("p","Forma «"+word+"»: "+occurrences+
   (occurrences===1?" aparición":" apariciones")+
@@ -213,8 +213,7 @@ async function openMark(mark,explicitWord){
  close.focus();
  try{
   const params=new URLSearchParams(location.search);
-  const edition=mark.closest("[data-work]")?.getAttribute("data-work")||
-   params.get("work")||classicalWorkIds[params.get("obra")]||"";
+  const edition=contextForWord(mark,lang).work;
   // Resolve the exact highlighted form from attested local dictionaries only.
   // Rendering is asynchronous: the modal appears immediately, without an
   // external lookup or blocking the reader. The cache shares repeated clicks.
@@ -243,7 +242,7 @@ async function openMark(mark,explicitWord){
 }
 const markSelector=inBibliotheca?"#classic-results mark,#bibliotheca-docx-results mark":passages?"mark.cl-hit,mark.cl-parallel-hit":
  inClassicalReader?".txt mark":
- "#lx-viewer .lx-viewer-origin .w,#lx-viewer .lx-viewer-col .w,.lx-hit .lx-kwic .w,.lx-hit .lx-passage .w";
+ "#lx-viewer .lx-viewer-origin .w,#lx-viewer .lx-viewer-col .w,#lx-results .w,#lx-entry .w,#lx-classics-bridge .lx-library-word,#lx-classics-bridge .lx-reader-attestation mark";
 function markOf(target){
  return target instanceof Element?target.closest(markSelector):null;
 }
@@ -272,6 +271,12 @@ targetRoot.addEventListener("click",event=>{
   event.stopImmediatePropagation(); // Prevent competing inline panel or another popup.
   void openMark(passages,word);
   return;
+ }
+ if(!mark&&inLexiconViewer){
+  const host=event.target.closest?.("#lx-classics-bridge .lx-library-excerpt[lang],#lx-classics-bridge .lx-reader-attestation p[lang]");
+  if(!host||event.target.closest?.("a,button,input,select,textarea,summary,[data-no-dictionary]")||!supported.has(langCode(host)))return;
+  const word=lexicon.wordAt(event);if(!word||! /^[\p{L}\p{M}ʼ’\u0027-]{2,80}$/u.test(word))return;
+  event.preventDefault();event.stopImmediatePropagation();void openMark(host,word);return;
  }
  if(!mark||!targetRoot.contains(mark)||!supported.has(langCode(mark)))return;
  // The original reader's general word-click handler remains available on
@@ -315,7 +320,7 @@ targetRoot.addEventListener("keydown",event=>{
 function prepareMark(mark){
  if(mark.dataset.clPopupReady==="1")return;
  mark.dataset.clPopupReady="1";
- mark.tabIndex=0;mark.setAttribute("role","button");
+ if(mark.tagName!=="BUTTON"){mark.tabIndex=0;mark.setAttribute("role","button");}
  mark.setAttribute("aria-label","Consultar lema y significado de "+(lexicon.wordOfMark(mark)||mark.textContent));
  mark.title="Abrir ficha de la palabra";
 }
