@@ -12,7 +12,41 @@ const patterns=[
  ["works",/^(?:qu[eé]|cu[aá]les?)\s+(?:obras|libros|novelas|tratados|composiciones)\s+(?:escribi[oó]|compuso|cre[oó]|public[oó]|realiz[oó])\s+(.+)$/i,/^what (?:books|works) did (.+?) (?:write|compose|create)$/i],
  ["definition",/^(?:qui[eé]n (?:fue|es)|qu[eé] (?:es|era|fue|significa))\s+(.+)$/i,/^(?:who|what) (?:is|was) (.+)$/i,/^(?:qui [eé]tait|qu['’]est-ce que)\s+(.+)$/i]
 ];
+// Explicit classical-language questions use the local dictionary before web retrieval.
+function lexicalPlan(raw){
+ const q=clean(raw),n=fold(q);
+ const greek=/\b(?:griego|griega|greek|grec|grecque)\b/.test(n),latin=/\b(?:latin|latino|latina|latine)\b/.test(n);
+ if(!greek&&!latin)return null;
+ if(!/\b(?:signific\w*|definici\w*|etimologi\w*|traduc\w*|meaning|mean|definition|etymology|sens|traduction)\b/.test(n))return null;
+ let term=q.match(/(?:palabra|t[eé]rmino|vocablo|word|term|mot)\s+["“«']?([\p{L}\p{M}]+)["”»']?(?:\s+(?:en|in)\s+(?:lat[ií]n|griego|latin|greek))?$/iu)?.[1];
+ if(!term)term=q.match(/(?:significa|significado\s+(?:de|del)|definici[oó]n\s+de|meaning\s+of|sens\s+de|etimolog[ií]a\s+de)\s+["“«']?([\p{L}\p{M}]+)["”»']?\s+(?:en|in)\s+(?:lat[ií]n|griego|latin|greek)$/iu)?.[1];
+ if(!term)term=q.match(/(?:significa|significado|definici[oó]n|meaning|etimolog[ií]a|sens)\s+(?:en\s+)?(?:lat[ií]n|latin[oa]|grieg[oa]|latin|greek|grec)\s+(?:de\s+)?["“«']?([\p{L}\p{M}]+)["”»']?$/iu)?.[1];
+ if(!term)return null;
+ return {kind:"lexical",subject:term,language:greek?"grc":"la",question:q};
+}
+const lexFold=x=>fold(x).replace(/ς/g,"σ");
+function lexicalRecord(entry,language,locale="es"){
+ if(!entry?.lemma)return null;
+ const term=entry.lemma,el=locale==="en",fr=locale==="fr";
+ const gloss=el?entry.en:fr?entry.fr:entry.es;
+ if(!gloss)return null;
+ const localLink="vitruvia-lexicon.html?q="+encodeURIComponent(term);
+ const isSym=language==="la"&&lexFold(term)==="symmetria";
+ const body=isSym?(el?"Symmetria (from Greek συμμετρία) means proportional correspondence or commensurability. Vitruvius defines it as the correspondence of the parts of a work to one another and to the whole according to a common measure. It is not merely modern mirror symmetry. De architectura I.2.4: «Item symmetria est ex ipsius operis membris conveniens consensus».":fr?"Symmetria (du grec συμμετρία) signifie proportion et commensurabilité. Vitruve la définit comme la correspondance des parties entre elles et avec l’ensemble selon une mesure commune. Il ne s’agit pas seulement de symétrie axiale. De architectura I.2.4 : «Item symmetria est ex ipsius operis membris conveniens consensus».":"Symmetria (del griego συμμετρία) significa proporción o conmensurabilidad. Para Vitruvio, es la correspondencia de las partes de una obra entre sí y con el conjunto según una medida común. No equivale simplemente a la simetría axial moderna. De architectura I.2.4: «Item symmetria est ex ipsius operis membris conveniens consensus»."):
+ [term+": "+gloss+".",locale==="es"?entry.pos:null,locale==="es"?entry.senses?.[0]:null,locale==="es"?entry.vitruvian:null,entry.verified===false?(el?"Preliminary editorial gloss; check the original context.":fr?"Glose éditoriale provisoire ; vérifier le contexte.":"Glosa editorial preliminar; comprobar el contexto original."):null].filter(Boolean).join(" ");
+ return {type:"topic",title:term,excerpt:body,source:isSym?"Vitruvio · De architectura I.2.4 · V514":"Vitruvia · Lexicon",link:isSym?"symmetria-en-vitruvio.html#locus-1-2-4":localLink,lexicalEvidence:true,verifiedPrimary:isSym,meta:entry.pos||"",rating:9000};
+}
+async function lookupLexical(p,locale,signal){
+ if(p.language==="la"&&["symmetria","symmetriae","symmetriam","symmetriarum"].includes(lexFold(p.subject)))return lexicalRecord({lemma:"symmetria",es:"conmensurabilidad",en:"commensurability",fr:"commensurabilité",pos:"Sustantivo femenino"},p.language,locale);
+ const data=await root.VitruviaData?.json("data/latin-lexicon.json",{signal,timeoutMs:2800});
+ const key=lexFold(p.subject);
+ const entry=(data?.entries||[]).find(e=>p.language==="grc"?e.greek&&lexFold(e.greek)===key:[e.lemma,...(e.forms||[])].some(x=>lexFold(x)===key));
+ if(!entry)return null;
+ return lexicalRecord(p.language==="grc"?{...entry,lemma:entry.greek}:entry,p.language,locale);
+}
+
 function plan(raw){
+ const lex=lexicalPlan(raw);if(lex)return lex;
  const q=clean(raw);if(!q||q.length>180)return null;
  for(const [kind,...rules] of patterns)for(const re of rules){const m=q.match(re);if(!m)continue;
  const subject=clean(m[1]);if(subject.length<2||/\b(?:y por que|o por que|y como|and why|and how)\b/.test(fold(subject)))return null;
@@ -51,7 +85,7 @@ function selectEvidence(rows,query,kind="topic"){
 }
 function concise(r){const text=excerptOf(r);if(text.length<=800)return text;const cut=text.slice(0,800),last=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("。"));return last>250?cut.slice(0,last+1):cut.replace(/\s+\S*$/,"")+"…"}
 
-root.VitruviaSemanticAnswers={plan,valueList,selectEvidence,concise,safeLink};
+root.VitruviaSemanticAnswers={plan,valueList,selectEvidence,concise,safeLink,lexicalPlan,lexicalRecord,lookupLexical};
 if(typeof document==="undefined")return;
 let active=null,seq=0,lastId="",panel=null,renderKey="";
 const L=(es,en,fr)=>({en,fr})[document.documentElement.lang]||es;
@@ -82,6 +116,12 @@ function begin(detail){
 function receive(snapshot){
  const a=active;if(!a||snapshot?.query!==a.query)return;
  const rows=snapshot.rows||[];
+ if(a.kind==="lexical"){
+  const r=rows.find(x=>x.lexicalEvidence);
+  if(r){show(L("Significado documentado","Documented meaning","Sens documenté"),r.excerpt,r.link,r.source);lastId=r.link}
+  else if(snapshot.complete){const link="vitruvia-lexicon.html?q="+encodeURIComponent(a.subject);show(L("Consulta léxica","Lexical query","Recherche lexicale"),L("No encontré una entrada local para este término. Consultá el Lexicon para ampliar la búsqueda.","No local entry was found. Consult the Lexicon for further research.","Aucune entrée locale trouvée. Consultez le Lexicon."),link,"Lexicon")}
+  return;
+ }
  const evidence=selectEvidence(rows,a.subject,a.kind);
  const identity=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&/^Q\d+$/.test(r.wikidataId||""));
  if(a.kind==="definition"||a.kind==="topic"){

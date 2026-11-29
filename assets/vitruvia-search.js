@@ -1766,7 +1766,30 @@ document.getElementById("expand-search-sources")?.addEventListener("click",async
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
- const semanticQuestion=!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null;
+ const lexicalQuestion=window.VitruviaSemanticAnswers?.lexicalPlan(q);
+ const semanticQuestion=lexicalQuestion||(!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null);
+ if(lexicalQuestion){
+  const term=lexicalQuestion.subject;
+  document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
+  $("clear-search").hidden=false;$("expand-search-sources").hidden=true;$("answer").hidden=true;
+  $("source-links").replaceChildren();window.VitruviaArticles?.begin?.(term);
+  $("results-heading").textContent=S.lang==="en"?"Lexical sources":S.lang==="fr"?"Sources lexicales":"Fuentes léxicas";
+  const state=$("result-state"),list=$("result-list");
+  state.dataset.searchId=String(id);state.dataset.searchQuery=originalQuery;delete state.dataset.firstResultMs;delete state.dataset.completeMs;
+  state.textContent="Consultando el léxico local…";list.replaceChildren();list.setAttribute("aria-busy","true");
+  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:originalQuery,mode:S.mode}));
+  window.VitruviaSearchSnapshot={query:term,rows:[],complete:false,searchId:id,lexical:true};
+  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:term,semanticQuestion,originalQuery,lexical:true}}));
+  let row=null,timer;try{row=await Promise.race([window.VitruviaSemanticAnswers.lookupLexical(lexicalQuestion,S.lang,searchSignal),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),3000)})])}catch{}finally{clearTimeout(timer)}
+  if(id!==S.searchId||searchSignal.aborted)return;
+  S.searchComplete=true;const ms=Math.round(performance.now()-S.searchStarted);
+  if(row){const article=node("article","result-card"),title=node("h3",null,row.title),p=node("p",null,row.excerpt),a=node("a",null,row.source);a.href=row.link;article.append(title,p,a);list.append(article);S.firstResultAt=ms;state.dataset.firstResultMs=String(ms)}
+  else {const a=node("a",null,"Lexicon");a.href="vitruvia-lexicon.html?q="+encodeURIComponent(term);list.append(a)}
+  list.setAttribute("aria-busy","false");state.dataset.completeMs=String(ms);state.textContent=row?"Consulta léxica finalizada":"Sin entrada local · consultar Lexicon";
+  const snapshot={query:term,rows:row?[row]:[],academicRows:row?[row]:[],complete:true,searchId:id,lexical:true};
+  window.VitruviaSearchSnapshot=snapshot;window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
+  return;
+ }
  if(semanticQuestion)q=semanticQuestion.subject;
  const localConceptRows=window.VitruviaEntityResolver?.documentedConceptRows?.(q,S.lang)||[];
  q=window.VitruviaEntityResolver?.canonicalConcept?.(q)||q;

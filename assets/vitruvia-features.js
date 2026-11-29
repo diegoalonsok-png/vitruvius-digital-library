@@ -53,7 +53,7 @@
   if(window.VitruviaQuestionIntent?.architecturalVisual(event.detail?.query))void load('images').catch(()=>{});
  });
  window.addEventListener('vitruvia:results',event=>{
-  if(!event.detail?.query||!event.detail?.rows?.length)return;
+  if(event.detail?.lexical||!event.detail?.query||!event.detail?.rows?.length)return;
   if(textOnlyQuery(event.detail.query))return;
   // Broad comparisons do not automatically start portrait and gallery providers.
   if(window.VitruviaQuestionIntent?.isBroadQuestion(event.detail.query)&&!/\b(?:imagenes?|fotos?|planos?|plantas?|images?|photos?|drawings?|plans?)\b/i.test(String(event.detail.query).normalize('NFD').replace(/\p{M}/gu,'')))return;
