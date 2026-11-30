@@ -1630,8 +1630,8 @@ function display(rows,query,phase){
   const index=ordered.findIndex(r=>(r.preferredWiki||r.preferredAuthority)&&r.wikidataId===authorityId&&["wikipedia","wikidata"].includes(r.type));
   if(index>0){ordered=[ordered[index],...ordered.slice(0,index),...ordered.slice(index+1)];}
  }
- const complementary=strictAcademic?ordered.filter(r=>academicEvidenceClass(r)==="context"):[];
- if(strictAcademic)ordered=ordered.filter(r=>academicEvidenceClass(r)!=="context");
+ const complementary=strictAcademic?ordered.filter(r=>byGroup(r)==="context"):[];
+ if(strictAcademic)ordered=ordered.filter(r=>byGroup(r)!=="context");
  const titles={...(RESULT_TEXT[S.lang]||RESULT_TEXT.es),context:S.lang==="en"?"Complementary context · not scholarly evidence":S.lang==="fr"?"Contexte complémentaire · hors preuve scientifique":"Contexto complementario · no es evidencia académica"};
  if(!document.getElementById("vitruvia-facet-style")){const st=document.createElement("style");st.id="vitruvia-facet-style";
   st.textContent=".result-facets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.result-facet{font:12px/1.3 system-ui,-apple-system,sans-serif;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;opacity:.72;padding:5px 11px;cursor:pointer}.result-facet:hover{opacity:1}.result-facet.active{opacity:1;background:#1B2A4A;color:#fff;border-color:#1B2A4A}html[data-theme=dark] .result-facet.active{background:#C9A84C;color:#14120e;border-color:#C9A84C}";
