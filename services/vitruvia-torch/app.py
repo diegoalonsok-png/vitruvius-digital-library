@@ -271,3 +271,29 @@ def ask(body: AskRequest):
         raise HTTPException(503, "Semantic index or model unavailable") from exc
     finally:
         LOCK.release()
+
+
+# Optional Bibliotheca reranker. Only reorders already retrieved concordance
+# candidates; never adds matches, changes counts, or persists reader queries.
+class BibliothecaRankRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=120)
+    excerpts: list[str] = Field(min_length=2, max_length=32)
+
+@app.post("/api/bibliotheca/rank")
+def bibliotheca_rank(body: BibliothecaRankRequest):
+    if os.getenv("VITRUVIA_BIBLIOTHECA_RANK") != "1":
+        raise HTTPException(503, "Experimental ranking disabled")
+    if not body.question.strip() or any(not e.strip() or len(e) > 1500 for e in body.excerpts):
+        raise HTTPException(422, "Invalid candidate excerpts")
+    if not LOCK.acquire(blocking=False):
+        raise HTTPException(503, "Neural engine busy")
+    try:
+        vectors = embeddings(["query: " + body.question] + ["passage: " + e for e in body.excerpts])
+        order = rank_vectors(vectors[0], vectors[1:])
+        return {"engine": "pytorch", "embedding_model": EMBED_MODEL,
+                "order": order, "scope": "candidate_rerank_only",
+                "query_persisted": False}
+    except Exception as exc:
+        raise HTTPException(503, "Experimental reranking unavailable") from exc
+    finally:
+        LOCK.release()
