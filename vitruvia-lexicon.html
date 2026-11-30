@@ -386,6 +386,12 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
 #lx-classics-bridge #lx-selected-original-passages h5{font:500 16px/1.5 system-ui;color:inherit;margin:8px 0}
 #lx-classics-bridge #lx-selected-original-passages .lx-library-excerpt{font:400 var(--lx-fs,22px)/1.75 Georgia,serif!important;color:var(--lx-passage-ink,inherit)!important;white-space:pre-wrap}
 #lx-classics-bridge #lx-selected-original-passages mark{background:#e9cb74;color:#241b06;padding:1px 2px;border-radius:2px}
+</style><style id="lx-suggestions-two-rows">
+@media (min-width: 1100px) {
+.suggestions {column-gap:clamp(4px,.4vw,8px);row-gap:8px}
+.suggestions button {white-space:nowrap;padding-inline:clamp(7px,.65vw,11px)}
+.suggestions #lx-dictionary-grc,.suggestions #lx-dictionary-la {padding-inline:8px}
+}
 </style></head><body><a class="vdl-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div class="site-shell">
 <header class="nav">
@@ -434,8 +440,8 @@ html[data-theme=light] .featured a#featured-link{background:#232326;color:#fff}
    <button type="button" data-q="casa" data-mode="etimologia">casa</button>
    <button type="button" data-q="house" data-mode="etimologia">house</button>
    <button type="button" data-q="√בנה">√בנה</button>
-   <button type="button" id="lx-dictionary-grc" aria-haspopup="dialog">Greek dictionary · LSJ</button>
-   <button type="button" id="lx-dictionary-la" aria-haspopup="dialog">Latin dictionary · Lewis &amp; Short</button>
+   <button type="button" id="lx-dictionary-grc" aria-haspopup="dialog">Greek · LSJ</button>
+   <button type="button" id="lx-dictionary-la" aria-haspopup="dialog">Latin · Lewis &amp; Short</button>
   </div>
   <div id="lx-home-search-slot">
 <section id="lx-primary-search" class="lx-primary-search" aria-label="Buscador principal de Vitruvia Lexicon">
