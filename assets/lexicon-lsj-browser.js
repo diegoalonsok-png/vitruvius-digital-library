@@ -19,7 +19,6 @@ const language=()=>{let l;try{l=localStorage.getItem("vitruvius-ui-lang")}catch{
 let t=strings[language()],dialog,manifest,manifestPromise,letter="α",group="",page=0,filter="",rows=[],sequence=0,groups=[],cache=new Map();
 const PAGE=25;
 let suggestRevision=0,suggestTimer=null,suggestHits=[],activeSuggestion=-1,seekKey="",seekId="",openedId="";
-let philosophyPromise=null;
 const node=(tag,text,attrs={})=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
 const fetchJSON=async name=>{const r=await fetch(new URL(name,base));if(!r.ok)throw Error("HTTP "+r.status);return r.json()};
 function getManifest(){if(!manifestPromise)manifestPromise=fetchJSON("manifest.json").then(m=>{if(m.schema!=="vitruvia-lsj-full-v1"||!Array.isArray(m.buckets)||m.entries<110000)throw Error("LSJ manifest");return m}).catch(e=>{manifestPromise=null;throw e});return manifestPromise}
@@ -113,26 +112,10 @@ async function jumpToInput(){
 }
 function link(label,href){return node("a",label,{href,target:"_blank",rel:"noopener noreferrer"})}
 function renderPhilosophy(entry,host){
- if(host.dataset.loaded)return;host.dataset.loaded="1";
- if(!philosophyPromise)philosophyPromise=fetch(new URL("../philosophical-context.json?v=20261130-passages-v1",base)).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).catch(e=>{philosophyPromise=null;throw e});
- philosophyPromise.then(data=>{
-  if(!host.isConnected)return;
-  const context=data.entries?.find(e=>e.aliases?.some(a=>fold(a)===fold(entry.head)));if(!context)return;
-  const l=language(),es=l==="es",fr=l==="fr";
-  const labels=es?["Contexto filosófico","Texto griego original","Traducción editorial","Interpretación","Tradición filosófica","Buscar pasajes en Lexicon"]:fr?["Contexte philosophique","Texte grec original","Traduction éditoriale","Interprétation","Tradition philosophique","Chercher les passages dans Lexicon"]:["Philosophical context","Original Greek text","Editorial translation","Interpretation","Philosophical tradition","Search passages in Lexicon"];
-  host.style.cssText="border-top:1px solid #7776;margin:16px 0;padding:12px 0";
-  host.append(node("h3",labels[0]+" · "+context.title),node("p",es?context.summary:context.en?.summary||context.summary));
-  for(const p of context.passages||[]){
-   const a=node("article");a.style.cssText="border:1px solid #7775;border-radius:9px;padding:12px;margin:10px 0";
-   a.append(node("strong",p.author+" · "+p.reference),node("p",labels[1]),node("p",p.greek,{lang:"grc",style:"font:21px/1.65 Georgia,serif"}),node("small",labels[2]),node("p",p.translations?.[l]||p.translations?.en||"",{lang:l}),node("p",labels[3]+": "+(es?p.comment:p.commentEn||p.comment),{lang:es?"es":"en"}));
-   if(p.url)a.append(link(t.source,p.url));host.append(a);
-  }
-  if(context.readings?.length){
-   const more=node("details"),title=node("summary",labels[4]);more.append(title);
-   for(const r of context.readings){const v=es?r:r.en||r;const a=node("p");a.append(node("strong",v.author+" · "+v.reference+" — "),document.createTextNode(v.meaning));if(r.url)a.append(" · ",link(t.source,r.url));more.append(a)}host.append(more);
-  }
-  host.append(link(labels[5],"vitruvia-lexicon.html?mode=palabra&lang=grc&q="+encodeURIComponent(entry.head)));
- }).catch(()=>{delete host.dataset.loaded});
+ if(host.dataset.loaded)return;
+ if(!window.VitruviaDictionaryContext?.render)return;
+ host.dataset.loaded="1";
+ window.VitruviaDictionaryContext.render(host,entry.head,"grc",language()).catch(()=>{delete host.dataset.loaded});
 }
 function render(){
  const start=page*PAGE,end=Math.min(start+PAGE,rows.length);ui.list.replaceChildren();
