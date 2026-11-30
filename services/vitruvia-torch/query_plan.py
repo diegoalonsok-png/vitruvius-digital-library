@@ -21,9 +21,10 @@ def retrieval_focus(question):
     parts = re.split(r"(?<=[.!?;])\s+|\n+", original)
     if len(parts) < 2:
         return None
+    count = len(parts)
     while len(parts) > 1 and _FORMAT.fullmatch(parts[-1].strip().rstrip('.;!?').strip()):
         parts.pop()
     focus = ' '.join(parts).strip()
-    if focus == original or len(re.findall(r"\w+", focus)) < 4:
+    if len(parts) == count or len(re.findall(r"\w+", focus)) < 4:
         return None
     return focus
