@@ -181,6 +181,17 @@ function followup(query,subject){
   [/^(?:et )?(?:quelles sont |quels sont |montre moi )?ses (?:principales? )?(oeuvres|livres|albums|chansons|plans|batailles|temples|tableaux|sculptures|poemes|manuscrits|folios)$/,'fr'],
  ];
  for(const [re,lang] of rules){const m=q.match(re);if(m)return {subject:s,query:s+' '+m[1],language:lang};}
+ const aspects=[
+  [/^(?:y )?(?:que|cual es su) (?:origen|etimologia)(?: tiene)?$/,'etimología','es'],
+  [/^(?:y )?(?:su|sus) (biografia|cronologia|bibliografia|influencia|contexto historico|fuentes|referencias)$/,'$1','es'],
+  [/^(?:y )?(?:en (latin|griego|ingles|castellano|frances))$/,'texto en $1','es'],
+  [/^(?:y )?(?:dame|muestrame|cita) (?:sus |las )?(fuentes|referencias|citas|ejemplos|traducciones|pasajes|obras)$/,'$1','es'],
+  [/^(?:and )?(?:show me |give me )?(?:the )?(sources|references|original text|translations|examples|chronology)$/,'$1','en'],
+  [/^(?:et )?(?:montre moi |donne moi )?(?:les |le )?(sources|references|texte original|traductions|exemples|chronologie)$/,'$1','fr'],
+ ];
+ for(const [re,pattern,lang] of aspects){const m=q.match(re);if(m)return{subject:s,query:s+' '+pattern.replace('$1',m[1]||''),language:lang};}
+ const scope=raw.match(/^[¿¡]?(?:y )?(?:qu[eé] significa|c[oó]mo se entiende) (?:para|en) (.{2,100}?)[?!.]*$/i);
+ if(scope&&!/^(?:el|la|los|las)\b/i.test(scope[1]))return{subject:s,query:s+' en '+scope[1],language:'es'};
  if(/^(?:y )?que significa para vitruvio$/.test(q))return{subject:s,query:s+' en Vitruvio',language:'es'};
  if(/^(?:y )?(?:muestrame|dame|cita) (?:el )?(?:pasaje|texto) (?:latino|original)$/.test(q))return{subject:s,query:s+' pasaje original',language:'es'};
  if(/^(?:y )?cuando nacio$/.test(q))return{subject:s,query:'Cuándo nació '+s,language:'es'};
@@ -190,7 +201,37 @@ function followup(query,subject){
  if(cmp)return{subject:s,query:'Compara '+s+' con '+raw.replace(/^[¿¡]?(?:y )?comp[aá]ra(?:lo|la)? con /i,'').replace(/[?!.]+$/,''),language:'es'};
  return null;
 }
-root.VitruviaQuestionIntent={followup,plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates,libraryReadingCandidates,showReading:query=>{if(typeof document!=='undefined'&&readingIntent(query)&&(!panel||panel.hidden||panel.dataset.query!==query))render(query)}};
+// A small session state separates the principal subject from the last task.
+// Explicit new subjects replace it; ambiguous references never invent an entity.
+function conversationTurn(query,previous,parseFact){
+ const raw=String(query||'').trim(),prior=String(previous?.subject||'').trim();
+ const expanded=followup(raw,prior),requiresContext=!expanded&&!!followup(raw,'__context__');
+ if(expanded)return {query:expanded.query,subject:prior,followup:true,requiresContext:false};
+ if(requiresContext)return {query:raw,subject:prior,followup:false,requiresContext:true};
+ const p=plan(raw),f=typeof parseFact==='function'?parseFact(raw):null;
+ let subject=p?.kind==='definition'||p?.kind==='reading'?p.topic:f?.prop?f.subject:'';
+ if(!subject&&f?.question&&!p&&/^(?:quien (?:es|fue|era)|who (?:is|was)|qui (?:est|etait))\b/.test(norm(raw)))subject=f.subject;
+ if(!subject&&!p&&!f?.question&&raw.split(/\s+/).length<=6&&!/[?!¿¡]/.test(raw))subject=raw.replace(/^(?:hablame de|háblame de|tell me about|parlez-moi de)\s+/i,'');
+ return {query:raw,subject:subject.length<=160?subject:'',followup:false,requiresContext:false};
+}
+function evidenceGroups(rows,topics){
+ const normText=x=>' '+norm(x)+' ',seen=new Set();
+ const safeTopics=[...new Set((topics||[]).filter(x=>typeof x==='string'&&norm(x).length>=2))].slice(0,3);
+ const groups=safeTopics.map(topic=>({topic,primary:[],research:[],context:[]}));
+ for(const r of rows||[]){
+  if(!r?.title||!r?.link||!/^(?:https:\/\/|[a-z0-9][a-z0-9_/-]*\.html(?:[?#]|$))/i.test(r.link))continue;
+  const key=[r.link,r.locus||'',r.edition||''].join('|');if(seen.has(key))continue;seen.add(key);
+  const kind=r.evidenceClass==='document'&&r.locus&&r.edition?'primary':r.evidenceClass==='research-record'||r.evidenceClass==='catalogue'||r.evidenceClass==='institution'?'research':'context';
+  const field=normText([r.title,r.author,r.excerpt,r.latin,r.greek,r.translation,r.originalText,r.matchedQuery].filter(Boolean).join(' '));
+  for(const g of groups){
+   const term=norm(g.topic),tokens=term.split(' ').filter(x=>x.length>1);
+   const direct=field.includes(' '+term+' ')||tokens.length>1&&tokens.every(t=>field.includes(' '+t+' '));
+   if(direct&&g[kind].length<3)g[kind].push(r);
+  }
+ }
+ return groups;
+}
+root.VitruviaQuestionIntent={conversationTurn,evidenceGroups,followup,plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates,libraryReadingCandidates,showReading:query=>{if(typeof document!=='undefined'&&readingIntent(query)&&(!panel||panel.hidden||panel.dataset.query!==query))render(query)}};
 if(typeof document==='undefined')return;
 let panel,request=null,renderId=0;
 function render(q){
