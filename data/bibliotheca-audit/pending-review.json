@@ -1,0 +1,1468 @@
+{
+  "schema": "vdl-bibliological-review-queue-v1",
+  "asOf": "2026-11-30",
+  "sourceCommit": "23f2e895984a2cb7ac17fe17618fdb30f3972b09",
+  "scope": "Inventory IDs absent from individual bibliological audit batches. Registered languages are catalogue claims, not proof of indexing, completeness or live object availability.",
+  "counts": {
+    "catalogue": 1012,
+    "auditRecords": 867,
+    "pending": 145,
+    "registryInside": 972,
+    "registryEntries": 1303
+  },
+  "records": [
+    {
+      "id": "cts-tlg1805-tlg003",
+      "author": "Vidas de Homero",
+      "title": "Vita Proculea (e Chrestomathia)",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg1805-tlg004",
+      "author": "Vidas de Homero",
+      "title": "Vita quarta",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg013",
+      "author": "Galeno",
+      "title": "De venarum arteriarumque dissectione",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg014",
+      "author": "Galeno",
+      "title": "De nervorum dissectione",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg015",
+      "author": "Galeno",
+      "title": "De instrumento odoratus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg016",
+      "author": "Galeno",
+      "title": "De uteri dissectione",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg018",
+      "author": "Galeno",
+      "title": "De motu musculorum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg018",
+      "author": "Filón de Alejandría",
+      "title": "De Mutatione Nominum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg017",
+      "author": "Filón de Alejandría",
+      "title": "De Fuga Et Inventione",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg019",
+      "author": "Filón de Alejandría",
+      "title": "De Somniis (lib. i-ii)",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0061-tlg001",
+      "author": "Pseudo-Luciano",
+      "title": "Asinus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0061-tlg003",
+      "author": "Pseudo-Luciano",
+      "title": "Demosthenis encomium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg002",
+      "author": "Luciano de Samósata",
+      "title": "Hippias",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0061-tlg002",
+      "author": "Pseudo-Luciano",
+      "title": "Amores",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg004",
+      "author": "Luciano de Samósata",
+      "title": "Hercules",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg005",
+      "author": "Luciano de Samósata",
+      "title": "Electrum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg003",
+      "author": "Luciano de Samósata",
+      "title": "Bacchus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg006",
+      "author": "Luciano de Samósata",
+      "title": "Muscae Encomium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg007",
+      "author": "Luciano de Samósata",
+      "title": "Nigrinus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg008",
+      "author": "Luciano de Samósata",
+      "title": "Demonax",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg025",
+      "author": "Filón de Alejandría",
+      "title": "De Virtutibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg024",
+      "author": "Filón de Alejandría",
+      "title": "De Specialibus Legibus (lib. i‑iv)",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg026",
+      "author": "Filón de Alejandría",
+      "title": "De Praemiis Et Poenis Et De Exsecrationibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg040",
+      "author": "Corpus hipocrático",
+      "title": "De anatomia",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg041",
+      "author": "Corpus hipocrático",
+      "title": "De dentitione",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg042",
+      "author": "Corpus hipocrático",
+      "title": "De glandulis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg043",
+      "author": "Corpus hipocrático",
+      "title": "De carnibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg045",
+      "author": "Corpus hipocrático",
+      "title": "De corde",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg048",
+      "author": "Corpus hipocrático",
+      "title": "De natura ossium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg047",
+      "author": "Corpus hipocrático",
+      "title": "De visu",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg046",
+      "author": "Corpus hipocrático",
+      "title": "De alimento",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg050",
+      "author": "Corpus hipocrático",
+      "title": "De habitu decenti",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg049",
+      "author": "Corpus hipocrático",
+      "title": "De medico",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg030",
+      "author": "Filón de Alejandría",
+      "title": "In Flaccum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0018-tlg031",
+      "author": "Filón de Alejandría",
+      "title": "Legatio Ad Gaium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0022-tlg001",
+      "author": "Nicandro de Colofón",
+      "title": "Theriaca",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg103",
+      "author": "Galeno",
+      "title": "De consuetudinibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg107",
+      "author": "Galeno",
+      "title": "De experientia medica",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg102",
+      "author": "Galeno",
+      "title": "De musculorum dissectione ad tirones",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg101",
+      "author": "Galeno",
+      "title": "In Hippocratis De officina medici",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg010",
+      "author": "Luciano de Samósata",
+      "title": "Patriae encomium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg009",
+      "author": "Luciano de Samósata",
+      "title": "De Domo",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg114",
+      "author": "Galeno",
+      "title": "De causis respirationis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg011",
+      "author": "Luciano de Samósata",
+      "title": "Macrobii",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg013",
+      "author": "Luciano de Samósata",
+      "title": "Calumniae non temere credundum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg014",
+      "author": "Luciano de Samósata",
+      "title": "Judicium vocalium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0026-tlg001",
+      "author": "Esquines",
+      "title": "Against Timarchus",
+      "registeredLanguages": [
+        "en",
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0026-tlg002",
+      "author": "Esquines",
+      "title": "On the Embassy",
+      "registeredLanguages": [
+        "en",
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0026-tlg003",
+      "author": "Esquines",
+      "title": "Against Ctesiphon",
+      "registeredLanguages": [
+        "en",
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg019",
+      "author": "Galeno",
+      "title": "De Victu Attenuante",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg020",
+      "author": "Galeno",
+      "title": "De utilitate respirationis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0027-tlg003",
+      "author": "Andócides",
+      "title": "On the Peace with Sparta",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0027-tlg004",
+      "author": "Andócides",
+      "title": "Against Alcibiades",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0028-tlg001",
+      "author": "Antifonte",
+      "title": "Against the Stepmother for Poisoning",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0093-ogl002",
+      "author": "Teofrasto",
+      "title": "De signis tempestatum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg038",
+      "author": "Luciano de Samósata",
+      "title": "Alexander",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg039",
+      "author": "Luciano de Samósata",
+      "title": "Imagines",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg040",
+      "author": "Luciano de Samósata",
+      "title": "Pro imaginibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0093-tlg004",
+      "author": "Teofrasto",
+      "title": "De lapidibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0093-tlg005",
+      "author": "Teofrasto",
+      "title": "De igne",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0093-tlg003",
+      "author": "Teofrasto",
+      "title": "De sensu et sensibilibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0093-tlg002",
+      "author": "Teofrasto",
+      "title": "De causis plantarum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0093-tlg010x02",
+      "author": "Teofrasto",
+      "title": "De Ventis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0093-tlg006",
+      "author": "Teofrasto",
+      "title": "Metaphysica",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0028-tlg005",
+      "author": "Antifonte",
+      "title": "On the murder of Herodes",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0028-tlg006",
+      "author": "Antifonte",
+      "title": "On the Choreutes",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0029-tlg004",
+      "author": "Dinarco",
+      "title": "Against Demosthenes",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg043",
+      "author": "Galeno",
+      "title": "De symptomatum differentiis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg041",
+      "author": "Galeno",
+      "title": "De morborum differentiis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg044",
+      "author": "Galeno",
+      "title": "De symptomatum causis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg042",
+      "author": "Galeno",
+      "title": "De causis morborum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg046",
+      "author": "Galeno",
+      "title": "De morborum temporibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg045",
+      "author": "Galeno",
+      "title": "De differentiis febrium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg047",
+      "author": "Galeno",
+      "title": "De totius morbi temporibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg048",
+      "author": "Galeno",
+      "title": "De typis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg055",
+      "author": "Galeno",
+      "title": "De inaequali intemperie",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0030-tlg002",
+      "author": "Hiperides",
+      "title": "Against Philippides",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0030-tlg003",
+      "author": "Hiperides",
+      "title": "Against Athenogenes",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg056",
+      "author": "Galeno",
+      "title": "De difficultate respirationis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0030-tlg004",
+      "author": "Hiperides",
+      "title": "In Defence of Euxenippus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg095",
+      "author": "Galeno",
+      "title": "In Hippocratis De articulis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg057",
+      "author": "Galeno",
+      "title": "De locis affectis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg096",
+      "author": "Galeno",
+      "title": "De Humero iis Modis Prolapso quos Hippocrates non Vidit",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg085",
+      "author": "Galeno",
+      "title": "In Hippocratis De natura hominis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg030",
+      "author": "Luciano de Samósata",
+      "title": "De parasito sive artem esse parasiticam",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg031",
+      "author": "Luciano de Samósata",
+      "title": "Philopseudes sive incredulus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg099",
+      "author": "Galeno",
+      "title": "In Hippocratis Prognosticum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg100",
+      "author": "Galeno",
+      "title": "In Hippocratis De fracturis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg032",
+      "author": "Luciano de Samósata",
+      "title": "Dearum judicium",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0062-tlg033",
+      "author": "Luciano de Samósata",
+      "title": "De mercede",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg003",
+      "author": "Nuevo Testamento",
+      "title": "Luke",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg004",
+      "author": "Nuevo Testamento",
+      "title": "John",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg005",
+      "author": "Nuevo Testamento",
+      "title": "Acts",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg013",
+      "author": "Corpus hipocrático",
+      "title": "Jusjurandum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0557-tlg004",
+      "author": "Epicteto (por Arriano)",
+      "title": "Gnomology (Books 1-2)",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0557-tlg005",
+      "author": "Epicteto (por Arriano)",
+      "title": "Gnomology (Books 3-4)",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg011",
+      "author": "Corpus hipocrático",
+      "title": "Vectiarius",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg024b",
+      "author": "Corpus hipocrático",
+      "title": "De natura pueri",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg025",
+      "author": "Corpus hipocrático",
+      "title": "De affectionibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg024a",
+      "author": "Corpus hipocrático",
+      "title": "De genitura",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg026",
+      "author": "Corpus hipocrático",
+      "title": "De locis in homine",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg027",
+      "author": "Corpus hipocrático",
+      "title": "De morbo sacro",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg028",
+      "author": "Corpus hipocrático",
+      "title": "De ulceribus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg010",
+      "author": "Nuevo Testamento",
+      "title": "Ephesians",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg009",
+      "author": "Nuevo Testamento",
+      "title": "Galatians",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg011",
+      "author": "Nuevo Testamento",
+      "title": "Philippians",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg033",
+      "author": "Galeno",
+      "title": "Thrasybulus sive utrum medicinae sit an gymnasticae hygieine",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg034",
+      "author": "Galeno",
+      "title": "De parvae pilae exercitio",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg031",
+      "author": "Galeno",
+      "title": "De usu pulsuum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg032",
+      "author": "Galeno",
+      "title": "De placitis Hippocratis et Platonis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg035",
+      "author": "Galeno",
+      "title": "De venereis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg037",
+      "author": "Galeno",
+      "title": "De alimentorum facultatibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg038",
+      "author": "Galeno",
+      "title": "De rebus boni malique suci",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg036",
+      "author": "Galeno",
+      "title": "De sanitate tuenda",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg039",
+      "author": "Galeno",
+      "title": "De ptisana",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0057-tlg040",
+      "author": "Galeno",
+      "title": "De dignotione ex insomniis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg016",
+      "author": "Nuevo Testamento",
+      "title": "2 Timothy",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg015",
+      "author": "Nuevo Testamento",
+      "title": "1 Timothy",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg017",
+      "author": "Nuevo Testamento",
+      "title": "Titus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg005",
+      "author": "Arquímedes",
+      "title": "De planorum aequilibriis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg004",
+      "author": "Arquímedes",
+      "title": "De lineis spiralibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg006",
+      "author": "Arquímedes",
+      "title": "Arenarius",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg007",
+      "author": "Arquímedes",
+      "title": "Quadratura parabolae",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg009",
+      "author": "Arquímedes",
+      "title": "Stomachion",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg010",
+      "author": "Arquímedes",
+      "title": "Ad Eratosthenem methodus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg011",
+      "author": "Arquímedes",
+      "title": "Liber assumptorum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg012",
+      "author": "Arquímedes",
+      "title": "Problema bovinum",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0552-tlg013",
+      "author": "Arquímedes",
+      "title": "Fragmenta",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0557-tlg003",
+      "author": "Epicteto (por Arriano)",
+      "title": "Fragments",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg021",
+      "author": "Nuevo Testamento",
+      "title": "1 Peter",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg022",
+      "author": "Nuevo Testamento",
+      "title": "2 Peter",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg023",
+      "author": "Nuevo Testamento",
+      "title": "1 John",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg029",
+      "author": "Corpus hipocrático",
+      "title": "De haemorrhoidibus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg031",
+      "author": "Corpus hipocrático",
+      "title": "De diaeta",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg030",
+      "author": "Corpus hipocrático",
+      "title": "De fistulis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg032",
+      "author": "Corpus hipocrático",
+      "title": "De affectionibus interioribus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg035",
+      "author": "Corpus hipocrático",
+      "title": "De octimestri partu",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg033",
+      "author": "Corpus hipocrático",
+      "title": "De natura muliebri",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg036",
+      "author": "Corpus hipocrático",
+      "title": "De muliebribus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg037",
+      "author": "Corpus hipocrático",
+      "title": "De virginum morbis",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg038",
+      "author": "Corpus hipocrático",
+      "title": "De superfoetatione",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0627-tlg039",
+      "author": "Corpus hipocrático",
+      "title": "De exsectione foetus",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0031-tlg027",
+      "author": "Nuevo Testamento",
+      "title": "Revelation",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0033-tlg003",
+      "author": "Píndaro",
+      "title": "Nemean",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    },
+    {
+      "id": "cts-tlg0033-tlg004",
+      "author": "Píndaro",
+      "title": "Isthmean",
+      "registeredLanguages": [
+        "grc"
+      ],
+      "review": "pending_review",
+      "indexStatus": "unknown"
+    }
+  ]
+}
