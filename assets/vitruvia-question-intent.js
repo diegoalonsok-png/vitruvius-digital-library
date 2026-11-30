@@ -234,12 +234,14 @@ function evidenceGroups(rows,topics){
 root.VitruviaQuestionIntent={conversationTurn,evidenceGroups,followup,plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates,libraryReadingCandidates,showReading:query=>{if(typeof document!=='undefined'&&readingIntent(query)&&(!panel||panel.hidden||panel.dataset.query!==query))render(query)}};
 if(typeof document==='undefined')return;
 let panel,request=null,renderId=0;
-function render(q){
+function render(q,conversation=null){
  const token=++renderId;request?.abort();request=null;
  if(!panel||!panel.isConnected){panel=document.getElementById('vr-question-answer');if(!panel){const host=document.getElementById('results');if(!host)return;panel=document.createElement('section');panel.id='vr-question-answer';host.prepend(panel)}}
  panel.dataset.query=String(q||'');
- panel.replaceChildren();const result=plan(q);panel.hidden=!result||result.kind==='architectural-visual';if(panel.hidden)return;
- const lang=document.documentElement.lang,labels={es:['Respuesta documentada','Consulta de investigación','Se necesitan fuentes que permitan responder la pregunta. La búsqueda continúa; la síntesis neuronal local puede activarse cuando esté disponible.'],en:['Documented answer','Research question','Relevant evidence is needed to answer. Search continues; local neural synthesis can be enabled when available.'],fr:['Réponse documentée','Question de recherche','Des sources pertinentes sont nécessaires. La recherche continue ; la synthèse neuronale locale peut être activée si disponible.']}[lang]||['Documented answer','Research question','Search continues; relevant evidence is required.'];
+ panel.replaceChildren();const result=plan(q);panel.hidden=(!result||result.kind==='architectural-visual')&&!conversation;if(panel.hidden)return;
+ if(conversation?.subject){const context=document.createElement('p');context.className='article-note';context.textContent=({en:'Continuing: ',es:'Continuando sobre: ',fr:'Suite de la recherche : '}[document.documentElement.lang]||'Continuing: ')+conversation.subject;panel.append(context)}
+ if(!result||result.kind==='architectural-visual')return;
+ const lang=document.documentElement.lang,labels={es:['Respuesta documentada','Consulta de investigación','Buscando evidencia pertinente. Los extractos no constituyen por sí solos una conclusión.'],en:['Documented answer','Research question','Retrieving relevant evidence. Excerpts alone do not establish a conclusion.'],fr:['Réponse documentée','Question de recherche','Recherche de sources pertinentes. Les extraits ne suffisent pas à établir une conclusion.']}[lang]||['Documented answer','Research question','Search continues; relevant evidence is required.'];
  if(result.reading){void renderReading(result.reading,token);return;}
  const answer=reviewedAnswer(q,lang),h=document.createElement('h3'),p=document.createElement('p');h.textContent=answer?labels[0]:labels[1];p.textContent=answer?answer.text:labels[2];panel.append(h,p);
  if(result.occupation&&!answer){void renderOccupation(result.occupation,p,token);}
@@ -292,5 +294,30 @@ async function renderOccupation(occupation,paragraph,token){
  }catch{if(token===renderId)paragraph.textContent=privateSearch()?strings[3]:strings[2]}finally{clearTimeout(timer);if(request===ctrl)request=null}
 }
 
-root.addEventListener('vitruvia:search',e=>render(e.detail?.query));root.addEventListener('vitruvia:clear',()=>{renderId++;request?.abort();request=null;if(panel){panel.hidden=true;panel.replaceChildren()}});document.getElementById('search-privacy')?.addEventListener('click',()=>{if(root.VitruviaSearchSnapshot?.query)render(root.VitruviaSearchSnapshot.query)});document.addEventListener('vitruvius:language-changed',()=>render(root.VitruviaSearchSnapshot?.query));if(root.VitruviaSearchSnapshot?.query)render(root.VitruviaSearchSnapshot.query);
+function showEvidence(snapshot){
+ if(!panel||panel.hidden||panel.dataset.query!==snapshot?.query||!snapshot?.evidenceGroups?.length)return;
+ const lang=document.documentElement.lang,L={
+ es:['Evidencia por concepto','Pasajes documentados','Investigación y catálogos','Contexto enciclopédico','Sin evidencia recuperada para este concepto','Recuperación en curso','Fin de la recuperación disponible; no equivale a cobertura total','Abrir fuente'],
+ en:['Evidence by concept','Documented passages','Research and catalogues','Encyclopedic context','No evidence retrieved for this concept','Retrieval in progress','Available retrieval finished; not a guarantee of full coverage','Open source'],
+ fr:['Sources par concept','Passages documentés','Recherche et catalogues','Contexte encyclopédique','Aucune source retrouvée pour ce concept','Recherche en cours','Recherche disponible terminée ; couverture non exhaustive','Ouvrir la source']
+ }[lang]||['Evidence by concept','Documented passages','Research and catalogues','Encyclopedic context','No evidence retrieved for this concept','Retrieval in progress','Available retrieval finished; not a guarantee of full coverage','Open source'];
+ const make=(tag,txt)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;return e};
+ const block=make('div');block.className='vr-concept-evidence';block.append(make('h4',L[0]));
+ for(const g of snapshot.evidenceGroups){
+  const section=make('section');section.append(make('h4',g.topic));
+  let count=0;
+  for(const [key,label] of [['primary',L[1]],['research',L[2]],['context',L[3]]]){
+   if(!g[key]?.length)continue;count+=g[key].length;
+   const details=make('details');details.open=key==='primary';details.append(make('summary',label+' · '+g[key].length));
+   for(const r of g[key]){const p=make('p'),a=make('a',r.title);a.href=r.link;a.rel='noopener noreferrer';p.append(a);if(r.source||r.locus)p.append(document.createTextNode(' · '+[r.source,r.locus].filter(Boolean).join(' · ')));if(r.excerpt)p.append(make('small',String(r.excerpt).slice(0,260)));details.append(p)}
+   section.append(details);
+  }
+  if(!count)section.append(make('p',L[4]));block.append(section);
+ }
+ block.append(make('small',snapshot.complete?L[6]:L[5]));
+ const prev=panel.querySelector('.vr-concept-evidence');
+ if(prev){const opened=[...prev.querySelectorAll('details')].map(x=>[x.querySelector('summary')?.textContent?.split(' · ')[0],x.open]);[...block.querySelectorAll('details')].forEach((x,i)=>{if(opened[i]?.[0]===x.querySelector('summary')?.textContent?.split(' · ')[0])x.open=opened[i][1]});prev.replaceWith(block)}else panel.append(block);
+}
+root.addEventListener('vitruvia:results',e=>showEvidence(e.detail));
+root.addEventListener('vitruvia:search',e=>render(e.detail?.query,e.detail?.conversation));root.addEventListener('vitruvia:clear',()=>{renderId++;request?.abort();request=null;if(panel){panel.hidden=true;panel.replaceChildren()}});document.getElementById('search-privacy')?.addEventListener('click',()=>{if(root.VitruviaSearchSnapshot?.query)render(root.VitruviaSearchSnapshot.query)});document.addEventListener('vitruvius:language-changed',()=>render(root.VitruviaSearchSnapshot?.query));if(root.VitruviaSearchSnapshot?.query)render(root.VitruviaSearchSnapshot.query);
 })(typeof window!=='undefined'?window:globalThis);
