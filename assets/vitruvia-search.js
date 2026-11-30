@@ -1727,7 +1727,7 @@ function display(rows,query,phase){
  if(S.searchComplete)$("result-state").dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
  $("result-state").textContent=ordered.length+" "+titles.matching+" · "+Math.min(S.visibleResultCount,shown.length)+" "+titles.visible+(strictAcademic&&complementary.length?" · "+complementary.length+" "+(S.lang==="en"?"complementary":S.lang==="fr"?"complémentaires":"complementarios"):"")+(phase?" · "+phase:"");
  const evidenceRows=S.questionTopics?.length?deduped.map(r=>({...r,evidenceClass:academicEvidenceClass(r)})):[];
- const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId,evidenceGroups:window.VitruviaQuestionIntent?.evidenceGroups?.(evidenceRows,S.questionTopics,term=>window.VitruviaTorchRank?.variants(term)||[])||[]};
+ const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId,coverageScope:S.coverageScope||"standard",providerTimings:(S.providerTimings||[]).slice(),evidenceGroups:window.VitruviaQuestionIntent?.evidenceGroups?.(evidenceRows,S.questionTopics,term=>window.VitruviaTorchRank?.variants(term)||[])||[]};
  window.VitruviaSearchSnapshot=snapshot;
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
@@ -1854,7 +1854,7 @@ function renderFastLexicon(entry,query,id){
 }
 let conversationState={subject:""};
 async function search(){
- let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
+ let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.providerTimings=[];S.coverageScope="standard";S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
  const planner=window.VitruviaQuestionIntent;
  const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
@@ -1863,7 +1863,7 @@ async function search(){
  S.questionTopics=[];
  const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete engineTrace.dataset[key];
  document.body.classList.remove("vr-fast-local");
- const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
+ const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&S.expandedFor!==originalQuery&&window.VitruviaFastLexicon?.lookup(q);
  if(fastEntry){renderFastLexicon(fastEntry,q,id);return;}
  if(needsSubject||(!follow&&window.VitruviaDialogueUI?.contextIntent(q))){
   document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
@@ -1970,7 +1970,7 @@ async function search(){
  timingState.dataset.searchId=String(id);
  timingState.dataset.searchQuery=q;
  delete timingState.dataset.firstResultMs;delete timingState.dataset.completeMs;
- timingState.dataset.scope=previewScope?"preview":"standard";
+ S.coverageScope=previewScope?"preview":"standard";timingState.dataset.scope=S.coverageScope;
  timingState.dataset.bm25="pending";timingState.dataset.e5="not-requested";timingState.dataset.torchRank=window.VitruviaTorchRank?.version||"unavailable";
  $("result-state").textContent="Identificando el tema y preparando fuentes académicas…";
  $("result-list").setAttribute("aria-busy","true");
@@ -2213,14 +2213,14 @@ async function search(){
      limit:600,maxPerEdition:40,signal:searchSignal,onProgress:progress=>publish(progress),...(previewScope?{previewEditions:24}:{})
     });
     const diagnostics=window.ClassicsCorpusSearch.diagnostics?.()||{};
-    publish({rows:mentions,checked:diagnostics.targeted,total:diagnostics.targeted,failed:diagnostics.failed},!previewScope);
+    publish({rows:mentions,checked:diagnostics.targeted,total:diagnostics.targeted,failed:diagnostics.failed},true);
     if(!authorIds.length)verified=mentions.slice(0,180);
    }
    if(authorIds.length){
     // Author requests return actual passages from that author's catalogued works,
     // labelled as samples, not false matches for the person's name in the text.
     verified=await window.ClassicsCorpusSearch.sampleWorkPassages(authorIds,{
-     limit:36,maxPerEdition:2
+     limit:36,maxPerEdition:2,signal:searchSignal
     });
    }else if(!isPerson||!mentionNames.length){
     const baseTerms=queryTopics.length?queryTopics:[q];
@@ -2292,6 +2292,7 @@ async function search(){
  await Promise.all(pending.map(p=>p.then(value=>{
   if(id!==S.searchId)return;
   const incoming=value.rows||[];
+  S.providerTimings.push({source:value.name||"local",settledMs:Math.round(performance.now()-S.searchStarted),rows:incoming.length,warnings:value.warnings?.length||0});
   if(value.identity&&!historicalIdentityConflict(q,value.identity)){
    S.identifiedSubject=value.identity;
    if(window.VitruviaContextGuard?.isModernIdentity(value.identity)&&
