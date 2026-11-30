@@ -79,7 +79,7 @@ for l in ("la", "grc"):
         tr = TRANS.get(wid, "Inglés (Perseus DL, CC BY-SA 4.0)." + APPROX.get(wid, " Alineación por locus o capítulo."))
         rows.append(f'<tr><td>{html.escape(w["author"])}, <i>{html.escape(w["title"])}</i></td><td>{"latín" if l == "la" else "griego"}</td>'
                     f'<td>{f"{words[wid]:,}".replace(",", ".")}</td><td>{f"{passages[wid]:,}".replace(",", ".")}</td><td>{html.escape(cov)}</td><td>{html.escape(lem)}</td><td>{html.escape(tr)}</td>'
-                    f'<td class="lx-small">{html.escape((w.get("edition") or "")[:160])}{" · " + html.escape(w.get("license","")[:80]) if w.get("license") else ""}</td></tr>')
+                    f'<td class="lx-small">{html.escape(w.get("edition") or "")}{" · " + html.escape(w.get("license","")) if w.get("license") else ""}</td></tr>')
 coverage = ('<details class="lx-coverage"><summary>Cobertura del corpus: completitud, lematización y traducciones por obra</summary>'
             '<p class="lx-small">Generado automáticamente a partir de los datos publicados (scripts/render-vitruvia-lexicon-page.py). '
             'La lematización es automática: los lemas ambiguos se señalan en cada pasaje y las correcciones verificadas a mano se marcan con ✓.</p>'
