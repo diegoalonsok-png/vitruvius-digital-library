@@ -24,11 +24,15 @@ function init(){
  const count=node("p","Cargando índice de ediciones…","bws-concordance-status");count.setAttribute("role","status");count.setAttribute("aria-live","polite");
  const results=node("ol",null,"bws-concordance-hits");
  const more=node("button","Mostrar más loci");more.type="button";more.hidden=true;
+ const ai=node("button","Rank retrieved passages with AI (experimental)");ai.type="button";ai.hidden=true;
+ const aiStatus=node("p","","bws-help");aiStatus.setAttribute("role","status");
+ const aiHint=node("p","Optional: sends this term and up to 32 already retrieved excerpts to the same-site experimental PyTorch service. Does not change literal matches or their count. No training from reader queries.","bws-help");aiHint.hidden=true;
  const method=node("p","Método: búsqueda literal sobre transcripciones con pasajes identificados; el resultado no certifica manuscritos ni establece un aparato crítico. Los manuscritos OCR y las traducciones quedan excluidos de este filtro. Los loci proceden de los registros originales; no se generan numeraciones nuevas.","bws-help");
- pane.append(h,p,form,permalink,count,results,more,method);
+ pane.append(h,p,form,permalink,count,ai,aiHint,aiStatus,results,more,method);
  const workPanel=document.getElementById("bibliotheca-work-search");
  if(workPanel)workPanel.insertAdjacentElement("afterend",pane);else parent.append(pane);
- let hits=[],display=0,searching=false;
+ let hits=[],display=0,searching=false,rankController=null,lastTerm="";
+ const resetRank=()=>{rankController?.abort();rankController=null;ai.hidden=true;ai.disabled=false;aiHint.hidden=true;aiStatus.textContent="";lastTerm="";};
  const render=()=>{
   results.replaceChildren();
   const batch=hits.slice(display,display+25);
@@ -56,10 +60,24 @@ function init(){
   display+=batch.length;more.hidden=display>=hits.length;
  };
  more.addEventListener("click",render);
+ ai.addEventListener("click",async()=>{
+  if(searching||hits.length<2||!lastTerm||q.value.trim()!==lastTerm)return;
+  const my=token,term=lastTerm,original=hits.slice(),head=original.slice(0,32);
+  rankController?.abort();const controller=new AbortController();rankController=controller;
+  const timeout=setTimeout(()=>controller.abort(),8000);ai.disabled=true;aiStatus.textContent="Ranking retrieved passages…";
+  try{const response=await fetch("/api/bibliotheca/rank",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:term,excerpts:head.map(x=>String(x.excerpt||"").slice(0,1500))}),signal:controller.signal,cache:"no-store",credentials:"same-origin"});
+   if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json(),order=data.order;
+   if(my!==token||q.value.trim()!==term||rankController!==controller)return;
+   if(data.engine!=="pytorch"||data.scope!=="candidate_rerank_only"||!Array.isArray(order)||order.length!==head.length||new Set(order).size!==head.length||order.some(i=>!Number.isInteger(i)||i<0||i>=head.length))throw Error("Invalid ranking");
+   hits=order.map(i=>head[i]).concat(original.slice(head.length));display=0;render();aiStatus.textContent="PyTorch reordered "+head.length+" retrieved passages; all literal matches retained.";
+  }catch{if(my===token&&rankController===controller)aiStatus.textContent="AI ranking unavailable; original concordance retained.";}
+  finally{clearTimeout(timeout);if(rankController===controller){rankController=null;ai.disabled=false;}}
+ });
+ q.addEventListener("input",resetRank);
  const setState=s=>{count.textContent=s};
  async function search(e){
   e?.preventDefault();const my=++token,term=q.value.trim();
-  results.replaceChildren();hits=[];display=0;more.hidden=true;
+  resetRank();results.replaceChildren();hits=[];display=0;more.hidden=true;
   if(fold(term).length<2){setState("Ingrese al menos dos caracteres.");return}
   const engine=window.ClassicsCorpusSearch;
   if(!engine?.searchPassages){setState("La búsqueda de pasajes no está disponible; el catálogo de títulos sigue funcionando.");return}
@@ -89,13 +107,14 @@ function init(){
    const examined=Number(diag.loaded||0);
    const suffix=failures?" · Advertencia: "+failures+" edición(es) no pudieron leerse; el resultado es incompleto.":"";
    setState(hits.length+" loci recuperados · "+examined+" ediciones textuales leídas"+suffix+". Máximo 250 registros; no es un recuento exhaustivo.");
+   if(hits.length>=2&&new URLSearchParams(location.search).get("neural")==="1"&&q.value.trim()===term&&hits.slice(0,32).every(x=>String(x.excerpt||"").trim())){lastTerm=term;ai.hidden=false;aiHint.hidden=false;}
    if(!hits.length)results.append(node("li","Sin testimonios recuperados en este ámbito. No implica ausencia en otras ediciones."));
    render();
   }catch(error){if(my===token)setState("Falló la consulta de pasajes. No se puede afirmar que el término esté ausente.")}
   finally{if(my===token){searching=false;go.disabled=false}}
  }
  form.addEventListener("submit",search);
- for(const select of [works,lang])select.addEventListener("change",()=>{token++;hits=[];results.replaceChildren();more.hidden=true;if(!searching)setState("Filtros actualizados; ejecute una nueva consulta.")});
+ for(const select of [works,lang])select.addEventListener("change",()=>{token++;resetRank();hits=[];results.replaceChildren();more.hidden=true;searching=false;go.disabled=false;if(!searching)setState("Filtros actualizados; ejecute una nueva consulta.")});
  Promise.resolve().then(()=>window.ClassicsCorpusSearch?.registry?.()).then(rows=>{
   if(!Array.isArray(rows))throw Error("Corpus registry missing");
   versions=rows.filter(x=>["la","grc"].includes(x.language)&&
