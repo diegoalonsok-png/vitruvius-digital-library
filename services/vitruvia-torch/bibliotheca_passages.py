@@ -139,5 +139,57 @@ def main():
         raise RuntimeError("model downloads must remain disabled")
     result=build(json.loads(a.registry.read_text(encoding="utf-8")),a.mirror,a.out,embeddings,EMBED_MODEL,a.batch)
     print(json.dumps({k:v for k,v in result.items() if k!="skipped_entries"},indent=2))
+
+def retrieve(root, question_vector, model, language="", work_id="", threshold=0.0, limit=25):
+    """Scan precomputed shards; no network or generated passage text."""
+    import heapq
+    if language and language not in LANGS:
+        raise ValueError("invalid language")
+    if not 1 <= limit <= 50 or not -1 <= threshold <= 1:
+        raise ValueError("invalid retrieval parameters")
+    meta = json.loads((root/"manifest.json").read_text(encoding="utf-8"))
+    if meta["schema"] != "vdl-bibliotheca-passage-v1" or meta["embedding_model"] != model:
+        raise ValueError("index schema/model mismatch")
+    q = question_vector.detach().float().cpu().reshape(1,-1)
+    if not torch.isfinite(q).all() or q.norm() == 0:
+        raise ValueError("invalid query vector")
+    q = torch.nn.functional.normalize(q,dim=1)
+    best = []
+    scanned = eligible = 0
+    with (root/"sources.jsonl").open(encoding="utf-8") as stream:
+        for i in range(meta["indexed_editions"]):
+            matrix = torch.load(root/("vectors-%06d.pt"%i),map_location="cpu",weights_only=True)
+            if not isinstance(matrix,torch.Tensor) or matrix.ndim != 2 or matrix.shape[1] != q.shape[1] or not torch.isfinite(matrix).all():
+                raise ValueError("invalid vector shard")
+            rows = [json.loads(stream.readline()) for _ in range(len(matrix))]
+            scores = (matrix @ q.T).flatten()
+            for row, score in zip(rows,scores.tolist()):
+                scanned += 1
+                if (language and row["language"] != language) or (work_id and row["workId"] != work_id):
+                    continue
+                eligible += 1
+                if score < threshold:
+                    continue
+                item = (score, -scanned, row)
+                if len(best) < limit*4:
+                    heapq.heappush(best,item)
+                elif item[:2] > best[0][:2]:
+                    heapq.heapreplace(best,item)
+        if stream.readline() or scanned != meta["chunks"]:
+            raise ValueError("source/vector count mismatch")
+    results, seen = [], set()
+    for score, _, row in sorted(best,reverse=True):
+        key = (row["workId"],row["language"],row["source"],row["locus"])
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append({**row,"similarity":score})
+        if len(results) == limit:
+            break
+    return {"results":results,"indexed_works":meta["indexed_works"],
+            "indexed_editions":meta["indexed_editions"],"indexed_chunks":scanned,
+            "eligible_chunks":eligible,"skipped_entries":len(meta["skipped_entries"]),
+            "complete_for_registry":meta["complete_for_registry"]}
+
 if __name__=="__main__":
     main()
