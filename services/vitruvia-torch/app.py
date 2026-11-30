@@ -309,3 +309,29 @@ def bibliotheca_rank(body: BibliothecaRankRequest):
         raise HTTPException(503, "Experimental reranking unavailable") from exc
     finally:
         LOCK.release()
+
+
+class BibliothecaSemanticRequest(BaseModel):
+    question: str = Field(min_length=2, max_length=120)
+    language: str = Field(default="", pattern="^(|la|grc|en|es|fr)$")
+    work_id: str = Field(default="", max_length=160, pattern="^[a-zA-Z0-9_-]*$")
+
+@app.post("/api/bibliotheca/semantic")
+def bibliotheca_semantic(body: BibliothecaSemanticRequest):
+    if os.getenv("VITRUVIA_BIBLIOTHECA_SEMANTIC") != "1":
+        raise HTTPException(503, "Experimental semantic retrieval disabled")
+    if not body.question.strip():
+        raise HTTPException(422, "Question must not be blank")
+    if not LOCK.acquire(blocking=False):
+        raise HTTPException(503, "Neural engine busy")
+    try:
+        from bibliotheca_passages import retrieve
+        root = Path(os.environ["VITRUVIA_BIBLIOTHECA_INDEX_DIR"])
+        threshold = float(os.environ["VITRUVIA_BIBLIOTHECA_MIN_SIMILARITY"])
+        data = retrieve(root, embeddings(["query: "+body.question])[0], EMBED_MODEL,
+                        body.language, body.work_id, threshold)
+        return {"engine":"pytorch","scope":"semantic_passages","embedding_model":EMBED_MODEL,**data}
+    except Exception as exc:
+        raise HTTPException(503, "Bibliotheca model or passage index unavailable") from exc
+    finally:
+        LOCK.release()
