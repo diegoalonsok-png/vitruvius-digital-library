@@ -1846,9 +1846,50 @@ function renderFastLexicon(entry,query,id){
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
 let conversationState={subject:""};
+// Reversible neural-only experiment for the unified search modes.
+const VR_NEURAL_ONLY_TRIAL=true;
+async function neuralOnlyTrial(q,id,signal){
+ S.questionTopics=[];S.semanticRanks=null;S.expandedFor=null;
+ document.body.classList.remove("vr-fast-local","vr-direct-reading");
+ document.body.classList.add("vitruvia-reading");
+ $("clear-search").hidden=false;$("expand-search-sources").hidden=true;
+ restoreFeature();$("answer").hidden=true;$("source-links").replaceChildren();
+ $("results-heading").textContent=T().heading;
+ const state=$("result-state"),list=$("result-list");
+ state.dataset.searchId=String(id);state.dataset.searchQuery=q;
+ for(const key of ["firstResultMs","completeMs","bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete state.dataset[key];
+ state.dataset.bm25="candidate-retrieval-only";state.dataset.e5="pending";
+ state.textContent=S.lang==="en"?"Testing neural search E5…":S.lang==="fr"?"Recherche neuronale E5 en cours…":"Probando búsqueda neuronal E5…";
+ list.replaceChildren(node("div","empty",state.textContent));list.setAttribute("aria-busy","true");
+ window.VitruviaArticles?.begin?.(q);
+ window.VitruviaSearchSnapshot={query:q,rows:[],complete:false,searchId:id};
+ history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode,engine:"e5"}));
+ window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,originalQuery:q}}));
+ let result,timer;
+ try{
+  const job=(async()=>{
+   await window.VitruviaFeatures?.load("research-core");
+   if(signal.aborted)throw Error("cancelled");
+   if(!window.VitruviaAI?.search)throw Error("E5 unavailable");
+   return window.VitruviaAI.search(q,{method:"neural",targetedOnly:false,learning:!S.privateMode});
+  })();
+  result=await Promise.race([job,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("E5 timeout (60 s)")),60000)})]);
+ }catch(e){result={mode:"unavailable",rows:[],warning:String(e.message||e)}}finally{clearTimeout(timer)}
+ if(id!==S.searchId||signal.aborted)return;
+ S.searchComplete=true;state.dataset.e5=result.mode==="neural"?"ran":"unavailable";
+ const rows=result.mode==="neural"?result.rows||[]:[];
+ const message=result.mode==="neural"?(S.lang==="en"?"Neural search E5":S.lang==="fr"?"Recherche neuronale E5":"Búsqueda neuronal E5"):(S.lang==="en"?"No neural results; traditional fallback disabled":S.lang==="fr"?"Aucun résultat neuronal ; repli classique désactivé":"Sin resultados neuronales; respaldo tradicional desactivado");
+ if(rows.length){display(rows,q,message);state.title=result.warning||""}
+ else{list.replaceChildren(node("div","empty",message));state.textContent=message;state.title=result.warning||"";list.setAttribute("aria-busy","false");
+  window.VitruviaSearchSnapshot={query:q,rows:[],academicRows:[],complete:true,searchId:id};
+  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:window.VitruviaSearchSnapshot}));
+ }
+ state.dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
+}
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ if(VR_NEURAL_ONLY_TRIAL&&["all","ai"].includes(S.mode)){await neuralOnlyTrial(q,id,searchSignal);return;}
  const planner=window.VitruviaQuestionIntent;
  const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
  const follow=turn.followup,needsSubject=turn.requiresContext;
