@@ -21,6 +21,23 @@ function dist(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n
 
 /* ---------- Preguntas en lenguaje natural ---------- */
 const Q=[
+ [/^(?:en qu[eé] (?:a[nñ]o|fecha) (?:naci[oó]|vino al mundo))\s+(.+)$/i,"P569"],
+ [/^(?:en qu[eé] (?:a[nñ]o|fecha) (?:muri[oó]|falleci[oó]))\s+(.+)$/i,"P570"],
+ [/^(?:en qu[eé] (?:ciudad|lugar|pa[ií]s) naci[oó]|cu[aá]l (?:es|fue) el lugar de nacimiento de)\s+(.+)$/i,"P19"],
+ [/^(?:de qu[eé] pa[ií]s es capital|en qu[eé] pa[ií]s est[aá]|de qu[eé] pa[ií]s es)\s+(.+)$/i,"P17"],
+ [/^(?:what year|in what year|in which year)\s+was\s+(.+?)\s+born$/i,"P569"],
+ [/^(?:what year|in what year|in which year)\s+did\s+(.+?)\s+die$/i,"P570"],
+ [/^(?:in (?:which|what) (?:city|country|place))\s+was\s+(.+?)\s+born$/i,"P19"],
+ [/^who\s+(?:is|was)\s+the\s+author\s+of\s+(.+)$/i,"P50"],
+ [/^who\s+(?:is|was)\s+the\s+architect\s+of\s+(?:the\s+)?(.+)$/i,"P84"],
+ [/^qui\s+(?:a [eé]crit|est l['’]auteur de|[eé]tait l['’]auteur de)\s+(.+)$/i,"P50"],
+ [/^qui\s+(?:a con[cç]u|a dessin[eé]|a projet[eé]|est l['’]architecte de)\s+(?:la |le |les )?(.+)$/i,"P84"],
+ [/^quand\s+(?:est n[eé]e?|[eé]tait n[eé]e?)\s+(.+)$/i,"P569"],
+ [/^o[uù]\s+(?:est n[eé]e?|[eé]tait n[eé]e?)\s+(.+)$/i,"P19"],
+ [/^quand\s+(.+?)\s+est-(?:il|elle)\s+mort[e]?$/i,"P570"],
+ [/^quelle\s+est\s+la\s+capitale\s+de\s+(.+)$/i,"P36"],
+ [/^dans quel pays (?:se trouve|est)\s+(.+)$/i,"P17"],
+
  [/^(?:¿\s*)?(?:qui[eé]n(?:es)?|que (?:equipo|pais|seleccion))\s+(?:gan[oó]|ganaron|se consagr[oó]|sali[oó] campe[oó]n(?: de)?)\s+(?:el |la |los |las )?(.+)$/i,"P1346"],
  [/^(?:¿\s*)?(?:qui[eé]n|qu[eé] (?:equipo|pa[ií]s|selecci[oó]n))\s+(?:es|fue)\s+(?:el |la )?campe[oó]n(?:a)?\s+(?:de |del |de la )?(.+)$/i,"P1346"],
  [/^(?:who|which team|which country)\s+won\s+(?:the\s+)?(.+)$/i,"P1346"],
@@ -256,7 +273,7 @@ async function resolve(text,lang){
   const w=await j("https://www.wikidata.org/w/api.php?"+p2,3500);senses=(w?.search||[]).filter(x=>(window.VitruviaEntityResolver?.academicCandidate?.(text,x)??true)&&x.id!==f?.qid&&x.description&&!/desambiguaci|disambiguation|homonymie|Wikimedia|categor/i.test(x.description)&&fold(x.label).includes(fold(parsed.subject).split(" ")[0])).slice(0,4).map(x=>({id:x.id,label:x.label,description:x.description}))}catch{}
  let answer=null;
  if(f&&parsed.prop){
-  const map={P1346:f.winner,P84:f.architect,P50:f.author,P36:f.capital,P19:f.birthPlace?[f.birthPlace]:[],P569:f.birth?[{label:f.birth.iso}]:[],P570:f.death?[{label:f.death.iso}]:[]};
+  const map={P1346:f.winner,P84:f.architect,P50:f.author,P36:f.capital,P17:f.country?[f.country]:[],P19:f.birthPlace?[f.birthPlace]:[],P569:f.birth?[{label:f.birth.iso}]:[],P570:f.death?[{label:f.death.iso}]:[]};
   const v=map[parsed.prop]||[];
   answer={prop:parsed.prop,label:PROPS[parsed.prop],values:v,source:"https://www.wikidata.org/wiki/"+f.qid,pending:!v.length};
  }
