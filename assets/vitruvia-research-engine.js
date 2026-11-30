@@ -308,5 +308,5 @@ async function query(q,opts={}){
  result.rows.sort((a,b)=>b.rating-a.rating);
  return result
 }
-window.VitruviaResearchEngine={canonical,parseReference,classify,prefaceIntent,prefaceRows,query,lexicalScore,manuscriptRows,passageRows,getCorpora,version:"1.3-reference-cases"};
+window.VitruviaResearchEngine={canonical,parseReference,classify,prefaceIntent,prefaceRows,query,lexicalScore,manuscriptRows,passageRows,getCorpora,getPrimaryCorpus,version:"1.3-reference-cases"};
 })();

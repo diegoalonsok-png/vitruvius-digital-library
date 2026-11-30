@@ -1819,8 +1819,8 @@ function renderFastLexicon(entry,query,id){
  const edition=window.VitruviaFastLexicon.edition(lang);
  const rows=[{type:"topic",title:entry.lemma,excerpt:gloss,source:"Vitruvia · Lexicon",link:lex.href,lexicalEvidence:true,lexicalLanguage:"la",rating:10000}];
  if(entry.passages.length){
-  list.append(node("h3",null,L("Vitruvius · De architectura — Latin and translation","Vitruvio · De architectura — latín y traducción","Vitruve · De architectura — latin et traduction")));
-  list.append(node("p","meta-line",L("Matching loci in the indexed Latin text: ","Loci coincidentes en el texto latino indexado: ","Loci correspondants dans le texte latin indexé : ")+entry.count+" · "+L("preview excerpts","extractos de vista previa","extraits d’aperçu")));
+  list.append(node("h3","vr-fast-preview-label",L("Vitruvius · De architectura — Latin and translation","Vitruvio · De architectura — latín y traducción","Vitruve · De architectura — latin et traduction")));
+  list.append(node("p","meta-line vr-fast-preview-label",L("Matching loci in the indexed Latin text: ","Loci coincidentes en el texto latino indexado: ","Loci correspondants dans le texte latin indexé : ")+entry.count+" · "+L("preview excerpts","extractos de vista previa","extraits d’aperçu")));
   for(const p of entry.passages){
    const card=node("article","result-card vr-fast-passage"),a=node("a",null,"De architectura · "+p.locus);
    a.href="lector-bilingue.html?edition="+edition+"&locus="+encodeURIComponent(p.locus);
