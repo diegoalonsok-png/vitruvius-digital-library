@@ -88748,6 +88748,1050 @@
     "bytes": 42459,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg023-grc-1fb87de783559d4e.json"
    }
+  },
+  {
+   "id": "cts-tlg0627-tlg029",
+   "author": "Corpus hipocrático",
+   "title": "De haemorrhoidibus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg029&lang=grc&edition=b7f39a0a32dde4f7",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg029.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg029.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg029-grc-b7f39a0a32dde4f7.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg029-grc-b7f39a0a32dde4f7.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg029.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg029&lang=grc&edition=b7f39a0a32dde4f7",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg029.perseus-grc2"
+     ],
+     "sha256": "b7f39a0a32dde4f71f617ac20dd816e5bf54f6b9a01cdb10a247de9ae8a44548"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Περὶ αἱμοῤῥοίδων",
+      "titleLanguage": "grc",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d’Hippocrate Hippocrates Émile Littré Amsterdam Adolf M. Hakkert 1961 6 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg029.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg029/tlg0627.tlg029.perseus-grc2.xml",
+      "sourceSha256": "2c34800d223999b2701dbbcae67824ed23f8ef3020ad1bdba88ce91c26b0191b",
+      "sourceReferences": [
+       "https://archive.org/details/oeuvrescomplte06hippuoft/page/436/mode/2up"
+      ],
+      "publicationYear": "1961",
+      "publisher": "Adolf M. Hakkert",
+      "publicationPlace": "Amsterdam",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2c34800d223999b2701dbbcae67824ed23f8ef3020ad1bdba88ce91c26b0191b.xml"
+     }
+    ],
+    "sha256": "b7f39a0a32dde4f71f617ac20dd816e5bf54f6b9a01cdb10a247de9ae8a44548",
+    "passages": 19,
+    "characters": 5814,
+    "bytes": 16260,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg029-grc-b7f39a0a32dde4f7.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg031",
+   "author": "Corpus hipocrático",
+   "title": "De diaeta",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg031&lang=grc&edition=bcfeb750e9197139",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg031.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg031.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg031-grc-bcfeb750e9197139.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg031-grc-bcfeb750e9197139.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg031.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg031&lang=grc&edition=bcfeb750e9197139",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg031.1st1K-grc1"
+     ],
+     "sha256": "bcfeb750e9197139951a709dc85537990243bcc48bde570ef76feff13f8354a8"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De diaeta",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 6 466-662 1849 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg031.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg031/tlg0627.tlg031.1st1K-grc1.xml",
+      "sourceSha256": "450e7a99ef73467486679c8c182ef26336cccda73afd679ebb42291434913db9",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.5321352149?urlappend=%3Bseq=476"
+      ],
+      "publicationYear": "1849",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/450e7a99ef73467486679c8c182ef26336cccda73afd679ebb42291434913db9.xml"
+     }
+    ],
+    "sha256": "bcfeb750e9197139951a709dc85537990243bcc48bde570ef76feff13f8354a8",
+    "passages": 97,
+    "characters": 125745,
+    "bytes": 269432,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg031-grc-bcfeb750e9197139.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg030",
+   "author": "Corpus hipocrático",
+   "title": "De fistulis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg030&lang=grc&edition=91457140d9d1605f",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg030.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg030.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg030-grc-91457140d9d1605f.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg030-grc-91457140d9d1605f.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg030.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg030&lang=grc&edition=91457140d9d1605f",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg030.perseus-grc2"
+     ],
+     "sha256": "91457140d9d1605f2c0530fcc7ed05dc8b3d49b648c1ce3c99be8d9f9515f430"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Περὶ συρίγγων",
+      "titleLanguage": "grc",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d’Hippocrate Hippocrates Émile Littré Amsterdam Adolf M. Hakkert 1961 6 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg030.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg030/tlg0627.tlg030.perseus-grc2.xml",
+      "sourceSha256": "1c832d8ca0d8737d954633273b9f64d2529720d629a3c4ac404d40be99faea12",
+      "sourceReferences": [
+       "https://archive.org/details/oeuvrescomplte06hippuoft/page/448/mode/2up"
+      ],
+      "publicationYear": "1961",
+      "publisher": "Adolf M. Hakkert",
+      "publicationPlace": "Amsterdam",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1c832d8ca0d8737d954633273b9f64d2529720d629a3c4ac404d40be99faea12.xml"
+     }
+    ],
+    "sha256": "91457140d9d1605f2c0530fcc7ed05dc8b3d49b648c1ce3c99be8d9f9515f430",
+    "passages": 21,
+    "characters": 9839,
+    "bytes": 24359,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg030-grc-91457140d9d1605f.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg032",
+   "author": "Corpus hipocrático",
+   "title": "De affectionibus interioribus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg032&lang=grc&edition=f296d5aa4d49be34",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg032.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg032.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg032-grc-f296d5aa4d49be34.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg032-grc-f296d5aa4d49be34.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg032.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg032&lang=grc&edition=f296d5aa4d49be34",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg032.1st1K-grc1"
+     ],
+     "sha256": "f296d5aa4d49be347034978976bff06560f34df07c729b49668b61c570929d82"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De affectionibus interioribus",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 7 166-302 1851 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg032.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg032/tlg0627.tlg032.1st1K-grc1.xml",
+      "sourceSha256": "821380b879ca16bebbf205885b8f5fec36acf3f5e6fe087b83288dd09773bba6",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.532135422x?urlappend=%3Bseq=226"
+      ],
+      "publicationYear": "1851",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/821380b879ca16bebbf205885b8f5fec36acf3f5e6fe087b83288dd09773bba6.xml"
+     }
+    ],
+    "sha256": "f296d5aa4d49be347034978976bff06560f34df07c729b49668b61c570929d82",
+    "passages": 55,
+    "characters": 99303,
+    "bytes": 210337,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg032-grc-f296d5aa4d49be34.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg035",
+   "author": "Corpus hipocrático",
+   "title": "De octimestri partu",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg035&lang=grc&edition=4f164a7d5c7ed708",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg035.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg035.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg035-grc-4f164a7d5c7ed708.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg035-grc-4f164a7d5c7ed708.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg035.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg035&lang=grc&edition=4f164a7d5c7ed708",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg035.1st1K-grc1"
+     ],
+     "sha256": "4f164a7d5c7ed7087010b84ffed805e41a44ff2fe22b453f660c9cb29d09ec6c"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De octimestri partu",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 7 452-460 1851 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg035.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg035/tlg0627.tlg035.1st1K-grc1.xml",
+      "sourceSha256": "3c76814e6563cdcb7d07915bafd1b8b04ac4c58dd12cd987e578bec16c8c322e",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.532135422x?urlappend=%3Bseq=504"
+      ],
+      "publicationYear": "1851",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/3c76814e6563cdcb7d07915bafd1b8b04ac4c58dd12cd987e578bec16c8c322e.xml"
+     }
+    ],
+    "sha256": "4f164a7d5c7ed7087010b84ffed805e41a44ff2fe22b453f660c9cb29d09ec6c",
+    "passages": 5,
+    "characters": 4928,
+    "bytes": 12591,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg035-grc-4f164a7d5c7ed708.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg033",
+   "author": "Corpus hipocrático",
+   "title": "De natura muliebri",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg033&lang=grc&edition=1be64a1637e034ca",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg033.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg033.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg033-grc-1be64a1637e034ca.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg033-grc-1be64a1637e034ca.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg033.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg033&lang=grc&edition=1be64a1637e034ca",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg033.1st1K-grc1"
+     ],
+     "sha256": "1be64a1637e034caf9cc5d17ae848e7d9984c2031377f31c8f262db39578ff14"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De natura muliebri",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 7 312-430 1851 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg033.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg033/tlg0627.tlg033.1st1K-grc1.xml",
+      "sourceSha256": "9567f4005acfae8b598ffa2a7dfd752c5ae3042f4b8eda1ec4e8a995b676b1c0",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.532135422x?urlappend=%3Bseq=368"
+      ],
+      "publicationYear": "1851",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9567f4005acfae8b598ffa2a7dfd752c5ae3042f4b8eda1ec4e8a995b676b1c0.xml"
+     }
+    ],
+    "sha256": "1be64a1637e034caf9cc5d17ae848e7d9984c2031377f31c8f262db39578ff14",
+    "passages": 110,
+    "characters": 76659,
+    "bytes": 172309,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg033-grc-1be64a1637e034ca.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg036",
+   "author": "Corpus hipocrático",
+   "title": "De muliebribus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg036&lang=grc&edition=e3b6066e317efc50",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg036.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg036.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg036-grc-e3b6066e317efc50.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg036-grc-e3b6066e317efc50.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg036.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg036&lang=grc&edition=e3b6066e317efc50",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg036.1st1K-grc1"
+     ],
+     "sha256": "e3b6066e317efc501f0fd8939c7b45dd6aa6ef4ab917143b1f2955b17c23618e"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De muliebribus",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 8 10-462 1853 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg036.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg036/tlg0627.tlg036.1st1K-grc1.xml",
+      "sourceSha256": "b7cb937a414bd858e59f35efe473472016daafbfa78198e5d8ae8ee4781772ff",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.532135213x?urlappend=%3Bseq=58"
+      ],
+      "publicationYear": "1853",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b7cb937a414bd858e59f35efe473472016daafbfa78198e5d8ae8ee4781772ff.xml"
+     }
+    ],
+    "sha256": "e3b6066e317efc501f0fd8939c7b45dd6aa6ef4ab917143b1f2955b17c23618e",
+    "passages": 253,
+    "characters": 303882,
+    "bytes": 650898,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg036-grc-e3b6066e317efc50.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg037",
+   "author": "Corpus hipocrático",
+   "title": "De virginum morbis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg037&lang=grc&edition=79ac8513cdde4765",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg037.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg037.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg037-grc-79ac8513cdde4765.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg037-grc-79ac8513cdde4765.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg037.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg037&lang=grc&edition=79ac8513cdde4765",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg037.1st1K-grc1"
+     ],
+     "sha256": "79ac8513cdde476545822e9fbf31a39aa91e97ccb6a9298d20c69d577363d952"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De virginum morbis",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 8 466-470 1853 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg037.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg037/tlg0627.tlg037.1st1K-grc1.xml",
+      "sourceSha256": "86b973ee79e21e0db36cc79affea528bf3855f97e9073337c8ff76c982787b24",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.532135213x?urlappend=%3Bseq=514"
+      ],
+      "publicationYear": "1853",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/86b973ee79e21e0db36cc79affea528bf3855f97e9073337c8ff76c982787b24.xml"
+     }
+    ],
+    "sha256": "79ac8513cdde476545822e9fbf31a39aa91e97ccb6a9298d20c69d577363d952",
+    "passages": 2,
+    "characters": 2795,
+    "bytes": 7821,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg037-grc-79ac8513cdde4765.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg038",
+   "author": "Corpus hipocrático",
+   "title": "De superfoetatione",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg038&lang=grc&edition=db99443cf1e33038",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg038.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg038.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg038-grc-db99443cf1e33038.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg038-grc-db99443cf1e33038.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg038.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg038&lang=grc&edition=db99443cf1e33038",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg038.1st1K-grc1"
+     ],
+     "sha256": "db99443cf1e33038855b21e49430762d1ec714eeb7da5911d7507df31ae164aa"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De superfoetatione",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 8 476-508 1853 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg038.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg038/tlg0627.tlg038.1st1K-grc1.xml",
+      "sourceSha256": "649310a00a57b6629f31fec8bd39156db1df7c29c5856e22c92adc55d7c5eb60",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.532135213x?urlappend=%3Bseq=524"
+      ],
+      "publicationYear": "1853",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/649310a00a57b6629f31fec8bd39156db1df7c29c5856e22c92adc55d7c5eb60.xml"
+     }
+    ],
+    "sha256": "db99443cf1e33038855b21e49430762d1ec714eeb7da5911d7507df31ae164aa",
+    "passages": 44,
+    "characters": 21493,
+    "bytes": 51774,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg038-grc-db99443cf1e33038.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg039",
+   "author": "Corpus hipocrático",
+   "title": "De exsectione foetus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg039&lang=grc&edition=65dd35fb65de6ce2",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg039.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg039.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg039-grc-65dd35fb65de6ce2.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg039-grc-65dd35fb65de6ce2.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg039.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg039&lang=grc&edition=65dd35fb65de6ce2",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg039.1st1K-grc1"
+     ],
+     "sha256": "65dd35fb65de6ce21edc361234c464ecfd0e7c29c4f0bc5569f3a0327dd26d67"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De exsectione foetus",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 8 512-518 1853 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg039.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg039/tlg0627.tlg039.1st1K-grc1.xml",
+      "sourceSha256": "0730e2eedc3f852b1e3eb9a7ec19db29927c9e66d7ffc854bae1618ecdb91c89",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/ucm.532135213x?urlappend=%3Bseq=560"
+      ],
+      "publicationYear": "1853",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0730e2eedc3f852b1e3eb9a7ec19db29927c9e66d7ffc854bae1618ecdb91c89.xml"
+     }
+    ],
+    "sha256": "65dd35fb65de6ce21edc361234c464ecfd0e7c29c4f0bc5569f3a0327dd26d67",
+    "passages": 6,
+    "characters": 2936,
+    "bytes": 8697,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg039-grc-65dd35fb65de6ce2.json"
+   }
+  },
+  {
+   "id": "cts-tlg0031-tlg027",
+   "author": "Nuevo Testamento",
+   "title": "Revelation",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "s. I d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0031-tlg027&lang=grc&edition=0f064c42ea8bf5c0",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0031.tlg027.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0031.tlg027.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-grc-0f064c42ea8bf5c0.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-grc-0f064c42ea8bf5c0.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0031.tlg027.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg027&lang=grc&edition=0f064c42ea8bf5c0",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0031.tlg027.perseus-grc2"
+     ],
+     "sha256": "0f064c42ea8bf5c0d41412b4456a8c4f26cb12647df48b4fa8d3d9657b52da7f"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Ἀποκάλυψις",
+      "titleLanguage": "grc",
+      "author": "New Testament",
+      "editors": [
+       "Brooke Foss Westcott",
+       "Fenton John Anthony Hort"
+      ],
+      "bibliography": "The New Testament in the original Greek New Testament Brooke Foss Westcott Fenton John Anthony Hort New York Harper and Brothers 1882-1892 Internet Archive Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0031.tlg027.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg027/tlg0031.tlg027.perseus-grc2.xml",
+      "sourceSha256": "88e304ab36ef96c010b379f80cd6d4be9cb207c08e3e21ee514b1a99ad413a88",
+      "sourceReferences": [
+       "https://archive.org/details/newtestamentinor00west_0/page/502/mode/2up",
+       "https://archive.org/details/newtestamentino00west"
+      ],
+      "publicationYear": "1882-1892",
+      "publisher": "Harper and Brothers",
+      "publicationPlace": "New York",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/88e304ab36ef96c010b379f80cd6d4be9cb207c08e3e21ee514b1a99ad413a88.xml"
+     }
+    ],
+    "sha256": "0f064c42ea8bf5c0d41412b4456a8c4f26cb12647df48b4fa8d3d9657b52da7f",
+    "passages": 406,
+    "characters": 56790,
+    "bytes": 178729,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-grc-0f064c42ea8bf5c0.json"
+   }
+  },
+  {
+   "id": "cts-tlg0033-tlg003",
+   "author": "Píndaro",
+   "title": "Nemean",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo V a. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0033-tlg003&lang=grc&edition=9c06f28aef1fab7c",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0033.tlg003.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0033.tlg003.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0033-tlg003-grc-9c06f28aef1fab7c.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0033-tlg003-grc-9c06f28aef1fab7c.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0033.tlg003.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0033-tlg003&lang=grc&edition=9c06f28aef1fab7c",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0033.tlg003.perseus-grc2"
+     ],
+     "sha256": "9c06f28aef1fab7c96a50a14f94dae45c7f3ddfa7dc5e26726f4430d8753ed14"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Νεμεονῖκαι",
+      "titleLanguage": "grc",
+      "author": "Pindar",
+      "editors": [
+       "Sir John Sandys"
+      ],
+      "bibliography": "Pindar The Odes of Pindar Sir John Sandys Harvard University Press; William Heinemann Ltd. Cambridge, MA; London 1937 Internet Archive Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0033.tlg003.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0033/tlg003/tlg0033.tlg003.perseus-grc2.xml",
+      "sourceSha256": "b46e7873b0da092d14571a794db8d41ed85d1c3b61589bad4314e88d08accbb5",
+      "sourceReferences": [
+       "https://archive.org/details/odesofpindarincl0000pind/page/n55/mode/2up",
+       "https://archive.org/details/in.ernet.dli.2015.183513/page/n45/mode/2up"
+      ],
+      "publicationYear": "1937",
+      "publisher": "Harvard University Press; William Heinemann Ltd.",
+      "publicationPlace": "Cambridge, MA; London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b46e7873b0da092d14571a794db8d41ed85d1c3b61589bad4314e88d08accbb5.xml"
+     }
+    ],
+    "sha256": "9c06f28aef1fab7c96a50a14f94dae45c7f3ddfa7dc5e26726f4430d8753ed14",
+    "passages": 761,
+    "characters": 32407,
+    "bytes": 167139,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0033-tlg003-grc-9c06f28aef1fab7c.json"
+   }
+  },
+  {
+   "id": "cts-tlg0033-tlg004",
+   "author": "Píndaro",
+   "title": "Isthmean",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo V a. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0033-tlg004&lang=grc&edition=bdd1e31b0c147cfb",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0033.tlg004.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0033.tlg004.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0033-tlg004-grc-bdd1e31b0c147cfb.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0033-tlg004-grc-bdd1e31b0c147cfb.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0033.tlg004.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0033-tlg004&lang=grc&edition=bdd1e31b0c147cfb",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0033.tlg004.perseus-grc2"
+     ],
+     "sha256": "bdd1e31b0c147cfbaab2314b3399ea67880e98783b42d4b1cead84c0141576e8"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Ἰσθμιονῖκαι",
+      "titleLanguage": "grc",
+      "author": "Pindar",
+      "editors": [
+       "Sir John Sandys"
+      ],
+      "bibliography": "Pindar The Odes of Pindar Sir John Sandys Harvard University Press; William Heinemann Ltd. Cambridge, MA; London 1937 Internet Archive Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0033.tlg004.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0033/tlg004/tlg0033.tlg004.perseus-grc2.xml",
+      "sourceSha256": "cb1628645595653c90e5b4d441a72b2e795016a1117b3943df27121064d47d82",
+      "sourceReferences": [
+       "https://archive.org/details/odesofpindarincl0000pind/page/n55/mode/2up",
+       "https://archive.org/details/in.ernet.dli.2015.183513/page/n45/mode/2up"
+      ],
+      "publicationYear": "1937",
+      "publisher": "Harvard University Press; William Heinemann Ltd.",
+      "publicationPlace": "Cambridge, MA; London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/cb1628645595653c90e5b4d441a72b2e795016a1117b3943df27121064d47d82.xml"
+     }
+    ],
+    "sha256": "bdd1e31b0c147cfbaab2314b3399ea67880e98783b42d4b1cead84c0141576e8",
+    "passages": 476,
+    "characters": 19178,
+    "bytes": 103158,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0033-tlg004-grc-bdd1e31b0c147cfb.json"
+   }
   }
  ],
  "pdfPolicy": {
