@@ -1708,7 +1708,7 @@ function display(rows,query,phase){
  if(S.searchComplete)$("result-state").dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
  $("result-state").textContent=ordered.length+" "+titles.matching+" · "+Math.min(S.visibleResultCount,shown.length)+" "+titles.visible+(strictAcademic&&complementary.length?" · "+complementary.length+" "+(S.lang==="en"?"complementary":S.lang==="fr"?"complémentaires":"complementarios"):"")+(phase?" · "+phase:"");
  const evidenceRows=S.questionTopics?.length?deduped.map(r=>({...r,evidenceClass:academicEvidenceClass(r)})):[];
- const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId,evidenceGroups:window.VitruviaQuestionIntent?.evidenceGroups?.(evidenceRows,S.questionTopics)||[]};
+ const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId,evidenceGroups:window.VitruviaQuestionIntent?.evidenceGroups?.(evidenceRows,S.questionTopics,term=>window.VitruviaTorchRank?.variants(term)||[])||[]};
  window.VitruviaSearchSnapshot=snapshot;
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
@@ -1840,7 +1840,7 @@ async function search(){
  const planner=window.VitruviaQuestionIntent;
  const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
  const follow=turn.followup,needsSubject=turn.requiresContext;
- conversationState={subject:turn.subject};q=turn.query;
+ conversationState={subject:turn.subject,topics:turn.topics||[]};q=turn.query;
  S.questionTopics=[];
  const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete engineTrace.dataset[key];
  document.body.classList.remove("vr-fast-local");
@@ -1931,7 +1931,7 @@ async function search(){
  // Mostrar la ficha inicial sin esperar bibliotecas extensas ni APIs secundarias.
  document.body.classList.add("vitruvia-reading");
  window.VitruviaSearchSnapshot={query:q,rows:[]};
- window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,semanticQuestion,originalQuery,conversation:follow?{subject:turn.subject,resolved:turn.query}:null}}));
+ window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,semanticQuestion,originalQuery,conversation:follow?{subject:turn.subject||turn.topics?.join(" / "),resolved:turn.query}:null}}));
  const contextualRetrieval=follow?q:window.VitruviaConversation?.retrievalQuery(q)||q;
  if(contextualRetrieval!==q)questionPlan={...questionPlan,kind:"followup",topic:contextualRetrieval,queries:[]};
  $("clear-search").hidden=false;
@@ -2178,14 +2178,15 @@ async function search(){
     });
    }else if(!isPerson||!mentionNames.length){
     const baseTerms=queryTopics.length?queryTopics:[q];
-    const spellings=[...new Set(baseTerms.flatMap(term=>[term,...(norm(term)==="logos"?["λόγος"]:[]),...(["all","ai","concept"].includes(mode)?window.VitruviaTorchRank?.variants(term)||[]:[])]))].slice(0,12);
+    const spellingGroups=baseTerms.map(term=>[term,...(norm(term)==="logos"?["λόγος"]:[]),...(["all","ai","concept"].includes(mode)?window.VitruviaTorchRank?.variants(term)||[]:[])].slice(0,5));
+    const spellings=[...new Set(spellingGroups.flat())].slice(0,12);
     verified=await window.ClassicsCorpusSearch.searchPassages(spellings,{
-     limit:180,maxPerEdition:7,includeOCR:false
+     limit:180,maxPerEdition:7,includeOCR:false,balanceGroups:comparisonTerms.length?spellingGroups:null
     });
    }
    return verified.map((p,index)=>({
     type:"passage",kind:"classic-passage",curatedAcademic:true,exactTextMatch:!authorIds.length&&(!p.term||norm(p.term)===norm(q)),
-    semanticVariant:!authorIds.length&&p.term&&norm(p.term)!==norm(q)?p.term:null,matchedQuery:!authorIds.length?p.term:null,
+    semanticVariant:!authorIds.length&&p.term&&norm(p.term)!==norm(q)?p.term:null,matchedQuery:!authorIds.length?p.term:null,matchedTerms:!authorIds.length?p.matchedTerms||[p.term].filter(Boolean):[],
     workId:p.workId,locus:p.locus,edition:p.edition||p.source,sourcePath:p.source,language:p.language,originalText:p.originalText,
     title:p.author+" · "+p.title+" · "+(p.locus||"pasaje"),
     author:(languageNames[p.language]||p.language)+(p.edition?" · "+p.edition:""),
