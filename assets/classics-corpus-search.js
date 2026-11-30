@@ -460,14 +460,18 @@ function balancedPreview(rows,groups,limit){
  for(const r of rows){if(out.length>=limit)break;if(!seen.has(r)){seen.add(r);out.push(r)}}
  return out;
 }
-async function searchPassages(terms,{limit=600,workId="",language="",languages=null,maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0,includeOCR=true,balanceGroups=null}={}){
+async function searchPassages(terms,{limit=600,workId="",language="",languages=null,maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0,includeOCR=true,balanceGroups=null,signal=null,progressLimit=0}={}){
+ const checkCancelled=()=>{if(signal?.aborted)throw new DOMException("Search cancelled","AbortError")};
+ checkCancelled();
  const queries=[...new Set((Array.isArray(terms)?terms:[terms]).map(q=>String(q||"").trim()).filter(q=>/\p{L}/u.test(q)&&fold(q).length>=1))].slice(0,12);
  if(!queries.length)return [];
  const groups=!allMatches&&Array.isArray(balanceGroups)?balanceGroups.slice(0,3).map(g=>Array.isArray(g)?g.filter(t=>queries.some(q=>fold(q)===fold(t))):[]).filter(g=>g.length):[];
  if(workId==="vitruvius-recensio-la"){workId="vitruvius";language="la"}
  const all=await registry(),hasGreek=queries.some(q=>/[Ͱ-Ͽἀ-῿]/u.test(q));
+ checkCancelled();
  /* Misma puerta: si se pidió una obra concreta no hay nada que filtrar. */
  const gate=workId?null:await indexGate(queries);
+ checkCancelled();
  const eligible=all.filter(e=>throughGate(gate,e)&&(!workId||e.workId===workId)&&(!language||e.language===language)&&(!languages||languages.includes(e.language))&&(includeOCR||e.format!=="historical-ocr-pages")&&
   (workId||e.format!=="remote-json-passages"||(e.language==="grc"?(hasGreek||e.workId===workId)&&window.ClassicsOffsiteGreek?.mightContain(e,queries):e.language==="la"?(queries.some(q=>!/[Ͱ-Ͽἀ-῿]/u.test(q))||e.workId===workId)&&window.ClassicsOffsiteLatin?.mightContain(e,queries):false)));
  /* Esta vía la usan las concordancias que se piden completas: la puerta del
@@ -486,10 +490,12 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
  if(preferred)targets.sort((a,b)=>(a.language===preferred?-1:0)-(b.language===preferred?-1:0));
  const rows=[];let loaded=0,failed=0,failures=[];
  for(let offset=0;offset<targets.length;offset+=4){
+  checkCancelled();
   await Promise.all(targets.slice(offset,offset+4).map(async e=>{
    let d;
    try {d=e.format==="html-text"?await loadHtml(e):e.format==="structured-bilingual"?await loadStructured(e):e.format==="critical-indexed-latin"?await loadCriticalIndexed(e):e.format==="historical-ocr-pages"?await loadHistoricalOcr(e):await loadJson(e)}
    catch(err){failed++;failures.push({workId:e.workId,language:e.language,path:e.path});return}
+   if(signal?.aborted)return;
    if(!d?.passages?.length&&workId){cache.delete(e.path);try{if(e.format==="structured-bilingual")d=await loadStructured(e);else if(e.format==="critical-indexed-latin")d=await loadCriticalIndexed(e);else if(e.format==="json-passages"){const raw=await fetch(e.path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});if(raw?.workId===(e.sourceWorkId||e.workId)&&raw.language===e.language&&Array.isArray(raw.passages))d=raw}}catch{}}
    if(!d?.passages?.length){failed++;failures.push({workId:e.workId,language:e.language,path:e.path});return}
    loaded++;
@@ -517,8 +523,9 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
     ++editionUnits;if(!allMatches&&(groups.length?groupCounts.every(n=>n>=maxPerEdition):editionUnits>=maxPerEdition))break;
    }
   }));
+  checkCancelled();
   if(typeof onProgress==="function"){
-   try{onProgress({checked:Math.min(offset+4,targets.length),total:targets.length,loaded,failed,matched:rows.length,rows:rows.slice()})}catch{}
+   try{onProgress({checked:Math.min(offset+4,targets.length),total:targets.length,loaded,failed,matched:rows.length,rows:progressLimit>0?rows.slice(0,progressLimit):rows.slice()})}catch{}
   }
  }
  lastDiagnostics={mode:"passages",registrySource:registered===LEGACY?"fallback":"verified-registry",
