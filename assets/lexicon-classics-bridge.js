@@ -3,31 +3,34 @@
  */
 (()=>{
 "use strict";
+const ui=()=>document.getElementById("lx-ui")?.value||document.documentElement.dataset.uiLang||document.documentElement.lang||"en";
+const L=(en,es,fr)=>ui()==="es"?es:ui()==="fr"?fr:en;
+const passageStats=(occ,n,selected)=>L(occ+" match"+(occ===1?"":"es")+" · "+n+" passage"+(n===1?"":"s")+(selected?" · ordered by locus":" · limited global preview per edition"),occ+" coincidencia"+(occ===1?"":"s")+" · "+n+" pasaje"+(n===1?"":"s")+(selected?" · ordenados por locus":" · vista global limitada por edición"),occ+" occurrence"+(occ===1?"":"s")+" · "+n+" passage"+(n===1?"":"s")+(selected?" · classés par locus":" · aperçu global limité par édition"));
 const input=document.getElementById("lx-q"),results=document.getElementById("lx-results");
 if(!input||!results)return;
 const parent=document.createElement("section");parent.id="lx-classics-bridge";
 parent.className="lx-library-bridge";
-const title=document.createElement("h3");title.textContent="Bibliotheca · búsqueda en todas las ediciones indexadas";
+const title=document.createElement("h3");title.textContent=L("Bibliotheca · search all indexed editions","Bibliotheca · búsqueda en todas las ediciones indexadas","Bibliotheca · recherche dans toutes les éditions indexées");
 title.className="lx-library-heading";
 const note=document.createElement("p");note.textContent="Buscar la forma exacta en los textos clásicos griegos, latinos y las traducciones alojadas. No sustituye la lematización de Lexicon ni supone que las versiones estén alineadas por loci.";
 note.className="lx-library-note";
-const button=document.createElement("button");button.type="button";button.textContent="Buscar término en el corpus completo";
+const button=document.createElement("button");button.type="button";button.textContent=L("Search term across the complete corpus","Buscar término en el corpus completo","Chercher le terme dans tout le corpus");
 button.className="lx-library-button";
-const semantic=document.createElement("button");semantic.type="button";semantic.textContent="Buscar conceptos documentados";semantic.className="lx-library-button";
+const semantic=document.createElement("button");semantic.type="button";semantic.textContent=L("Search documented concepts","Buscar conceptos documentados","Chercher les concepts documentés");semantic.className="lx-library-button";
 const status=document.createElement("p");status.setAttribute("role","status");status.className="lx-library-status";
 const list=document.createElement("div");list.className="lx-library-list";list.id="lx-library-passages";list.tabIndex=-1;
 const workSummary=document.createElement("section");workSummary.className="lx-library-work-overview";
 workSummary.hidden=true;workSummary.setAttribute("aria-label","Libros que contienen la palabra y frecuencias por edición");
 const controls=document.createElement("div");controls.className="lx-library-actions";controls.append(button,semantic);
 const translationLabel=document.createElement("label");translationLabel.className="lx-library-translation-label";
-translationLabel.textContent="Traducción del pasaje · ";
+translationLabel.textContent=L("Passage translation · ","Traducción del pasaje · ","Traduction du passage · ");
 const translationSelect=document.createElement("select");
 translationSelect.id="lx-library-translation-lang";translationSelect.setAttribute("data-content-language","");
-translationSelect.setAttribute("aria-label","Idioma para traducir los pasajes de la obra seleccionada");
+translationSelect.setAttribute("aria-label",L("Translation language for the selected work","Idioma para traducir los pasajes de la obra seleccionada","Langue de traduction de l’œuvre sélectionnée"));
 for(const [code,name] of [["es","Español"],["en","English"],["fr","Français"]]){
  const option=document.createElement("option");option.value=code;option.textContent=name;translationSelect.append(option);
 }
-translationSelect.value="en";
+translationSelect.value=["en","es","fr"].includes(ui())?ui():"en";
 translationLabel.append(translationSelect);controls.append(translationLabel);
 const styles=document.createElement("style");
 const selectedTitleStyle=document.createElement("style");selectedTitleStyle.textContent="#lx-classics-bridge h4.lx-selected-work-title{font:600 clamp(24px,2.1vw,34px)/1.3 Georgia,serif!important;color:#e2bf80!important;margin:24px 0 8px!important;overflow-wrap:anywhere}html[data-theme=\"light\"] #lx-classics-bridge h4.lx-selected-work-title{color:#795322!important}#lx-classics-bridge .lx-selected-work-term{font:400 14px/1.4 system-ui;color:inherit;opacity:.8;margin:0 0 12px}";document.head.appendChild(selectedTitleStyle);
@@ -51,7 +54,7 @@ else if(grid)grid.parentNode.insertBefore(parent,grid);
 else results.parentNode.insertBefore(parent,results);
 let serial=0;
 let translationContext=null,selectedLiteralRows=[];
-const translationNames={es:"castellano",en:"inglés",fr:"francés"};
+const translationNames={get es(){return L("Spanish","castellano","espagnol")},get en(){return L("English","inglés","anglais")},get fr(){return L("French","francés","français")}};
 const translationDataCache=new Map();
 const externalTranslationHosts=new Set(["penelope.uchicago.edu","www.gutenberg.org","archive.org","adfonteslibrary.org"]);
 let externalTranslationsTask=null;
@@ -118,7 +121,7 @@ function appendTranslation(card,row,editions){
  block.setAttribute("aria-label","Traducción vinculada al pasaje original");
  const note=document.createElement("p");
  note.className="lx-library-translation-note";
- note.textContent="Consultando traducción editorial por obra y locus…";
+ note.textContent=L("Retrieving editorial translation by work and locus…","Consultando traducción editorial por obra y locus…","Recherche de la traduction éditoriale par œuvre et locus…");
  block.append(note);
  disclosure.append(block);card.append(disclosure);
 
@@ -208,9 +211,9 @@ function editionConnections(row,editions){
  const actions=document.createElement("p");actions.className="lx-library-edition-actions";
  const workUrl=new URL("bibliotheca-graeca-latina.html",location.href);
  workUrl.searchParams.set("work",row.workId);workUrl.searchParams.set("q",input.value.trim());
- const bibliotheca=document.createElement("a");bibliotheca.href=workUrl.href;bibliotheca.textContent="Buscar esta palabra en todas las ediciones de la obra";actions.append(bibliotheca);
+ const bibliotheca=document.createElement("a");bibliotheca.href=workUrl.href;bibliotheca.textContent=L("Search this word in all editions of the work","Buscar esta palabra en todas las ediciones de la obra","Chercher ce mot dans toutes les éditions de l’œuvre");actions.append(bibliotheca);
  const academicUrl=new URL("classics-work-record.html",location.href);academicUrl.searchParams.set("work",row.workId);
- const academic=document.createElement("a");academic.href=academicUrl.href;academic.textContent="Ficha crítica de obra · códices e IIIF";actions.append(academic);
+ const academic=document.createElement("a");academic.href=academicUrl.href;academic.textContent=L("Critical work record · codices and IIIF","Ficha crítica de obra · códices e IIIF","Notice critique de l’œuvre · codices et IIIF");actions.append(academic);
  const vitruviaUrl=new URL("vitruvia.html",location.href);
  vitruviaUrl.searchParams.set("q",input.value.trim());
  vitruviaUrl.searchParams.set("mode","all");
@@ -292,7 +295,7 @@ function addResult(row,editions,selectedPreview=false){
  reference.textContent=shortLocus?"Locus · "+shortLocus:"Locus · not recorded";
  if(rawLocus)reference.title=rawLocus;
  const count=document.createElement("small");count.className="lx-library-count";
- count.textContent=" · "+row.hitsInPassage+" coincidencia"+(row.hitsInPassage===1?"":"s")+" en este pasaje";
+ count.textContent=L(" · "+row.hitsInPassage+" match"+(row.hitsInPassage===1?"":"es")+" in this passage"," · "+row.hitsInPassage+" coincidencia"+(row.hitsInPassage===1?"":"s")+" en este pasaje"," · "+row.hitsInPassage+" occurrence"+(row.hitsInPassage===1?"":"s")+" dans ce passage");
  const excerpt=document.createElement("p");excerpt.className="lx-library-excerpt";excerpt.lang=row.language==="grc"?"grc":row.language==="la"?"la":row.language||"";
  const raw=String(row.originalText||row.excerpt||"");
  const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ");
@@ -315,7 +318,7 @@ function addResult(row,editions,selectedPreview=false){
  const source=document.createElement("p");source.className="lx-library-meta";
  source.textContent="Fuente digital: "+(row.attribution||row.source||"Registro sin atribución detallada");
  const copy=document.createElement("button");copy.type="button";copy.className="lx-library-cite-button";
- copy.textContent="Copiar referencia y pasaje";
+ copy.textContent=L("Copy reference and passage","Copiar referencia y pasaje","Copier la référence et le passage");
  copy.addEventListener("click",async()=>{
   const citation=[row.author,row.title,row.locus,row.language,row.edition].filter(Boolean).join(" · ");
   const text=[citation,row.excerpt,"Fuente digital: "+(row.source||"sin ruta"),safeUrl(row.link),"Portal consultado: Vitruvius Digital Library · DOI del proyecto: https://doi.org/10.5281/zenodo.23868911 (no identifica ni certifica la edición clásica citada)"].filter(Boolean).join("\n");
@@ -334,7 +337,7 @@ function addSummaryResult(row){
   const b=new URL("bibliotheca-graeca-latina.html",location.href);
   b.searchParams.set("work",row.workId);
   b.searchParams.set("q",row.matchedTerm||input.value.trim());
-  const link=document.createElement("a");link.href=b.href;link.textContent="Consultar obra en Bibliotheca";actions.append(link);
+  const link=document.createElement("a");link.href=b.href;link.textContent=L("View work in Bibliotheca","Consultar obra en Bibliotheca","Consulter l’œuvre dans Bibliotheca");actions.append(link);
  }
  const v=new URL("vitruvia.html",location.href);
  v.searchParams.set("q",row.matchedTerm||input.value.trim());v.searchParams.set("mode","all");
@@ -410,7 +413,7 @@ function selectedWorkReaderLink(workId,language){
  const a=document.createElement("a");a.className="lx-selected-work-reader";
  const url=new URL("classics-simple-parallel.html",location.href);
  url.search=new URLSearchParams({work:workId,left:language,right:"auto-"+(translationSelect.value||"en")}).toString();
- a.href=url.href;a.textContent="Leer obra · Visor simple";a.setAttribute("aria-label","Read complete work in simplified reader");return a;
+ a.href=url.href;a.textContent=L("Read work · Simple reader","Leer obra · Visor simple","Lire l’œuvre · Lecteur simple");a.setAttribute("aria-label",L("Read complete work in simplified reader","Leer obra completa en el visor simple","Lire l’œuvre complète dans le lecteur simple"));return a;
 }
 async function openIndexedPassages(id,meta,term,panel,trigger){
  const token=++inlineRevision;
@@ -530,12 +533,11 @@ function showLiteralRows(rows,editions){
   heading.dataset.workId=workId;
   const header=document.createElement("div");header.className="lx-library-work-header";
   const name=document.createElement("h4");if(selectedWorkId===workId)name.classList.add("lx-selected-work-title");
-  name.textContent=(selectedWorkId===workId?"Obra seleccionada · ":"")+
+  name.textContent=(selectedWorkId===workId?L("Selected work · ","Obra seleccionada · ","Œuvre sélectionnée · "):"")+
    [first.author,first.title].filter(Boolean).join(" · ");
   const occ=ordered.reduce((n,row)=>n+(Number(row.hitsInPassage)||0),0);
   const stats=document.createElement("p");stats.className="lx-library-meta";
-  stats.textContent=occ+" coincidencia"+(occ===1?"":"s")+" · "+ordered.length+" pasaje"+(ordered.length===1?"":"s")+
-   (selectedWorkId===workId?" · ordenados por locus":" · vista global limitada por edición");
+  stats.textContent=passageStats(occ,ordered.length,selectedWorkId===workId);
   if(selectedWorkId===workId){const readerLink=selectedWorkReaderLink(workId,first.language);if(readerLink){name.append(document.createTextNode(" "),readerLink)}}
   header.append(name,stats);
   if(selectedWorkId===workId&&translationContext?.workId===workId){
@@ -549,7 +551,7 @@ function showLiteralRows(rows,editions){
   if(selectedWorkId!==workId){
    const show=document.createElement("button");show.type="button";
    show.className="lx-library-button";
-   show.textContent="Ver todos los pasajes de esta obra";
+   show.textContent=L("View all passages from this work","Ver todos los pasajes de esta obra","Voir tous les passages de cette œuvre");
    show.setAttribute("aria-label","Mostrar primero todos los pasajes de "+[first.author,first.title].filter(Boolean).join(", "));
    show.addEventListener("click",()=>{void selectLibraryWork(workId)});
    header.append(show);
@@ -680,7 +682,7 @@ async function selectLibraryWork(workId,meta=null,inflections=false){
   }
   showLiteralRows(selected,currentEditions);
   const count=selected.reduce((n,r)=>n+(Number(r.hitsInPassage)||0),0);
-  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+count+" coincidencias de "+(selected.some(row=>row.conceptEquivalent)?"formas latinas de ratio (equivalencia contextual de λόγος)":inflections?"formas flexionadas del lema":"grafía exacta por lengua")+" mostradas en "+selected.length+" pasajes de la obra seleccionada, ordenados por locus."+(diagnostic.failed?" Algunas ediciones no pudieron cargarse.":"");
+  status.textContent=[selected[0]?.author,selected[0]?.title].filter(Boolean).join(" · ")+": "+passageStats(count,selected.length,true)+" · "+(selected.some(row=>row.conceptEquivalent)?L("Latin forms of ratio (contextual equivalent of λόγος)","formas latinas de ratio (equivalencia contextual de λόγος)","formes latines de ratio (équivalent contextuel de λόγος)"):inflections?L("inflected lemma forms","formas flexionadas del lema","formes fléchies du lemme"):L("exact spelling by language","grafía exacta por lengua","graphie exacte par langue"))+(diagnostic.failed?L(" · Some editions could not be loaded."," · Algunas ediciones no pudieron cargarse."," · Certaines éditions n’ont pas pu être chargées."):"");
   const section=[...list.querySelectorAll(".lx-library-work-group")].find(e=>e.dataset.workId===workId);
   (section||list).scrollIntoView({behavior:"auto",block:"start"});
   // Translations are populated by the existing per-passage reader; do not block original text on them.
