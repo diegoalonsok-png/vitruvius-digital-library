@@ -7,7 +7,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 from functools import lru_cache
-from query_plan import retrieval_focus
+from query_plan import retrieval_focus, contextual_questions
 
 import torch
 from fastapi import FastAPI, HTTPException
@@ -202,7 +202,11 @@ def ask(body: AskRequest):
         records, matrix = documentary_index()
         indexed = time.perf_counter()
         # Only previous questions provide context, not unverified generated answers.
-        context = " ".join(t.question for t in body.history[-2:])
+        context_mode = os.getenv("VITRUVIA_CONTEXT_MODE", "legacy")
+        if context_mode not in ("legacy", "conservative"):
+            raise ValueError("Invalid context mode")
+        history_questions = [t.question for t in body.history]
+        context = " ".join(contextual_questions(body.question, history_questions) if context_mode == "conservative" else history_questions[-2:])
         queries = ["query: " + body.question]
         if context:
             queries.append("query: " + context + " " + body.question)
@@ -226,7 +230,8 @@ def ask(body: AskRequest):
             raise ValueError("Invalid scores")
         # E5 scores are similarities, not calibrated probabilities. Deployment
         # must supply an empirically calibrated threshold rather than guess.
-        threshold = float(os.environ["VITRUVIA_MIN_FOCUS_SIMILARITY" if focus else "VITRUVIA_MIN_SIMILARITY"])
+        threshold_name = ("VITRUVIA_MIN_CONTEXT_FOCUS_SIMILARITY" if focus else "VITRUVIA_MIN_CONTEXT_GATE_SIMILARITY") if context_mode == "conservative" else ("VITRUVIA_MIN_FOCUS_SIMILARITY" if focus else "VITRUVIA_MIN_SIMILARITY")
+        threshold = float(os.environ[threshold_name])
         if not -1 <= threshold <= 1:
             raise ValueError("Invalid threshold")
         chosen, seen = [], set()
@@ -256,6 +261,7 @@ def ask(body: AskRequest):
                 "answer_sentences": answer_sentences, "sources": [item.model_dump() for item in chosen],
                 "embedding_model": EMBED_MODEL, "coverage": len(records),
                 "retrieval_mode": "focused-experimental" if focus else "baseline",
+                "context_mode": context_mode, "context_used": bool(context),
                 "timing_ms": {"index": round((indexed-started)*1000, 2),
                               "embedding": round((embedded-indexed)*1000, 2),
                               "ranking": round((ranked_at-embedded)*1000, 2),
