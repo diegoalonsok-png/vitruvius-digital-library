@@ -203,35 +203,50 @@ function followup(query,subject){
 }
 // A small session state separates the principal subject from the last task.
 // Explicit new subjects replace it; ambiguous references never invent an entity.
+function comparisonFollowup(query,previous){
+ const q=norm(query),topics=Array.isArray(previous?.topics)?previous.topics.filter(x=>typeof x==='string'&&x.length<=160).slice(0,2):[];
+ if(topics.length!==2)return null;
+ const index=/^(?:y )?(?:el|la) primer[oa]$|^(?:and )?the first(?: one)?$|^(?:et )?le premier$/.test(q)?0:/^(?:y )?(?:el|la) segund[oa]$|^(?:and )?the second(?: one)?$|^(?:et )?le second$/.test(q)?1:-1;
+ if(index>=0)return{query:topics[index],subject:topics[index],topics:[],followup:true,requiresContext:false};
+ const relation=/^(?:y )?(?:que tienen en comun|en que se parecen|cuales son sus diferencias|en que se diferencian|compara ambos|compara los dos|compara las dos)$|^(?:and )?(?:what do they have in common|how do they differ|compare both)$|^(?:et )?(?:qu ont ils en commun|compare les deux)$/.test(q);
+ const sources=/^(?:y )?(?:dame|muestrame|cita) (?:las )?(?:fuentes|referencias|pasajes) (?:de ambos|de los dos|de ambas|de las dos)$|^(?:show me|give me) (?:the )?(?:sources|references|passages) (?:for|of) both$/.test(q);
+ if(relation||sources)return {query:'Compara '+topics[0]+' con '+topics[1],subject:previous.subject||'',topics,followup:true,requiresContext:false,focus:sources?'sources':'comparison'};
+ return null;
+}
 function conversationTurn(query,previous,parseFact){
  const raw=String(query||'').trim(),prior=String(previous?.subject||'').trim();
+ const comparative=comparisonFollowup(raw,previous);
+ if(comparative)return comparative;
  const expanded=followup(raw,prior),requiresContext=!expanded&&!!followup(raw,'__context__');
- if(expanded)return {query:expanded.query,subject:prior,followup:true,requiresContext:false};
+ if(expanded){const p=plan(expanded.query);return {query:expanded.query,subject:prior,topics:p?.kind==='comparison'?p.queries:[],followup:true,requiresContext:false};}
  if(requiresContext)return {query:raw,subject:prior,followup:false,requiresContext:true};
  const p=plan(raw),f=typeof parseFact==='function'?parseFact(raw):null;
  let subject=p?.kind==='definition'||p?.kind==='reading'?p.topic:f?.prop?f.subject:'';
  if(!subject&&f?.question&&!p&&/^(?:quien (?:es|fue|era)|who (?:is|was)|qui (?:est|etait))\b/.test(norm(raw)))subject=f.subject;
  if(!subject&&!p&&!f?.question&&raw.split(/\s+/).length<=6&&!/[?!¿¡]/.test(raw))subject=raw.replace(/^(?:hablame de|háblame de|tell me about|parlez-moi de)\s+/i,'');
- return {query:raw,subject:subject.length<=160?subject:'',followup:false,requiresContext:false};
+ return {query:raw,subject:subject.length<=160?subject:'',topics:p?.kind==='comparison'?p.queries:[],followup:false,requiresContext:false};
 }
-function evidenceGroups(rows,topics){
+function evidenceGroups(rows,topics,variants){
+ const aliases=typeof variants==='function'?variants:()=>[];
  const normText=x=>' '+norm(x)+' ',seen=new Set();
  const safeTopics=[...new Set((topics||[]).filter(x=>typeof x==='string'&&norm(x).length>=2))].slice(0,3);
- const groups=safeTopics.map(topic=>({topic,primary:[],research:[],context:[]}));
+ const groups=safeTopics.map(topic=>({topic,primary:[],research:[],context:[],counts:{primary:0,research:0,context:0}}));
  for(const r of rows||[]){
   if(!r?.title||!r?.link||!/^(?:https:\/\/|[a-z0-9][a-z0-9_/-]*\.html(?:[?#]|$))/i.test(r.link))continue;
-  const key=[r.link,r.locus||'',r.edition||''].join('|');if(seen.has(key))continue;seen.add(key);
+  const key=r.workId&&r.locus&&r.edition?[r.workId,r.edition,r.language||'',r.locus].join('|'):[r.link,r.locus||'',r.edition||''].join('|');if(seen.has(key))continue;seen.add(key);
   const kind=r.evidenceClass==='document'&&r.locus&&r.edition?'primary':r.evidenceClass==='research-record'||r.evidenceClass==='catalogue'||r.evidenceClass==='institution'?'research':'context';
   const field=normText([r.title,r.author,r.excerpt,r.latin,r.greek,r.translation,r.originalText,r.matchedQuery].filter(Boolean).join(' '));
   for(const g of groups){
    const term=norm(g.topic),tokens=term.split(' ').filter(x=>x.length>1);
    const direct=field.includes(' '+term+' ')||tokens.length>1&&tokens.every(t=>field.includes(' '+t+' '));
-   if(direct&&g[kind].length<3)g[kind].push(r);
+   const alternate=!direct&&!!r.matchedQuery&&[...aliases(g.topic)].some(v=>norm(v)===norm(r.matchedQuery));
+   if(direct||alternate){g.counts[kind]++;if(g[kind].length<3)g[kind].push(alternate?{...r,variantMatch:r.matchedQuery}:r);}
+
   }
  }
  return groups;
 }
-root.VitruviaQuestionIntent={conversationTurn,evidenceGroups,followup,plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates,libraryReadingCandidates,showReading:query=>{if(typeof document!=='undefined'&&readingIntent(query)&&(!panel||panel.hidden||panel.dataset.query!==query))render(query)}};
+root.VitruviaQuestionIntent={comparisonFollowup,conversationTurn,evidenceGroups,followup,plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates,libraryReadingCandidates,showReading:query=>{if(typeof document!=='undefined'&&readingIntent(query)&&(!panel||panel.hidden||panel.dataset.query!==query))render(query)}};
 if(typeof document==='undefined')return;
 let panel,request=null,renderId=0;
 function render(q,conversation=null){
