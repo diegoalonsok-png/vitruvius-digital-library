@@ -56,7 +56,14 @@ function translate(text,source,target,host,manual){
  const task=schedule(()=>{
   const api=window.VitruviaInlineTranslation;
   if(!api?.translatePreview)throw Error("Fast translation service unavailable");
-  return api.translatePreview(text,source,target);
+  // Selected loci can exceed the short preview provider limit.
+  // Use the existing bounded full-passage engine instead of rejecting them.
+  const long=new TextEncoder().encode(text).length>400;
+  if(long&&api.translate)return api.translate(text,source,target);
+  return api.translatePreview(text,source,target).catch(error=>{
+   if(!api.translate)throw error;
+   return api.translate(text,source,target);
+  });
  },host,manual);
  cache.set(key,task);
  task.then(value=>rememberTranslation(key,value),()=>cache.delete(key));
