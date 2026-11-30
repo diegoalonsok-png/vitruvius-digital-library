@@ -150,6 +150,46 @@ def documentary_index():
         raise ValueError("Invalid evidence or vectors")
     return records, torch.nn.functional.normalize(matrix.float(), dim=1)
 
+# Use the same E5 encoder for sentence-level retrieval. No generated claims.
+# Keep the selected sentences verbatim and retain their source numbers.
+def sentence_candidates(sources):
+    candidates = []
+    for source_id, source in enumerate(sources, 1):
+        excerpt = source.excerpt.strip()
+        for sentence in re.split(r"(?<=[.!?;])\s+|\n+", excerpt)[:8]:
+            sentence = sentence.strip()
+            if 45 <= len(sentence) <= 900 and len(re.findall(r"\w+", sentence)) >= 6:
+                candidates.append((source_id, sentence))
+    return candidates[:48]
+
+def select_answer_sentences(candidates, scores, threshold, limit=3):
+    if len(candidates) != len(scores) or not torch.isfinite(scores).all():
+        raise ValueError("Invalid sentence similarities")
+    selected, seen, used_sources = [], set(), set()
+    # Prefer independent evidence; never duplicate a sentence or invent text.
+    for i in torch.argsort(scores, descending=True, stable=True).tolist():
+        if scores[i].item() < threshold:
+            break
+        source_id, sentence = candidates[i]
+        key = " ".join(sentence.casefold().split())
+        if key in seen or source_id in used_sources:
+            continue
+        selected.append({"text": sentence, "source": source_id})
+        seen.add(key)
+        used_sources.add(source_id)
+        if len(selected) == limit:
+            break
+    return selected
+
+def extract_answer(question_vectors, sources, threshold):
+    candidates = sentence_candidates(sources)
+    if not candidates:
+        return []
+    vectors = torch.nn.functional.normalize(embeddings(["passage: " + sentence for _, sentence in candidates]).float().cpu(), dim=1)
+    similarities = vectors @ question_vectors.T
+    score = similarities[:, 0] if question_vectors.shape[0] == 1 else .8 * similarities[:, 0] + .2 * similarities[:, 1]
+    return select_answer_sentences(candidates, score, threshold)
+
 @app.post("/api/vitruvia/ask")
 def ask(body: AskRequest):
     started = time.perf_counter()
@@ -188,13 +228,24 @@ def ask(body: AskRequest):
             chosen.append(item)
             if len(chosen) == 8:
                 break
-        # Extractive organization: no second generative model, no fabricated synthesis.
+        ranked_at = time.perf_counter()
+        # Sentence thresholds must be calibrated separately from passage thresholds.
+        # If unavailable, retain the documentary excerpts instead of guessing.
+        answer_threshold = os.getenv("VITRUVIA_MIN_SENTENCE_SIMILARITY")
+        answer_sentences = []
+        if chosen and answer_threshold is not None:
+            calibrated = float(answer_threshold)
+            if not -1 <= calibrated <= 1:
+                raise ValueError("Invalid sentence threshold")
+            answer_sentences = extract_answer(vectors, chosen, calibrated)
         return {"engine": "pytorch", "status": "retrieved" if chosen else "insufficient",
-                "answer": None, "sources": [item.model_dump() for item in chosen],
+                "answer": None, "answer_kind": "extractive" if answer_sentences else "none",
+                "answer_sentences": answer_sentences, "sources": [item.model_dump() for item in chosen],
                 "embedding_model": EMBED_MODEL, "coverage": len(records),
                 "timing_ms": {"index": round((indexed-started)*1000, 2),
                               "embedding": round((embedded-indexed)*1000, 2),
-                              "ranking": round((time.perf_counter()-embedded)*1000, 2),
+                              "ranking": round((ranked_at-embedded)*1000, 2),
+                              "answer_selection": round((time.perf_counter()-ranked_at)*1000, 2),
                               "total": round((time.perf_counter()-started)*1000, 2)}}
     except Exception as exc:
         raise HTTPException(503, "Semantic index or model unavailable") from exc
