@@ -1,6 +1,7 @@
 /* Alphabetical Greek LSJ reader, integrated in Lexicon; loaded only on demand. */
 (()=>{
 "use strict";
+const front=document.getElementById("lx-dictionary-grc");
 const open=document.createElement("button");open.id="lx-open-lsj";open.className="lx-btn";open.type="button";open.setAttribute("aria-haspopup","dialog");
 const base=new URL("../data/lexicon/lsj-full/",document.currentScript.src);
 const alphabet=[..."αβγδεζηθικλμνξοπρστυφχψω"];
@@ -50,9 +51,9 @@ function build(){
  select.onchange=()=>{group=select.value;filter="";input.value="";page=0;void load()};
  controls.onsubmit=e=>{e.preventDefault();const k=fold(input.value);if(!k){filter="";page=0;void load();return}const match=bucket(k),first=[...k][0];letter=alphabet.includes(first)?first:"other";filter=k;updateGroups();const exact=groups.find(b=>b===match);if(exact)group=exact;else if(k.length===1){group=groups[0]||"";filter=""}else{group="";}select.value=group;page=0;void load()};
  prev.onclick=()=>navigate(-1);next.onclick=()=>navigate(1);
- dialog.addEventListener("close",()=>{++sequence;if(open.isConnected)open.focus();else document.getElementById("lx-q")?.focus()});
+ dialog.addEventListener("close",()=>{++sequence;if(open.isConnected)open.focus();else if(front?.isConnected)front.focus();else document.getElementById("lx-q")?.focus()});
 }
-function localize(){t=strings[language()];open.textContent=t.open;if(!dialog)return;for(const k of ["title","close","hint","go","prev","next"])ui[k].textContent=t[k];ui.input.placeholder=t.search;ui.input.setAttribute("aria-label",t.search);ui.select.setAttribute("aria-label",t.prefix)}
+function localize(){t=strings[language()];open.textContent=t.open;if(front)front.textContent=t.open;if(!dialog)return;for(const k of ["title","close","hint","go","prev","next"])ui[k].textContent=t[k];ui.input.placeholder=t.search;ui.input.setAttribute("aria-label",t.search);ui.select.setAttribute("aria-label",t.prefix)}
 function updateGroups(){
  groups=manifest.buckets.filter(b=>{const f=[...decode(b)][0];return letter==="other"?!alphabet.includes(f):f===letter}).sort((a,b)=>compare(decode(a),decode(b)));
  group=groups.includes(group)?group:groups[0]||"";
@@ -98,8 +99,8 @@ async function showDictionary(){
  try{manifest=await getManifest();if(id!==sequence)return;ui.credit.replaceChildren(document.createTextNode(manifest.attribution+" "),link(t.license,manifest.license),document.createTextNode(" · "+manifest.transformation));updateGroups();await load()}
  catch(e){if(id===sequence)ui.status.textContent=t.error}
 }
-open.addEventListener("click",showDictionary);
-// Only add the control to an existing Greek result card, never the home/front.
+open.addEventListener("click",showDictionary);front?.addEventListener("click",showDictionary);
+// The approved Explore chip and existing result-card control share one reader.
 const entryBox=document.getElementById("lx-entry");
 function attachToGreekResult(){
  const heading=entryBox?.querySelector(".lx-entry-head");
