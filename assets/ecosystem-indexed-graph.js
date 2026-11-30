@@ -45,7 +45,7 @@ async function search(){
   if(selected.genre||selected.period)out.append(make("p","Filtered results: "+hits.length+" of "+base.hits.length+" candidate edition records. Unclassified records are included only when the selected facet allows them."));
   const title=make("h4",q+" · indexed stem: "+result.stem);
   out.append(title,make("p",result.works+" candidate edition records · "+result.total+" stem occurrences. "+(result.complete===false?"Coverage is partial; one or more index segments could not be read.":"Available index segments queried; coverage is not the entire library by definition.")),link("Explore corpus in Lexicon",lexicon(q)));
-  if(!result.hits.length){status.textContent="No candidates returned by the available index. This is not proof of absence.";return;}
+  if(!result.hits.length){status.textContent=base.hits.length?"No indexed candidates match the selected filters. Try broader filters or include unclassified records.":"No candidates returned by the available index. This is not proof of absence.";return;}
   const list=make("ol");
   for(const h of result.hits.slice(0,12)){const w=meta(h);const li=make("li",(w?.author?w.author+" · ":"")+(h.work.title||w?.title||h.work.id)+" — "+h.count+" candidates"+(h.per10k===null?"":" · "+h.per10k+" per 10,000 tokens"));li.append(make("p",(h.language==="grc"?"Ancient Greek":"Latin")+" · "+(w?.dating||"Date not documented")+" · "+(w?.genre||"Genre not documented")));list.append(li);}
   out.append(make("h4","Candidate distribution (first 12 edition records)"),list);
