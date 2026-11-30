@@ -518,7 +518,18 @@ function resolveFast(query,preferredLang="es"){
  if(!fastCache.has(key)){
   // Exact titles and documented redirects need one text-only request. The full
   // authority/disambiguation pipeline remains in the explicit expanded search.
-  const literary=canonicalLiteraryTitle(query);const task=lookupTitle(literary||q,literary?'es':lang).catch(()=>null).then(x=>x&&academicCandidate(query,x)?x:searchTitle(literary||q,literary?'es':lang).catch(()=>null)).then(x=>x&&academicCandidate(query,x)?x:null);
+  const literary=canonicalLiteraryTitle(query);
+  const term=literary||q,sourceLang=literary?"es":lang;
+  const bare=term.replace(/^(?:el|la|los|las|the|le|les|l['’])\s+/i,"");
+  const valid=x=>!!(x&&x.wikidataId&&academicCandidate(query,x));
+  const direct=(async()=>{
+   const titles=[...new Set([term,bare])].join("|");
+   const d=await get(mediaWiki(sourceLang,{action:"query",titles,redirects:"1",prop:"extracts|info|pageprops",exintro:"1",explaintext:"1",inprop:"url"}));
+   const p=Object.values(d.query?.pages||{}).find(x=>!invalid(x)&&/^Q\d+$/.test(x.pageprops?.wikibase_item||""));
+   if(!p)return null;
+   return {canonical:p.title,description:p.extract?.slice(0,500)||"",extract:p.extract||"",pageid:p.pageid,wikidataId:p.pageprops.wikibase_item,language:sourceLang,url:p.fullurl||"https://"+sourceLang+".wikipedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_")),aliases:[term,bare,...(d.query?.redirects||[]).map(x=>x.from)],type:"encyclopedia"};
+  })().catch(()=>null);
+  const task=direct.then(x=>valid(x)?x:searchTitle(bare,sourceLang).catch(()=>null)).then(x=>valid(x)?x:null);
   task.then(x=>{if(!x&&fastCache.get(key)===task)fastCache.delete(key)});
   fastCache.set(key,task);if(fastCache.size>80)fastCache.delete(fastCache.keys().next().value);
  }
