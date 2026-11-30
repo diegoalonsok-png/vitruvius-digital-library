@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-30",
+  "scope": "Registry rows and CTS work-key collision candidates; not bibliographic identity certification or physical R2 verification.",
+  "inputs": [
+    {
+      "path": "data/r2/bibliotheca-inventario-unificado.json",
+      "blob": "92b1954b2f230064d3b744333e46dab02f0cfefe"
+    },
+    {
+      "path": "data/classics-corpus/search-registry.json",
+      "blob": "05b23bcddd47d21ec99e4c9372e63c79f8c478e5"
+    },
+    {
+      "path": "data/index/classics/manifest.json",
+      "blob": "205a16bc324b258932aab03d7e885fc1370487d1"
+    },
+    {
+      "path": "data/index/classics-r2/manifest.json",
+      "blob": "f972d8f9b0cc870010f2b8c67ba42fd8c53b9dc4"
+    }
+  ],
+  "counts": {
+    "grc|json-passages": 881,
+    "en|json-passages": 219,
+    "la|json-passages": 187,
+    "es|json-passages": 3,
+    "la|html-text": 3,
+    "en|html-text": 2,
+    "la|critical-indexed-latin": 2,
+    "es|html-text": 1,
+    "fr|json-passages": 1,
+    "en|structured-bilingual": 1,
+    "es|structured-bilingual": 1,
+    "fr|structured-bilingual": 1,
+    "la|structured-bilingual": 1
+  },
+  "outside": [
+    {
+      "id": "krohn-1912-indexed",
+      "lang": "la",
+      "path": "data/critical-editions/krohn-1912-tei-loci.json"
+    },
+    {
+      "id": "rose-1899-indexed",
+      "lang": "la",
+      "path": "data/critical-editions/rose-1899-transcribed-loci.json"
+    }
+  ],
+  "duplicates": [],
+  "urnCollisions": [
+    {
+      "urn": "tlg0627.tlg012",
+      "ids": [
+        "hippocrates-aphorisms",
+        "hipocrates-obras"
+      ]
+    },
+    {
+      "urn": "tlg0010.tlg001",
+      "ids": [
+        "isocrates-euthynus",
+        "isocrates-discursos"
+      ]
+    },
+    {
+      "urn": "tlg0540.tlg001",
+      "ids": [
+        "lysias-eratosthenes",
+        "lisias-discursos"
+      ]
+    },
+    {
+      "urn": "tlg0059.tlg024",
+      "ids": [
+        "plato-meno",
+        "platon-protagoras"
+      ]
+    },
+    {
+      "urn": "tlg0059.tlg006",
+      "ids": [
+        "plato-theaetetus",
+        "platon-teeteto-sofista"
+      ]
+    },
+    {
+      "urn": "tlg0005.tlg001",
+      "ids": [
+        "theocritus-idyllia",
+        "teocrito-bucolicos"
+      ]
+    },
+    {
+      "urn": "tlg0032.tlg003",
+      "ids": [
+        "xenophon-oeconomicus",
+        "jenofonte-economico"
+      ]
+    }
+  ],
+  "total": 1303
+}
