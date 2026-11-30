@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-30T10:37:12.179862+00:00",
+ "generated": "2026-11-30T10:41:45.101342+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2680,6 +2680,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg009-en-473d3835d7e73f5e.json",
    "indexSha256": "473d3835d7e73f5efe4c55a0c28751cfdedbb7c6e9b7d052030a1fdf012bdec6"
+  },
+  {
+   "workId": "cts-tlg0031-tlg010",
+   "author": "Nuevo Testamento",
+   "title": "Ephesians",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg010-en-2a5d6660cf73e339.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg010-en-2a5d6660cf73e339.json",
+   "sha256": "2a5d6660cf73e3390fc807a9bd81d1c27ee6c707f87bec65819b414e9148cc00",
+   "passages": 156,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg010/tlg0031.tlg010.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg010.perseus-eng2",
+   "sourceSha256": "5b28967bbfb24634414301c45145d1a64df1273f9711133409b136a5d5129ee3",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/5b28967bbfb24634414301c45145d1a64df1273f9711133409b136a5d5129ee3.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg010-en-7dc6e626bce2f68c.json",
+   "indexSha256": "7dc6e626bce2f68ccb375a0764e5ec3421e7fa790939d528b62364352618ee7e"
+  },
+  {
+   "workId": "cts-tlg0031-tlg011",
+   "author": "Nuevo Testamento",
+   "title": "Philippians",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg011-en-75acfdbc7df28b5b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg011-en-75acfdbc7df28b5b.json",
+   "sha256": "75acfdbc7df28b5b8c8a1fca458461f827f0e70902735773a8533c497b00de3a",
+   "passages": 105,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg011/tlg0031.tlg011.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg011.perseus-eng2",
+   "sourceSha256": "9c3cc2bc0789c5346fb3ce9901247c8c458e4fab9709d90b1f6889ba9378adf9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9c3cc2bc0789c5346fb3ce9901247c8c458e4fab9709d90b1f6889ba9378adf9.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg011-en-c9e2cdfc816018a6.json",
+   "indexSha256": "c9e2cdfc816018a69b57165a3865e5f5c5abe6396fe497a8aee7c14e50c4c2cb"
+  },
+  {
+   "workId": "cts-tlg0031-tlg015",
+   "author": "Nuevo Testamento",
+   "title": "1 Timothy",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg015-en-6048bc6b1931f59b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg015-en-6048bc6b1931f59b.json",
+   "sha256": "6048bc6b1931f59ba14134f5b46497b5087e9bd28a249ea81ef592934728e2e3",
+   "passages": 114,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg015/tlg0031.tlg015.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg015.perseus-eng2",
+   "sourceSha256": "501d374e9536cdecf1dcd66f29533e9fd3ed9a4127a0e36d21510d5b2513fdc0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/501d374e9536cdecf1dcd66f29533e9fd3ed9a4127a0e36d21510d5b2513fdc0.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg015-en-e86d78ba1cfb0dab.json",
+   "indexSha256": "e86d78ba1cfb0dab014b791ae27cedc670f9dada4a8a0f1ee53b803169cb2dba"
+  },
+  {
+   "workId": "cts-tlg0031-tlg016",
+   "author": "Nuevo Testamento",
+   "title": "2 Timothy",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg016-en-8a40672e9283475b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg016-en-8a40672e9283475b.json",
+   "sha256": "8a40672e9283475be2798eb7f6368a864eea15922f27a68bac5e014c3ed279df",
+   "passages": 84,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg016/tlg0031.tlg016.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg016.perseus-eng2",
+   "sourceSha256": "2631f8cb3f0d8b701a857ba63a786c499cfa6e5f6f6f91990d6278a0b05eba33",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2631f8cb3f0d8b701a857ba63a786c499cfa6e5f6f6f91990d6278a0b05eba33.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg016-en-b8416582c7597507.json",
+   "indexSha256": "b8416582c75975073fe77cbaf36384835a75695878fc65d54731802a2402e05d"
   }
  ],
  "lastDeferred": [
