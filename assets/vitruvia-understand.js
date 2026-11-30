@@ -205,7 +205,7 @@ async function loadWords(){
 }
 async function generalCorrect(text){
  const W=await loadWords();let changed=false;
- const out=String(text).split(/(\s+)/).map(tok=>{const f=fold(tok);if(f.length<4||W.has(f)||vocab.has(f)||/\d/.test(f))return tok;
+ const out=String(text).split(/(\s+)/).map(tok=>{const f=fold(tok);if(f.length<4||COMMON.has(f)||W.has(f)||vocab.has(f)||/\d/.test(f))return tok;
   const max=f.length>=7?2:1;let best=null,bs=-1;
   for(const [k,v] of W){if(Math.abs(k.length-f.length)>max)continue;if(k[0]!==f[0]&&k.slice(-2)!==f.slice(-2))continue;const d=dist(k,f);if(d>max)continue;const score=(max-d)*1000+Math.min(v.n,999);if(score>bs){bs=score;best=v.w}}
   for(const [k,orig] of vocab){const d=dist(k,f);if(d<=max&&(max-d)*1000+999>bs){bs=(max-d)*1000+999;best=orig}}
