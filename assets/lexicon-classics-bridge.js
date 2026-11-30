@@ -400,6 +400,8 @@ async function readCandidate(candidate,workId,term,meta){
 }
 async function openIndexedPassages(id,meta,term,panel,trigger){
  const token=++inlineRevision;
+ selectedWorkId=id;selectedPage=0;selectedLiteralRows=[];translationContext=null;
+ if(currentLiteralRows.length)showLiteralRows(currentLiteralRows,currentEditions);
  const label=[meta.author,meta.title].filter(Boolean).join(" · ")||id;
  const active=()=>token===inlineRevision&&panel.isConnected&&input.value.trim()===term;
  panel.hidden=false;panel.replaceChildren();
@@ -423,31 +425,12 @@ async function openIndexedPassages(id,meta,term,panel,trigger){
  if(!active())return;
  rows=[...new Map(rows.map(r=>[r.source+"|"+r.locus,r])).values()].sort(compareLoci);
  if(!rows.length){message.textContent=failed?"The original source could not be fully verified. No quotation is available.":"No exact occurrence in the original text; the root index may include inflected forms.";return}
- message.textContent=rows.length+" verified passages"+(failed?" · partial source coverage":"");
- let offset=0;
- const body=document.createElement("div");panel.append(body);
- const controls=document.createElement("div");controls.className="lx-work-filter";panel.append(controls);
- function paint(){
-  body.replaceChildren();controls.replaceChildren();
-  for(const row of rows.slice(offset,offset+10)){
-   const article=document.createElement("article");article.className="lx-library-result";article.dataset.work=row.workId;article.dataset.locus=row.locus;
-   const title=document.createElement("h5");title.textContent=[row.author,row.title,row.locus].filter(Boolean).join(" · ");
-   const p=document.createElement("p");p.className="lx-library-excerpt";p.lang=row.language;
-   let cursor=0;for(const [a,b] of exactSpans(row.originalText,row.term||term)){
-    p.append(document.createTextNode(row.originalText.slice(cursor,a)));
-    const mark=document.createElement("mark");mark.className="lx-library-highlight";mark.textContent=row.originalText.slice(a,b);p.append(mark);cursor=b;
-   }
-   p.append(document.createTextNode(row.originalText.slice(cursor)));
-   const link=document.createElement("a");link.href=row.link;link.textContent="Open in academic reader";
-   article.append(title,p,link);body.append(article);
-   try{window.LexiconAutoPassageTranslation?.mount(article,{text:row.originalText,source:row.language,term:[row.term||term],work:row.workId})}catch{}
-  }
-  for(const [label,step,disabled] of [["Previous", -10,offset===0],["Next",10,offset+10>=rows.length]]){
-   const b=document.createElement("button");b.type="button";b.textContent=label;b.disabled=disabled;b.className="lx-library-button";b.onclick=()=>{offset+=step;paint();panel.scrollIntoView({block:"start",behavior:"auto"})};controls.append(b);
-  }
-  const page=document.createElement("span");page.textContent=(offset+1)+"–"+Math.min(offset+10,rows.length)+" / "+rows.length;controls.append(page);
- }
- paint();
+ selectedLiteralRows=rows;
+ showLiteralRows(currentLiteralRows,currentEditions);
+ panel.hidden=true;
+ const first=list.querySelector(".lx-library-work-group");
+ (first||list).scrollIntoView({block:"start",behavior:"auto"});
+ return;
 }
 function showIndexedWorks(rows,registry=[]){
  workSummary.replaceChildren();
@@ -516,6 +499,7 @@ function showIndexedWorks(rows,registry=[]){
  inline.id="lx-selected-original-passages";disclosure.append(compactBar,empty,ol,inline,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
 }
 function showLiteralRows(rows,editions){
+ if(selectedWorkId&&selectedLiteralRows.length)rows=[...selectedLiteralRows,...rows.filter(r=>r.workId!==selectedWorkId),...currentLiteralRows.filter(r=>r.workId!==selectedWorkId&&!rows.some(x=>x.workId===r.workId))];
  list.replaceChildren();
  const fragment=document.createDocumentFragment();
  for(const [workId,records] of groupByWork(rows)){
