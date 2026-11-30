@@ -17,6 +17,7 @@ function init(){
  toolbar.append(label);
  const home=make("a",null,"← Bibliotheca");home.href="../bibliotheca-graeca-latina.html";toolbar.append(home);
  const record=make("a",null,"Ficha académica");record.href="../classics-work-record.html?work="+encodeURIComponent(work);toolbar.append(record);
+ if(work==="catullus-carmina"&&language==="la"){const dual=make("a",null,"Visor académico doble");dual.href="../classics-text-reader.html?work=catullus-carmina&lang=la";toolbar.append(dual);}
  const editions=make("select");editions.setAttribute("aria-label","Seleccionar edición o idioma de esta obra");
  editions.add(new Option("Edición: "+language.toUpperCase(),location.pathname.split("/").pop()));
  const picker=make("label",null,"Ediciones ");picker.append(editions);toolbar.append(picker);
