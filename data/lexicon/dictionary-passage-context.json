@@ -1,0 +1,126 @@
+{
+  "schema": "vitruvia-dictionary-passage-context-v1",
+  "note": "Original ancient excerpts; editorial translations and interpretive notes. No manuscript variants are asserted without collation.",
+  "entries": [
+    {
+      "aliases": [
+        "λόγος",
+        "logos"
+      ],
+      "passages": [
+        {
+          "author": {
+            "es": "Heráclito",
+            "en": "Heraclitus",
+            "fr": "Héraclite"
+          },
+          "reference": "DK 22 B50 · Hippolytus, Refutatio IX.9.1",
+          "original": "οὐκ ἐμοῦ, ἀλλὰ τοῦ λόγου ἀκούσαντας ὁμολογεῖν σοφόν ἐστιν ἓν πάντα εἶναι.",
+          "url": "https://physics.ntua.gr/~mourmouras/greats/heraclitus/index.html",
+          "translation": {
+            "es": "Escuchando no a mí, sino al logos, es sabio convenir en que todas las cosas son una.",
+            "en": "Listening not to me but to the logos, it is wise to agree that all things are one.",
+            "fr": "En écoutant non pas moi, mais le logos, il est sage de convenir que toutes choses sont une."
+          },
+          "hermeneutics": {
+            "es": "La unidad de lo múltiple y la inteligibilidad común; logos puede designar el discurso o su principio de inteligibilidad.",
+            "en": "Unity in multiplicity and shared intelligibility; logos may designate discourse or its principle of intelligibility.",
+            "fr": "L’unité du multiple et l’intelligibilité commune ; logos peut désigner le discours ou son principe d’intelligibilité."
+          },
+          "exegesis": {
+            "es": "τοῦ λόγου depende de ἀκούσαντας; ἓν πάντα εἶναι expresa la proposición en infinitivo. ὁμολογεῖν resuena verbalmente con λόγος.",
+            "en": "τοῦ λόγου depends on ἀκούσαντας; ἓν πάντα εἶναι is the infinitival proposition. ὁμολογεῖν echoes λόγος.",
+            "fr": "τοῦ λόγου dépend de ἀκούσαντας ; ἓν πάντα εἶναι constitue la proposition infinitive. ὁμολογεῖν fait écho à λόγος."
+          }
+        },
+        {
+          "author": {
+            "es": "Aristóteles",
+            "en": "Aristotle",
+            "fr": "Aristote"
+          },
+          "reference": "Politica I.2, 1253a9–10",
+          "original": "λόγον δὲ μόνον ἄνθρωπος ἔχει τῶν ζῴων·",
+          "url": "https://www.greek-language.gr/digitalResources/ancient_greek/anthology/literature/browse.html?text_id=324",
+          "translation": {
+            "es": "De los seres vivos, solo el ser humano posee logos.",
+            "en": "Of living creatures, only the human being possesses logos.",
+            "fr": "Parmi les êtres vivants, seul l’être humain possède le logos."
+          },
+          "hermeneutics": {
+            "es": "En el argumento político, logos permite comunicar lo justo y lo injusto; no es aquí una hipóstasis divina.",
+            "en": "In the political argument, logos enables communication about justice and injustice; it is not a divine hypostasis here.",
+            "fr": "Dans l’argument politique, le logos permet de communiquer le juste et l’injuste ; il ne s’agit pas ici d’une hypostase divine."
+          },
+          "exegesis": {
+            "es": "λόγον es acusativo, objeto de ἔχει; τῶν ζῴων es genitivo partitivo. El contexto contrapone logos y voz.",
+            "en": "λόγον is the accusative object of ἔχει; τῶν ζῴων is partitive. The context contrasts logos with voice.",
+            "fr": "λόγον est l’accusatif objet de ἔχει ; τῶν ζῴων est partitif. Le contexte oppose logos et voix."
+          }
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "θεός",
+        "theos",
+        "deus",
+        "dios",
+        "god",
+        "dieu"
+      ],
+      "passages": [
+        {
+          "author": {
+            "es": "Jenófanes",
+            "en": "Xenophanes",
+            "fr": "Xénophane"
+          },
+          "reference": "DK 21 B23 · Clement of Alexandria, Stromata V.109",
+          "original": "εἷς θεός, ἔν τε θεοῖσι καὶ ἀνθρώποισι μέγιστος, οὔτι δέμας θνητοῖσιν ὁμοίιος οὐδὲ νόημα.",
+          "url": "https://greciantiga.org/arquivo.asp?num=0235",
+          "translation": {
+            "es": "Un dios, el mayor entre dioses y hombres, en nada semejante a los mortales ni en cuerpo ni en pensamiento.",
+            "en": "One god, greatest among gods and humans, in no way like mortals in body or thought.",
+            "fr": "Un dieu, le plus grand parmi les dieux et les hommes, nullement semblable aux mortels par le corps ou la pensée."
+          },
+          "hermeneutics": {
+            "es": "Crítica del antropomorfismo religioso. El alcance monoteísta del fragmento es discutido; no debe equipararse automáticamente con el monoteísmo posterior.",
+            "en": "A critique of religious anthropomorphism. Whether the fragment implies monotheism is disputed; it should not be equated automatically with later monotheism.",
+            "fr": "Critique de l’anthropomorphisme religieux. La portée monothéiste du fragment reste discutée."
+          },
+          "exegesis": {
+            "es": "εἷς y μέγιστος califican θεός; θεοῖσι y ἀνθρώποισι son dativos épicos/jónicos. δέμας y νόημα delimitan la comparación.",
+            "en": "εἷς and μέγιστος qualify θεός; θεοῖσι and ἀνθρώποισι are epic/Ionic datives. δέμας and νόημα delimit the comparison.",
+            "fr": "εἷς et μέγιστος qualifient θεός ; θεοῖσι et ἀνθρώποισι sont des datifs épiques/ioniens. δέμας et νόημα délimitent la comparaison."
+          }
+        },
+        {
+          "author": {
+            "es": "Platón",
+            "en": "Plato",
+            "fr": "Platon"
+          },
+          "reference": "Respublica II, 379b",
+          "original": "Οὐκοῦν ἀγαθὸς ὅ γε θεὸς τῶι ὄντι τε καὶ λεκτέον οὕτω;",
+          "url": "https://www.tha.de/homes/harsch/graeca/Chronologia/S_ante04/Platon/pla_po02.html",
+          "translation": {
+            "es": "¿No es, pues, el dios realmente bueno, y no debe hablarse de él así?",
+            "en": "Is not the god truly good, and should he not be spoken of in this way?",
+            "fr": "Le dieu n’est-il donc pas réellement bon, et ne faut-il pas en parler ainsi ?"
+          },
+          "hermeneutics": {
+            "es": "En el programa educativo de la República, Sócrates exige una representación moralmente buena de lo divino; el pasaje no formula por sí solo un credo monoteísta.",
+            "en": "In the Republic's educational programme, Socrates requires a morally good representation of divinity; the passage does not itself establish a monotheistic creed.",
+            "fr": "Dans le programme éducatif de la République, Socrate exige une représentation moralement bonne du divin ; ce passage ne constitue pas à lui seul un credo monothéiste."
+          },
+          "exegesis": {
+            "es": "ἀγαθός es predicativo de θεός; τῶι ὄντι significa realmente; λεκτέον expresa necesidad de hablar de ese modo.",
+            "en": "ἀγαθός is predicative of θεός; τῶι ὄντι means truly; λεκτέον expresses the necessity of speaking in this way.",
+            "fr": "ἀγαθός est attribut de θεός ; τῶι ὄντι signifie réellement ; λεκτέον exprime la nécessité de parler ainsi."
+          }
+        }
+      ]
+    }
+  ]
+}
