@@ -6,7 +6,17 @@ const link=(t,h)=>{const a=make("a",t);a.href=h;return a;};
 const isWord=q=>/^[\p{L}\p{M}]+$/u.test(q)&&q.length<=100;
 const lexicon=q=>"vitruvia-lexicon.html?"+new URLSearchParams({q,mode:"palabra"});
 let seq=0;
-function setQuery(q){input.value=q;seq++;run.disabled=false;out.replaceChildren();status.textContent="Selected "+q+". Search to retrieve indexed evidence.";}
+const facets=window.VitruviaEcosystemFacets,language=$("graph-language"),period=$("graph-period"),genre=$("graph-genre"),facetStatus=$("graph-facet-status");
+const metadata=new Map();let loaded=false;
+for(const [select,items] of [[period,facets.options().periods],[genre,facets.options().genres]])for(const [value,label] of items){const o=make("option",label);o.value=value;select.append(o);}
+period.disabled=genre.disabled=true;
+const metadataTask=fetch("data/lexicon/ecosystem-work-facets.json").then(r=>{if(!r.ok)throw Error("metadata");return r.json();}).then(d=>{if(d.schema!=="vdl-ecosystem-facets-1"||!Array.isArray(d.records))throw Error("metadata");for(const w of d.records)metadata.set(w.id,w);loaded=true;period.disabled=genre.disabled=false;facetStatus.textContent=metadata.size+" catalogue identities loaded. Unknown genres and unresolved dates can be filtered separately.";}).catch(()=>{facetStatus.textContent="Catalogue metadata unavailable; period and genre filters disabled.";});
+const filters=()=>({language:language.value,period:period.value,genre:genre.value});
+function meta(hit){return facets.metadata(metadata,hit.work.id);}
+function filterChange(){seq++;run.disabled=false;out.replaceChildren();status.textContent="Filters updated. Search to retrieve matching evidence.";}
+for(const select of [language,period,genre])select.addEventListener("change",filterChange);
+$("graph-filter-reset").addEventListener("click",()=>{language.value=period.value=genre.value="";filterChange();});
+function setQuery(q){input.value=q;if(language.value&&window.VitruviaPhilology){const lang=window.VitruviaPhilology.detectScript(q)==="greek"?"grc":"la";if(language.value!==lang)language.value="";}seq++;run.disabled=false;out.replaceChildren();status.textContent="Selected "+q+". Search to retrieve indexed evidence.";}
 function addForm(q,label){if(!isWord(q))return;const b=make("button",label);b.type="button";b.addEventListener("click",()=>{setQuery(q);search();});exp.append(b);}
 document.addEventListener("vdl:ecosystem-lexeme",ev=>{
  const {entry,related}=ev.detail||{};if(!entry)return;setQuery(entry.lemma);exp.replaceChildren();const seen=new Set([entry.lemma.normalize("NFC").toLowerCase()]);
@@ -25,12 +35,19 @@ async function search(){
  if(!api?.lookup||!api?.concordance){status.textContent="Index unavailable.";out.append(link("Open Lexicon",lexicon(q)));return;}
  run.disabled=true;status.textContent="Retrieving index candidates for "+q+"…";
  try{
-  const result=await api.lookup(q);if(id!==seq)return;
+  await metadataTask;if(id!==seq)return;
+  const selected=filters(),script=window.VitruviaPhilology?.detectScript(q),queryLanguage=script==="greek"?"grc":"la";
+  if(script==="hebrew"||(selected.language&&selected.language!==queryLanguage)){status.textContent="The query script does not match the selected language. Choose a documented Greek or Latin form in the tree, or use automatic language.";return;}
+  if(!loaded&&(selected.genre||selected.period)){status.textContent="Metadata unavailable; cannot certify this filter.";return;}
+  const base=await api.lookup(q,{languages:[queryLanguage]});if(id!==seq)return;
+  const hits=base.hits.filter(h=>facets.match(h,meta(h),selected));
+  const result={...base,hits,works:hits.length,total:hits.reduce((n,h)=>n+h.count,0)};
+  if(selected.genre||selected.period)out.append(make("p","Filtered results: "+hits.length+" of "+base.hits.length+" candidate edition records. Unclassified records are included only when the selected facet allows them."));
   const title=make("h4",q+" · indexed stem: "+result.stem);
   out.append(title,make("p",result.works+" candidate edition records · "+result.total+" stem occurrences. "+(result.complete===false?"Coverage is partial; one or more index segments could not be read.":"Available index segments queried; coverage is not the entire library by definition.")),link("Explore corpus in Lexicon",lexicon(q)));
   if(!result.hits.length){status.textContent="No candidates returned by the available index. This is not proof of absence.";return;}
   const list=make("ol");
-  for(const h of result.hits.slice(0,12)){const li=make("li",(h.work.title||h.work.id)+" — "+h.count+" candidates"+(h.per10k===null?"":" · "+h.per10k+" per 10,000 tokens"));list.append(li);}
+  for(const h of result.hits.slice(0,12)){const w=meta(h);const li=make("li",(w?.author?w.author+" · ":"")+(h.work.title||w?.title||h.work.id)+" — "+h.count+" candidates"+(h.per10k===null?"":" · "+h.per10k+" per 10,000 tokens"));li.append(make("p",(h.language==="grc"?"Ancient Greek":"Latin")+" · "+(w?.dating||"Date not documented")+" · "+(w?.genre||"Genre not documented")));list.append(li);}
   out.append(make("h4","Candidate distribution (first 12 edition records)"),list);
   status.textContent="Checking normalized exact word forms against selected source passages…";
   const rows=await api.concordance(result,{exact:q,works:4,perWork:2,window:90});if(id!==seq)return;
