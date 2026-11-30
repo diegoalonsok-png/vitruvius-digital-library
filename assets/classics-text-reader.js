@@ -572,6 +572,31 @@ function editorialLabels(){
  return editionLabelsPromise||=(fetch("data/classics-corpus/edition-list-labels.json",{cache:"no-cache"})
   .then(r=>r.ok?r.json():null).then(j=>j?.works||{}).catch(()=>({})));
 }
+// Catullus' registered Ellis HTML edition is a source, not a new corpus.
+function isCatullusHtml(e){return e?.workId==="catullus-carmina"&&e.language==="la"&&e.format==="html-text"&&e.path==="corpus/catullus-carmina-la.html";}
+function romanPoem(s){
+ if(!/^[IVXLCDM]+$/.test(s))return 0;
+ const values={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+ let n=0,last=0;
+ for(const c of [...s].reverse()){const v=values[c];n+=v<last?-v:v;last=Math.max(last,v);}
+ return n;
+}
+function readCatullusHtml(html){
+ const doc=new DOMParser().parseFromString(html,"text/html"),passages=[],seen=new Set();
+ for(const article of doc.querySelectorAll("article.poem[data-number]")){
+  const roman=article.dataset.number||"",number=romanPoem(roman);
+  const verse=article.querySelector("pre.verses"),apparatus=article.querySelector("details.apparatus pre");
+  if(!number||number>116||[18,19,20].includes(number)||seen.has(number)||article.id!=="carmen-"+roman||!verse?.textContent.trim())throw Error("La numeración de la edición de Ellis no coincide");
+  seen.add(number);
+  passages.push({locus:String(number),text:verse.textContent.trim(),editorialNote:apparatus?.textContent||"",sourceAnchor:article.id});
+ }
+ if(passages.length!==113||passages.some((x,i)=>i&&Number(x.locus)<=Number(passages[i-1].locus)))throw Error("No se recuperaron los 113 poemas de la edición registrada");
+ return {workId:"catullus-carmina",language:"la",sourceType:"html-text",
+  source:"corpus/catullus-carmina-la.html",attribution:"Catullus · Catulli Carmina · Robinson Ellis, Oxford, Clarendon Press, 1904 · Project Gutenberg 23294",
+  editor:"Robinson Ellis",sourceUrn:"urn:cts:latinLit:phi0472.phi001",license:"Fuente y créditos en la edición HTML registrada",
+  alignment:"Correspondencia nominal por número de poema, no por verso; XVIII–XX ausentes en Ellis. Aparato crítico conservado en la edición HTML.",
+  editorialStatus:"Edición latina de Ellis (1904); 113 poemas numerados, no facsímil ni cotejo manuscrito propio.",passages};
+}
 async function load(language,requestId){
  const resourceRequest=loadSearchResources(language).catch(err=>{console.warn("Índice léxico complementario no disponible",err);return null});
  const selected=editionSelect?.value||p.get("edition")||"";
@@ -581,7 +606,7 @@ async function load(language,requestId){
  // An optional mirror/certificate request must not block a readable edition.
  const readPath=async()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{
   const response=await fetch(path,{signal:ctrl.signal});
-  if(!response.ok)throw Error("HTTP "+response.status);return await response.json();
+  if(!response.ok)throw Error("HTTP "+response.status);return isCatullusHtml(indexed)?readCatullusHtml(await response.text()):await response.json();
  }finally{clearTimeout(timer)}};
  try{corpus=await readPath()}catch(error){
   if(indexed?.format==="json-passages"&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/.test(path)){
@@ -664,6 +689,7 @@ async function load(language,requestId){
   }
   else add("Editor del texto",corpus.editor||indexed?.editor||corpus.readingMetadata?.editor||"Consultar el registro editorial de la fuente");
   add("Versión/URN",corpus.ctsUrn||corpus.sourceUrn||indexed?.sourceUrn||indexed?.urn||"Sin identificador de edición acreditado");
+  if(isCatullusHtml(indexed)){const link=document.createElement("a");link.href=indexed.path;link.textContent="Consultar edición Ellis íntegra y aparato crítico por poema ↗";sourceBox.append(link);}
   if(work==="homer-odyssey"){
    const ref=mk("p","Referencia editorial externa: Perseus/Scaife documenta la edición griega de A. T. Murray (1919) y su traducción inglesa. No se atribuye automáticamente a este archivo sin cotejar sus metadatos.");
    const a=document.createElement("a");a.href="https://atlas.perseus.tufts.edu/library/urn:cts:greekLit:tlg0012.tlg002/";a.target="_blank";a.rel="noopener noreferrer";a.textContent="Consultar versiones de la Odisea en Perseus ↗";
@@ -851,11 +877,11 @@ $("prev").addEventListener("click",()=>select(active-1));$("next").addEventListe
   // The bibliographic catalogue may lag behind, notably with partial translations.
   const registry=await fetch("data/classics-corpus/search-registry.json").then(r=>{if(!r.ok)throw Error("Registro editorial no disponible");return r.json()});
   // El registro editorial, no una lista fija de obras, decide qué ediciones se pueden enfrentar.
-  const hosted=(registry.entries||[]).filter(e=>e.workId===work&&
+  const hosted=(registry.entries||[]).filter(e=>e.workId===work&&(isCatullusHtml(e)||(
    ["json-passages","structured-bilingual"].includes(e.format)&&
    ["grc","la","es","en","fr","it","de","pt"].includes(e.language)&&
    (/^data\/(?:classics-corpus|structured|lexicon\/fontes)\/[a-z0-9/_-]+\.json$/.test(e.path||"")||
-    /^https:\/\/libros\.vitruvius-digital-library\.org\/corpus\/[a-z0-9_-]+\.json$/.test(e.path||"")));
+    /^https:\/\/libros\.vitruvius-digital-library\.org\/corpus\/[a-z0-9_-]+\.json$/.test(e.path||"")))));
   if(!hosted.length){
    // Some older, fully readable classics are hosted as edition-specific HTML
    // (e.g. Cicero De officiis). A JSON-only viewer cannot render their pages.
