@@ -163,7 +163,11 @@ function mount(host,{text,source,term,work,immediate=false,targetLanguage="en"})
    const result=await translate(original,source,target,block,manual);
    if(token!==version||!block.isConnected)return;
    const marked=highlight(output,result.text,term,source,target);
-   note.textContent=[result.provider,result.cached?"Saved translation · local cache":"","Machine translation; not a critical edition.",result.partial?"Partial translation.":"",source==="grc"?"Ancient Greek may be treated as modern Greek by the provider.":""].filter(Boolean).join(" · ");
+   const ui=document.getElementById("lx-ui")?.value||document.documentElement.lang||"en";
+   const msg=(en,es,fr)=>ui==="es"?es:ui==="fr"?fr:en;
+   const provider=String(result.provider||"");
+   const localizedProvider=provider==="Traducción automática externa alternativa"?msg("Alternative external machine translation","Traducción automática externa alternativa","Traduction automatique externe alternative"):provider;
+   note.textContent=[localizedProvider,result.cached?msg("Saved translation · local cache","Traducción guardada · caché local","Traduction enregistrée · cache local"):"",msg("Machine translation; not a critical edition.","Traducción automática; no es una edición crítica.","Traduction automatique ; pas une édition critique."),result.partial?msg("Partial translation.","Traducción parcial.","Traduction partielle."):"",source==="grc"?msg("Ancient Greek may be treated as modern Greek by the provider.","El proveedor puede tratar el griego antiguo como griego moderno.","Le fournisseur peut traiter le grec ancien comme du grec moderne."):""].filter(Boolean).join(" · ");
    if(!marked)void improveHighlight(output,result.text,term,source,target,work,()=>token===version&&block.isConnected).then(count=>{
     if(!count&&token===version&&block.isConnected)note.textContent+=" · "+({en:"No reliable translated equivalent identified.",es:"No se identificó un equivalente traducido fiable.",fr:"Aucun équivalent traduit fiable identifié."}[target]);
    }).catch(()=>{});
