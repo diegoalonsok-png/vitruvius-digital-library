@@ -27,8 +27,7 @@ translationSelect.setAttribute("aria-label","Idioma para traducir los pasajes de
 for(const [code,name] of [["es","Español"],["en","English"],["fr","Français"]]){
  const option=document.createElement("option");option.value=code;option.textContent=name;translationSelect.append(option);
 }
-translationSelect.value=["es","en","fr"].includes(document.getElementById("lx-ui")?.value)?
- document.getElementById("lx-ui").value:"es";
+translationSelect.value="en";
 translationLabel.append(translationSelect);controls.append(translationLabel);
 const styles=document.createElement("style");
 styles.textContent=".lx-library-translation-label{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;font:12px system-ui;color:inherit}.lx-library-translation-label select{border:1px solid #555;background:#19191b;color:#eee;border-radius:4px;padding:7px}.lx-library-parallel{border-left:2px solid #ab8648;padding:6px 12px;margin:8px 0 16px;background:rgba(80,70,50,.10)}.lx-library-parallel .lx-library-translation-text{white-space:pre-wrap;line-height:1.65;margin:6px 0;color:inherit}.lx-library-parallel .lx-library-translation-title{font:600 12px system-ui;color:#d9ae67;margin:2px 0}.lx-library-parallel .lx-library-translation-note{font:11px/1.5 system-ui;color:#aaa}.lx-library-parallel a{font-size:12px;text-decoration:underline;text-underline-offset:3px}";
@@ -276,7 +275,7 @@ function markedExcerpt(node,excerpt,language){
  }
 }
 /* The shared contextual dictionary owns word clicks; result cards never mount a second panel. */
-function addResult(row,editions){
+function addResult(row,editions,selectedPreview=false){
  const card=document.createElement("article");card.className="lx-library-result";
  if(row.workId)card.dataset.work=row.workId;if(row.locus)card.dataset.locus=row.locus;
  const top=document.createElement("p");top.className="lx-library-meta";
@@ -315,7 +314,7 @@ function addResult(row,editions){
   try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(text);copy.textContent="Referencia copiada";}
   catch{window.prompt("Copiar referencia y pasaje:",text)}
  });
- card.append(passage,count,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:display,source:row.language,term:[hit?.[0]||marked?.[1]||row.term||row.matchedTerm||currentQuery],work:row.workId});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);const openReader=document.createElement("a");openReader.href=passage.href;openReader.textContent="Open passage in reader";openReader.className="lx-library-button";card.append(source,openReader,copy,editionConnections(row,editions));list.append(card);
+ card.append(passage,count,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:selectedPreview?raw:display,source:row.language,term:[hit?.[0]||marked?.[1]||row.term||row.matchedTerm||currentQuery],work:row.workId,immediate:selectedPreview,targetLanguage:translationSelect.value});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);const openReader=document.createElement("a");openReader.href=passage.href;openReader.textContent="Open passage in reader";openReader.className="lx-library-button";card.append(source,openReader);if(/^[a-z0-9-]{3,100}$/.test(row.workId||"")&&["la","grc"].includes(row.language)&&!row.ocr){const simple=new URL("classics-simple-parallel.html",location.href);simple.search=new URLSearchParams({work:row.workId,left:row.language,right:"auto-"+translationSelect.value}).toString();const book=document.createElement("a");book.href=simple.href;book.textContent="Read complete work · Simplified reader";book.className="lx-library-button";if(row.locus)simple.searchParams.set("locus",row.locus);const locus=document.createElement("a");locus.href=simple.href;locus.textContent="Read passage · Simplified reader";locus.className="lx-library-button";card.append(locus,book)}card.append(copy,editionConnections(row,editions));list.append(card);
 }
 function addSummaryResult(row){
  const card=document.createElement("article");card.className="lx-library-result";
@@ -429,7 +428,7 @@ async function openIndexedPassages(id,meta,term,panel,trigger){
  message.textContent=rows.length+" verified passages"+(failed?" · partial source coverage":"");
  // Keep the first verified result directly below the clicked catalogue, independently of background rendering.
  const first=selectedLiteralRows[0];
- addResult(first,currentEditions);
+ addResult(first,currentEditions,true);
  const card=list.lastElementChild;
  if(card){panel.append(card);const full=card.querySelector("details.lx-library-full-original");if(full)full.open=true;}
  showLiteralRows(currentLiteralRows,currentEditions);
