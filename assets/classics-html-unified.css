@@ -104,3 +104,28 @@ body.vdl-html-edition-modern .vdl-legacy-note{
  .vdl-legacy-top{display:none!important}
  body.vdl-html-edition-modern .vdl-legacy-reading-region{border:0!important;padding:0!important}
 }
+
+/* A site-wide theme can recolor descendants independently of this legacy
+   shell. Always pair paper and ink on the bibliographic panel itself. */
+html body.vdl-html-edition-modern .details,
+html body.vdl-html-edition-modern .details :is(p,strong,em,span){
+ color:#26323d!important;
+}
+html body.vdl-html-edition-modern .details{background:#e8dfce!important}
+html body.vdl-html-edition-modern .details a{color:#244b66!important}
+html[data-theme="dark"] body.vdl-html-edition-modern .details,
+html body.vdl-html-edition-modern.vdl-legacy-night .details{
+ background:#283039!important;color:#f2eadc!important;
+}
+html[data-theme="dark"] body.vdl-html-edition-modern .details :is(p,strong,em,span),
+html body.vdl-html-edition-modern.vdl-legacy-night .details :is(p,strong,em,span){
+ color:#f2eadc!important;
+}
+html[data-theme="dark"] body.vdl-html-edition-modern .details a,
+html body.vdl-html-edition-modern.vdl-legacy-night .details a{color:#f2c98d!important}
+@media print{
+ html body.vdl-html-edition-modern .details,
+ html[data-theme="dark"] body.vdl-html-edition-modern .details,
+ html body.vdl-html-edition-modern.vdl-legacy-night .details{background:white!important;color:#111!important}
+ html body.vdl-html-edition-modern .details :is(p,strong,em,span,a){color:#111!important}
+}
