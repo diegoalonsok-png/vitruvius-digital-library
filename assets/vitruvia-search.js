@@ -1539,7 +1539,7 @@ function display(rows,query,phase){
  }
  // Orden académico estable, sin reiterar filas ni encabezados cuando llegan
  // respuestas de servicios externos en distinto orden.
- const strictAcademic=S.mode==="ai"|| (S.mode==="all"&&!!(window.VitruviaLocalPriority?.plan(query,S.lexicon)?.focused||/\b(?:codex|codice|códice|locus|folio|pasaje|passage|aparato|apparatus|manuscript|manuscrito|texto latino|original griego)\b/i.test(query)));
+ const strictAcademic=["all","ai"].includes(S.mode);
  const encyclopediaTypes=new Set(["wikipedia","wikidata","topic","authority"]);
  const libraryTypes=new Set(["passage","book","manuscript","edition","preface","section"]);
  const textExternalTypes=new Set(["text-external"]);
@@ -1846,50 +1846,9 @@ function renderFastLexicon(entry,query,id){
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
 let conversationState={subject:""};
-// Reversible neural-only experiment for the unified search modes.
-const VR_NEURAL_ONLY_TRIAL=true;
-async function neuralOnlyTrial(q,id,signal){
- S.questionTopics=[];S.semanticRanks=null;S.expandedFor=null;
- document.body.classList.remove("vr-fast-local","vr-direct-reading");
- document.body.classList.add("vitruvia-reading");
- $("clear-search").hidden=false;$("expand-search-sources").hidden=true;
- restoreFeature();$("answer").hidden=true;$("source-links").replaceChildren();
- $("results-heading").textContent=T().heading;
- const state=$("result-state"),list=$("result-list");
- state.dataset.searchId=String(id);state.dataset.searchQuery=q;
- for(const key of ["firstResultMs","completeMs","bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete state.dataset[key];
- state.dataset.bm25="candidate-retrieval-only";state.dataset.e5="pending";
- state.textContent=S.lang==="en"?"Testing neural search E5…":S.lang==="fr"?"Recherche neuronale E5 en cours…":"Probando búsqueda neuronal E5…";
- list.replaceChildren(node("div","empty",state.textContent));list.setAttribute("aria-busy","true");
- window.VitruviaArticles?.begin?.(q);
- window.VitruviaSearchSnapshot={query:q,rows:[],complete:false,searchId:id};
- history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode,engine:"e5"}));
- window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,originalQuery:q}}));
- let result,timer;
- try{
-  const job=(async()=>{
-   await window.VitruviaFeatures?.load("research-core");
-   if(signal.aborted)throw Error("cancelled");
-   if(!window.VitruviaAI?.search)throw Error("E5 unavailable");
-   return window.VitruviaAI.search(q,{method:"neural",targetedOnly:false,learning:!S.privateMode});
-  })();
-  result=await Promise.race([job,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("E5 timeout (60 s)")),60000)})]);
- }catch(e){result={mode:"unavailable",rows:[],warning:String(e.message||e)}}finally{clearTimeout(timer)}
- if(id!==S.searchId||signal.aborted)return;
- S.searchComplete=true;state.dataset.e5=result.mode==="neural"?"ran":"unavailable";
- const rows=result.mode==="neural"?result.rows||[]:[];
- const message=result.mode==="neural"?(S.lang==="en"?"Neural search E5":S.lang==="fr"?"Recherche neuronale E5":"Búsqueda neuronal E5"):(S.lang==="en"?"No neural results; traditional fallback disabled":S.lang==="fr"?"Aucun résultat neuronal ; repli classique désactivé":"Sin resultados neuronales; respaldo tradicional desactivado");
- if(rows.length){display(rows,q,message);state.title=result.warning||""}
- else{list.replaceChildren(node("div","empty",message));state.textContent=message;state.title=result.warning||"";list.setAttribute("aria-busy","false");
-  window.VitruviaSearchSnapshot={query:q,rows:[],academicRows:[],complete:true,searchId:id};
-  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:window.VitruviaSearchSnapshot}));
- }
- state.dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
-}
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
- if(VR_NEURAL_ONLY_TRIAL&&["all","ai"].includes(S.mode)){await neuralOnlyTrial(q,id,searchSignal);return;}
  const planner=window.VitruviaQuestionIntent;
  const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
  const follow=turn.followup,needsSubject=turn.requiresContext;
@@ -2012,9 +1971,9 @@ async function search(){
  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:originalQuery,mode:S.mode,...(["all","ai"].includes(S.mode)&&$("ai-method").value==="neural"?{engine:"e5"}:{})}));
  // Start authority lookup immediately, in parallel with loading the large
  // static catalogue; the main results are still rendered in the usual place.
- const earlyIdentity=(!questionPlan||questionPlan.kind==="definition")&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
+ const earlyIdentity=!questionPlan&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
   ["all","wiki","external","ai"].includes(S.mode)&&window.VitruviaEntityResolver?
-  window.VitruviaEntityResolver.resolveFast(questionPlan?.topic||q,S.lang).catch(()=>null):null;
+  (expanded?window.VitruviaEntityResolver.resolve(q,S.lang):window.VitruviaEntityResolver.resolveFast(q,S.lang)).catch(()=>null):null;
  // Give the academically documented historical subject priority over fuzzy matches.
  const academicPrimary=questionPlan?null:primaryAcademicSubject(q)||localConceptRows[0];
  if(academicPrimary)applyFeatured(academicPrimary,9500,q,q);
@@ -2065,7 +2024,7 @@ async function search(){
  const academicEnabled=["all","external","ai"].includes(mode)&&!exactLocusRequest;
  $("results-heading").textContent=T().heading;$("result-state").textContent=T().waiting;
   $("result-list").setAttribute("aria-busy","true");
- if(!previewIdentity&&!localConceptRows.length&&!window.VitruviaSearchSnapshot?.rows?.length)$("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
+ if(!previewIdentity&&!localConceptRows.length)$("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
  sourceLinks(generalQuery);
  let rows=[...localConceptRows,...onomasticonSubjectRows(q),...authorCatalogueRows(q),...associatedClassicalWorks(q),...classicalSubjectRows(q),
   ...(previewIdentity?[authorityResult(previewIdentity)]:[])];
@@ -2168,8 +2127,8 @@ async function search(){
  }
  // Resolve the subject independently of matching catalog titles.
  // Wikipedia titles and redirects supply canonical names for external retrieval.
- if((!questionPlan||questionPlan.kind==="definition")&&window.VitruviaEntityResolver&&wikiEnabled){
-  pending.push((earlyIdentity?earlyIdentity.then(hit=>hit||window.VitruviaEntityResolver.resolve(q,S.lang)):window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
+ if(!questionPlan&&window.VitruviaEntityResolver&&wikiEnabled){
+  pending.push((earlyIdentity||window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
    if(!identity||historicalIdentityConflict(q,identity))return {name:"Identidad externa no coincidente con el registro histórico",rows:[]};
    return {name:"Autoridad enciclopédica · "+identity.canonical,
     rows:[authorityResult(identity)],identity};
@@ -2363,7 +2322,7 @@ async function search(){
   // in private mode or on data-saving connections. Exact fast lexical and
   // reading routes are handled above.
   const explicitE5=$("ai-method")?.value==="neural";
-  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion)&&(!S.identifiedSubject||mode==="ai");
+  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion||originalQuery.trim().split(/\s+/).length>=3);
   if(["all","ai"].includes(mode)&&(explicitE5||autoE5)&&!(mode==="ai"&&explicitE5)&&!searchSignal.aborted){
    timingState.dataset.e5="pending";
    void (async()=>{
