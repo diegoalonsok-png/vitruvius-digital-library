@@ -999,20 +999,23 @@ function morphologyFrequency(D,term,lemmas){
 function wordTreeVisible(){return $("#lx-word-tree")?.hidden===false}
 function wordTreeLanguage(word){return GREEK.test(word)?"grc":HEBREW.test(word)?"he":/\p{Script=Latin}/u.test(word)?"la":null}
 function resetWordTree(){const box=$("#lx-word-tree");if(box){box.replaceChildren();box.hidden=true}}
+const TREE_UI={"Árbol de términos y origen":["Term tree and origin","Arbre des termes et origine"],"Árbol de términos · ":["Term tree · ","Arbre des termes · "],"Rama de origen":["Origin branch","Branche d’origine"],"griego antiguo":["Ancient Greek","Grec ancien"],"latín":["Latin","Latin"],"hebreo":["Hebrew","Hébreu"],"forma":["Form","Forme"],"Consultando el origen y los lemas documentados…":["Retrieving documented origins and lemmas…","Recherche des origines et lemmes documentés…"],"Origen no documentado en las fuentes disponibles para esta forma.":["Origin not documented in the available sources for this form.","Origine non documentée dans les sources disponibles pour cette forme."],"Equivalentes documentados · latín":["Documented equivalents · Latin","Équivalents documentés · latin"],"Equivalentes documentados · griego antiguo":["Documented equivalents · Ancient Greek","Équivalents documentés · grec ancien"],"Orígenes de los equivalentes documentados. Las equivalencias de significado no implican parentesco etimológico.":["Origins of the documented equivalents. Semantic equivalence does not imply etymological kinship.","Origines des équivalents documentés. L’équivalence sémantique n’implique pas de parenté étymologique."],"Lematización morfológica · no es etimología":["Morphological lemmatization · not etymology","Lemmatisation morphologique · non étymologique"],"Lema de la ficha editorial":["Lemma in the editorial record","Lemme de la notice éditoriale"],"Formas históricas atestiguadas · verificar inscripción o edición":["Attested historical forms · check the inscription or edition","Formes historiques attestées · vérifier l’inscription ou l’édition"],"Familia derivativa latina · derivación documentada":["Latin word family · documented derivation","Famille lexicale latine · dérivation documentée"],"Cognados históricos por raíz comparativa · no traducciones":["Historical cognates by comparative root · not translations","Cognats historiques par racine comparative · non traductions"],"Paralelos semánticos · sin parentesco etimológico demostrado":["Semantic parallels · no demonstrated etymological kinship","Parallèles sémantiques · sans parenté étymologique démontrée"],"Griego en la ficha · equivalencia o relación por determinar":["Greek in the record · equivalence or relationship to be determined","Grec dans la notice · équivalence ou relation à déterminer"],"Latín relacionado · tipo de vínculo según ficha":["Related Latin · relationship as recorded","Latin apparenté ou associé · relation selon la notice"],"Hebreo · equivalencia de traducción, NO cognado":["Hebrew · translation equivalent, NOT a cognate","Hébreu · équivalent de traduction, NON cognat"],"Cognados comparativos declarados en Etymologicum":["Comparative cognates recorded in Etymologicum","Cognats comparatifs signalés dans Etymologicum"],"Fuente local: Etymologicum Vitruvianum · ficha «":["Local source: Etymologicum Vitruvianum · entry “","Source locale : Etymologicum Vitruvianum · notice « "],"». Una raíz con * es reconstruida; formas flexionadas, derivados, préstamos, cognados y equivalentes se distinguen.":["”. Roots marked * are reconstructed; inflected forms, derivatives, borrowings, cognates and equivalents are distinguished."," ». Les racines marquées * sont reconstruites ; formes fléchies, dérivés, emprunts, cognats et équivalents sont distingués."],"Referencias lexicográficas de la ficha: ":["Lexicographic references: ","Références lexicographiques : "],". Son referencias bibliográficas; no acreditan cotejo individual de cada manuscrito.":[". These are bibliographic references, not evidence of individual manuscript collation.",". Ce sont des références bibliographiques, non des preuves de collation individuelle des manuscrits."],"Árbol de relaciones etiquetadas: flexión, derivación, cognados y equivalencias no se confunden. Véase la ficha editorial y sus fuentes.":["Labelled relationship tree: inflection, derivation, cognates and equivalents are distinguished. See the editorial record and its sources.","Arbre des relations étiquetées : flexion, dérivation, cognats et équivalences sont distingués. Voir la notice éditoriale et ses sources."],"Lematización y origen según fuentes disponibles; si no hay parentesco documentado, no se inventa.":["Lemmatization and origin according to available sources; undocumented relationships are not asserted.","Lemmatisation et origine selon les sources disponibles ; aucune parenté non documentée n’est affirmée."],"El índice local no está disponible; se consulta la fuente etimológica en línea.":["Local index unavailable; consulting the online etymological source.","Index local indisponible ; consultation de la source étymologique en ligne."],"conmensurabilidad":["commensurability","commensurabilité"],"medida":["measure","mesure"],"proporción":["proportion","proportion"],"conmensuración (calco vitruviano)":["commensuration (Vitruvian calque)","commensuration (calque vitruvien)"],"medida, dimensión":["measure, dimension","mesure, dimension"],"medir":["to measure","mesurer"],"Conmensurabilidad: correspondencia de medida entre las partes y el todo a partir de un módulo (Vitr. 1.2.4, 3.1.1).":["Commensurability: correspondence of measure between the parts and the whole based on a module (Vitr. 1.2.4, 3.1.1).","Commensurabilité : correspondance des mesures entre les parties et le tout à partir d’un module (Vitr. 1.2.4, 3.1.1)."],"edificio; compuesto aedi- + facere":["building; compound aedi- + facere","édifice ; composé aedi- + facere"],"construir; derivado verbal":["to build; verbal derivative","construire ; dérivé verbal"],"magistrado; latín arcaico aidilis":["magistrate; archaic Latin aidilis","magistrat ; latin archaïque aidilis"],"griego: arder; relación etimológica señalada en la ficha":["Greek: to burn; etymological relationship noted in the record","Grec : brûler ; relation étymologique indiquée dans la notice"],"griego: santuario / templo":["Greek: sanctuary / temple","Grec : sanctuaire / temple"]};
+function treeUI(value){const row=TREE_UI[value];return S.ui==="es"?value:row?.[S.ui==="fr"?1:0]??T(value)}
+function treeGloss(value){if(S.ui==="es"||!value)return value;const translated=TREE_UI[value]?.[S.ui==="fr"?1:0];return translated??(S.ui==="fr"?"Glose source (ES) : ":"Source gloss (ES): ")+value}
 async function renderWordTree(query,isCurrent){
  const word=query.replace(/^@/,""),language=S.lang;
  let box=$("#lx-word-tree");
- if(!box){box=el("section",{id:"lx-word-tree",class:"lx-tree-wrap","aria-label":"Árbol de términos y origen"});$("#lx-entry").before(box)}
+ if(!box){box=el("section",{id:"lx-word-tree",class:"lx-tree-wrap","aria-label":treeUI("Árbol de términos y origen")});$("#lx-entry").before(box)}
  box.hidden=false;box.dataset.query=query;
  const root=el("ul",{class:"lx-tree-list"});
- const status=el("p",{class:"lx-small",role:"status"},"Consultando el origen y los lemas documentados…");
+ const status=el("p",{class:"lx-small",role:"status"},treeUI("Consultando el origen y los lemas documentados…"));
  const origins=el("div",{class:"lx-word-origins"});
  /* Grafo: la forma consultada a la izquierda y, a la derecha, sus ramas
     (lema, equivalentes griegos, latinos, hebreos); cada hoja abre su propia ficha. */
  const lg=wordTreeLanguage(word);
- box.replaceChildren(el("h3",{},"Árbol de términos · "+word),
-  el("div",{class:"lx-graph"},el("div",{class:"lx-graph-root",lang:lg==="grc"?"grc":lg==="he"?"he":null},el("span",{class:"lx-tree-lang"},lg==="grc"?"griego antiguo":lg==="la"?"latín":lg==="he"?"hebreo":"forma"),el("strong",{},word)),root),
-  el("h4",{},"Rama de origen"),status,origins);
+ box.replaceChildren(el("h3",{},treeUI("Árbol de términos · ")+word),
+  el("div",{class:"lx-graph"},el("div",{class:"lx-graph-root",lang:lg==="grc"?"grc":lg==="he"?"he":null},el("span",{class:"lx-tree-lang"},lg==="grc"?treeUI("griego antiguo"):lg==="la"?treeUI("latín"):lg==="he"?treeUI("hebreo"):treeUI("forma")),el("strong",{},word)),root),
+  el("h4",{},treeUI("Rama de origen")),status,origins);
  const active=()=>isCurrent()&&box.isConnected&&box.dataset.query===query;
  const choose=(term,code)=>{if(!active())return;$("#lx-q").value=term;S.lang=["la","grc","he","es","en","fr","de"].includes(code)?code:"auto";$("#lx-lang").value=S.lang;S.mode="palabra";renderTabs();run()};
  const branch=(label,terms,code)=>{
@@ -1021,7 +1024,7 @@ async function renderWordTree(query,isCurrent){
   const leaves=el("ul",{class:"lx-tree-list"});
   for(const term of items)leaves.append(el("li",{class:"lx-tree-node"},
    el("button",{type:"button",class:"lx-formlink lx-tree-word",lang:code,onclick:()=>choose(term.w,code)},term.w),
-   term.g?el("span",{class:"lx-tree-gloss"}," · "+term.g):null));
+   term.g?el("span",{class:"lx-tree-gloss"}," · "+treeGloss(term.g)):null));
   root.append(el("li",{class:"lx-tree-node"},el("strong",{},label),leaves));
  };
  // La forma consultada es la raíz del grafo; no se repite como rama.
@@ -1029,7 +1032,7 @@ async function renderWordTree(query,isCurrent){
  const origin=(term,code)=>{
   const key=code+"|"+fold(term);if(rendered.has(key)||!active())return;rendered.add(key);
   void renderEtymTree(term,code,origins).catch(()=>{
-   if(active())status.textContent="Origen no documentado en las fuentes disponibles para esta forma.";
+   if(active())status.textContent=treeUI("Origen no documentado en las fuentes disponibles para esta forma.");
   });
  };
  try{
@@ -1037,10 +1040,10 @@ async function renderWordTree(query,isCurrent){
   if(!active())return;S.etym=etym;
   const mapped=(language==="auto"||["es","en","fr","de"].includes(language))?exactModernConcept(word,concepts,CONC_ALIASES):null;
   if(mapped){
-   for(const [code,label] of [["la","Equivalentes documentados · latín"],["grc","Equivalentes documentados · griego antiguo"]]){
+   for(const [code,label] of [["la",treeUI("Equivalentes documentados · latín")],["grc",treeUI("Equivalentes documentados · griego antiguo")]]){
     branch(label,mapped[code]||[],code);for(const term of mapped[code]||[])origin(term,code);
    }
-   status.textContent="Orígenes de los equivalentes documentados. Las equivalencias de significado no implican parentesco etimológico.";
+   status.textContent=treeUI("Orígenes de los equivalentes documentados. Las equivalencias de significado no implican parentesco etimológico.");
    // Keep the origin of the original modern word as well as its translations.
    if(mapped.id!=="query-alias")origin(word,["es","en","fr","de"].includes(language)?language:null);
    return;
@@ -1054,56 +1057,56 @@ async function renderWordTree(query,isCurrent){
    const forms=await load("data/lexicon/forms-"+code+".json");if(!active())return;
    lemmas=[...new Set((forms.forms?.[fold(word)]||[]).map(a=>lemmaDisplay(a[0])))];
    if(code==="la"&&fold(word)==="aedi"&&!lemmas.some(l=>fold(l)==="aedes"))lemmas.push("aedes");
-   if(lemmas.length)branch("Lematización morfológica · no es etimología",lemmas,code);
+   if(lemmas.length)branch(treeUI("Lematización morfológica · no es etimología"),lemmas,code);
   }
   const editorial=findCurated([word,...lemmas]);
   if(editorial){
    const isLemma=fold(word)===fold(editorial.lemma);
    if(!isLemma&&!lemmas.some(l=>fold(l)===fold(editorial.lemma)))
-    branch("Lema de la ficha editorial",[editorial.lemma],editorial.l);
+    branch(treeUI("Lema de la ficha editorial"),[editorial.lemma],editorial.l);
    if(editorial.old?.length)
-    branch("Formas históricas atestiguadas · verificar inscripción o edición",
+    branch(treeUI("Formas históricas atestiguadas · verificar inscripción o edición"),
       editorial.old.map(o=>({w:o.f,g:o.src})),editorial.l);
    if(editorial.id==="aedes"){
-    branch("Familia derivativa latina · derivación documentada",
-      [{w:"aedificium",g:"edificio; compuesto aedi- + facere"},
-       {w:"aedificare",g:"construir; derivado verbal"},
-       {w:"aedilis",g:"magistrado; latín arcaico aidilis"}],"la");
-    branch("Cognados históricos por raíz comparativa · no traducciones",
-      [{w:"αἴθω",g:"griego: arder; relación etimológica señalada en la ficha"}],"grc");
-    branch("Paralelos semánticos · sin parentesco etimológico demostrado",
-      [{w:"ναός",g:"griego: santuario / templo"}],"grc");
+    branch(treeUI("Familia derivativa latina · derivación documentada"),
+      [{w:"aedificium",g:treeUI("edificio; compuesto aedi- + facere")},
+       {w:"aedificare",g:treeUI("construir; derivado verbal")},
+       {w:"aedilis",g:treeUI("magistrado; latín arcaico aidilis")}],"la");
+    branch(treeUI("Cognados históricos por raíz comparativa · no traducciones"),
+      [{w:"αἴθω",g:treeUI("griego: arder; relación etimológica señalada en la ficha")}],"grc");
+    branch(treeUI("Paralelos semánticos · sin parentesco etimológico demostrado"),
+      [{w:"ναός",g:treeUI("griego: santuario / templo")}],"grc");
    }else{
-    if(editorial.gr?.length)branch("Griego en la ficha · equivalencia o relación por determinar",
+    if(editorial.gr?.length)branch(treeUI("Griego en la ficha · equivalencia o relación por determinar"),
       editorial.gr,"grc");
-    if(editorial.la?.length)branch("Latín relacionado · tipo de vínculo según ficha",
+    if(editorial.la?.length)branch(treeUI("Latín relacionado · tipo de vínculo según ficha"),
       editorial.la,"la");
    }
-   if(editorial.he?.length)branch("Hebreo · equivalencia de traducción, NO cognado",
+   if(editorial.he?.length)branch(treeUI("Hebreo · equivalencia de traducción, NO cognado"),
      editorial.he.map(h=>({w:h.w,g:h.g||""})),"he");
    if(editorial.cog?.length){
     const cognates=el("li",{class:"lx-tree-node"},
-      el("strong",{},"Cognados comparativos declarados en Etymologicum"),
+      el("strong",{},treeUI("Cognados comparativos declarados en Etymologicum")),
       el("ul",{class:"lx-tree-list"},editorial.cog.map(t=>el("li",{class:"lx-tree-node"},
         el("span",{class:"lx-tree-word"},t)))));
     root.append(cognates);
    }
    origins.append(el("p",{class:"article-note"},
-    "Fuente local: Etymologicum Vitruvianum · ficha «"+editorial.lemma+
-    "». Una raíz con * es reconstruida; formas flexionadas, derivados, préstamos, cognados y equivalentes se distinguen."));
+    treeUI("Fuente local: Etymologicum Vitruvianum · ficha «")+editorial.lemma+
+    treeUI("». Una raíz con * es reconstruida; formas flexionadas, derivados, préstamos, cognados y equivalentes se distinguen.")));
    if(editorial.refs?.length)origins.append(el("p",{class:"article-note"},
-    "Referencias lexicográficas de la ficha: "+editorial.refs.join("; ")+
-    ". Son referencias bibliográficas; no acreditan cotejo individual de cada manuscrito."));
+    treeUI("Referencias lexicográficas de la ficha: ")+editorial.refs.join("; ")+
+    treeUI(". Son referencias bibliográficas; no acreditan cotejo individual de cada manuscrito.")));
    origin(editorial.lemma,editorial.l);
   }
   for(const lemma of lemmas)if(!editorial||fold(lemma)!==fold(editorial.lemma))origin(lemma,code);
   if(!rendered.size)origin(word,language==="auto"?wordTreeLanguage(word):language);
   if(active())status.textContent=editorial?
-   "Árbol de relaciones etiquetadas: flexión, derivación, cognados y equivalencias no se confunden. Véase la ficha editorial y sus fuentes.":
-   "Lematización y origen según fuentes disponibles; si no hay parentesco documentado, no se inventa.";
+   treeUI("Árbol de relaciones etiquetadas: flexión, derivación, cognados y equivalencias no se confunden. Véase la ficha editorial y sus fuentes."):
+   treeUI("Lematización y origen según fuentes disponibles; si no hay parentesco documentado, no se inventa.");
  }catch(error){
   if(!active())return;
-  status.textContent="El índice local no está disponible; se consulta la fuente etimológica en línea.";
+  status.textContent=treeUI("El índice local no está disponible; se consulta la fuente etimológica en línea.");
   origin(word,language==="auto"?wordTreeLanguage(word):language);
  }
 }
@@ -2956,7 +2959,7 @@ async function init(){
  $("#lx-lang").value=S.lang;
  window.addEventListener("popstate",()=>{applyLexiconLocation().catch(err=>setState("No se pudo restaurar la consulta de la URL: "+err.message))});
  try{const u=localStorage.getItem("vitruvius-ui-lang");if(["es","en","fr"].includes(u))S.ui=u}catch{}
- const uiSel=$("#lx-ui");if(uiSel){uiSel.value=S.ui;uiSel.addEventListener("change",()=>{S.ui=uiSel.value;try{localStorage.setItem("vitruvius-ui-lang",S.ui)}catch{};applyUI()})}
+ const uiSel=$("#lx-ui");if(uiSel){uiSel.value=S.ui;uiSel.addEventListener("change",()=>{S.ui=uiSel.value;try{localStorage.setItem("vitruvius-ui-lang",S.ui)}catch{};applyUI();const tree=$("#lx-word-tree");if(tree&&!tree.hidden&&tree.dataset.query){const revision=runRevision;void renderWordTree(tree.dataset.query,()=>revision===runRevision)}})}
  try{const th=localStorage.getItem("vitruvia-theme");if(["light","dark"].includes(th))document.documentElement.dataset.theme=th}catch{}
  setupPalette();
  $("#lx-reading-smaller")?.addEventListener("click",()=>{READ.fs=Math.max(13,READ.fs-1);applyRead()});
