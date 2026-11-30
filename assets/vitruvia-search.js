@@ -1847,33 +1847,6 @@ function renderFastLexicon(entry,query,id){
 }
 let conversationState={subject:""};
 async function search(){
- const requested=$("query").value.trim();
- try{return await executeSearch()}
- catch(error){
-  if($("query").value.trim()!==requested||error?.name==="AbortError")return;
-  console.error("Vitruvia search failed",error);
-  const id=S.searchId,state=$("result-state"),list=$("result-list");
-  state.textContent=S.lang==="en"?"Search interrupted. Retrying the public encyclopedia…":S.lang==="fr"?"Recherche interrompue. Nouvelle tentative encyclopédique…":"Búsqueda interrumpida. Reintentando con la enciclopedia pública…";
-  state.title=String(error?.message||error);
-  list.setAttribute("aria-busy","true");
-  try{
-   if(!["all","wiki","external","ai"].includes(S.mode))throw Error("Documentary search unavailable");
-   const identity=await window.VitruviaEntityResolver?.resolveFast?.(requested,S.lang);
-   if(id!==S.searchId||$("query").value.trim()!==requested)return;
-   if(!identity)throw Error("No encyclopedia identity retrieved");
-   const row=authorityResult(identity);
-   const card=node("article","result-card"),h=node("h3",null,row.title),p=node("p",null,row.fullExtract||row.excerpt);
-   const link=anchor(row.source,row.link);card.append(h,p);if(link)card.append(link);
-   list.replaceChildren(card);
-   state.textContent=S.lang==="en"?"Encyclopedia result · academic search interrupted":S.lang==="fr"?"Résultat encyclopédique · recherche académique interrompue":"Resultado enciclopédico · búsqueda académica interrumpida";
-  }catch(fallbackError){
-   if(id!==S.searchId)return;
-   state.textContent=S.lang==="en"?"Search unavailable; please retry.":S.lang==="fr"?"Recherche indisponible ; réessayez.":"Búsqueda no disponible; vuelva a intentar.";
-   state.title+=" | "+String(fallbackError?.message||fallbackError);
-  }finally{if(id===S.searchId)list.setAttribute("aria-busy","false")}
- }
-}
-async function executeSearch(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
  const planner=window.VitruviaQuestionIntent;
