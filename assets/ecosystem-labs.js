@@ -30,6 +30,26 @@ $("compare-run").addEventListener("click",()=>{
  out.textContent="A: "+a.length+" tokens / "+A.size+" distinct forms. B: "+b.length+" / "+B.size+". Shared distinct forms: "+shared.length+"; Jaccard: "+(shared.length/union.size*100).toFixed(1)+"%. "+shared.slice(0,100).join(", ")+(shared.length>100?" …":"")+". Surface forms only.";
 });
 let entries=new Map();
+function drawGraph(e){
+ const host=$("graph-visual");host.replaceChildren();const ns="http://www.w3.org/2000/svg";
+ const make=(tag,attrs={},label)=>{const v=document.createElementNS(ns,tag);for(const [k,x] of Object.entries(attrs))v.setAttribute(k,x);if(label!==undefined)v.textContent=label;return v;};
+ const rel=(e.rel||[]).slice(0,30),height=Math.max(160,rel.length*44+30),svg=make("svg",{viewBox:"0 0 680 "+height,role:"img","aria-label":"Editorial concept associations for "+e.lemma,width:"100%",height:height});svg.append(make("title",{},e.lemma+" — recorded associations"));
+ const cy=height/2;svg.append(make("rect",{x:10,y:cy-20,width:180,height:40,rx:6,fill:"none",stroke:"currentColor"}),make("text",{x:100,y:cy+5,"text-anchor":"middle",fill:"currentColor"},e.lemma));
+ rel.forEach((id,i)=>{const y=30+i*44;const name=entries.get(id)?.lemma||id;svg.append(make("line",{x1:190,y1:cy,x2:370,y2:y,stroke:"currentColor","stroke-opacity":0.55}),make("rect",{x:370,y:y-16,width:295,height:32,rx:6,fill:"none",stroke:"currentColor"}),make("text",{x:382,y:y+5,fill:"currentColor"},name));});
+ host.append(svg);
+}
+let witnesses=[];
+function renderTimeline(){
+ const out=$("timeline-records");out.replaceChildren();const q=norm($("timeline-filter").value.trim());
+ const found=witnesses.filter(w=>norm([w.display_title,w.shelfmark,w.institution,w.work_title,w.siglum].filter(Boolean).join(" ")).includes(q)).sort((a,b)=>(Number.isFinite(a.date_start)?a.date_start:Infinity)-(Number.isFinite(b.date_start)?b.date_start:Infinity)||String(a.display_title||a.title).localeCompare(String(b.display_title||b.title)));
+ for(const w of found){const item=node("li");item.append(node("strong",w.display_title||w.title||w.id),node("p",(w.date_display||w.date||"Date unknown")+" · "+(w.institution||w.place||"Institution unspecified")),node("p","Shelfmark: "+(w.shelfmark||"Not documented")+" · "+(w.metadata_status||"Status not specified")));
+ if(w.folios)item.append(node("p","Folios: "+w.folios));
+ if(typeof w.view_url==="string"&&/^https:\/\//i.test(w.view_url))item.append(link("Institutional record / facsimile",w.view_url)," · ");
+ item.append(link("Index codicum","index-codicum.html"));out.append(item);}
+ $("timeline-status").textContent=found.length+" of "+witnesses.length+" manuscript records. Metadata status is not a textual collation.";
+}
+fetch("data/corpus-expansion-inventory.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(d=>{if(!Array.isArray(d.records))throw Error("Invalid register");witnesses=d.records.filter(w=>w.group==="manuscripts");$("timeline-filter").addEventListener("input",renderTimeline);renderTimeline();}).catch(()=>{$("timeline-status").textContent="Manuscript inventory unavailable. Consult Index codicum.";});
+
 function renderLexical(id){
  const e=entries.get(id);if(!e)return;
  $("lexeme").value=id;const out=$("lexical-entry"),graph=$("graph-nodes");out.replaceChildren();graph.replaceChildren();
@@ -40,7 +60,7 @@ function renderLexical(id){
  const refs=node("ul");for(const ref of e.refs||[])refs.append(node("li",ref));out.append(node("h4","Editorial references"),refs,link("Open full Lexicon entry","vitruvia-lexicon.html?"+new URLSearchParams({q:e.lemma||id,mode:"palabra"})));
  const center=node("article");center.append(node("h3",e.lemma||id),node("p","Selected concept"));graph.append(center);
  for(const rel of e.rel||[]){const target=entries.get(rel),card=node("article");card.append(node("p","Editorial association with "+(e.lemma||id)));if(target)card.append(button(target.lemma||rel,()=>renderLexical(rel)));else card.append(link(rel,"vitruvia-lexicon.html?"+new URLSearchParams({q:rel,mode:"palabra"})));graph.append(card);}
- if(!(e.rel||[]).length)graph.append(node("p","No recorded associations."));
+ if(!(e.rel||[]).length)graph.append(node("p","No recorded associations."));drawGraph(e);
 }
 function architecture(){
  const out=$("architecture-nodes");out.replaceChildren();
