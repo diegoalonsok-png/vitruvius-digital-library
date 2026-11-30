@@ -1539,7 +1539,7 @@ function display(rows,query,phase){
  }
  // Orden académico estable, sin reiterar filas ni encabezados cuando llegan
  // respuestas de servicios externos en distinto orden.
- const strictAcademic=["all","ai"].includes(S.mode);
+ const strictAcademic=S.mode==="ai"|| (S.mode==="all"&&!!(window.VitruviaLocalPriority?.plan(query,S.lexicon)?.focused||/\b(?:codex|codice|códice|locus|folio|pasaje|passage|aparato|apparatus|manuscript|manuscrito|texto latino|original griego)\b/i.test(query)));
  const encyclopediaTypes=new Set(["wikipedia","wikidata","topic","authority"]);
  const libraryTypes=new Set(["passage","book","manuscript","edition","preface","section"]);
  const textExternalTypes=new Set(["text-external"]);
@@ -1971,9 +1971,9 @@ async function search(){
  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:originalQuery,mode:S.mode,...(["all","ai"].includes(S.mode)&&$("ai-method").value==="neural"?{engine:"e5"}:{})}));
  // Start authority lookup immediately, in parallel with loading the large
  // static catalogue; the main results are still rendered in the usual place.
- const earlyIdentity=!questionPlan&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
+ const earlyIdentity=(!questionPlan||questionPlan.kind==="definition")&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
   ["all","wiki","external","ai"].includes(S.mode)&&window.VitruviaEntityResolver?
-  window.VitruviaEntityResolver.resolveFast(q,S.lang).catch(()=>null):null;
+  window.VitruviaEntityResolver.resolveFast(questionPlan?.topic||q,S.lang).catch(()=>null):null;
  // Give the academically documented historical subject priority over fuzzy matches.
  const academicPrimary=questionPlan?null:primaryAcademicSubject(q)||localConceptRows[0];
  if(academicPrimary)applyFeatured(academicPrimary,9500,q,q);
@@ -2127,7 +2127,7 @@ async function search(){
  }
  // Resolve the subject independently of matching catalog titles.
  // Wikipedia titles and redirects supply canonical names for external retrieval.
- if(!questionPlan&&window.VitruviaEntityResolver&&wikiEnabled){
+ if((!questionPlan||questionPlan.kind==="definition")&&window.VitruviaEntityResolver&&wikiEnabled){
   pending.push((earlyIdentity?earlyIdentity.then(hit=>hit||window.VitruviaEntityResolver.resolve(q,S.lang)):window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
    if(!identity||historicalIdentityConflict(q,identity))return {name:"Identidad externa no coincidente con el registro histórico",rows:[]};
    return {name:"Autoridad enciclopédica · "+identity.canonical,
@@ -2322,7 +2322,7 @@ async function search(){
   // in private mode or on data-saving connections. Exact fast lexical and
   // reading routes are handled above.
   const explicitE5=$("ai-method")?.value==="neural";
-  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion||originalQuery.trim().split(/\s+/).length>=3);
+  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion)&&(!S.identifiedSubject||mode==="ai");
   if(["all","ai"].includes(mode)&&(explicitE5||autoE5)&&!(mode==="ai"&&explicitE5)&&!searchSignal.aborted){
    timingState.dataset.e5="pending";
    void (async()=>{
