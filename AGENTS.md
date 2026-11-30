@@ -47,3 +47,13 @@ Para **obras y ediciones nuevas**, GitHub conserva solo código, visores, config
 En la rama provisional `bibliotheca-staging-aelian-20261121` se prepararon archivos grandes de *Claudio Eliano, Varia historia* antes de establecerse esta norma. **No fusionar esa rama ni borrar, trasladar o retirar sus archivos sin autorización expresa**. Mantenerla intacta; ninguna migración o liberación de espacio está autorizada por defecto.
 
 **Esta norma prevalece en todos los trabajos futuros de incorporación de libros a Bibliotheca.**
+
+## 6. Conservación del sitio y libertad de desarrollo semántico (29/11/2026)
+
+El responsable autoriza elegir la arquitectura y las mejoras técnicas de Vitruvia/Vitruvia IA según criterio profesional para elevar la calidad de las búsquedas semánticas. Esta libertad no autoriza destruir patrimonio digital ni intervenir en sus otros sitios.
+
+- No eliminar repositorios, ramas históricas, páginas, dominios, zonas DNS, buckets R2, objetos, bases de datos, libros, ediciones, visores, índices históricos, ni configuraciones de producción. No usar force-push, reset destructivo, limpieza masiva, ni sobrescribir ediciones madre. Mantener rutas y contenidos accesibles.
+- Implementar cambios nuevos en ramas aisladas, conservar historial y revisar el diff; aplicar cambios reversibles, probar y documentar el procedimiento de retorno a la versión estable. No reemplazar el buscador tradicional por el experimental; coexistencia de ambos.
+- Se puede evaluar arquitectura de recuperación, planificación, grafo, síntesis y verificación con modelos abiertos, dentro de recursos autorizados. No realizar gastos, altas de servicios de pago, descargas de modelos pesados ni cambios de infraestructura sin autorización específica. Nunca tratar el resultado de un modelo como verdad de entrenamiento sin revisión independiente.
+- Mantener intactos los otros sitios del responsable. No extender permisos de este proyecto a otros repositorios ni modificar su infraestructura por este encargo.
+- Conservar el banco de 50 preguntas ambiguas y sus respuestas originales sin adaptar el motor público a las preguntas antes de cerrar la evaluación. Verificar en producción antes de afirmar mejoras de calidad o velocidad. Publicar el motor nuevo solo cuando funcione realmente, tras controles de regresión, privacidad y recuperación, con acceso independiente y sin reemplazar el sitio existente.
