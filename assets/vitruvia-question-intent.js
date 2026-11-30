@@ -217,6 +217,7 @@ function conversationTurn(query,previous,parseFact){
  const raw=String(query||'').trim(),prior=String(previous?.subject||'').trim();
  const comparative=comparisonFollowup(raw,previous);
  if(comparative)return comparative;
+ if(comparisonFollowup(raw,{topics:['__first__','__second__']}))return {query:raw,subject:prior,topics:[],followup:false,requiresContext:true};
  const expanded=followup(raw,prior),requiresContext=!expanded&&!!followup(raw,'__context__');
  if(expanded){const p=plan(expanded.query);return {query:expanded.query,subject:prior,topics:p?.kind==='comparison'?p.queries:[],followup:true,requiresContext:false};}
  if(requiresContext)return {query:raw,subject:prior,followup:false,requiresContext:true};
@@ -239,8 +240,9 @@ function evidenceGroups(rows,topics,variants){
   for(const g of groups){
    const term=norm(g.topic),tokens=term.split(' ').filter(x=>x.length>1);
    const direct=field.includes(' '+term+' ')||tokens.length>1&&tokens.every(t=>field.includes(' '+t+' '));
-   const alternate=!direct&&!!r.matchedQuery&&[...aliases(g.topic)].some(v=>norm(v)===norm(r.matchedQuery));
-   if(direct||alternate){g.counts[kind]++;if(g[kind].length<3)g[kind].push(alternate?{...r,variantMatch:r.matchedQuery}:r);}
+   const matched=[...new Set([r.matchedQuery,...(Array.isArray(r.matchedTerms)?r.matchedTerms:[])].filter(Boolean))];
+   const alternate=!direct&&matched.find(t=>[...aliases(g.topic)].some(v=>norm(v)===norm(t)));
+   if(direct||alternate){g.counts[kind]++;if(g[kind].length<3)g[kind].push(alternate?{...r,variantMatch:alternate}:r);}
 
   }
  }
@@ -323,8 +325,8 @@ function showEvidence(snapshot){
   let count=0;
   for(const [key,label] of [['primary',L[1]],['research',L[2]],['context',L[3]]]){
    if(!g[key]?.length)continue;count+=g[key].length;
-   const details=make('details');details.open=key==='primary';details.append(make('summary',label+' · '+g[key].length));
-   for(const r of g[key]){const p=make('p'),a=make('a',r.title);a.href=r.link;a.rel='noopener noreferrer';p.append(a);if(r.source||r.locus)p.append(document.createTextNode(' · '+[r.source,r.locus].filter(Boolean).join(' · ')));if(r.excerpt)p.append(make('small',String(r.excerpt).slice(0,260)));details.append(p)}
+   const details=make('details');details.open=key==='primary';details.append(make('summary',label+' · '+g[key].length+'/'+(g.counts?.[key]||g[key].length)));
+   for(const r of g[key]){const p=make('p'),a=make('a',r.title);a.href=r.link;a.rel='noopener noreferrer';p.append(a);if(r.source||r.locus)p.append(document.createTextNode(' · '+[r.source,r.locus].filter(Boolean).join(' · ')));if(r.variantMatch)p.append(make('small',({en:'Matched variant: ',es:'Variante encontrada: ',fr:'Forme retrouvée : '}[lang]||'Matched variant: ')+r.variantMatch));if(r.excerpt)p.append(make('small',String(r.excerpt).slice(0,260)));details.append(p)}
    section.append(details);
   }
   if(!count)section.append(make('p',L[4]));block.append(section);
