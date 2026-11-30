@@ -27,8 +27,12 @@ function init(){
  const ai=node("button","Rank retrieved passages with AI (experimental)");ai.type="button";ai.hidden=true;
  const aiStatus=node("p","","bws-help");aiStatus.setAttribute("role","status");
  const aiHint=node("p","Optional: sends this term and up to 32 already retrieved excerpts to the same-site experimental PyTorch service. Does not change literal matches or their count. No training from reader queries.","bws-help");aiHint.hidden=true;
+ const semantic=node("button","Semantic search · AI (experimental)");semantic.type="button";semantic.hidden=new URLSearchParams(location.search).get("neural")!=="1";
+ const semanticStatus=node("p","","bws-help");semanticStatus.setAttribute("role","status");
+ const semanticResults=node("ol",null,"bws-concordance-hits");
+ const semanticHint=node("p","Search by meaning in the indexed editions. Your query is sent to the same-site experimental service only when you select this button. Similarity is not an exact word match or proof of completeness.","bws-help");semanticHint.hidden=semantic.hidden;
  const method=node("p","Método: búsqueda literal sobre transcripciones con pasajes identificados; el resultado no certifica manuscritos ni establece un aparato crítico. Los manuscritos OCR y las traducciones quedan excluidos de este filtro. Los loci proceden de los registros originales; no se generan numeraciones nuevas.","bws-help");
- pane.append(h,p,form,permalink,count,ai,aiHint,aiStatus,results,more,method);
+ pane.append(h,p,form,permalink,count,ai,aiHint,aiStatus,results,more,semantic,semanticHint,semanticStatus,semanticResults,method);
  const workPanel=document.getElementById("bibliotheca-work-search");
  if(workPanel)workPanel.insertAdjacentElement("afterend",pane);else parent.append(pane);
  let hits=[],display=0,searching=false,rankController=null,lastTerm="";
@@ -74,6 +78,39 @@ function init(){
   finally{clearTimeout(timeout);if(rankController===controller){rankController=null;ai.disabled=false;}}
  });
  q.addEventListener("input",resetRank);
+ let semanticController=null;
+ const clearSemantic=()=>{semanticController?.abort();semanticController=null;semantic.disabled=false;semanticStatus.textContent="";semanticResults.replaceChildren();};
+ q.addEventListener("input",clearSemantic);
+ for(const select of [lang,works])select.addEventListener("change",clearSemantic);
+ form.addEventListener("submit",clearSemantic);
+ semantic.addEventListener("click",async()=>{
+  const question=q.value.trim(),language=lang.value,work_id=works.value;
+  clearSemantic();
+  if(question.length<2){semanticStatus.textContent="Enter a search term or question.";return}
+  const controller=new AbortController();semanticController=controller;semantic.disabled=true;
+  semanticStatus.textContent="Searching indexed passages by meaning…";
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+   const response=await fetch("/api/bibliotheca/semantic",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,language,work_id}),signal:controller.signal,cache:"no-store",credentials:"same-origin"});
+   if(!response.ok)throw Error("HTTP "+response.status);
+   const data=await response.json();
+   if(semanticController!==controller||q.value.trim()!==question||lang.value!==language||works.value!==work_id)return;
+   if(data.engine!=="pytorch"||data.scope!=="semantic_passages"||!Array.isArray(data.results)||data.results.length>50||![data.indexed_works,data.indexed_editions,data.indexed_chunks,data.skipped_entries].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error("Invalid response");
+   const valid=new Set(versions.map(v=>[v.workId,v.language,v.path].join("|")));
+   let shown=0;
+   for(const x of data.results){
+    if(!x||!valid.has([x.workId,x.language,x.source].join("|"))||(language&&x.language!==language)||(work_id&&x.workId!==work_id)||typeof x.excerpt!=="string"||typeof x.locus!=="string")continue;
+    const link=safeLink(x.link);if(!link)continue;
+    const u=new URL(link,location.href);
+    if(!u.pathname.endsWith("/classics-text-reader.html")||u.searchParams.get("work")!==x.workId||u.searchParams.get("lang")!==x.language||u.searchParams.get("locus")!==x.locus)continue;
+    const li=node("li",null,"bws-concordance-hit");
+    const a=node("a",[x.author,x.title,x.locus].filter(Boolean).join(" · "));a.href=link;
+    li.append(a,node("p",[x.language,x.edition,x.locusKind].filter(Boolean).join(" · "),"bws-concordance-meta"),node("p",x.excerpt,"bws-concordance-excerpt"));semanticResults.append(li);shown++;
+   }
+   semanticStatus.textContent=shown+" semantic results shown · "+data.indexed_works+" works / "+data.indexed_editions+" editions / "+data.indexed_chunks+" indexed chunks · "+data.skipped_entries+" skipped registry entries. "+(shown?"Not literal concordance counts.":"No qualifying passages shown; not evidence of absence.");
+  }catch{if(semanticController===controller)semanticStatus.textContent="Semantic index or AI service unavailable. Literal concordance remains available."}
+  finally{clearTimeout(timeout);if(semanticController===controller){semanticController=null;semantic.disabled=false}}
+ });
  const setState=s=>{count.textContent=s};
  async function search(e){
   e?.preventDefault();const my=++token,term=q.value.trim();
