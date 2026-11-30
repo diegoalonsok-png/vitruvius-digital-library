@@ -1,0 +1,53 @@
+"""Read-only local deployment gate. No downloads, no queries from users, no writes.
+Run on the authorized inference host: python preflight.py
+A successful preflight proves local retrieval for a fixed test question,
+not academic quality, public endpoint availability or Google parity.
+"""
+import os
+import sys
+import json
+import math
+import time
+
+# Force local-only model loading even if the surrounding environment permits downloads.
+os.environ["VITRUVIA_ALLOW_DOWNLOAD"] = "0"
+
+def main():
+    report = {"ready": False, "downloads_allowed": False, "stage": "dependencies"}
+    started = time.perf_counter()
+    try:
+        import torch
+        from app import documentary_index, embeddings, AskRequest, ask, EMBED_MODEL, DEVICE
+        report.update(torch=str(torch.__version__), model=EMBED_MODEL, device=DEVICE)
+        report["stage"] = "configuration"
+        for name in ("VITRUVIA_INDEX_DIR", "VITRUVIA_MIN_SIMILARITY", "VITRUVIA_MIN_SENTENCE_SIMILARITY"):
+            if not os.environ.get(name):
+                raise ValueError("Missing " + name)
+        for name in ("VITRUVIA_MIN_SIMILARITY", "VITRUVIA_MIN_SENTENCE_SIMILARITY"):
+            value = float(os.environ[name])
+            if not math.isfinite(value) or not -1 <= value <= 1:
+                raise ValueError("Invalid " + name)
+        report["stage"] = "documentary_index"
+        records, matrix = documentary_index()
+        report.update(index_records=len(records), index_dimensions=int(matrix.shape[1]))
+        report["stage"] = "local_embedding"
+        vector = embeddings(["query: What is architectural proportion?"])
+        if vector.ndim != 2 or vector.shape != (1, matrix.shape[1]) or not torch.isfinite(vector).all() or not vector.norm().item():
+            raise ValueError("Embedding and index incompatible")
+        report["stage"] = "local_retrieval"
+        data = ask(AskRequest(question="What is architectural proportion?", language="en"))
+        if data.get("engine") != "pytorch" or data.get("status") not in ("retrieved", "insufficient"):
+            raise ValueError("Unexpected retrieval response")
+        report.update(retrieval_status=data["status"], source_count=len(data.get("sources", [])), timing_ms=data.get("timing_ms"))
+        # Abstention can be legitimate; it is not a successful content smoke test.
+        report["ready"] = bool(data.get("sources")) and data["status"] == "retrieved"
+        report["stage"] = "complete" if report["ready"] else "no_evidence_in_smoke_test"
+    except Exception as exc:
+        report["error_type"] = type(exc).__name__
+        # Avoid exposing paths, credentials or contents of source records.
+    report["elapsed_ms"] = round((time.perf_counter()-started)*1000, 2)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["ready"] else 1
+
+if __name__ == "__main__":
+    sys.exit(main())
