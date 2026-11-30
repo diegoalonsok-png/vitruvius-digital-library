@@ -5,7 +5,7 @@
 <script defer src="assets/vitruvia-data.js?v=20261111-responsive-literal-v1"></script>
 <!-- Los tres indices del catalogo (836 KB) ya no se precargan: competian con
      el texto y los estilos por el ancho de banda antes del primer pintado.
-     assets/vitruvia-search.js?v=20261129-fast-lexical-v5 los pide en cuanto el navegador queda libre, o
+     assets/vitruvia-search.js?v=20261129-hybrid-auto-e5-v1 los pide en cuanto el navegador queda libre, o
      antes si el lector toca el campo de busqueda o llega con ?q= en la URL.
      Los recuentos se muestran mientras tanto desde la instantanea
      precalculada por scripts/build-vitruvia-metrics.mjs. -->
@@ -115,7 +115,7 @@
       ],
       "featureList": [
         "Indexed source documents and attributed external records",
-        "Optional experimental E5 semantic retrieval in the visitor browser; BM25 fallback"
+        "Automatic E5 refinement of eligible complex queries in the visitor browser; BM25 fallback"
       ]
     }
   ]
