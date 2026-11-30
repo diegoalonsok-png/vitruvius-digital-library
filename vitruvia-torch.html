@@ -40,6 +40,15 @@ const L=labels[language];q.placeholder=L.placeholder;q.setAttribute("aria-label"
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function safeURL(value){try{const u=new URL(value);return (u.protocol==="https:"||u.protocol==="http:")&&!u.username&&!u.password?u.href:null}catch{return null}}
 function validateResponse(data){return !!data&&data.engine==="pytorch"&&["retrieved","insufficient"].includes(data.status)&&Array.isArray(data.sources)&&data.sources.length<=8&&data.sources.every(s=>s&&typeof s.title==="string"&&typeof s.excerpt==="string"&&safeURL(s.url))&&(data.status==="retrieved"?data.sources.length>0:data.sources.length===0)}
+function verifiedSentences(data){
+ if(data.answer_kind!=="extractive"||!Array.isArray(data.answer_sentences)||data.answer_sentences.length>3)return [];
+ const sentences=data.answer_sentences,used=new Set();
+ for(const s of sentences){
+  if(!s||!Number.isInteger(s.source)||s.source<1||s.source>data.sources.length||typeof s.text!=="string"||!s.text.trim()||!data.sources[s.source-1].excerpt.includes(s.text)||used.has(s.source))return [];
+  used.add(s.source);
+ }
+ return sentences;
+}
 function newTurn(question){
  const turn=el("article",null,"turn pending");turn.append(el("h2",question,"question"));output.append(turn);
  document.body.classList.add("searched");return turn;
@@ -48,6 +57,15 @@ function render(turn,data){
  turn.className="turn";
  if(!data.sources.length){turn.append(el("p",L.insufficient));}
  else{
+  const selected=verifiedSentences(data);
+  if(selected.length){
+   const heading={en:"Answer from the sources",es:"Respuesta a partir de las fuentes",fr:"Réponse à partir des sources"}[language];
+   const note={en:"Quoted sentences selected semantically, not a generated synthesis.",es:"Frases textuales seleccionadas semánticamente, no una síntesis generativa.",fr:"Phrases citées sélectionnées sémantiquement, sans synthèse générative."}[language];
+   turn.append(el("h3",heading),el("p",note,"note"));
+   for(const s of selected){const paragraph=el("p",s.text+" ","excerpt"),a=el("a","["+s.source+"]");a.href=safeURL(data.sources[s.source-1].url);a.rel="noopener noreferrer";a.target="_blank";paragraph.append(a);turn.append(paragraph)}
+   const list=el("ol",null,"references");for(const s of data.sources){const li=el("li"),a=el("a",s.title);a.href=safeURL(s.url);a.rel="noopener noreferrer";a.target="_blank";li.append(a);if(s.author||s.locus)li.append(el("span"," · "+[s.author,s.locus].filter(Boolean).join(" · "),"attribution"));list.append(li)}turn.append(el("h3",L.sources),list);
+   turn.scrollIntoView({block:"start",behavior:"auto"});return;
+  }
   turn.append(el("h3",L.evidence),el("p",L.note,"note"));
   for(const [i,s] of data.sources.slice(0,3).entries()){
    const source=el("section",null,"source"),title=el("h3",null),link=el("a","["+(i+1)+"] "+s.title);
