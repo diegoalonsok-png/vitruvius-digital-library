@@ -1,54 +1,170 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" translate="no">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="Vitruvia Simple — a lightweight entry point to the Vitruvia academic search engine.">
-<meta name="robots" content="noindex,follow">
-<title>Vitruvia Simple · Vitruvius Digital Library</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Vitruvia Simple · IA</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0d0e;--ink:#e8e3d8;--muted:#b8b4ac;--line:#808080;--field:#181818;--button:#292929}
-html[data-theme=light]{color-scheme:light;--bg:#faf9f6;--ink:#35322d;--muted:#625c52;--line:#888;--field:#fff;--button:#efede8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
-main{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;padding:24px 18px 15vh}
-h1{margin:0 0 28px;font:italic 400 clamp(62px,7vw,108px)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.09em}
-@media(max-width:700px){h1{font-size:clamp(56px,12vw,76px);letter-spacing:-.075em}}
-form{display:flex;align-items:center;gap:10px;width:min(100%,720px);min-height:62px;padding:5px 7px 5px 18px;border:1px solid var(--line);border-radius:44px;background:var(--field)}
-form:focus-within{outline:2px solid var(--line);outline-offset:3px}
-input{min-width:0;flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:19px/1.4 "Gentium Book Plus",Georgia,"Times New Roman",serif;outline:0;padding:9px 0}
-input::placeholder{color:var(--muted);opacity:1}
-button{border:1px solid var(--line);border-radius:50%;background:var(--button);color:var(--ink);height:46px;width:46px;flex:none;display:grid;place-items:center;cursor:pointer}
-button:hover{filter:brightness(1.15)}button:focus-visible,a:focus-visible{outline:2px solid var(--line);outline-offset:4px}
-.full{margin-top:22px;color:var(--muted);font-size:12px;text-underline-offset:3px}
-#status{margin:12px 0 0;color:var(--muted);font-size:13px}
-#status:empty{display:none}
-@media(max-width:480px){form{min-height:56px;padding-left:13px}input{font-size:16px}button{height:42px;width:42px}}
+:root{color-scheme:dark;--bg:#101011;--fg:#f2f2f2;--muted:#a3a3a9;--line:#3b3b3f;--surface:#202022;--link:#bbd4ec}
+:root.light{color-scheme:light;--bg:#fafafa;--fg:#232325;--muted:#66676b;--line:#dedee1;--surface:#fff;--link:#245a83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100%,960px);min-height:100dvh;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:32px clamp(18px,5vw,55px) 12vh}
+h1{font:italic 400 clamp(55px,9vw,100px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.065em;text-align:center;margin:0 0 36px}h1 span{font-size:.42em;letter-spacing:.02em;font-style:normal;vertical-align:middle;margin-left:.3em}
+form{width:100%;margin:0 auto;border:1px solid var(--line);border-radius:32px;background:var(--surface);padding:8px 23px;box-shadow:0 8px 25px #0001}form:focus-within{border-color:var(--muted)}
+input{font:inherit;font-size:18px;line-height:1.6;width:100%;min-height:47px;outline:none;border:0;background:transparent;color:var(--fg)}input::placeholder{color:var(--muted);opacity:1}
+#status{color:var(--muted);font-size:14px;margin:12px 4px;min-height:1em}#status:empty{display:none}
+#conversation:empty{display:none}#conversation{margin-top:28px;overflow-wrap:anywhere}.turn{padding:22px 0;border-bottom:1px solid var(--line)}.question{font-weight:600;font-size:21px;line-height:1.4;margin:0 0 16px}.turn h3{font-size:16px;margin:18px 0 4px}.turn p{white-space:pre-wrap;margin:6px 0 14px}.note,.attribution{color:var(--muted);font-size:13px}.source{padding:12px 0;border-top:1px solid var(--line)}.source h3{margin:0 0 4px}.references{font-size:14px;padding-left:22px;margin:8px 0}.references li{margin:5px 0}.turn .excerpt{font-size:16px;line-height:1.75}.turn .attribution{margin:0 0 8px}.turn.pending{color:var(--muted)}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--link)}
+body.searched main{justify-content:flex-start;padding-top:36px;padding-bottom:100px}body.searched h1{font-size:38px;text-align:left;margin-bottom:20px}body.searched form{position:sticky;top:12px;z-index:2}body.searched .turn{scroll-margin-top:92px}
+@media(max-width:520px){main{padding:24px 16px 12vh}form{padding:6px 16px}input{font-size:16px}h1{margin-bottom:26px}.question{font-size:19px}}
+
+/* Original editorial italic wordmark and high contrast Google-inspired bar. */
+:root{--bg:#000;--fg:#eeeeec}
+:root.light{--bg:#fafafa;--fg:#232325}
+main{width:min(100%,1200px)}
+h1{font:italic 400 clamp(62px,9vw,136px)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.09em;margin:0 0 34px}
+form{display:flex;align-items:center;gap:12px;padding:7px 9px 7px 20px;min-height:70px;border:1px solid #eee;border-radius:48px;background:#fff;color:#202124;width:100%;max-width:1000px}
+form input{min-width:0;flex:1;color:#202124;font:18px system-ui,sans-serif;width:auto}
+form input::placeholder{color:#686868}
+form button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;color:#202124;background:transparent;border-radius:50%;min-width:38px;min-height:42px;cursor:pointer;font:600 15px system-ui,sans-serif;flex:none}
+form button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+form button.mode{border-radius:40px;background:#eef0f2;padding:0 17px;min-height:49px}
+form button:focus-visible{outline:2px solid #42638a;outline-offset:2px}
+form button:disabled{opacity:.45;cursor:not-allowed}
+form button[aria-pressed=true]{color:#b62020;background:#ffe5e5}
+#vitruvia-dictation span{display:none}
+#voice-status{font-size:13px;color:var(--muted);margin:8px 0;text-align:center}
+#voice-status:empty{display:none}
+#image-review{margin:12px auto;width:100%;max-width:1000px;border:1px solid var(--line);border-radius:12px;padding:16px}
+#image-review[hidden]{display:none}
+#image-review img{display:block;max-width:100%;max-height:170px;margin:8px 0}
+#image-review textarea{display:block;width:100%;font:inherit;background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:8px;margin:8px 0}
+#remove-image{background:transparent;border:1px solid var(--muted);border-radius:6px;padding:6px 10px;color:var(--fg);cursor:pointer}
+body.searched form{position:sticky;top:12px}
+@media(max-width:520px){h1{font-size:clamp(56px,14vw,76px)}form{gap:3px;padding:5px 6px;min-height:56px}form button{min-width:32px;min-height:36px}form button svg{width:20px;height:20px}form button.mode{padding:0 10px;min-height:40px}form button.mode span{display:none}form input{font-size:16px}}
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <h1>Vitruvia</h1>
-<form action="vitruvia.html" method="get" role="search" id="simple-search">
-<input type="hidden" name="view" value="simple"><input type="hidden" name="mode" value="all">
-<input id="query" name="q" type="search" placeholder="Search anything…" aria-label="Search Vitruvia" required maxlength="180" autocomplete="off" spellcheck="false" dir="auto">
-<button type="submit" aria-label="Search" title="Search"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+<form id="form" role="search" autocomplete="off">
+<button id="add" type="button" class="tool" aria-label="Attach image" title="Attach image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<input id="question" type="text" maxlength="600" required aria-label="Ask a question" placeholder="Ask Vitruvia…" enterkeyhint="search" autocomplete="off" dir="auto">
+<button id="voice" type="button" class="tool" aria-label="Dictate"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg></button>
+<button id="camera" type="button" class="tool" aria-label="Analyze image" title="Analyze image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V5h4m10 0h4v3M3 16v3h4m10 0h4v-3M8 8l1-2h6l1 2h2v8H6V8z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+<button id="ask" type="submit" class="mode"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5m-1-18v6m-3-3h6"/></svg><span>AI Mode</span></button>
 </form>
-<p id="status" role="status"></p>
-<a class="full" href="vitruvia.html" id="full">Full academic search</a>
+<input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden>
+<section id="image-review" hidden aria-label="Review recognized image text"><p id="image-info" role="status"></p><img id="image-preview" alt="Selected image"><label id="image-label" for="image-text">Recognized text</label><textarea id="image-text" maxlength="360" rows="4"></textarea><button type="button" id="remove-image">Remove image</button></section>
+<p id="voice-status" role="status"></p>
+<noscript>JavaScript is required to send questions to the semantic AI.</noscript>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="conversation" aria-label="Research results" aria-live="polite"></section>
 </main>
 <script>
-(()=>{"use strict";
-const input=document.getElementById("query"),form=document.getElementById("simple-search"),status=document.getElementById("status");
-const labels={en:["Search anything…","Search","Full academic search","Private search could not be transferred. Open the full search and enter your query there."],es:["Buscar cualquier tema…","Buscar","Buscador académico completo","No se pudo transferir la consulta privada. Abrí el buscador completo e ingresala allí."],fr:["Rechercher un sujet…","Rechercher","Recherche académique complète","Impossible de transférer la recherche privée. Ouvrez le moteur complet et saisissez la requête."]};
-let lang="en",privateMode=false;
-try{const saved=localStorage.getItem("vitruvius-ui-lang");if(Object.hasOwn(labels,saved))lang=saved;if(localStorage.getItem("vitruvia-theme")==="light")document.documentElement.dataset.theme="light";privateMode=localStorage.getItem("vitruvia-private-url")==="1"}catch{}
-document.documentElement.lang=lang;const t=labels[lang];input.placeholder=t[0];input.setAttribute("aria-label",t[1]);form.querySelector("button").setAttribute("aria-label",t[1]);form.querySelector("button").title=t[1];document.getElementById("full").textContent=t[2];
-form.addEventListener("submit",e=>{
- const q=input.value.trim();if(!q){e.preventDefault();input.focus();return}input.value=q;
- if(!privateMode)return;
- e.preventDefault();
- try{sessionStorage.setItem("vdl:simple-private-query",q);location.assign("vitruvia.html?view=simple&mode=all")}catch{status.textContent=t[3]}
+"use strict";
+const $=id=>document.getElementById(id),form=$("form"),q=$("question"),status=$("status"),output=$("conversation");
+const labels={
+ en:{placeholder:"Ask anything…",question:"Research question",results:"Research results",searching:"Searching the semantic index…",unavailable:"The semantic service is unavailable. Your question was not answered; please try again.",insufficient:"No sufficiently relevant documentary evidence was retrieved.",evidence:"Documentary evidence",note:"Excerpts ranked by semantic relevance; not a synthesized answer.",sources:"Sources",retry:"The request timed out. Please try again."},
+ es:{placeholder:"Preguntá lo que quieras…",question:"Pregunta de investigación",results:"Resultados de investigación",searching:"Consultando el índice semántico…",unavailable:"El servicio semántico no está disponible. No se respondió la pregunta; volvé a intentarlo.",insufficient:"No se recuperó evidencia documental suficientemente pertinente.",evidence:"Evidencia documental",note:"Fragmentos ordenados por relevancia semántica; no son una respuesta sintetizada.",sources:"Fuentes",retry:"Se agotó el tiempo de consulta. Volvé a intentarlo."},
+ fr:{placeholder:"Posez votre question…",question:"Question de recherche",results:"Résultats de recherche",searching:"Recherche dans l’index sémantique…",unavailable:"Le service sémantique est indisponible. Réessayez.",insufficient:"Aucune preuve documentaire suffisamment pertinente.",evidence:"Sources documentaires",note:"Extraits classés par pertinence sémantique ; pas de réponse synthétisée.",sources:"Sources",retry:"Le délai de recherche est dépassé. Réessayez."}
+};
+let language="en",theme="dark",history=[],active=null;
+try{const saved=localStorage.getItem("vitruvius-ui-lang");if(labels[saved])language=saved;theme=localStorage.getItem("vitruvia-theme")==="light"?"light":"dark"}catch{}
+document.documentElement.lang=language;document.documentElement.classList.toggle("light",theme==="light");
+const L=labels[language];q.placeholder=L.placeholder;q.setAttribute("aria-label",L.question);output.setAttribute("aria-label",L.results);
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+function safeURL(value){try{const u=new URL(value);return (u.protocol==="https:"||u.protocol==="http:")&&!u.username&&!u.password?u.href:null}catch{return null}}
+function validateResponse(data){return !!data&&data.engine==="pytorch"&&["retrieved","insufficient"].includes(data.status)&&Array.isArray(data.sources)&&data.sources.length<=8&&data.sources.every(s=>s&&typeof s.title==="string"&&typeof s.excerpt==="string"&&safeURL(s.url))&&(data.status==="retrieved"?data.sources.length>0:data.sources.length===0)}
+function verifiedSentences(data){
+ if(data.answer_kind!=="extractive"||!Array.isArray(data.answer_sentences)||data.answer_sentences.length>3)return [];
+ const sentences=data.answer_sentences,used=new Set();
+ for(const s of sentences){
+  if(!s||!Number.isInteger(s.source)||s.source<1||s.source>data.sources.length||typeof s.text!=="string"||!s.text.trim()||!data.sources[s.source-1].excerpt.includes(s.text)||used.has(s.source))return [];
+  used.add(s.source);
+ }
+ return sentences;
+}
+function newTurn(question){
+ const turn=el("article",null,"turn pending");turn.append(el("h2",question,"question"));output.append(turn);
+ document.body.classList.add("searched");return turn;
+}
+function render(turn,data){
+ turn.className="turn";
+ if(!data.sources.length){turn.append(el("p",L.insufficient));}
+ else{
+  const selected=verifiedSentences(data);
+  if(selected.length){
+   const heading={en:"Answer from the sources",es:"Respuesta a partir de las fuentes",fr:"Réponse à partir des sources"}[language];
+   const note={en:"Quoted sentences selected semantically, not a generated synthesis.",es:"Frases textuales seleccionadas semánticamente, no una síntesis generativa.",fr:"Phrases citées sélectionnées sémantiquement, sans synthèse générative."}[language];
+   turn.append(el("h3",heading),el("p",note,"note"));
+   for(const s of selected){const paragraph=el("p",s.text+" ","excerpt"),a=el("a","["+s.source+"]");a.href=safeURL(data.sources[s.source-1].url);a.rel="noopener noreferrer";a.target="_blank";paragraph.append(a);turn.append(paragraph)}
+   const list=el("ol",null,"references");for(const s of data.sources){const li=el("li"),a=el("a",s.title);a.href=safeURL(s.url);a.rel="noopener noreferrer";a.target="_blank";li.append(a);if(s.author||s.locus)li.append(el("span"," · "+[s.author,s.locus].filter(Boolean).join(" · "),"attribution"));list.append(li)}turn.append(el("h3",L.sources),list);
+   turn.scrollIntoView({block:"start",behavior:"auto"});return;
+  }
+  turn.append(el("h3",L.evidence),el("p",L.note,"note"));
+  for(const [i,s] of data.sources.slice(0,3).entries()){
+   const source=el("section",null,"source"),title=el("h3",null),link=el("a","["+(i+1)+"] "+s.title);
+   link.href=safeURL(s.url);link.rel="noopener noreferrer";link.target="_blank";title.append(link);
+   source.append(title,el("p",[s.author,s.locus].filter(Boolean).join(" · "),"attribution"),el("p",s.excerpt,"excerpt"));turn.append(source);
+  }
+  if(data.sources.length>3){const title=el("h3",L.sources),list=el("ol",null,"references");list.start=4;for(const s of data.sources.slice(3)){const li=el("li"),a=el("a",s.title);a.href=safeURL(s.url);a.rel="noopener noreferrer";a.target="_blank";li.append(a);if(s.author||s.locus)li.append(el("span"," · "+[s.author,s.locus].filter(Boolean).join(" · "),"attribution"));list.append(li)}turn.append(title,list)}
+ }
+ turn.scrollIntoView({block:"start",behavior:"auto"});
+}
+const cancelled={en:"Search cancelled.",es:"Consulta cancelada.",fr:"Recherche annulée."}[language];
+q.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&active){event.preventDefault();active.cancelled=true;active.controller.abort()}
 });
-})();
+form.addEventListener("submit",async event=>{
+ event.preventDefault();const question=q.value.trim();if(!question||active||imageBusy)return;
+ const recognized=$("image-text").value.trim();const composed=recognized?question+"\n\nImage transcription (user reviewed): "+recognized:question;
+ if(composed.length>600){status.textContent=extra[language].tooLong;return;}
+ const turn=newTurn(question),pending=el("p",L.searching,"note");turn.append(pending);
+ const controller=new AbortController(),request={controller,cancelled:false};active=request;
+ form.setAttribute("aria-busy","true");$("ask").disabled=true;status.textContent="";q.value="";
+ turn.scrollIntoView({block:"start",behavior:"auto"});
+ const timer=setTimeout(()=>controller.abort(),30000);
+ try{
+  const response=await fetch("/api/vitruvia/ask",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({question:composed,language,history:history.slice(-3)}),cache:"no-store",credentials:"same-origin",signal:controller.signal});
+  if(!response.ok)throw Error("service");
+  const data=await response.json();if(controller.signal.aborted||!validateResponse(data))throw Error("invalid response");
+  pending.remove();render(turn,data);if(data.status==="retrieved"){history.push({question,answer:""});history=history.slice(-3);clearImage()}
+ }catch(error){
+  pending.textContent=request.cancelled?cancelled:controller.signal.aborted?L.retry:L.unavailable;
+  turn.className="turn";if(!q.value.trim())q.value=question;
+ }finally{clearTimeout(timer);active=null;$("ask").disabled=false;form.removeAttribute("aria-busy");q.focus()}
+});
+
+const extra={
+ en:{ask:"Ask Vitruvia…",mode:"AI Mode",attach:"Attach image",camera:"Analyze text in an image",ocr:"Recognizing text…",review:"Review the transcription before asking a question. OCR is not general visual understanding.",fail:"Image text recognition unavailable. No visual answer has been generated.",format:"Choose a PNG, JPEG or WebP image up to 5 MB.",remove:"Remove image",text:"Recognized text (editable)",tooLong:"Question and image transcription together must be at most 600 characters.",notice:"The image is sent to Vitruvia’s server for text recognition. Voice uses your browser’s speech service. Continue?"},
+ es:{ask:"Pregúntale a Vitruvia",mode:"Modo IA",attach:"Adjuntar imagen",camera:"Analizar texto de imagen",ocr:"Reconociendo texto…",review:"Revisá la transcripción antes de preguntar. OCR no equivale a comprensión visual general.",fail:"No está disponible el reconocimiento de texto de imágenes. No se generó una respuesta visual.",format:"Elegí PNG, JPEG o WebP de hasta 5 MB.",remove:"Quitar imagen",text:"Texto reconocido (editable)",tooLong:"La pregunta y el texto de la imagen juntos deben tener hasta 600 caracteres.",notice:"La imagen se envía al servidor de Vitruvia para reconocer texto. La voz utiliza el servicio de dictado del navegador. ¿Continuar?"},
+ fr:{ask:"Demandez à Vitruvia",mode:"Mode IA",attach:"Joindre une image",camera:"Analyser le texte d’une image",ocr:"Reconnaissance du texte…",review:"Vérifiez la transcription avant de poser une question. L’OCR ne comprend pas la scène visuelle.",fail:"Reconnaissance de texte indisponible. Aucune réponse visuelle n’a été générée.",format:"Choisissez une image PNG, JPEG ou WebP de 5 Mo maximum.",remove:"Retirer l’image",text:"Texte reconnu (modifiable)",tooLong:"Question et transcription : 600 caractères maximum.",notice:"L’image est envoyée au serveur Vitruvia pour la reconnaissance de texte. La voix utilise le service du navigateur. Continuer ?"}
+};
+const X=extra[language];q.placeholder=X.ask;$("ask").querySelector("span").textContent=X.mode;$("ask").setAttribute("aria-label",X.mode);
+for(const [id,label] of [["add",X.attach],["camera",X.camera]]){$(id).title=label;$(id).setAttribute("aria-label",label)}
+$("remove-image").textContent=X.remove;$("image-label").textContent=X.text;
+let imageURL=null,imageController=null,imageBusy=false;
+function clearImage(){imageController?.abort();imageController=null;imageBusy=false;if(imageURL)URL.revokeObjectURL(imageURL);imageURL=null;$("image").value="";$("image-preview").removeAttribute("src");$("image-text").value="";$("image-info").textContent="";$("image-review").hidden=true;}
+for(const id of ["add","camera"])$(id).addEventListener("click",()=>{if(!active)$("image").click()});
+$("remove-image").addEventListener("click",clearImage);
+$("image").addEventListener("change",async()=>{
+ const file=$("image").files?.[0];if(!file)return;clearImage();
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)||!file.size||file.size>5*1024*1024){status.textContent=X.format;return}
+ if(!window.confirm(X.notice))return;
+ imageURL=URL.createObjectURL(file);$("image-preview").src=imageURL;$("image-review").hidden=false;
+ $("image-info").textContent=X.ocr;imageBusy=true;
+ const c=new AbortController();imageController=c;const timer=setTimeout(()=>c.abort(),20000);
+ try{
+  const r=await fetch("/api/vitruvia/image-text?language="+encodeURIComponent(language),{method:"POST",headers:{"Content-Type":file.type,"Accept":"application/json"},body:file,cache:"no-store",credentials:"same-origin",signal:c.signal});
+  if(!r.ok)throw Error("OCR unavailable");const d=await r.json();
+  if(imageController!==c)return;
+  if(d.kind!=="ocr"||typeof d.text!=="string")throw Error("Invalid OCR");
+  $("image-text").value=d.text.slice(0,360);$("image-info").textContent=X.review;
+ }catch{if(imageController===c)$("image-info").textContent=X.fail}
+ finally{clearTimeout(timer);if(imageController===c){imageController=null;imageBusy=false}}
+});
+window.addEventListener("pagehide",clearImage);
 </script>
+<script src="assets/vitruvia-dictation.js?v=20261130-simple-voice-v1"></script>
+<script>window.VitruviaDictation?.attach({button:document.getElementById("voice"),input:document.getElementById("question"),status:document.getElementById("voice-status")});</script>
 </body></html>
