@@ -1,7 +1,7 @@
 /* Alphabetical Greek LSJ reader, integrated in Lexicon; loaded only on demand. */
 (()=>{
 "use strict";
-const open=document.getElementById("lx-open-lsj");if(!open)return;
+const open=document.createElement("button");open.id="lx-open-lsj";open.className="lx-btn";open.type="button";open.setAttribute("aria-haspopup","dialog");
 const base=new URL("../data/lexicon/lsj-full/",document.currentScript.src);
 const alphabet=[..."αβγδεζηθικλμνξοπρστυφχψω"];
 const fold=s=>String(s||"").toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/g,"σ").trim();
@@ -50,7 +50,7 @@ function build(){
  select.onchange=()=>{group=select.value;filter="";input.value="";page=0;void load()};
  controls.onsubmit=e=>{e.preventDefault();const k=fold(input.value);if(!k){filter="";page=0;void load();return}const match=bucket(k),first=[...k][0];letter=alphabet.includes(first)?first:"other";filter=k;updateGroups();const exact=groups.find(b=>b===match);if(exact)group=exact;else if(k.length===1){group=groups[0]||"";filter=""}else{group="";}select.value=group;page=0;void load()};
  prev.onclick=()=>navigate(-1);next.onclick=()=>navigate(1);
- dialog.addEventListener("close",()=>{++sequence;open.focus()});
+ dialog.addEventListener("close",()=>{++sequence;if(open.isConnected)open.focus();else document.getElementById("lx-q")?.focus()});
 }
 function localize(){t=strings[language()];open.textContent=t.open;if(!dialog)return;for(const k of ["title","close","hint","go","prev","next"])ui[k].textContent=t[k];ui.input.placeholder=t.search;ui.input.setAttribute("aria-label",t.search);ui.select.setAttribute("aria-label",t.prefix)}
 function updateGroups(){
@@ -93,10 +93,23 @@ async function load(){
   render();
  }catch(e){if(id===sequence)ui.status.textContent=t.error}
 }
-open.addEventListener("click",async()=>{
+async function showDictionary(){
  if(!dialog)build();localize();if(!dialog.open)dialog.showModal();const id=++sequence;ui.status.textContent=t.loading;
  try{manifest=await getManifest();if(id!==sequence)return;ui.credit.replaceChildren(document.createTextNode(manifest.attribution+" "),link(t.license,manifest.license),document.createTextNode(" · "+manifest.transformation));updateGroups();await load()}
  catch(e){if(id===sequence)ui.status.textContent=t.error}
-});
+}
+open.addEventListener("click",showDictionary);
+// Only add the control to an existing Greek result card, never the home/front.
+const entryBox=document.getElementById("lx-entry");
+function attachToGreekResult(){
+ const heading=entryBox?.querySelector(".lx-entry-head");
+ const greek=heading?.querySelector("h2[lang=grc]")||heading?.querySelector("h2[lang=el]");
+ if(entryBox?.hidden||!greek){if(open.isConnected)open.remove();return;}
+ if(open.parentElement!==heading)heading.append(open);
+}
+if(entryBox){new MutationObserver(attachToGreekResult).observe(entryBox,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","lang"]});attachToGreekResult()}
 localize();document.getElementById("lx-ui")?.addEventListener("change",()=>setTimeout(localize,0));
+// Optional direct link opens the reader, without inserting anything into the front.
+function openFromHash(){if(location.hash==="#greek-dictionary")void showDictionary()}
+window.addEventListener("hashchange",openFromHash);openFromHash();
 })();
