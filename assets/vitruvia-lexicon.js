@@ -483,8 +483,46 @@ async function run(push=true){
    if(!known&&!wordTreeVisible())renderEtymTree(q,language,box);
    if(!known)box.append(el("p",{class:"lx-small"},"No se recuperó una ficha léxica local para esta grafía. Esto no implica que la palabra no exista."));
   }
+  if(isCurrent()&&S.D?.l==="grc"&&["palabra","lema"].includes(S.mode)&&parsed.steps.length===1&&parsed.steps[0].term.type!=="pattern")void appendFullLSJ(q,S.D,isCurrent);
  }catch(err){console.error(err);if(isCurrent())setState("No se pudo completar la búsqueda: "+err.message)}
  if(isCurrent())$("#lx-state").dataset.completeQuery=q;
+}
+const lsjShards=new Map();
+let lsjManifest=null;
+function lsjKey(word){return String(word||"").toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/g,"σ").trim()}
+function lsjBucket(key){return [...key].slice(0,2).map(c=>c.codePointAt(0).toString(16)).join("-")}
+async function appendFullLSJ(q,D,isCurrent){
+ const box=$("#lx-entry"),word=q.trim().replace(/^@/,"");
+ if(!box||box.hidden||!/^[\p{Script=Greek}\p{M}]+$/u.test(word))return;
+ const head=box.querySelector(".lx-entry-head");if(!head)return;
+ const stillHere=()=>isCurrent()&&head.isConnected&&box.contains(head)&&!box.hidden;
+ const base="data/lexicon/lsj-full/";
+ const fetchJson=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("HTTP "+r.status);return r.json()};
+ try{
+  if(!lsjManifest)lsjManifest=fetchJson("manifest.json").then(m=>{if(m.schema!=="vitruvia-lsj-full-v1"||m.entries<110000||!Array.isArray(m.buckets))throw Error("Invalid LSJ manifest");return m}).catch(e=>{lsjManifest=null;throw e});
+  const manifest=await lsjManifest;if(!stillHere())return;
+  const keys=[...new Set([lsjKey(word),...analyses(D,fold(word)).map(a=>lsjKey(lemmaDisplay(a[0])))])].filter(Boolean).slice(0,8);
+  const result=[];
+  for(const key of keys){
+   const name=lsjBucket(key);if(!manifest.buckets.includes(name))continue;
+   if(!lsjShards.has(name)){if(lsjShards.size>=8)lsjShards.delete(lsjShards.keys().next().value);lsjShards.set(name,fetchJson(name+".json").catch(e=>{lsjShards.delete(name);throw e}))}
+   const shard=await lsjShards.get(name);
+   for(const entry of (Object.hasOwn(shard,key)&&Array.isArray(shard[key])?shard[key]:[]))if(!result.some(x=>x.entry.id===entry.id&&x.entry.file===entry.file))result.push({entry,key});
+  }
+  if(!stillHere()||!result.length)return;
+  const sec=el("section",{class:"lx-lemma lx-lsj-full"},
+   el("h3",{},"LSJ · A Greek–English Lexicon (1940)"),
+   el("p",{class:"article-note"},"Perseus / Logeion · "+manifest.entries.toLocaleString()+" entries · Dictionary evidence is independent of corpus concordances."));
+  for(const {entry,key} of result){
+   const detail=el("details",{},el("summary",{lang:"grc"},entry.head+" · LSJ"),el("p",{},entry.text),
+    el("p",{class:"article-note"},key===lsjKey(word)?"Headword / normalized spelling":"Candidate lemma from corpus morphology — verify in context", " · ", entry.id," · ",
+     el("a",{href:"https://logeion.uchicago.edu/"+encodeURIComponent(entry.head),target:"_blank",rel:"noopener noreferrer"},"Logeion")," · ",
+     el("a",{href:manifest.source+"/blob/"+manifest.revision+"/"+entry.file,target:"_blank",rel:"noopener noreferrer"},"Source TEI")));
+   if(result.length===1)detail.open=true;sec.append(detail);
+  }
+  sec.append(el("p",{class:"article-note"},manifest.attribution," ",el("a",{href:manifest.license,target:"_blank",rel:"noopener noreferrer"},"CC BY-SA 4.0")," · ",manifest.transformation));
+  const body=box.querySelector(".article-body");if(body)body.prepend(sec);else head.after(sec);
+ }catch(e){if(stillHere())console.debug("LSJ full dictionary unavailable",e)}
 }
 function resolveLang(q){if(["la","grc","he"].includes(S.lang))return S.lang;const rest=q.replace(/\[[^\]]*\]/g,"").replace(/\b(NEAR\/\d+)\b|\.\.\d+/g,"");if(/\[/.test(q)&&!/[a-z]/i.test(rest.replace(/[^\p{L}]/gu,"")))return "grc";return detectLang(rest)}
 function fillWorks(D){const sel=$("#lx-work");const cur=S.work;sel.replaceChildren(el("option",{value:""},"Todas las obras"));for(const [id,w] of Object.entries(D.corpus.works).sort((a,b)=>(CHRONO[a[0]]??0)-(CHRONO[b[0]]??0)))sel.append(el("option",{value:id,selected:id===cur},`${w.author} · ${w.title}`));if(!D.corpus.works[cur]){S.work="";sel.value=""}const only=$("#lx-only-vitruvius");if(only)only.checked=S.work==="vitruvius"}
