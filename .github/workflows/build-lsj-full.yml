@@ -1,0 +1,44 @@
+name: Build full Greek LSJ dictionary
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-lsj-full.yml'
+      - 'scripts/build-lsj-full.py'
+permissions:
+  contents: write
+concurrency:
+  group: lexicon-lsj-full
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: helmadik/LSJLogeion
+          ref: 52c6f0735179539dabe8c4251ff700773051c5c2
+          path: upstream-lsj
+          persist-credentials: false
+      - name: Generate and verify dictionary
+        run: python3 scripts/build-lsj-full.py upstream-lsj
+      - name: Publish only derived dictionary
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/lexicon/lsj-full
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish full attributed LSJ Greek lexicon'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
