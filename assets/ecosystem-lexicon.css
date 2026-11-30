@@ -121,3 +121,7 @@ html[data-theme=light] .searchform button[type=submit]{background:var(--surface2
 .vdl-skip-link{position:absolute;top:-100px;left:16px;padding:10px;background:var(--surface);z-index:9999}.vdl-skip-link:focus{top:12px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px;padding:38px 0 28px}.featured{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.featured p{max-width:70ch}}
 @media(max-width:700px){.site-shell{padding:0 16px}.nav{padding:15px 0;gap:10px}.hero h1{font-size:clamp(55px,12vw,86px)}.hero .lx-sub{letter-spacing:.24em;margin-left:2px}.searchform{border-radius:18px;flex-wrap:wrap;padding:8px 10px}.searchform input{flex:1 1 75%}.searchform button[type=submit]{flex:1 1 100px}.vdl-grid{grid-template-columns:1fr}}
+
+#ui-language{min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:13px Arial,sans-serif}
+.navtools{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.site-shell>.nav{flex-wrap:wrap}.navtools{justify-content:flex-start;flex:1 1 100%}.hero .lx-sub{line-height:1.45}.site-shell .eco-nav{gap:6px}}
