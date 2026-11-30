@@ -39,7 +39,7 @@ _FOLLOWUP = re.compile(
     r"(?:the\s+(?:first|second|former|latter))\b|"
     r"(?:give|show|provide)\s+(?:me\s+)?(?:the\s+)?(?:sources|references|examples)\s*(?:please)?[.!?]*$|"
     r"y\s+(?:c[oó]mo|qu[eé]|por\s+qu[eé]|cu[aá]l|cu[aá]ndo|d[oó]nde|sus)\b|"
-    r"(?:compar[aá]|comp[aá]ralo|explic[aá]lo|ampli[aá]lo)\b|"
+    r"(?:comp[aá]ralo|comp[aá]rala|comp[aá]ralos|comp[aá]ralas|explic[aá]lo|ampli[aá]lo)\b|"
     r"(?:el|la)\s+(?:primer[oa]?|segund[oa]|anterior|[uú]ltim[oa])\b|"
     r"(?:dame|mostrame|mu[eé]strame)\s+(?:las|los)\s+(?:fuentes|referencias|ejemplos)[.!?]*$|"
     r"et\s+(?:comment|pourquoi|quand|o[uù]|quel|quelle|ses|leurs)\b|"
