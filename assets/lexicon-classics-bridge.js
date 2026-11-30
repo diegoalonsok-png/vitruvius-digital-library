@@ -114,11 +114,11 @@ async function prepareTranslation(workId,editions){
 function appendTranslation(card,row,editions){
  if(!["la","grc"].includes(row.language)||row.ocr)return;
  const disclosure=document.createElement("details");
- const summary=document.createElement("summary");summary.textContent="Editorial translation and academic sources";disclosure.append(summary);
+ const summary=document.createElement("summary");summary.textContent=L("Editorial translation and academic sources","Traducción editorial y fuentes académicas","Traduction éditoriale et sources académiques");disclosure.append(summary);
  const block=document.createElement("section");
  block.className="lx-library-parallel";
  block.lang=translationSelect.value;
- block.setAttribute("aria-label","Traducción vinculada al pasaje original");
+ block.setAttribute("aria-label",L("Translation linked to the original passage","Traducción vinculada al pasaje original","Traduction liée au passage original"));
  const note=document.createElement("p");
  note.className="lx-library-translation-note";
  note.textContent=L("Retrieving editorial translation by work and locus…","Consultando traducción editorial por obra y locus…","Recherche de la traduction éditoriale par œuvre et locus…");
@@ -138,7 +138,7 @@ function appendTranslation(card,row,editions){
   if(!card.isConnected||translationSelect.value!==language)return;
   block.lang=language;block.replaceChildren();
   const title=document.createElement("p");title.className="lx-library-translation-title";
-  title.textContent="Traducción al "+(translationNames[language]||language)+" · locus "+(row.locus||"no identificado");
+  title.textContent=L("Translation into ","Traducción al ","Traduction en ")+(translationNames[language]||language)+" · locus "+(row.locus||L("not identified","no identificado","non identifié"));
   block.append(title);
   const translated=info?.map?.get(String(row.locus||"").trim());
   if(translated){
@@ -146,17 +146,17 @@ function appendTranslation(card,row,editions){
    passage.lang=language;if(window.LexiconAutoPassageTranslation?.highlight)void window.LexiconAutoPassageTranslation.improveHighlight(passage,translated,row.term||row.matchedTerm||currentQuery,row.language,language,row.workId,()=>passage.isConnected);else passage.textContent=translated;
    block.append(passage);
    const provenance=document.createElement("p");provenance.className="lx-library-translation-note";
-   provenance.textContent="Traducción editorial identificada por obra y locus compartido; la equivalencia léxica y la crítica textual requieren cotejo. "+(info.edition?.sourceDescription||"");
+   provenance.textContent=L("Editorial translation identified by work and shared locus; lexical equivalence and textual criticism require collation. ","Traducción editorial identificada por obra y locus compartido; la equivalencia léxica y la crítica textual requieren cotejo. ","Traduction éditoriale identifiée par œuvre et locus commun ; l’équivalence lexicale et la critique textuelle exigent une collation. ")+(info.edition?.sourceDescription||"");
    block.append(provenance);
    const url=translationUrl(info.edition,String(row.locus||""));
-   if(url){const a=document.createElement("a");a.href=url;a.textContent="Leer traducción en su edición";block.append(a);}
+   if(url){const a=document.createElement("a");a.href=url;a.textContent=L("Read translation in its edition","Leer traducción en su edición","Lire la traduction dans son édition");block.append(a);}
   }else{
    const caveat=document.createElement("p");caveat.className="lx-library-translation-note";
    caveat.textContent=info?.edition?
-    "No existe correspondencia única de locus con la traducción seleccionada. No se inventa una equivalencia.":
-    "No hay traducción textual consultable en este idioma dentro del registro de esta obra.";
+    L("No unique locus correspondence exists with the selected translation. No equivalence is fabricated.","No existe correspondencia única de locus con la traducción seleccionada. No se inventa una equivalencia.","Il n’existe pas de correspondance unique de locus avec la traduction choisie. Aucune équivalence n’est inventée."):
+    L("No accessible translation in this language is registered for this work.","No hay traducción textual consultable en este idioma dentro del registro de esta obra.","Aucune traduction consultable dans cette langue n’est enregistrée pour cette œuvre.");
    block.append(caveat);
-   if(info?.edition){const url=translationUrl(info.edition,"");if(url){const a=document.createElement("a");a.href=url;a.textContent="Consultar edición sin alineación";block.append(a);}}
+   if(info?.edition){const url=translationUrl(info.edition,"");if(url){const a=document.createElement("a");a.href=url;a.textContent=L("View edition without alignment","Consultar edición sin alineación","Consulter l’édition sans alignement");block.append(a);}}
 
   }
   // External editions are links, not claims of verified locus alignment.
@@ -167,7 +167,7 @@ function appendTranslation(card,row,editions){
    if(u.protocol!=="https:"||!externalTranslationHosts.has(u.hostname))continue;
    const line=document.createElement("p");line.className="lx-library-translation-note";
    const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
-   a.textContent="Leer traducción externa · "+(translationNames[e.language]||e.language)+" · "+(e.host||"fuente académica");
+   a.textContent=L("Read external translation · ","Leer traducción externa · ","Lire la traduction externe · ")+(translationNames[e.language]||e.language)+" · "+(e.host||L("academic source","fuente académica","source académique"));
    line.append(a);
    if(e.note){const caveat=document.createElement("small");caveat.textContent=" · "+e.note;line.append(caveat);}
    block.append(line);
@@ -285,10 +285,10 @@ function addResult(row,editions,selectedPreview=false){
  const card=document.createElement("article");card.className="lx-library-result";
  if(row.workId)card.dataset.work=row.workId;if(row.locus)card.dataset.locus=row.locus;
  const top=document.createElement("p");top.className="lx-library-meta";
- top.textContent=[row.language?.toUpperCase(),row.conceptEquivalent?"Equivalencia conceptual: λόγος / ratio (no coincidencia literal griega)":"",row.edition,row.ocr?"OCR histórico, no cotejado":""].filter(Boolean).join(" · ");
+ top.textContent=[row.language?.toUpperCase(),row.conceptEquivalent?L("Conceptual equivalent: λόγος / ratio (not a literal Greek match)","Equivalencia conceptual: λόγος / ratio (no coincidencia literal griega)","Équivalent conceptuel : λόγος / ratio (non une occurrence grecque littérale)"):"",row.edition,row.ocr?L("Historical OCR, not collated","OCR histórico, no cotejado","OCR historique, non collationné"):""].filter(Boolean).join(" · ");
  const passage=document.createElement("a");passage.className="lx-library-result-link";
  passage.href=safeUrl(row.link)||"bibliotheca-graeca-latina.html";
- passage.textContent=[row.author,row.title].filter(Boolean).join(" · ")||"Pasaje clásico";
+ passage.textContent=[row.author,row.title].filter(Boolean).join(" · ")||L("Classical passage","Pasaje clásico","Passage classique");
  const reference=document.createElement("p");reference.className="lx-passage-locus";
  const rawLocus=String(row.locus||"").trim();
  const shortLocus=rawLocus.startsWith("urn:cts:")?rawLocus.slice(rawLocus.lastIndexOf(":")+1):rawLocus;
@@ -316,13 +316,13 @@ function addResult(row,editions,selectedPreview=false){
  full.append(fullText);
  passage.addEventListener("click",event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();if(!full.isConnected)card.insertBefore(full,source);full.open=true;if(!fullText.hasChildNodes()){if(!markedOriginalPassage(fullText,row))fullText.textContent=raw}full.scrollIntoView({block:"nearest",behavior:"auto"})});
  const source=document.createElement("p");source.className="lx-library-meta";
- source.textContent="Fuente digital: "+(row.attribution||row.source||"Registro sin atribución detallada");
+ source.textContent=L("Digital source: ","Fuente digital: ","Source numérique : ")+(row.attribution||row.source||L("Record without detailed attribution","Registro sin atribución detallada","Notice sans attribution détaillée"));
  const copy=document.createElement("button");copy.type="button";copy.className="lx-library-cite-button";
  copy.textContent=L("Copy reference and passage","Copiar referencia y pasaje","Copier la référence et le passage");
  copy.addEventListener("click",async()=>{
   const citation=[row.author,row.title,row.locus,row.language,row.edition].filter(Boolean).join(" · ");
-  const text=[citation,row.excerpt,"Fuente digital: "+(row.source||"sin ruta"),safeUrl(row.link),"Portal consultado: Vitruvius Digital Library · DOI del proyecto: https://doi.org/10.5281/zenodo.23868911 (no identifica ni certifica la edición clásica citada)"].filter(Boolean).join("\n");
-  try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(text);copy.textContent="Referencia copiada";}
+  const text=[citation,row.excerpt,L("Digital source: ","Fuente digital: ","Source numérique : ")+(row.source||"sin ruta"),safeUrl(row.link),"Portal consultado: Vitruvius Digital Library · DOI del proyecto: https://doi.org/10.5281/zenodo.23868911 (no identifica ni certifica la edición clásica citada)"].filter(Boolean).join("\n");
+  try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(text);copy.textContent=L("Reference copied","Referencia copiada","Référence copiée");}
   catch{window.prompt("Copiar referencia y pasaje:",text)}
  });
  card.append(passage,count,reference,top,excerpt);if(!row.ocr&&display)window.LexiconAutoPassageTranslation?.mount(card,{text:selectedPreview?raw:display,source:row.language,term:[hit?.[0]||marked?.[1]||row.term||row.matchedTerm||currentQuery],work:row.workId,immediate:selectedPreview,targetLanguage:translationSelect.value});if(preview.before||preview.after)card.append(full);appendTranslation(card,row,editions);const openReader=document.createElement("a");openReader.href=passage.href;openReader.textContent="Open passage in reader";openReader.className="lx-library-button";card.append(source,openReader);if(/^[a-z0-9-]{3,100}$/.test(row.workId||"")&&["la","grc"].includes(row.language)&&!row.ocr){const simple=new URL("classics-simple-parallel.html",location.href);simple.search=new URLSearchParams({work:row.workId,left:row.language,right:"auto-"+translationSelect.value}).toString();const book=document.createElement("a");book.href=simple.href;book.textContent="Read complete work · Simplified reader";book.className="lx-library-button";if(row.locus)simple.searchParams.set("locus",row.locus);const locus=document.createElement("a");locus.href=simple.href;locus.textContent="Read passage · Simplified reader";locus.className="lx-library-button";card.append(locus,book)}card.append(copy,editionConnections(row,editions));list.append(card);
@@ -341,7 +341,7 @@ function addSummaryResult(row){
  }
  const v=new URL("vitruvia.html",location.href);
  v.searchParams.set("q",row.matchedTerm||input.value.trim());v.searchParams.set("mode","all");
- const link=document.createElement("a");link.href=v.href;link.textContent="Consultar en Vitruvia";actions.append(link);
+ const link=document.createElement("a");link.href=v.href;link.textContent=L("View in Vitruvia","Consultar en Vitruvia","Consulter dans Vitruvia");actions.append(link);
  card.append(a,desc,excerpt,actions);list.append(card);
 }
 
@@ -544,15 +544,15 @@ function showLiteralRows(rows,editions){
    const tr=document.createElement("p");tr.className="lx-library-meta";
    const n=ordered.filter(r=>["la","grc"].includes(r.language)).length;
    const matched=ordered.filter(r=>["la","grc"].includes(r.language)&&translationContext.map.has(String(r.locus||"").trim())).length;
-   tr.textContent="Traducción: "+(translationNames[translationContext.language]||translationContext.language)+
-    " · "+matched+" de "+n+" pasajes originales con locus compartido (solo correspondencia editorial; requiere cotejo).";
+   tr.textContent=L("Translation: ","Traducción: ","Traduction : ")+(translationNames[translationContext.language]||translationContext.language)+
+    " · "+matched+L(" of "," de "," sur ")+n+L(" original passages with shared locus (editorial correspondence only; requires collation)."," pasajes originales con locus compartido (solo correspondencia editorial; requiere cotejo)."," passages originaux avec locus commun (correspondance éditoriale uniquement ; collation nécessaire).");
    header.append(tr);
   }
   if(selectedWorkId!==workId){
    const show=document.createElement("button");show.type="button";
    show.className="lx-library-button";
    show.textContent=L("View all passages from this work","Ver todos los pasajes de esta obra","Voir tous les passages de cette œuvre");
-   show.setAttribute("aria-label","Mostrar primero todos los pasajes de "+[first.author,first.title].filter(Boolean).join(", "));
+   show.setAttribute("aria-label",L("Show all passages first for ","Mostrar primero todos los pasajes de ","Afficher d’abord tous les passages de ")+[first.author,first.title].filter(Boolean).join(", "));
    show.addEventListener("click",()=>{void selectLibraryWork(workId)});
    header.append(show);
   }
@@ -694,7 +694,7 @@ async function execute(mode="literal"){
  const q=input.value.trim(),token=++serial;++inlineRevision;list.replaceChildren();workSummary.replaceChildren();workSummary.hidden=true;selectedWorkId="";currentLiteralRows=[];selectedLiteralRows=[];translationContext=null;currentQuery=q;
  if(!/[\p{L}]/u.test(q)){status.textContent="Escriba una palabra griega o latina para consultar los textos indexados.";return}
  if(!window.ClassicsCorpusSearch){status.textContent="El motor de textos clásicos no está disponible.";return}
- semantic.disabled=true;status.textContent="Buscando pasajes en las ediciones indexadas…";
+ semantic.disabled=true;status.textContent=L("Searching passages in indexed editions…","Buscando pasajes en las ediciones indexadas…","Recherche de passages dans les éditions indexées…");
  try{
   if(mode==="semantic"){
    const rows=await window.ClassicsCorpusSearch.semanticSearch(q,{limit:32});
@@ -812,7 +812,7 @@ semantic.addEventListener("click",()=>execute("semantic"));
 // Corpus complementario explícitamente bajo demanda: el buscador principal
 // no debe lanzar una segunda búsqueda exhaustiva de todas las ediciones.
 input.addEventListener("input",()=>{serial++;inlineRevision++;selectedWorkId="";currentLiteralRows=[];selectedLiteralRows=[];translationContext=null;currentQuery="";button.disabled=false;semantic.disabled=false;list.replaceChildren();workSummary.replaceChildren();workSummary.hidden=true;status.textContent="Escribí una palabra y pulsá Buscar para listar libros, cantidades y párrafos.";});
-status.textContent="Consulta bajo demanda: no se cargan todas las ediciones al abrir Lexicon.";
+status.textContent=L("On-demand search: editions are not all loaded when Lexicon opens.","Consulta bajo demanda: no se cargan todas las ediciones al abrir Lexicon.","Recherche à la demande : toutes les éditions ne sont pas chargées à l’ouverture.");
 // Deep links with an actual term should produce attested corpus results automatically.
 // Delay until the parent Lexicon has populated its search control.
 
@@ -868,7 +868,7 @@ if(initial&&singleWord(initial)&&readerParams.get("orden")!=="vitruvio"){
    completa se lanza una sola vez, cuando Lexicon ya mostró los suyos. */
 if(new URLSearchParams(location.search).get("orden")==="vitruvio"&&initial&&/[\p{L}]/u.test(initial.trim())){
  const after=grid||results;after.insertAdjacentElement("afterend",parent);
- title.textContent="Después de Vitruvio · el resto de las obras clásicas";
+ title.textContent=L("After Vitruvius · other classical works","Después de Vitruvio · el resto de las obras clásicas","Après Vitruve · autres œuvres classiques");
  let tries=0;const wait=()=>{if(results.children.length&&input.value.trim()){execute("literal");return}if(++tries<40)setTimeout(wait,250)};
  setTimeout(wait,400);
 }
