@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-11-30",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1323,
+ "count": 1327,
  "works": 986,
  "entries": [
   {
@@ -5511,6 +5511,19 @@
    "workId": "cts-tlg0031-tlg017",
    "author": "Nuevo Testamento",
    "title": "Titus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg017-en-2768a6ad18f8df26.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg017&lang=en&edition=2768a6ad18f8df26",
+   "sourceDescription": "Traducción humana acreditada: Rainbow Missions, Inc.; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg017.perseus-eng2",
+   "sha256": "2768a6ad18f8df26a649428a827a2203d7d9e7d67ca0c82f2f3e33b5fac10426",
+   "passages": 47
+  },
+  {
+   "workId": "cts-tlg0031-tlg017",
+   "author": "Nuevo Testamento",
+   "title": "Titus",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg017-grc-5dfdac9a12c01f12.json",
@@ -5519,6 +5532,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0031.tlg017.perseus-grc2",
    "sha256": "5dfdac9a12c01f12edf6dfd3eeae7ef05ef6a567766d29af8cce95f00653b5f0",
    "passages": 47
+  },
+  {
+   "workId": "cts-tlg0031-tlg021",
+   "author": "Nuevo Testamento",
+   "title": "1 Peter",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg021-en-ef4fcaa99017467f.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg021&lang=en&edition=ef4fcaa99017467f",
+   "sourceDescription": "Traducción humana acreditada: Rainbow Missions, Inc.; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg021.perseus-eng2",
+   "sha256": "ef4fcaa99017467ff3d7620975e8854654a2c09356df7ac0660262ef860be38a",
+   "passages": 106
   },
   {
    "workId": "cts-tlg0031-tlg021",
@@ -5537,6 +5563,19 @@
    "workId": "cts-tlg0031-tlg022",
    "author": "Nuevo Testamento",
    "title": "2 Peter",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg022-en-6333395ead69726c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg022&lang=en&edition=6333395ead69726c",
+   "sourceDescription": "Traducción humana acreditada: Rainbow Missions, Inc.; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg022.perseus-eng2",
+   "sha256": "6333395ead69726ceee7a62fd534b80e44454eb7bb3db094ad233d90e97c34f7",
+   "passages": 62
+  },
+  {
+   "workId": "cts-tlg0031-tlg022",
+   "author": "Nuevo Testamento",
+   "title": "2 Peter",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg022-grc-e7054956f03e9d7c.json",
@@ -5545,6 +5584,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0031.tlg022.perseus-grc2",
    "sha256": "e7054956f03e9d7c77b7534ec5ebf54e772de2a1ce92553155ceecfb38136b44",
    "passages": 62
+  },
+  {
+   "workId": "cts-tlg0031-tlg023",
+   "author": "Nuevo Testamento",
+   "title": "1 John",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg023-en-4da8cbdfd478e384.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg023&lang=en&edition=4da8cbdfd478e384",
+   "sourceDescription": "Traducción humana acreditada: Rainbow Missions, Inc.; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg023.perseus-eng2",
+   "sha256": "4da8cbdfd478e3840622b6a073065443c308b2ca126d9fb0660bfd1fd9600961",
+   "passages": 106
   },
   {
    "workId": "cts-tlg0031-tlg023",

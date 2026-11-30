@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-30T10:41:45.101342+00:00",
+ "generated": "2026-11-30T23:46:42.497671+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2772,6 +2772,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg016-en-b8416582c7597507.json",
    "indexSha256": "b8416582c75975073fe77cbaf36384835a75695878fc65d54731802a2402e05d"
+  },
+  {
+   "workId": "cts-tlg0031-tlg017",
+   "author": "Nuevo Testamento",
+   "title": "Titus",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg017-en-2768a6ad18f8df26.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg017-en-2768a6ad18f8df26.json",
+   "sha256": "2768a6ad18f8df26a649428a827a2203d7d9e7d67ca0c82f2f3e33b5fac10426",
+   "passages": 47,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg017/tlg0031.tlg017.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg017.perseus-eng2",
+   "sourceSha256": "dd1afa17b99f66daa865f31e990fa07adaced1c29d9e13051b7f0a2c8ae78033",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/dd1afa17b99f66daa865f31e990fa07adaced1c29d9e13051b7f0a2c8ae78033.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg017-en-b3815c71d4d60e02.json",
+   "indexSha256": "b3815c71d4d60e02784783d0ed3d1ee0385bbe5eb84e3240652e0f84a951c25b"
+  },
+  {
+   "workId": "cts-tlg0031-tlg021",
+   "author": "Nuevo Testamento",
+   "title": "1 Peter",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg021-en-ef4fcaa99017467f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg021-en-ef4fcaa99017467f.json",
+   "sha256": "ef4fcaa99017467ff3d7620975e8854654a2c09356df7ac0660262ef860be38a",
+   "passages": 106,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg021/tlg0031.tlg021.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg021.perseus-eng2",
+   "sourceSha256": "b9367709cc3bec87ead87a9ec3e0bbb8ae53e2116bd4d86cd10a6195015123e7",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b9367709cc3bec87ead87a9ec3e0bbb8ae53e2116bd4d86cd10a6195015123e7.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg021-en-0fc66ae86a163602.json",
+   "indexSha256": "0fc66ae86a1636021562c96c50c46e084512894cfd57211724ca760e7d5b75f7"
+  },
+  {
+   "workId": "cts-tlg0031-tlg022",
+   "author": "Nuevo Testamento",
+   "title": "2 Peter",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg022-en-6333395ead69726c.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg022-en-6333395ead69726c.json",
+   "sha256": "6333395ead69726ceee7a62fd534b80e44454eb7bb3db094ad233d90e97c34f7",
+   "passages": 62,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg022/tlg0031.tlg022.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg022.perseus-eng2",
+   "sourceSha256": "9ed5265ae72ef8200985f458fc53b01bd677003ea2629456fc740ea579444690",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9ed5265ae72ef8200985f458fc53b01bd677003ea2629456fc740ea579444690.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg022-en-968dbc5e74d02302.json",
+   "indexSha256": "968dbc5e74d023021a5c2e80f3c576dceacf2717e1608050470744dc01ae02ea"
+  },
+  {
+   "workId": "cts-tlg0031-tlg023",
+   "author": "Nuevo Testamento",
+   "title": "1 John",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg023-en-4da8cbdfd478e384.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg023-en-4da8cbdfd478e384.json",
+   "sha256": "4da8cbdfd478e3840622b6a073065443c308b2ca126d9fb0660bfd1fd9600961",
+   "passages": 106,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg023/tlg0031.tlg023.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg023.perseus-eng2",
+   "sourceSha256": "64d02f37566efcbc01acac7c2c212ccb4743f753cdaf99e5450164d3aac9d122",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/64d02f37566efcbc01acac7c2c212ccb4743f753cdaf99e5450164d3aac9d122.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg023-en-71a9937d3e1967ed.json",
+   "indexSha256": "71a9937d3e1967ede29812244fd6f968dd4d3ca5fd732b38dfbd4e0e69f6ab35"
   }
  ],
  "lastDeferred": [
