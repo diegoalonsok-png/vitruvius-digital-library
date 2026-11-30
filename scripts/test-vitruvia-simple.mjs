@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const simple=read("vitruvia-simple.html"),full=read("vitruvia.html"),engine=read("assets/vitruvia-search.js"),corpus=read("assets/classics-corpus-search.js");
+let checks=0;
+const check=(name,value)=>{assert.ok(value,name);checks++;console.log("PASS "+name)};
+for(const [name,code] of [["engine",engine],["corpus",corpus],["simple inline",simple.match(/<script>([\s\S]*?)<\/script>/)[1]]]){
+ new Function(code);check(name+" syntax",true);
+}
+check("one search form, no external scripts",(simple.match(/<form\b/g)||[]).length===1&&!/<script[^>]+src=/.test(simple));
+check("no eager model or corpus loading",!/\b(fetch|import)\s*\(/.test(simple));
+check("standard GET fallback",simple.includes('action="vitruvia.html" method="get"')&&simple.includes('name="view" value="simple"')&&simple.includes('name="q"'));
+check("full and compact routes",full.includes('href="vitruvia-simple.html"')&&full.includes('data-vitruvia-view=simple'));
+const helper=engine.slice(engine.indexOf("const simpleView="),engine.indexOf("const S="));
+const mk=search=>new Function("URLSearchParams","location",helper+"\nreturn searchUrl;")(URLSearchParams,{search});
+check("simple URL persists",mk("?view=simple")({q:"λόγος",mode:"all"}).includes("view=simple"));
+check("private simple URL omits query",mk("?view=simple")()==="vitruvia.html?view=simple");
+check("traditional URL unchanged",mk("")({q:"Catulo",mode:"all"})==="vitruvia.html?q=Catulo&mode=all");
+const routeExpr=engine.match(/const expanded=([^;]+);\s*const previewScope=([^;]+);/);
+const route=new Function("S","q","originalQuery","simpleView","const expanded="+routeExpr[1]+";const previewScope="+routeExpr[2]+";return {expanded,previewScope};");
+check("simple all preview",route({mode:"all",expandedFor:""},"logos","logos",true).previewScope);
+check("simple expanded returns full scope",route({mode:"all",expandedFor:"logos"},"logos","logos",true).expanded);
+check("standard all stays expanded",route({mode:"all",expandedFor:""},"logos","logos",false).expanded);
+check("explicit advanced mode stays expanded",route({mode:"ai",expandedFor:""},"logos","logos",true).expanded);
+check("preview explicit corpus budget",engine.includes("previewEditions:24"));
+check("scope and per-source timing",engine.includes("coverageScope:S.coverageScope")&&engine.includes("settledMs:Math.round(performance.now()-S.searchStarted)"));
+const gate=corpus.slice(corpus.indexOf("async function indexGate"),corpus.indexOf("/* Descarga acotada"));
+let calls=0;
+const fn=new Function("window","indexManifest",gate+"\nreturn indexGate;")({VitruviaClassicsIndex:{lookup:async()=>{calls++;return {complete:true,languages:["la"],hits:[]}}}},async()=>({index:[]}));
+check("mixed phrase index gate stays open",await fn(["decor","bona fide"])===null&&calls===0);
+check("single word gate still works",(await fn(["decor"]))!==null&&calls===1);
+const p=corpus.match(/const preferred=hasGreek\?"grc":(\/.*?\/u)\.test\(queries\[0\]\)/);
+const latin=new Function("return "+p[1])();
+check("Latin priority Unicode",latin.test("symmetria")&&!latin.test("λόγος"));
+check("cooperative scan and cancel",corpus.includes("await new Promise(resolve=>setTimeout(resolve,0));checkCancelled()")&&engine.includes("maxPerEdition:2,signal:searchSignal"));
+console.log(JSON.stringify({checks,landingBytes:Buffer.byteLength(simple),fullHtmlBytes:Buffer.byteLength(full),note:"Unit/structure tests only; no production, browser, real search or network latency."}));
