@@ -993,7 +993,9 @@ function renderCard(d){
   if(hasLocalOriginal){
    const parallelReader="classics-simple-parallel.html?"+new URLSearchParams({work:work.id,left:originalLang,right:"en"});
    const label=S.lang==="en"?"Read original and translation · Bibliotheca":S.lang==="fr"?"Lire original et traduction · Bibliotheca":"Leer original y traducción · Bibliotheca";
-   const a=makeLink(label,parallelReader);if(a){a.classList.add("primary-codex-viewer");acts.prepend(a)}
+   const a=makeLink(S.lang==="en"?"Simplified bilingual reader":S.lang==="fr"?"Lecteur bilingue simplifié":"Visor simplificado bilingüe",parallelReader);if(a){a.classList.add("primary-codex-viewer");acts.prepend(a)}
+   const academicReader="classics-text-reader.html?"+new URLSearchParams({work:work.id,lang:originalLang,to:"en"});
+   const academic=makeLink(S.lang==="en"?"Academic reader":S.lang==="fr"?"Lecteur académique":"Visor académico",academicReader);if(academic){academic.classList.add("primary-codex-viewer");acts.prepend(academic)}
   }
   const corpus=work?.corpusFiles?.[work.language];
   if(corpus&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(corpus)){
