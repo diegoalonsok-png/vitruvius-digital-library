@@ -2152,6 +2152,24 @@ async function search(){
     ["caesar-gallico","caesar-civili"]:matchingAuthorWorks(q).map(w=>w.id);
    const languageNames={grc:"Griego",la:"Latín",es:"Castellano",en:"Inglés",fr:"Francés"};
    let verified=[];
+   const mapVerified=verified=>verified.map((p,index)=>({
+    type:"passage",kind:"classic-passage",curatedAcademic:true,exactTextMatch:!authorIds.length&&(!p.term||norm(p.term)===norm(q)),
+    semanticVariant:!authorIds.length&&p.term&&norm(p.term)!==norm(q)?p.term:null,matchedQuery:!authorIds.length?p.term:null,matchedTerms:!authorIds.length?p.matchedTerms||[p.term].filter(Boolean):[],
+    workId:p.workId,locus:p.locus,edition:p.edition||p.source,sourcePath:p.source,language:p.language,originalText:p.originalText,
+    title:p.author+" · "+p.title+" · "+(p.locus||"pasaje"),
+    author:(languageNames[p.language]||p.language)+(p.edition?" · "+p.edition:""),
+    excerpt:p.excerpt,
+    meta:"BIBLIOTHECA · "+(authorIds.length?"PASAJE DE OBRA DEL AUTOR":"COINCIDENCIA TEXTUAL")+" · LOCUS "+p.locus+
+     (!authorIds.length&&p.term&&norm(p.term)!==norm(q)?" · "+(S.lang==="en"?"Matched form: ":S.lang==="fr"?"Forme trouvée : ":"Forma encontrada: ")+p.term:""),
+    rating:12000-index,link:p.link,
+    source:"Bibliotheca Graeca et Latina · "+(p.attribution||"edición indexada")
+   }));
+   let previewPublished=false;
+   const publishPreview=progress=>{
+    if(previewPublished||id!==S.searchId||searchSignal.aborted||!progress.rows?.length)return;
+    previewPublished=true;const preview=mapVerified(progress.rows.slice(0,12)).map(r=>({...r,corpusPreview:true}));rows.push(...preview);
+    display(rows,q,S.lang==="en"?"First documented passages · searching remaining editions":S.lang==="fr"?"Premiers passages documentés · recherche des autres éditions":"Primeros pasajes documentados · ampliando ediciones");
+   };
    const identity=person||((previewIdentity?.kind==="person")?{name:previewIdentity.canonical||generalQuery,aliases:previewIdentity.aliases||[]}:null);
    const nero=/^(?:emperador )?(?:neron|nero)(?: romano)?$/.test(normalized);
    const mentionNames=[...new Set((nero?[q,"Nerón","Nero","Neronis","Neronem","Nerone","Neroni","Νέρων","Νέρωνος","Νέρωνα","Νέρωνι"]:[identity?.name,...(identity?.latin_forms||[]),identity?.greek_name,...(identity?.aliases||[])].filter(x=>typeof x==="string"&&norm(x).length>=4&&!/^(?:cesar|caesar|augustus|augusto|imperator|emperor|king|rey)$/i.test(norm(x)))).filter(Boolean))].slice(0,12);
@@ -2164,7 +2182,7 @@ async function search(){
     // The author's own works are not evidence that the author's name occurs in them.
     // Search name forms across the same registered full-text index, independently.
     const mentions=await window.ClassicsCorpusSearch.searchPassages(mentionNames,{
-     limit:600,maxPerEdition:40,onProgress:progress=>publish(progress)
+     limit:600,maxPerEdition:40,signal:searchSignal,onProgress:progress=>publish(progress)
     });
     const diagnostics=window.ClassicsCorpusSearch.diagnostics?.()||{};
     publish({rows:mentions,checked:diagnostics.targeted,total:diagnostics.targeted,failed:diagnostics.failed},true);
@@ -2181,21 +2199,11 @@ async function search(){
     const spellingGroups=baseTerms.map(term=>[term,...(norm(term)==="logos"?["λόγος"]:[]),...(["all","ai","concept"].includes(mode)?window.VitruviaTorchRank?.variants(term)||[]:[])].slice(0,5));
     const spellings=[...new Set(spellingGroups.flat())].slice(0,12);
     verified=await window.ClassicsCorpusSearch.searchPassages(spellings,{
-     limit:180,maxPerEdition:7,includeOCR:false,balanceGroups:comparisonTerms.length?spellingGroups:null
+     limit:180,maxPerEdition:7,includeOCR:false,balanceGroups:comparisonTerms.length?spellingGroups:null,signal:searchSignal,progressLimit:12,onProgress:publishPreview
     });
    }
-   return verified.map((p,index)=>({
-    type:"passage",kind:"classic-passage",curatedAcademic:true,exactTextMatch:!authorIds.length&&(!p.term||norm(p.term)===norm(q)),
-    semanticVariant:!authorIds.length&&p.term&&norm(p.term)!==norm(q)?p.term:null,matchedQuery:!authorIds.length?p.term:null,matchedTerms:!authorIds.length?p.matchedTerms||[p.term].filter(Boolean):[],
-    workId:p.workId,locus:p.locus,edition:p.edition||p.source,sourcePath:p.source,language:p.language,originalText:p.originalText,
-    title:p.author+" · "+p.title+" · "+(p.locus||"pasaje"),
-    author:(languageNames[p.language]||p.language)+(p.edition?" · "+p.edition:""),
-    excerpt:p.excerpt,
-    meta:"BIBLIOTHECA · "+(authorIds.length?"PASAJE DE OBRA DEL AUTOR":"COINCIDENCIA TEXTUAL")+" · LOCUS "+p.locus+
-     (!authorIds.length&&p.term&&norm(p.term)!==norm(q)?" · "+(S.lang==="en"?"Matched form: ":S.lang==="fr"?"Forme trouvée : ":"Forma encontrada: ")+p.term:""),
-    rating:12000-index,link:p.link,
-    source:"Bibliotheca Graeca et Latina · "+(p.attribution||"edición indexada")
-   }));
+   if(previewPublished&&id===S.searchId&&!searchSignal.aborted){for(let i=rows.length-1;i>=0;i--)if(rows[i].corpusPreview)rows.splice(i,1)}
+   return mapVerified(verified);
   }).then(rows=>({name:"Pasajes de Bibliotheca · originales y traducciones",rows}))
    .catch(e=>({name:"Pasajes de Bibliotheca no disponibles",rows:[],warnings:[String(e.message||e)]})));
  }
