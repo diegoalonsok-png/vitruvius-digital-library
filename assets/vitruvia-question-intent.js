@@ -171,7 +171,26 @@ const answers={
 };
 function reviewedAnswer(query,lang){const q=norm(query);const locale=/^(?:cual|quien|que)\b/.test(q)?'es':/^(?:who|what|which)\b/.test(q)?'en':/^(?:quel|qui)\b/.test(q)?'fr':lang;return plan(query)?.reviewed==='architects20'?{text:answers[locale]||answers.en,sources}:null}
 function isBroadQuestion(query){const kind=plan(query)?.kind;return kind==='evaluation'||kind==='comparison'}
-root.VitruviaQuestionIntent={plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates,libraryReadingCandidates,showReading:query=>{if(typeof document!=='undefined'&&readingIntent(query)&&(!panel||panel.hidden||panel.dataset.query!==query))render(query)}};
+// In-memory context only. Never silently bind a new named entity to an old query.
+function followup(query,subject){
+ const raw=String(query||'').trim(),q=norm(raw),s=String(subject||'').trim();
+ if(!s||s.length>160||!q)return null;
+ const rules=[
+  [/^(?:y )?(?:cuales (?:fueron|son) |muestrame |dame |lista )?sus (?:principales |mejores )?(obras|libros|discos|albumes|canciones|plantas arquitectonicas|planos|batallas|templos|cuadros|esculturas|poemas|manuscritos|folios)$/,'es'],
+  [/^(?:and )?(?:what (?:were|are) |show me |list )?(?:his|her|their|its) (?:main |major )?(works|books|albums|songs|floor plans|drawings|battles|temples|paintings|sculptures|poems|manuscripts|folios)$/,'en'],
+  [/^(?:et )?(?:quelles sont |quels sont |montre moi )?ses (?:principales? )?(oeuvres|livres|albums|chansons|plans|batailles|temples|tableaux|sculptures|poemes|manuscrits|folios)$/,'fr'],
+ ];
+ for(const [re,lang] of rules){const m=q.match(re);if(m)return {subject:s,query:s+' '+m[1],language:lang};}
+ if(/^(?:y )?que significa para vitruvio$/.test(q))return{subject:s,query:s+' en Vitruvio',language:'es'};
+ if(/^(?:y )?(?:muestrame|dame|cita) (?:el )?(?:pasaje|texto) (?:latino|original)$/.test(q))return{subject:s,query:s+' pasaje original',language:'es'};
+ if(/^(?:y )?cuando nacio$/.test(q))return{subject:s,query:'Cuándo nació '+s,language:'es'};
+ if(/^(?:y )?cuando murio$/.test(q))return{subject:s,query:'Cuándo murió '+s,language:'es'};
+ if(/^(?:and )?when was (?:he|she) born$/.test(q))return{subject:s,query:'When was '+s+' born',language:'en'};
+ const cmp=q.match(/^(?:y )?compara(?:lo|la)? con (.+)$/);
+ if(cmp)return{subject:s,query:'Compara '+s+' con '+raw.replace(/^[¿¡]?(?:y )?comp[aá]ra(?:lo|la)? con /i,'').replace(/[?!.]+$/,''),language:'es'};
+ return null;
+}
+root.VitruviaQuestionIntent={followup,plan,reviewedAnswer,globalOccupation,occupationQuery,parseOccupation,isBroadQuestion,architecturalVisual,drawingEvidence,readingIntent,registeredReading,publicReadingCandidates,libraryReadingCandidates,showReading:query=>{if(typeof document!=='undefined'&&readingIntent(query)&&(!panel||panel.hidden||panel.dataset.query!==query))render(query)}};
 if(typeof document==='undefined')return;
 let panel,request=null,renderId=0;
 function render(q){
