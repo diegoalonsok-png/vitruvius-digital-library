@@ -71,7 +71,7 @@ function drawingEvidence(title,description,kinds){
 // Direct reading requests are actions, not encyclopedic entity lookups.
 function readingIntent(query){
  const raw=String(query||'').trim().replace(/^[¿¡]+|[?!]+$/g,'').trim().replace(/^(?:me gustar[ií]a leer|me pod[eé]s mostrar el libro|me puedes mostrar el libro)\s+/i,'leer ');
- const patterns=[['es',/^(?:(?:por favor|puedes|pod[eé]s|podr[ií]as|me dej[aá]s) +)?(?:dejarme leer|dejame leer|d[eé]jame leer|quiero leer|leer|abrir(?: el libro)?|mostrame el texto completo de|mostrar el texto completo de|dame el texto completo de|buscar (?:el libro|una edici[oó]n) de) +/i],['en',/^(?:(?:please|can you) +)?(?:i want to read|let me read|read|open (?:the book )?|show me the full text of) +/i],['fr',/^(?:je veux lire|laisse moi lire|lire|ouvrir(?: le livre)?|montre moi le texte integral de) +/i]];
+ const patterns=[['es',/^(?:(?:por favor|puedes|pod[eé]s|podr[ií]as|me dej[aá]s) +)?(?:dejarme leer|dejame leer|d[eé]jame leer|quiero leer|leer|abrir(?: el libro)?|mostrame el texto completo de|mu[eé]strame el texto completo de|mostrar el texto completo de|dame el texto completo de|buscar (?:el libro|una edici[oó]n) de) +/i],['en',/^(?:(?:please|can you) +)?(?:i want to read|let me read|read|open (?:the book )?|show me the full text of) +/i],['fr',/^(?:je veux lire|laisse moi lire|lire|ouvrir(?: le livre)?|montre moi le texte integral de) +/i]];
  for(const [locale,rx] of patterns){
   if(!rx.test(raw))continue;
   let title=raw.replace(rx,'').trim().replace(/^(?:un libro (?:libre de derechos|de dominio p[uú]blico) (?:como|titulado)|el libro titulado|el libro|the book) +/i,'').replace(/\s+(?:libre de derechos|de dominio p[uú]blico|gratis|gratuitamente|in the public domain|for free|du domaine public)$/i,'').trim();
@@ -141,21 +141,27 @@ function plan(query){
  if(!q)return null;
  const reading=readingIntent(query);
  if(reading)return {kind:'reading',topic:reading.title,reading,reviewed:null,queries:[]};
+ const definition=q.match(/^(?:que significa|cual es el significado(?: latino| griego)? de|definicion de|what does|meaning of|definition of|que signifie|definition de)\s+(.+?)\s*(?: mean)?$/)||q.match(/^(?:que es (?:el|la|un|una))\s+(.+)$/);
+ if(definition){const topic=definition[1].trim();return {kind:'definition',topic,reviewed:null,queries:[topic]};}
+ const examples=q.match(/^(?:dame|muestra|busca|give me|show me|donne moi|montre moi)\s+(?:ejemplos|examples|exemples)\s+(?:de|of)\s+(.+)$/);
+ if(examples){return {kind:'examples',topic:examples[1],reviewed:null,queries:[examples[1]]};}
  const visual=architecturalVisual(query);
  if(visual)return {kind:'architectural-visual',topic:visual.topic,visual,reviewed:null,queries:[]};
  const occupation=globalOccupation(query);
  if(occupation)return {kind:'evaluation',topic:occupation.term+({es:' famosos',en:' famous',fr:' célèbres'}[occupation.locale]||''),reviewed:null,queries:[],occupation};
  const ranking=/\b(?:mas (?:famos[oa]s?|importantes?|influyentes?|conocid[oa]s?|reconocid[oa]s?|destacad[oa]s?)|mejor(?:es)?|most (?:famous|important|influential|renowned|well known)|greatest|best|plus (?:celebre|connu|important|influent)|meilleur(?:e|s|es)?)\b/.test(q);
  const asking=/^(?:cual(?:es)?|quien(?:es)?|que|who|what|which|quel(?:le|s|les)?|qui)\b/.test(q);
- const comparison=/^(?:quiero comparar|me gustaria comparar|compara|compare|comparaison|diferencias? entre|differences? between|quelle difference|que diferencias?|cual es la diferencia|what (?:is|are) the difference)/.test(q);
- const explanation=/^(?:(?:explicame|explica|quisiera saber|podes explicar|puedes explicar|podrias explicar)\s+)?(?:por que|como|why|how|pourquoi|comment)\b/.test(q);
+ const comparison=/^(?:quiero comparar|me gustaria comparar|compara|compare|comparaison|diferencias? entre|differences? between|quelle difference|que diferencias?|cual es la diferencia|cuales son las diferencias|que relacion existe entre|que relacion hay entre|relaciona|relacion entre|relacionar|what (?:is|are) the difference|relationship between|comparez|quelle relation)/.test(q);
+ const explanation=/^(?:(?:explicame|explica|quisiera saber|podes explicar|puedes explicar|podrias explicar)\s+)?(?:por que|como|why|how|pourquoi|comment)\b/.test(q)||/^(?:explica(?:me)?|explain|explique(?:z)?)\s+/.test(q);
  if(!(ranking&&asking)&&!comparison&&!explanation)return null;
  let topic=String(query).trim().replace(/^[¿¡]+|[?!]+$/g,'').replace(/^(?:cu[aá]l(?:es)?|qui[eé]n(?:es)?|qu[eé])\s+(?:es|son|fue|fueron|era|eran)\s+(?:(?:el|la|los|las|un|una)\s+)?/i,'').replace(/^(?:who|what|which)\s+(?:is|are|was|were)\s+(?:the\s+)?/i,'').replace(/^(?:quel(?:le|s|les)?|qui)\s+(?:est|sont|[eé]tait|[eé]taient)\s+(?:(?:le|la|les)\s+)?/i,'').replace(/^(?:por qu[eé]|why|pourquoi|c[oó]mo|how|comment)\s+/i,'').trim();
  const architecture=ranking&&asking&&/\b(?:arquitect[oa]s?|architects?|architectes?)\b/.test(q)&&/\b(?:siglo (?:xx|20)|20th century|twentieth century|xxe siecle|20e siecle|xxeme siecle)\b/.test(q)&&!/\b(?:argentino|argentina|frances|francesa|french|american|americano|espanol|spanish|italiano|italian|british|britanico|mujer|women|female|femme|vivo|living|contemporaneo|premio|pritzker|japon|japanese|brasil|brazil|mexico|mexican)\b/.test(q)&&/^(?:cual|quien|who|what|which|quel|qui)\b/.test(q);
  // Only the reviewed global fame/influence question gets an editorial answer.
  const reviewed=architecture&&/^(?:cual|quien|who|what|which|quel|qui)\s+(?:(?:es|fue|era|is|was|est|etait)\s+)?(?:(?:el|la|the|le|l)\s+)?(?:(?:arquitecto|architecte?)\s+(?:mas (?:famoso|influyente|importante|conocido|reconocido)|(?:le )?plus (?:celebre|connu|influent|important))|(?:most (?:famous|influential|important|renowned)|greatest|best)\s+architect)(?:\s+(?:del|de la|du|of the|of|in the))?\s+(?:siglo (?:xx|20)|20th century|twentieth century|xxe siecle|20e siecle|xxeme siecle)$/.test(q);
  if(reviewed)topic=/\b(?:who|what|which)\b/.test(q)?'influential twentieth century architects':/\b(?:quel|qui)\b/.test(q)?'architectes influents du XXe siècle':'arquitectos influyentes del siglo XX';
- return {kind:ranking?'evaluation':comparison?'comparison':'explanation',topic:topic||String(query),reviewed:reviewed?'architects20':null,queries:reviewed?['Le Corbusier','Frank Lloyd Wright','Ludwig Mies van der Rohe']:[]};
+ const comparisonParts=comparison?q.replace(/^(?:quiero comparar|me gustaria comparar|compara|comparez?|comparaison|diferencias? entre|differences? between|quelle difference entre|que diferencias? entre|cual es la diferencia entre|cuales son las diferencias entre|que relacion (?:existe|hay) entre|relaciona|relacionar|relacion entre|what (?:is|are) the differences? between|relationship between|quelle relation entre)\s+/,'').split(/\s+(?:y|con|and|with|et|avec)\s+/).filter(x=>x.length>1):[];
+ const queries=reviewed?['Le Corbusier','Frank Lloyd Wright','Ludwig Mies van der Rohe']:comparisonParts.length===2?comparisonParts:[];
+ return {kind:ranking?'evaluation':comparison?'comparison':'explanation',topic:topic||String(query),reviewed:reviewed?'architects20':null,queries};
 }
 const sources=[{title:'David W. Galenson · The Greatest Architects of the Twentieth Century (NBER Working Paper 14182, 2008)',url:'https://www.nber.org/papers/w14182'},{title:'UNESCO · The Architectural Work of Le Corbusier',url:'https://whc.unesco.org/en/list/1321/'}];
 const answers={
