@@ -453,9 +453,17 @@ function cached(kind,fn){
 }
 /* Passage-level search for the Index locorum: links to attested units,
    never treats a semantic equivalent as a literal translation or a verified alignment. */
-async function searchPassages(terms,{limit=600,workId="",language="",languages=null,maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0,includeOCR=true}={}){
+function balancedPreview(rows,groups,limit){
+ const pools=groups.map(g=>rows.filter(r=>(r.matchedTerms||[r.term]).some(t=>g.some(v=>fold(v)===fold(t)))));
+ const offsets=pools.map(()=>0),seen=new Set(),out=[];
+ let advanced=true;while(out.length<limit&&advanced){advanced=false;for(let i=0;i<pools.length&&out.length<limit;i++){while(offsets[i]<pools[i].length){const r=pools[i][offsets[i]++];if(seen.has(r))continue;seen.add(r);out.push(r);advanced=true;break;}}}
+ for(const r of rows){if(out.length>=limit)break;if(!seen.has(r)){seen.add(r);out.push(r)}}
+ return out;
+}
+async function searchPassages(terms,{limit=600,workId="",language="",languages=null,maxPerEdition=200,allMatches=false,onProgress=null,maxEditions=0,previewEditions=0,includeOCR=true,balanceGroups=null}={}){
  const queries=[...new Set((Array.isArray(terms)?terms:[terms]).map(q=>String(q||"").trim()).filter(q=>/\p{L}/u.test(q)&&fold(q).length>=1))].slice(0,12);
  if(!queries.length)return [];
+ const groups=!allMatches&&Array.isArray(balanceGroups)?balanceGroups.slice(0,3).map(g=>Array.isArray(g)?g.filter(t=>queries.some(q=>fold(q)===fold(t))):[]).filter(g=>g.length):[];
  if(workId==="vitruvius-recensio-la"){workId="vitruvius";language="la"}
  const all=await registry(),hasGreek=queries.some(q=>/[Ͱ-Ͽἀ-῿]/u.test(q));
  /* Misma puerta: si se pidió una obra concreta no hay nada que filtrar. */
@@ -485,15 +493,16 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
    if(!d?.passages?.length&&workId){cache.delete(e.path);try{if(e.format==="structured-bilingual")d=await loadStructured(e);else if(e.format==="critical-indexed-latin")d=await loadCriticalIndexed(e);else if(e.format==="json-passages"){const raw=await fetch(e.path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});if(raw?.workId===(e.sourceWorkId||e.workId)&&raw.language===e.language&&Array.isArray(raw.passages))d=raw}}catch{}}
    if(!d?.passages?.length){failed++;failures.push({workId:e.workId,language:e.language,path:e.path});return}
    loaded++;
-   let editionUnits=0,editionMatches=0;
+   let editionUnits=0,editionMatches=0;const groupCounts=groups.map(()=>0);
    for(const p of d.passages){
     if(typeof p?.text!=="string")continue;
-    let hit=null,term=null,hitsInPassage=0;
+    let hit=null,term=null,hitsInPassage=0;const matchedTerms=[];
     for(const q of queries){
-     const m=matches(p.text,q);hitsInPassage+=m.length;
+     const m=matches(p.text,q);hitsInPassage+=m.length;if(m.length)matchedTerms.push(q);
      if(m.length&&(!hit||m[0][0]<hit[0])){hit=m[0];term=q}
     }
     if(!hit)continue;
+    if(groups.length){const eligibleGroups=groups.map((g,i)=>g.some(v=>matchedTerms.some(t=>fold(v)===fold(t)))?i:-1).filter(i=>i>=0);if(eligibleGroups.length&&eligibleGroups.every(i=>groupCounts[i]>=maxPerEdition))continue;for(const i of eligibleGroups)groupCounts[i]++;}
     const base=e.reader||(e.format==="html-text"?e.path:"classics-text-reader.html?work="+e.workId+"&lang="+e.language);
     let href=base+(base.includes("?")?"&":"?")+"q="+encodeURIComponent(term);
     if(e.format==="historical-ocr-pages")href+="&page="+encodeURIComponent(p.page);
@@ -502,10 +511,10 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
     else {const quote=p.text.slice(Math.max(0,hit[0]-24),Math.min(p.text.length,hit[1]+36)).trim();
      if(quote)href+="#:~:text="+encodeURIComponent(quote)}
     rows.push({workId:e.workId,author:e.author,title:e.title,language:e.language,edition:e.edition||"",
-      source:e.path,locus:String(p.locus||""),term,hitsInPassage,excerpt:snippet(p.text,hit),originalText:p.text,link:href,
+      source:e.path,locus:String(p.locus||""),term,matchedTerms,hitsInPassage,excerpt:snippet(p.text,hit),originalText:p.text,link:href,
       ocr:e.format==="historical-ocr-pages",attribution:d.attribution||e.sourceDescription||""});
     editionMatches+=hitsInPassage;
-    if(++editionUnits>=maxPerEdition&&!allMatches)break;
+    ++editionUnits;if(!allMatches&&(groups.length?groupCounts.every(n=>n>=maxPerEdition):editionUnits>=maxPerEdition))break;
    }
   }));
   if(typeof onProgress==="function"){
@@ -515,7 +524,7 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
  lastDiagnostics={mode:"passages",registrySource:registered===LEGACY?"fallback":"verified-registry",
   targeted:targets.length,loaded,failed,failures,matchedPassages:rows.length};
  rows.sort((a,b)=>a.ocr-b.ocr||a.author.localeCompare(b.author)||a.title.localeCompare(b.title)||a.locus.localeCompare(b.locus,undefined,{numeric:true}));
- return allMatches?rows:rows.slice(0,Math.max(1,Math.min(600,limit)));
+ const cap=Math.max(1,Math.min(600,limit));return allMatches?rows:groups.length?balancedPreview(rows,groups,cap):rows.slice(0,cap);
 }
 // Return representative, documented passages from works explicitly sought by author.
 async function sampleWorkPassages(workIds,{limit=24,maxPerEdition=2}={}){
@@ -638,7 +647,7 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true,tra
  return {checked,total:unique.length,failed,cancelled:!!signal?.aborted,registrySource:registered===LEGACY?"fallback":"verified-registry"};
 }
 
-window.ClassicsCorpusSearch={
+window.ClassicsCorpusSearch={balancedPreview,
  search:literalSearch,semanticSearch:conceptSearch,combinedSearch,searchPassages,sampleWorkPassages,indexSummary,auditConcordance,
  works:LEGACY.map(e=>({id:e.workId,lang:e.language,author:e.author,title:e.title})),
  registry,diagnostics:()=>({...lastDiagnostics})
