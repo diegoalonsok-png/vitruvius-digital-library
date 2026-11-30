@@ -588,7 +588,7 @@ function readCatullusHtml(html){
   const verse=article.querySelector("pre.verses"),apparatus=article.querySelector("details.apparatus pre");
   if(!number||number>116||[18,19,20].includes(number)||seen.has(number)||article.id!=="carmen-"+roman||!verse?.textContent.trim())throw Error("La numeración de la edición de Ellis no coincide");
   seen.add(number);
-  passages.push({locus:String(number),text:verse.textContent.trim(),editorialNote:apparatus?.textContent||"",sourceAnchor:article.id});
+  passages.push({locus:String(number),title:"Carmen "+roman,text:verse.textContent.trim(),readingNotes:apparatus?.textContent.trim()?[{kind:"textual",text:apparatus.textContent}]:[],sourceAnchor:article.id});
  }
  if(passages.length!==113||passages.some((x,i)=>i&&Number(x.locus)<=Number(passages[i-1].locus)))throw Error("No se recuperaron los 113 poemas de la edición registrada");
  return {workId:"catullus-carmina",language:"la",sourceType:"html-text",
