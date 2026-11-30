@@ -985,6 +985,16 @@ function renderCard(d){
  }
  if(d.type==="book"&&d.workId){
   const work=S.works.find(w=>w.id===d.workId);
+  const originalLang=work?.language;
+  const hasLocalOriginal=work&&["la","grc"].includes(originalLang)&&(
+   /^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(work.corpusFiles?.[originalLang]||"")||
+   /^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(work.localHtml||"")||
+   (work.localVersions||[]).some(v=>v.language===originalLang&&v.kind!=="translation"&&/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(v.path||"")));
+  if(hasLocalOriginal){
+   const parallelReader="classics-simple-parallel.html?"+new URLSearchParams({work:work.id,left:originalLang,right:"en"});
+   const label=S.lang==="en"?"Read original and translation · Bibliotheca":S.lang==="fr"?"Lire original et traduction · Bibliotheca":"Leer original y traducción · Bibliotheca";
+   const a=makeLink(label,parallelReader);if(a){a.classList.add("primary-codex-viewer");acts.prepend(a)}
+  }
   const corpus=work?.corpusFiles?.[work.language];
   if(corpus&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(corpus)){
    const reader="classics-text-reader.html?"+new URLSearchParams({work:work.id,lang:work.language});
