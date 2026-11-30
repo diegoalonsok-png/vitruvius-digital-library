@@ -1,10 +1,10 @@
 {
  "schema": "vdl-classics-expansion-manifest-v1",
- "generated": "2026-11-30T00:22:29.507047+00:00",
+ "generated": "2026-11-30T10:36:36.749314+00:00",
  "discovery": {
-  "sourceRecords": 1275,
-  "alreadyIndexedCatalogueWorks": 783,
-  "pendingGroups": 1217,
+  "sourceRecords": 1262,
+  "alreadyIndexedCatalogueWorks": 796,
+  "pendingGroups": 1204,
   "policy": "Una obra bibliográfica, múltiples ediciones identificadas por URN y hash; sin sustituir ni duplicar archivos",
   "githubTextFiles": 450,
   "githubUnregisteredFiles": 14,
@@ -15,7 +15,7 @@
    "2": 10,
    "3": 3
   },
-  "unchangedGithubPreservationReused": 450
+  "unchangedGithubPreservationReused": 449
  },
  "editions": [
   {
@@ -34509,6 +34509,513 @@
    "characters": 19178,
    "bytes": 103158,
    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0033-tlg004-grc-bdd1e31b0c147cfb.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg024",
+   "author": "Galeno",
+   "title": "De optima corporis nostri constitutione",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "De optima corporis nostri constitutione",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 4 737-749 1822 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg024.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg024/tlg0057.tlg024.1st1K-grc1.xml",
+     "sourceSha256": "799332edd251ecc1a0a3608f5c8cc4c6e483a461dd2fa71578371ea5924e325f",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.11102513?urlappend=%3Bseq=751%3Bownerid=13510798903411997-769"
+     ],
+     "publicationYear": "1822",
+     "publisher": "Knobloch",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/799332edd251ecc1a0a3608f5c8cc4c6e483a461dd2fa71578371ea5924e325f.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg024-grc-37f55d4096da53f0.json",
+   "sha256": "37f55d4096da53f0a5b8161b6dfc3ea5ca4d62682f53e7574a88dcc7d8be0a56",
+   "passages": 5,
+   "characters": 11046,
+   "bytes": 24963,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg024-grc-37f55d4096da53f0.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg023",
+   "author": "Galeno",
+   "title": "An in arteriis sanguis contineatur",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "An in arteriis sanguis contineatur",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 4 703-736 1822 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg023.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg023/tlg0057.tlg023.1st1K-grc1.xml",
+     "sourceSha256": "a2f7e8a451d92be2917b9630e1ade47aa7f301a3295b939312fdd2335955ba81",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.11102513?urlappend=%3Bseq=717%3Bownerid=13510798903411997-735"
+     ],
+     "publicationYear": "1822",
+     "publisher": "Knobloch",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a2f7e8a451d92be2917b9630e1ade47aa7f301a3295b939312fdd2335955ba81.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg023-grc-18f2d26d9240908f.json",
+   "sha256": "18f2d26d9240908fa6b8e0844f06850f81e9f4150887575e35aa93c67ff21f0d",
+   "passages": 9,
+   "characters": 30516,
+   "bytes": 64694,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg023-grc-18f2d26d9240908f.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg021",
+   "author": "Galeno",
+   "title": "De semine",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "De semine",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": ">Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Lipsiae 4 512-651 1822 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg021.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg021/tlg0057.tlg021.1st1K-grc1.xml",
+     "sourceSha256": "342ba236fd9b800835bcde0d1bcb02950061dc54140b985d2736130f62122989",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.11102513?urlappend=%3Bseq=522"
+     ],
+     "publicationYear": "1822",
+     "publisher": "Knobloch",
+     "publicationPlace": "Lipsiae",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/342ba236fd9b800835bcde0d1bcb02950061dc54140b985d2736130f62122989.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg021-grc-d3663c2524dc6766.json",
+   "sha256": "d3663c2524dc67669757a1c2222b3a8948e72f24e483645d7ef4ec9b5714c5b4",
+   "passages": 25,
+   "characters": 128880,
+   "bytes": 265211,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg021-grc-d3663c2524dc6766.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg022",
+   "author": "Galeno",
+   "title": "De foetuum formatione",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "De foetuum formatione",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 4 652-702 1822 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg022.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg022/tlg0057.tlg022.1st1K-grc1.xml",
+     "sourceSha256": "f55a5b7bc86c42cca9919ec0d164534005bf278d60618b4a96164da50e581d51",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.11102513?urlappend=%3Bseq=666%3Bownerid=13510798903411997-684"
+     ],
+     "publicationYear": "1822",
+     "publisher": "Knobloch",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f55a5b7bc86c42cca9919ec0d164534005bf278d60618b4a96164da50e581d51.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg022-grc-5adc8e9d6baea81a.json",
+   "sha256": "5adc8e9d6baea81ad4531a3899fe111ec0b7644c28510b5eb25fc1ed1c715330",
+   "passages": 7,
+   "characters": 48225,
+   "bytes": 99969,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg022-grc-5adc8e9d6baea81a.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg025",
+   "author": "Galeno",
+   "title": "De bono habitu",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "De bono habitu",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Lipsiae 4 750-756 1822 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg025.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg025/tlg0057.tlg025.1st1K-grc1.xml",
+     "sourceSha256": "917a54ab147747fae00d5cb9ff732902562e562b0ebda726104373c0198d9c3c",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.11102513?urlappend=%3Bseq=764%3Bownerid=13510798903411997-782"
+     ],
+     "publicationYear": "1822",
+     "publisher": "Knobloch",
+     "publicationPlace": "Lipsiae",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/917a54ab147747fae00d5cb9ff732902562e562b0ebda726104373c0198d9c3c.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg025-grc-0f27a0897dd98492.json",
+   "sha256": "0f27a0897dd984923919cbd59eff921b6bd981047043e2a4d183864df7e06fd0",
+   "passages": 2,
+   "characters": 5100,
+   "bytes": 12468,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg025-grc-0f27a0897dd98492.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg027",
+   "author": "Galeno",
+   "title": "Quod animi mores corporis temperamenta sequantur",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "Quod animi mores corporis temperamenta sequantur",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": ">Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 4 767-822 1822 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg027.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg027/tlg0057.tlg027.1st1K-grc1.xml",
+     "sourceSha256": "b99df7d51fac3f55df8ab90c689f1267197ff2a97c1d5866d96b51a16adcedcf",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.11102513?urlappend=%3Bseq=776"
+     ],
+     "publicationYear": "1822",
+     "publisher": "Knobloch",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b99df7d51fac3f55df8ab90c689f1267197ff2a97c1d5866d96b51a16adcedcf.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg027-grc-38208870a12ed7de.json",
+   "sha256": "38208870a12ed7def5e8eaae0f073bf854a3034b857a22fc75b9f70e3464ed8c",
+   "passages": 20,
+   "characters": 51918,
+   "bytes": 109200,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg027-grc-38208870a12ed7de.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg028",
+   "author": "Galeno",
+   "title": "De propriorum animi cuiuslibet affectuum dignotione et curatione",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "De propriorum animi cuiuslibet affectuum dignotione et curatione",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 5 1-57 1823 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg028.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg028/tlg0057.tlg028.1st1K-grc1.xml",
+     "sourceSha256": "4ec858732e9ffab435380c7c2a6174bbf4af8c892085ef2bc724572b8b6ae068",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.15862725?urlappend=%3Bseq=11%3Bownerid=13510798903412083-17"
+     ],
+     "publicationYear": "1823",
+     "publisher": "Knobloch",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4ec858732e9ffab435380c7c2a6174bbf4af8c892085ef2bc724572b8b6ae068.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg028-grc-f94f001821bd980d.json",
+   "sha256": "f94f001821bd980d2921f153f01dca8201b3244e67fe5679ff7a91b995fd2dd2",
+   "passages": 11,
+   "characters": 52191,
+   "bytes": 108636,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg028-grc-f94f001821bd980d.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg029",
+   "author": "Galeno",
+   "title": "De animi cuiuslibet peccatorum dignotione et curatione",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "De animi cuiuslibet peccatorum dignotione et curatione",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 5 58-103 1823 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg029.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg029/tlg0057.tlg029.1st1K-grc1.xml",
+     "sourceSha256": "53830f5a6dd0861e6fea3f499be7a8526d39a78ed8e7e722f8b42329af7e8c02",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.15862725?urlappend=%3Bseq=68%3Bownerid=13510798903412083-74"
+     ],
+     "publicationYear": "1823",
+     "publisher": "Knobloch",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/53830f5a6dd0861e6fea3f499be7a8526d39a78ed8e7e722f8b42329af7e8c02.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg029-grc-fb797375ab140dde.json",
+   "sha256": "fb797375ab140ddedbd14446cc52770fc958228baaa0fe017ec9296be82cf5e6",
+   "passages": 8,
+   "characters": 41641,
+   "bytes": 87082,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg029-grc-fb797375ab140dde.json"
+  },
+  {
+   "workId": "cts-tlg0057-tlg030",
+   "author": "Galeno",
+   "title": "De atra bile",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "De atra bile",
+     "titleLanguage": "lat",
+     "author": "Galen",
+     "editors": [
+      "Karl Gottlob Kühn"
+     ],
+     "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Knobloch Leipzig 5 104-148 1823 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0057.tlg030.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg030/tlg0057.tlg030.1st1K-grc1.xml",
+     "sourceSha256": "21dd9a7944db542f56b71d5059baaf46df1d74f22aa2f29d20fc854ff48ab332",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/chi.15862725?urlappend=%3Bseq=114%3Bownerid=13510798903412083-120"
+     ],
+     "publicationYear": "1823",
+     "publisher": "Knobloch",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/21dd9a7944db542f56b71d5059baaf46df1d74f22aa2f29d20fc854ff48ab332.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0057-tlg030-grc-e4000b3ce27657ca.json",
+   "sha256": "e4000b3ce27657caa34d63f7298f28e008ba896f6635dbecf2184042fc856465",
+   "passages": 10,
+   "characters": 39789,
+   "bytes": 83299,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0057-tlg030-grc-e4000b3ce27657ca.json"
+  },
+  {
+   "workId": "cts-tlg0035-tlg003",
+   "author": "Mosco",
+   "title": "Epitaphius Bios",
+   "language": "grc",
+   "dating": "siglo II a. C.",
+   "sources": [
+    {
+     "title": "Ἐπιτάφιος Βίωνος",
+     "titleLanguage": "grc",
+     "author": "Moschus",
+     "editors": [
+      "John Maxwell Edmonds",
+      "J. M. Edmonds"
+     ],
+     "bibliography": "Moschus The Greek Bucolic Poets John Maxwell Edmonds London William Heinemann, Ltd. New York G. P. Putnam's Sons 1916 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0035.tlg003.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0035/tlg003/tlg0035.tlg003.perseus-grc2.xml",
+     "sourceSha256": "44c2cd396cfaa488c9c0123db1e1a89b0b9da539f951c8923c9482b65246839d",
+     "sourceReferences": [
+      "https://archive.org/details/greekbucolicpo00theo/page/444/mode/2up"
+     ],
+     "publicationYear": "1916",
+     "publisher": "William Heinemann, Ltd.",
+     "publicationPlace": "London",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/44c2cd396cfaa488c9c0123db1e1a89b0b9da539f951c8923c9482b65246839d.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0035-tlg003-grc-2e51ef7d7b688125.json",
+   "sha256": "2e51ef7d7b6881255ba89e495e2ed6d60e3062601a4c53703374227967c5e8eb",
+   "passages": 127,
+   "characters": 5593,
+   "bytes": 29741,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0035-tlg003-grc-2e51ef7d7b688125.json"
+  },
+  {
+   "workId": "cts-tlg0035-tlg005",
+   "author": "Mosco",
+   "title": "Fragmenta",
+   "language": "grc",
+   "dating": "siglo II a. C.",
+   "sources": [
+    {
+     "title": "Fragmenta",
+     "titleLanguage": "lat",
+     "author": "Moschus",
+     "editors": [
+      "John Maxwell Edmonds",
+      "J. M. Edmonds"
+     ],
+     "bibliography": "Moschus The Greek Bucolic Poets John Maxwell Edmonds London William Heinemann, Ltd. New York G. P. Putnam's Sons 1916 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0035.tlg005.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0035/tlg005/tlg0035.tlg005.perseus-grc2.xml",
+     "sourceSha256": "374321096bd64ee5545fd0720e90370aeee6c5d99a65f475e52961c415bfd15e",
+     "sourceReferences": [
+      "https://archive.org/details/greekbucolicpo00theo/page/458/mode/2up"
+     ],
+     "publicationYear": "1916",
+     "publisher": "William Heinemann, Ltd.",
+     "publicationPlace": "London",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/374321096bd64ee5545fd0720e90370aeee6c5d99a65f475e52961c415bfd15e.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0035-tlg005-grc-28cbe8514c856bac.json",
+   "sha256": "28cbe8514c856bacfe0ab72ab69574c6a454b04c5cf76562e27ea41b4708fe85",
+   "passages": 36,
+   "characters": 1553,
+   "bytes": 9752,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0035-tlg005-grc-28cbe8514c856bac.json"
+  },
+  {
+   "workId": "cts-tlg0035-tlg004",
+   "author": "Mosco",
+   "title": "Megara",
+   "language": "grc",
+   "dating": "siglo II a. C.",
+   "sources": [
+    {
+     "title": "Μεγάρα",
+     "titleLanguage": "grc",
+     "author": "Moschus",
+     "editors": [
+      "John Maxwell Edmonds",
+      "J. M. Edmonds"
+     ],
+     "bibliography": "Moschus The Greek Bucolic Poets John Maxwell Edmonds London William Heinemann, Ltd. New York G. P. Putnam's Sons 1916 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0035.tlg004.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0035/tlg004/tlg0035.tlg004.perseus-grc2.xml",
+     "sourceSha256": "22cb1099f742613a9277a3e75daeaf345d667808b3095652ca4c1e633b0a9ba9",
+     "sourceReferences": [
+      "https://archive.org/details/greekbucolicpo00theo/page/466/mode/2up"
+     ],
+     "publicationYear": "1916",
+     "publisher": "William Heinemann, Ltd.",
+     "publicationPlace": "London",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/22cb1099f742613a9277a3e75daeaf345d667808b3095652ca4c1e633b0a9ba9.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0035-tlg004-grc-2b36b31bb2cf4b2b.json",
+   "sha256": "2b36b31bb2cf4b2bbbb152032cfeb4276174982bfebb90233e6de019d8233592",
+   "passages": 126,
+   "characters": 5467,
+   "bytes": 29418,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0035-tlg004-grc-2b36b31bb2cf4b2b.json"
   }
  ],
  "githubPreserved": [
@@ -37710,27 +38217,41 @@
    "bytes": 57647,
    "registered": true,
    "r2Key": "preserved/github/6c7f2ee0eada84ebb9f2a6954b9e2e60f4db514ee8d8c3a5c160e754349ee53f.json"
+  },
+  {
+   "path": "corpus/catullus-carmina-la.html",
+   "sha256": "ae45141edf1b605747b893c58d39953ba2af1421b4b64e4c07a27e865340d63b",
+   "bytes": 313553,
+   "registered": true,
+   "r2Key": "preserved/github/ae45141edf1b605747b893c58d39953ba2af1421b4b64e4c07a27e865340d63b.html"
   }
  ],
  "deferred": [
   {
-   "workId": "cts-phi1017-phi011",
+   "workId": "cts-phi0959-phi003",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi011/phi1017.phi011.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi003/phi0959.phi003.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi1014-phi004",
+   "workId": "cts-phi0893-phi002",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi004/phi1014.phi004.perseus-lat1.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi002/phi0893.phi002.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi1014-phi002",
+   "workId": "cts-phi0959-phi010",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi002/phi1014.phi002.perseus-lat1.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi010/phi0959.phi010.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi0959-phi001",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi001/phi0959.phi001.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -37742,11 +38263,39 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
+   "workId": "cts-phi1014-phi004",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi004/phi1014.phi004.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1014-phi001",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi001/phi1014.phi001.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1014-phi002",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi002/phi1014.phi002.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
    "workId": "cts-tlg1805-tlg010",
    "sources": [
     "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg1805/tlg010/tlg1805.tlg010.1st1K-grc1.xml"
    ],
    "reason": "Lengua TEI discrepante o sin acreditar: la"
+  },
+  {
+   "workId": "cts-phi1017-phi011",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi011/phi1017.phi011.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
    "workId": "cts-phi1017-phi013",
@@ -37763,16 +38312,16 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "horace-epistulae",
+   "workId": "horace-epodi",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi005/phi0893.phi005.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi003/phi0893.phi003.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "horace-epodi",
+   "workId": "horace-epistulae",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi003/phi0893.phi003.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi005/phi0893.phi005.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -37791,9 +38340,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "ovid",
+   "workId": "ovid-ars-amatoria",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi004/phi0959.phi004.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -37805,16 +38354,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "ovid-ars-amatoria",
+   "workId": "ovid",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi004/phi0959.phi004.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid-ex-ponto",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi009/phi0959.phi009.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -37826,9 +38368,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "ovid-heroides",
+   "workId": "ovid-ex-ponto",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi002/phi0959.phi002.perseus-lat2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi009/phi0959.phi009.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -37840,9 +38382,37 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
+   "workId": "ovid-heroides",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi002/phi0959.phi002.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
    "workId": "ovid-remedia-amoris",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi005/phi0959.phi005.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "seneca-de-clementia",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi014/phi1017.phi014.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi0631-phi003",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0631/phi003/phi0631.phi003.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "ovid-tristia",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi008/phi0959.phi008.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -37859,55 +38429,6 @@
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi008/phi1017.phi008.perseus-lat2.xml",
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi009/phi1017.phi009.perseus-lat2.xml",
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi010/phi1017.phi010.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "seneca-de-clementia",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi014/phi1017.phi014.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid-tristia",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi008/phi0959.phi008.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "virgil-aeneid",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "virgil-georgica",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0690-phi001",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi001/phi0690.phi001.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0478-phi003",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0478/phi003/phi0478.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0893-phi002",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi002/phi0893.phi002.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   }
