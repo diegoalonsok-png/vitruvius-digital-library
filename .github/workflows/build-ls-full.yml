@@ -1,0 +1,44 @@
+name: Build full Latin Lewis and Short dictionary
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-ls-full.yml'
+      - 'scripts/build-ls-full.py'
+permissions:
+  contents: write
+concurrency:
+  group: lexicon-ls-full
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: PerseusDL/lexica
+          ref: 1c34cdf756c63cf37db61bd366d733431dbd7aa0
+          path: upstream-ls
+          persist-credentials: false
+          sparse-checkout: CTS_XML_TEI/perseus/pdllex/lat/ls
+      - name: Build and verify
+        run: python3 scripts/build-ls-full.py upstream-ls
+      - name: Publish only Latin dictionary
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/lexicon/ls-full
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish full attributed Lewis and Short Latin dictionary'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
