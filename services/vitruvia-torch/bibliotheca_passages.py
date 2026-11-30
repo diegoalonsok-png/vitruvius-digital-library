@@ -142,7 +142,6 @@ def main():
 
 def retrieve(root, question_vector, model, language="", work_id="", threshold=0.0, limit=25):
     """Scan precomputed shards; no network or generated passage text."""
-    import heapq
     if language and language not in LANGS:
         raise ValueError("invalid language")
     if not 1 <= limit <= 50 or not -1 <= threshold <= 1:
@@ -154,7 +153,7 @@ def retrieve(root, question_vector, model, language="", work_id="", threshold=0.
     if not torch.isfinite(q).all() or q.norm() == 0:
         raise ValueError("invalid query vector")
     q = torch.nn.functional.normalize(q,dim=1)
-    best = []
+    best = {}
     scanned = eligible = 0
     with (root/"sources.jsonl").open(encoding="utf-8") as stream:
         for i in range(meta["indexed_editions"]):
@@ -170,22 +169,24 @@ def retrieve(root, question_vector, model, language="", work_id="", threshold=0.
                 eligible += 1
                 if score < threshold:
                     continue
+                key = (row["workId"],row["language"],row["source"],row["locus"])
                 item = (score, -scanned, row)
-                if len(best) < limit*4:
-                    heapq.heappush(best,item)
-                elif item[:2] > best[0][:2]:
-                    heapq.heapreplace(best,item)
+                # Retain the best chunk of each distinct edition/locus before
+                # applying top-k. A long locus cannot crowd out other loci.
+                if key in best:
+                    if item[:2] > best[key][:2]:
+                        best[key] = item
+                elif len(best) < limit:
+                    best[key] = item
+                else:
+                    worst = min(best, key=lambda k: best[k][:2])
+                    if item[:2] > best[worst][:2]:
+                        del best[worst]
+                        best[key] = item
         if stream.readline() or scanned != meta["chunks"]:
             raise ValueError("source/vector count mismatch")
-    results, seen = [], set()
-    for score, _, row in sorted(best,reverse=True):
-        key = (row["workId"],row["language"],row["source"],row["locus"])
-        if key in seen:
-            continue
-        seen.add(key)
-        results.append({**row,"similarity":score})
-        if len(results) == limit:
-            break
+    results = [{**row,"similarity":score}
+               for score, _, row in sorted(best.values(),key=lambda x:x[:2],reverse=True)]
     return {"results":results,"indexed_works":meta["indexed_works"],
             "indexed_editions":meta["indexed_editions"],"indexed_chunks":scanned,
             "eligible_chunks":eligible,"skipped_entries":len(meta["skipped_entries"]),
