@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="es" translate="no"><head>
 <meta charset="utf-8"><meta name="google" content="notranslate">
-<script defer src="assets/vitruvia-fast-lexicon.js?v=20261129-fast-local-v2" fetchpriority="high"></script>
+<script defer src="assets/vitruvia-fast-lexicon.js?v=20261130-original-forms-v1" fetchpriority="high"></script>
 <script defer src="assets/vitruvia-data.js?v=20261111-responsive-literal-v1"></script>
 <!-- Los tres indices del catalogo (836 KB) ya no se precargan: competian con
      el texto y los estilos por el ancho de banda antes del primer pintado.
-     assets/vitruvia-search.js?v=20261129-progressive-corpus-v6 los pide en cuanto el navegador queda libre, o
+     assets/vitruvia-search.js?v=20261130-classical-examples-v1 los pide en cuanto el navegador queda libre, o
      antes si el lector toca el campo de busqueda o llega con ?q= en la URL.
      Los recuentos se muestran mientras tanto desde la instantanea
      precalculada por scripts/build-vitruvia-metrics.mjs. -->
@@ -1035,7 +1035,7 @@ html[data-theme=light] #vitruvia-welcome .welcome-examples a:hover{background:#e
 }
 .hero .featured #featured-title.featured-title-break{overflow-wrap:anywhere!important}
 </style>
-<link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261129-progressive-corpus-v6" fetchpriority="high">
+<link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261130-classical-examples-v1" fetchpriority="high">
 <link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261129-full-name-v2" fetchpriority="high">
 <style id="vitruvia-academic-accessibility">.vdl-skip-link{position:absolute;left:14px;top:-80px;z-index:99999;padding:9px 15px;border:2px solid #e1bb74;border-radius:7px;background:#181818;color:#fff;font:600 14px system-ui,sans-serif}.vdl-skip-link:focus{top:12px}.semantic-coverage{max-width:850px;margin:10px 0 16px;border:1px solid #666;border-radius:8px;padding:8px 15px;color:inherit;font:13px/1.55 system-ui,sans-serif}.semantic-coverage summary{cursor:pointer;font-weight:600}.semantic-coverage p{margin:9px 0}.semantic-coverage a{color:inherit;text-decoration:underline;text-underline-offset:3px}.semantic-coverage :is(summary,a):focus-visible{outline:3px solid #c6a266;outline-offset:3px}</style><link rel="stylesheet" href="assets/unified-books-discovery.css?v=20261115-v1">
 <style id="vitruvia-footer-no-columns-v1">.footer .footer-columns{display:none!important} .footer .wrap:has(a[href="instalar-apps.html"]){display:none!important}.footer .footer-legal{width:100%;max-width:100%;margin:0 auto}</style>
@@ -1237,7 +1237,8 @@ html body:not(.vitruvia-reading) .hero h1{font-size:clamp(52px,6vw,80px)!importa
 </style>
 <style id="vr-hide-duplicate-semantic-panel">#sb-panel,.sb-panel{display:none!important}</style>
 <style id="vr-fast-lexical-style">
-body.vr-fast-local #search-topic-rail,body.vr-fast-local #vitruvia-context,body.vr-fast-local #vr-architecture-parallel{display:none!important}
+body.vr-fast-local #search-topic-rail,body.vr-fast-local #vitruvia-context{display:none!important}
+body.vr-fast-local.vr-full-lexical-examples :is(.vr-fast-passage,.vr-fast-preview-label){display:none!important}
 body.vr-fast-local #main-content{display:block!important}
 body.vr-fast-local #results .results-grid{grid-template-columns:minmax(0,1fr)!important}
 body.vr-fast-local #results .results-grid>.sidebar{display:none!important}
@@ -1504,7 +1505,7 @@ html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semanti
 
 
 
-<script src="assets/vitruvia-research-engine.js?v=20261111-primary-only-v1" defer></script>
+<script src="assets/vitruvia-research-engine.js?v=20261130-parallel-primary-v1" defer></script>
 
 
 
@@ -1553,7 +1554,7 @@ html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semanti
 <script defer src="assets/vitruvia-egypt-dossier.js?v=20261127-primary-texts-v4"></script>
 <script defer src="assets/vitruvia-question-intent.js?v=20261129-comparison-memory-v4"></script>
 <script defer src="assets/vitruvia-torch-rank.js?v=20261129-mlp-v3"></script>
-<script src="assets/vitruvia-search.js?v=20261129-progressive-corpus-v6" defer></script>
+<script src="assets/vitruvia-search.js?v=20261130-classical-examples-v1" defer></script>
 <!-- Experimental local generative module reserved for separate future Vitruvia page. -->
 <script src="assets/vitruvia-result-filters.js?v=20261111-humanities-restored-v4" defer></script>
 
@@ -2663,17 +2664,62 @@ const groups=[
 ["symmetria","simetria","symmetry","symetrie"],["decor","decoro","propriety","convenance"],["eurythmia","euritmia","eurythmie"],["proportio","proportion","proporcion"],["ordinatio","ordenacion","ordination"],["dispositio","disposicion","disposition"],["firmitas","solidez","durability","solidite"],["utilitas","utilidad","utility","utilite"],["venustas","belleza","beauty","beaute"],["architectura","arquitectura","architecture"],["domus","casa","house","maison"],["aedes","templum","templo","temple"],["columna","columnae","columnas","column","columns","colonne"],["atrium","atrio"],["basilica","basilique"],["theatrum","teatro","theatre","theater"],["forum","foro"],["opus","obra","construction"],["murus","muro","muros","wall","walls"],["fundamentum","cimientos","foundation"],["vitruvius","vitruvio","vitruve"],["doricus","dorico","doric"],["ionicus","jonico","ionic"],["corinthius","corintio","corinthian"],["modulus","modulo","module"],["trabeatio","entablamento","entablature"],["capitulum","capitel","capital"],["aquaeductus","acueducto","aqueduct"],["caementum","cemento"],["porticus","portico","portico"],["fenestra","ventana","window"],["tectum","cubierta","roof"]];
 const labels={es:["Vitruvio · De architectura — pasajes bilingües","Latín original","Castellano","Leer pasaje completo","Mostrar más pasajes"],en:["Vitruvius · De architectura — parallel passages","Original Latin","English","Read full passage","Show more passages"],fr:["Vitruve · De architectura — passages bilingues","Latin original","Français","Lire le passage complet","Afficher plus de passages"]};
 function el(tag,t){const e=document.createElement(tag);if(t!=null)e.textContent=t;return e}
-function marked(node,value,terms){const text=String(value||"");const re=new RegExp("\\b(?:"+terms.filter(x=>/^[a-z]+$/.test(x)).join("|")+")\\p{L}*","giu");let last=0;for(const m of text.matchAll(re)){node.append(document.createTextNode(text.slice(last,m.index)),el("mark",m[0]));last=m.index+m[0].length}node.append(document.createTextNode(text.slice(last)))}
-async function run(q){current=q;const token=++seq;host.hidden=true;host.replaceChildren();if(document.body.classList.contains("vr-direct-reading"))return;
-const words=norm(q).split(/[^a-z]+/).filter(Boolean);const matched=groups.filter(g=>g.some(t=>words.includes(t)));const explicit=words.some(w=>["arquitectura","architecture","architectural","arquitectonico","arquitectonicos","vitruvio","vitruvius","vitruve"].includes(w));if(!matched.length&&!explicit)return;
-const engine=window.VitruviaResearchEngine;if(!engine)return;
-try{const lang=labels[document.documentElement.lang]?document.documentElement.lang:"en",L=labels[lang],edition={es:"recensio-es",en:"theory-en",fr:"recensio-fr"}[lang];const corpus=(await engine.getCorpora()).filter(p=>p.edition===edition&&p.latin&&p.translation);if(token!==seq)return;
-const terms=[...new Set(matched.flat())];const searches=matched.filter(g=>!["architectura","vitruvius"].includes(g[0])).flat();if(!searches.length)searches.push(...(matched.length?terms:words));const hits=new Map();for(const term of searches){for(const row of engine.passageRows(term,corpus,{concept:false,limit:2000})){if(!hits.has(row.locus)||hits.get(row.locus).rating<row.rating)hits.set(row.locus,row)}}
-const rows=[...hits.values()].sort((a,b)=>b.rating-a.rating||a.locus.localeCompare(b.locus,undefined,{numeric:true}));if(!rows.length)return;
-host.append(el("h2",L[0]),el("small",rows.length+" · "+({es:"Kurilo V514",en:"Kurilo V297",fr:"Kurilo V554"}[lang])));host.hidden=false;let offset=0;const more=el("button",L[4]);more.type="button";
-function batch(){for(const row of rows.slice(offset,offset+10)){const item=el("article");item.className="vr-ap-row";const a=el("a","De architectura · "+row.locus+" · "+L[3]);a.href="lector-bilingue.html?"+new URLSearchParams({edition:row.edition,locus:row.locus});item.append(a);const cols=el("div");cols.className="vr-ap-columns";for(const [label,value] of [[L[1],row.latin],[L[2],row.translation]]){const col=el("div"),p=el("p");col.append(el("strong",label));marked(p,value,searches);col.append(p);cols.append(col)}item.append(cols);host.insertBefore(item,more)}offset+=10;more.hidden=offset>=rows.length}host.append(more);more.addEventListener("click",batch);batch();
-}catch(e){if(token===seq)host.hidden=true}}
-window.addEventListener("vitruvia:search",e=>{if(e.detail?.fastLocal){seq++;current="";host.hidden=true;host.replaceChildren();return}run(String(e.detail?.query||""))});window.addEventListener("vitruvia:clear",()=>{seq++;current="";host.hidden=true;host.replaceChildren()});new MutationObserver(()=>{if(current)run(current)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});if(window.VitruviaSearchSnapshot?.query)run(window.VitruviaSearchSnapshot.query);
+function matchedForms(text,forms){
+ const keys=new Set(forms.map(norm));
+ return [...new Set((String(text||"").match(/\p{L}[\p{L}\p{M}]*/gu)||[]).filter(word=>keys.has(norm(word))))];
+}
+function marked(node,value,forms){
+ const text=String(value||""),keys=new Set(forms.map(norm));let last=0;
+ for(const m of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
+  if(!keys.has(norm(m[0])))continue;
+  node.append(document.createTextNode(text.slice(last,m.index)),el("mark",m[0]));last=m.index+m[0].length;
+ }
+ node.append(document.createTextNode(text.slice(last)));
+}
+function reset(){host.hidden=true;host.replaceChildren();document.body.classList.remove("vr-full-lexical-examples")}
+async function run(q){current=q;const token=++seq;reset();if(document.body.classList.contains("vr-direct-reading"))return;
+ const mode=new URLSearchParams(location.search).get("mode")||"all";
+ if(!["all","site","concept","ai"].includes(mode))return;
+ const words=norm(q).split(/[^a-z]+/).filter(Boolean);
+ const matched=groups.filter(g=>g.some(t=>words.includes(t)));
+ const explicit=words.some(w=>["arquitectura","architecture","architectural","arquitectonico","arquitectonicos","vitruvio","vitruvius","vitruve"].includes(w));
+ const single=/^[\p{L}\p{M}]+$/u.test(q.trim());
+ const lex=window.VitruviaFastLexicon?.lookup(q);
+ // A documented lexical entry uses only attested aliases in the original Latin
+ // text. A previously unknown single word is checked literally, not guessed.
+ const originalForms=lex?[...new Set([q,...(window.VitruviaFastLexicon.forms?.(q)||[])])]:single&&!matched.length?[q]:[];
+ if(!originalForms.length&&!matched.length&&!explicit)return;
+ const engine=window.VitruviaResearchEngine;if(!engine?.getPrimaryCorpus)return;
+ try{
+  const lang=labels[document.documentElement.lang]?document.documentElement.lang:"en",L=labels[lang],edition={es:"recensio-es",en:"theory-en",fr:"recensio-fr"}[lang];
+  const corpus=(await engine.getPrimaryCorpus(lang)).filter(p=>p.edition===edition&&p.latin&&p.translation);
+  if(token!==seq||current!==q)return;
+  const terms=[...new Set(matched.flat())];const searches=matched.filter(g=>!["architectura","vitruvius"].includes(g[0])).flat();if(!searches.length)searches.push(...(matched.length?terms:words));
+  const hits=new Map();
+  if(originalForms.length){
+   for(const p of corpus){const forms=matchedForms(p.latin,originalForms);if(!forms.length)continue;
+    const exact=forms.some(f=>norm(f)===norm(q));hits.set(p.locus,{...p,matchedForms:forms,rating:exact?100:50});}
+  }else{
+   for(const term of searches){for(const row of engine.passageRows(term,corpus,{concept:false,limit:2000})){if(!hits.has(row.locus)||hits.get(row.locus).rating<row.rating)hits.set(row.locus,row)}}
+  }
+  const rows=[...hits.values()].sort((a,b)=>b.rating-a.rating||a.locus.localeCompare(b.locus,undefined,{numeric:true}));if(!rows.length)return;
+  const wording={en:["Matching passages in the selected edition","Matched Latin forms","Related passages from the selected edition"],es:["Pasajes coincidentes en la edición seleccionada","Formas latinas encontradas","Pasajes relacionados de la edición seleccionada"],fr:["Passages correspondants dans l’édition choisie","Formes latines trouvées","Passages associés dans l’édition choisie"]}[lang];
+  host.append(el("h2",L[0]),el("small",rows.length+" · "+(originalForms.length?wording[0]:wording[2])+" · "+({es:"Kurilo V514",en:"Kurilo V297",fr:"Kurilo V554"}[lang])));
+  host.hidden=false;let offset=0;const more=el("button",L[4]);more.type="button";
+  function batch(){if(token!==seq)return;for(const row of rows.slice(offset,offset+10)){
+   const item=el("article");item.className="vr-ap-row";
+   const a=el("a","De architectura · "+row.locus+" · "+L[3]);a.href="lector-bilingue.html?"+new URLSearchParams({edition:row.edition,locus:row.locus});item.append(a);
+   if(row.matchedForms?.length)item.append(el("small"," · "+wording[1]+": "+row.matchedForms.join(", ")));
+   const cols=el("div");cols.className="vr-ap-columns";for(const [label,value,forms] of [[L[1],row.latin,originalForms.length?originalForms:searches],[L[2],row.translation,originalForms.length?[]:searches]]){const col=el("div"),p=el("p");col.append(el("strong",label));marked(p,value,forms);col.append(p);cols.append(col)}item.append(cols);host.insertBefore(item,more);
+  }offset+=10;more.hidden=offset>=rows.length}
+  host.append(more);more.addEventListener("click",batch);batch();
+  if(lex)document.body.classList.add("vr-full-lexical-examples");
+ }catch(e){if(token===seq)reset()}
+}
+window.addEventListener("vitruvia:search",e=>run(String(e.detail?.query||"")));
+window.addEventListener("vitruvia:clear",()=>{seq++;current="";reset()});
+new MutationObserver(()=>{if(current)run(current)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+if(window.VitruviaSearchSnapshot?.query)run(window.VitruviaSearchSnapshot.query);
 })();
 </script>
 
