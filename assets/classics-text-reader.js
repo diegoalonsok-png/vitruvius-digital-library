@@ -581,7 +581,15 @@ async function load(language,requestId){
  // An optional mirror/certificate request must not block a readable edition.
  const readPath=async()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{
   const response=await fetch(path,{signal:ctrl.signal});
-  if(!response.ok)throw Error("HTTP "+response.status);return await response.json();
+  if(!response.ok)throw Error("HTTP "+response.status);
+  if(indexed?.format==="html-text"){
+   const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+   const roman=s=>{const v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let n=0;for(let i=0;i<s.length;i++)n+=v[s[i]]<(v[s[i+1]]||0)?-v[s[i]]:v[s[i]];return n};
+   const passages=[...doc.querySelectorAll("main article.poem[data-number]")].map(poem=>{const ref=poem.dataset.number.trim(),m=ref.match(/^([IVXLCDM]+)([a-z]*)$/);return {locus:m?String(roman(m[1]))+m[2]:ref,text:poem.querySelector("pre.verses")?.textContent.trim()||""}}).filter(x=>x.locus&&x.text);
+   if(!passages.length)throw Error("No numbered poems in registered HTML edition");
+   return {workId:work,language,sourceType:"historical-html-edition",source:path,attribution:"Catullus · Carmina · Robinson Ellis (Oxford, 1904) · Project Gutenberg 23294",editorialStatus:"Original numbered poems; critical apparatus preserved in source HTML",alignment:"Poem-level comparison, not verse-level collation",passages};
+  }
+  return await response.json();
  }finally{clearTimeout(timer)}};
  try{corpus=await readPath()}catch(error){
   if(indexed?.format==="json-passages"&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/.test(path)){
@@ -852,9 +860,9 @@ $("prev").addEventListener("click",()=>select(active-1));$("next").addEventListe
   const registry=await fetch("data/classics-corpus/search-registry.json").then(r=>{if(!r.ok)throw Error("Registro editorial no disponible");return r.json()});
   // El registro editorial, no una lista fija de obras, decide qué ediciones se pueden enfrentar.
   const hosted=(registry.entries||[]).filter(e=>e.workId===work&&
-   ["json-passages","structured-bilingual"].includes(e.format)&&
+   (["json-passages","structured-bilingual"].includes(e.format)||(e.format==="html-text"&&e.workId==="catullus-carmina"&&e.language==="la"))&&
    ["grc","la","es","en","fr","it","de","pt"].includes(e.language)&&
-   (/^data\/(?:classics-corpus|structured|lexicon\/fontes)\/[a-z0-9/_-]+\.json$/.test(e.path||"")||
+   ((e.format==="html-text"&&e.path==="corpus/catullus-carmina-la.html")||/^data\/(?:classics-corpus|structured|lexicon\/fontes)\/[a-z0-9/_-]+\.json$/.test(e.path||"")||
     /^https:\/\/libros\.vitruvius-digital-library\.org\/corpus\/[a-z0-9_-]+\.json$/.test(e.path||"")));
   if(!hosted.length){
    // Some older, fully readable classics are hosted as edition-specific HTML
