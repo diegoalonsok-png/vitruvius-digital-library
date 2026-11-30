@@ -60,7 +60,7 @@ function renderLexical(id){
  const refs=node("ul");for(const ref of e.refs||[])refs.append(node("li",ref));out.append(node("h4","Editorial references"),refs,link("Open full Lexicon entry","vitruvia-lexicon.html?"+new URLSearchParams({q:e.lemma||id,mode:"palabra"})));
  const center=node("article");center.append(node("h3",e.lemma||id),node("p","Selected concept"));graph.append(center);
  for(const rel of e.rel||[]){const target=entries.get(rel),card=node("article");card.append(node("p","Editorial association with "+(e.lemma||id)));if(target)card.append(button(target.lemma||rel,()=>renderLexical(rel)));else card.append(link(rel,"vitruvia-lexicon.html?"+new URLSearchParams({q:rel,mode:"palabra"})));graph.append(card);}
- if(!(e.rel||[]).length)graph.append(node("p","No recorded associations."));drawGraph(e);
+ if(!(e.rel||[]).length)graph.append(node("p","No recorded associations."));drawGraph(e);document.dispatchEvent(new CustomEvent("vdl:ecosystem-lexeme",{detail:{entry:e,related:(e.rel||[]).map(id=>entries.get(id)).filter(Boolean)}}));
 }
 function architecture(){
  const out=$("architecture-nodes");out.replaceChildren();
