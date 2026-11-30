@@ -19,7 +19,11 @@ function academicCandidate(query,candidate){
 }
 function canonicalLiteraryTitle(query){
  const q=norm(query);
- return /^(?:el |don )?quijote(?: de la mancha)?$/.test(q)?'Don Quijote de la Mancha':null;
+ if(/^(?:el |don )?quijote(?: de la mancha)?$/.test(q))return 'Don Quijote de la Mancha';
+ // Numeric literary titles require a work qualifier or an author, never a bare year.
+ if(/^(?:(?:book|libro|novel|novela|roman|livre) (?:de |by )?)?(?:1984|nineteen eighty four|mil novecientos ochenta y cuatro)(?: (?:book|libro|novel|novela|roman|livre))?(?: (?:by |de )?(?:george )?orwell)?$/.test(q)&&/\b(?:book|libro|novel|novela|roman|livre|orwell|nineteen|mil)\b/.test(q))return '1984 (novela)';
+ if(/^(?:fahrenheit 451)(?: (?:book|libro|novel|novela|roman|livre|ray bradbury))?$/.test(q))return 'Fahrenheit 451';
+ return null;
 }
 
 // Documented Latin / vernacular variants; never collapse an explicitly named location.
