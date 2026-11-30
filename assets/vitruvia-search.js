@@ -1490,6 +1490,7 @@ function display(rows,query,phase){
   // Compute expensive evidence scores once per row, rather than on every sort comparison.
   .map(row=>({row,rank:(row.rating||0)+titleMatch(row,query)+(S.mode==="ai"&&row.aiEvidence?2800:0)+(S.semanticRanks?.get(scholarlyRecordKey(row))||0)+(torchQuery?torch.boost(torchQuery,row):0)}))
   .sort((a,b)=>b.rank-a.rank).map(item=>item.row);
+ const engineState=$("result-state");if(engineState){engineState.dataset.torchRank=typeof torch?.boost==="function"&&torchQuery&&scored.length?"ran:"+torch.version:torch?"loaded":"unavailable";engineState.dataset.torchCandidates=String(scored.length)}
  const deduped=[],seen=new Set();
  for(const r of scored){
   const k=scholarlyRecordKey(r);
@@ -1823,7 +1824,7 @@ function renderFastLexicon(entry,query,id){
  S.searchComplete=true;S.semanticRanks=null;
  state.dataset.searchId=String(id);state.dataset.searchQuery=query;
  const ms=Math.round(performance.now()-S.searchStarted);S.firstResultAt=ms;
- state.dataset.firstResultMs=String(ms);state.dataset.completeMs=String(ms);
+ state.dataset.firstResultMs=String(ms);state.dataset.completeMs=String(ms);state.dataset.bm25="fast-local-index";state.dataset.e5="not-required";state.dataset.torchRank="not-required";
  state.textContent=L("Local index · ready","Índice local · listo","Index local · prêt");state.title="";
  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:query,mode:S.mode}));
  const snapshot={query,rows,academicRows:rows,complete:true,searchId:id,lexical:true,fastLocal:true};
@@ -1834,6 +1835,7 @@ function renderFastLexicon(entry,query,id){
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete engineTrace.dataset[key];
  document.body.classList.remove("vr-fast-local");
  const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
  if(fastEntry){renderFastLexicon(fastEntry,q,id);return;}
@@ -2286,10 +2288,11 @@ async function search(){
    timingState.dataset.e5="pending";
    void (async()=>{
     try{
-     const refined=await refineAcademicResults(originalQuery,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal,{budget:explicitE5?32:16});
+     const refined=await refineAcademicResults(contextualRetrieval!==q?contextualRetrieval:originalQuery,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal,{budget:explicitE5?32:16});
      if(id!==S.searchId||searchSignal.aborted)return;
      timingState.dataset.e5=refined?.size?"ran":"fallback";
-     if(refined?.size){S.semanticRanks=refined;display(rows,q,phase);timingState.title=sourceWarnings.join("; ")}
+     timingState.dataset.e5CompleteMs=String(Math.round(performance.now()-S.searchStarted));
+     if(refined?.size){const textCompleteMs=timingState.dataset.completeMs;S.semanticRanks=refined;display(rows,q,phase);if(textCompleteMs)timingState.dataset.completeMs=textCompleteMs;timingState.title=sourceWarnings.join("; ")}
     }catch{if(id===S.searchId&&!searchSignal.aborted)timingState.dataset.e5="fallback"}
    })();
   }
