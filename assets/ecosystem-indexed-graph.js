@@ -32,12 +32,12 @@ async function search(){
   const list=make("ol");
   for(const h of result.hits.slice(0,12)){const li=make("li",(h.work.title||h.work.id)+" — "+h.count+" candidates"+(h.per10k===null?"":" · "+h.per10k+" per 10,000 tokens"));list.append(li);}
   out.append(make("h4","Candidate distribution (first 12 edition records)"),list);
-  status.textContent="Checking exact word forms against selected source passages…";
+  status.textContent="Checking normalized exact word forms against selected source passages…";
   const rows=await api.concordance(result,{exact:q,works:4,perWork:2,window:90});if(id!==seq)return;
-  out.append(make("h4","Verified exact-form sample (not a complete concordance)"));
+  out.append(make("h4","Verified normalized-form sample (not a complete concordance)"));
   for(const row of rows){const article=make("article");article.append(make("p",(row.work.title||row.work.id)+" · "+(row.locus||"Locus not supplied")),link("Read original locus",sourceLink(row,q)));if(row.work.attribution)article.append(make("p",row.work.attribution));out.append(article);}
-  if(!rows.length)out.append(make("p","No exact-form passage verified in this bounded sample. Inflected forms, truncated candidate lists or unavailable editions may explain this; inspect the full Lexicon."));
-  status.textContent=rows.length+" exact-form passages verified by the existing concordance engine in a bounded sample.";
+  if(!rows.length)out.append(make("p","No normalized exact-form passage verified in this bounded sample. Inflected forms, truncated candidate lists or unavailable editions may explain this; inspect the full Lexicon."));
+  status.textContent=rows.length+" normalized exact-form passages verified by the existing concordance engine in a bounded sample.";
  }catch{if(id===seq){status.textContent="Index query could not be completed; no results are invented.";out.append(link("Open existing Lexicon",lexicon(q)));}}
  finally{if(id===seq)run.disabled=false;}
 }
