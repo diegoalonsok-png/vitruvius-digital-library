@@ -159,6 +159,10 @@ function indexManifest(){
  return indexManifestTask;
 }
 async function indexGate(queries){
+ // A word index cannot safely exclude editions for an OR query that also
+ // includes a phrase. Preserve recall rather than treating a partial gate
+ // as a complete negative.
+ if(queries.some(q=>/\s/.test(String(q||"").trim())))return null;
  const api=window.VitruviaClassicsIndex;
  if(!api)return null;
  const manifest=await indexManifest();
@@ -486,7 +490,7 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
  }
  // Search the probable original language first, but do not omit translations
  // or other editions. This makes Latin aedes/domus and Greek λόγος visible early.
- const preferred=hasGreek?"grc":/^[\\p{Script=Latin}\\p{M}\\s-]+$/u.test(queries[0])?"la":null;
+ const preferred=hasGreek?"grc":/^[\p{Script=Latin}\p{M}\s-]+$/u.test(queries[0])?"la":null;
  if(preferred)targets.sort((a,b)=>(a.language===preferred?-1:0)-(b.language===preferred?-1:0));
  const rows=[];let loaded=0,failed=0,failures=[];
  for(let offset=0;offset<targets.length;offset+=4){
@@ -499,8 +503,9 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
    if(!d?.passages?.length&&workId){cache.delete(e.path);try{if(e.format==="structured-bilingual")d=await loadStructured(e);else if(e.format==="critical-indexed-latin")d=await loadCriticalIndexed(e);else if(e.format==="json-passages"){const raw=await fetch(e.path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});if(raw?.workId===(e.sourceWorkId||e.workId)&&raw.language===e.language&&Array.isArray(raw.passages))d=raw}}catch{}}
    if(!d?.passages?.length){failed++;failures.push({workId:e.workId,language:e.language,path:e.path});return}
    loaded++;
-   let editionUnits=0,editionMatches=0;const groupCounts=groups.map(()=>0);
+   let editionUnits=0,editionMatches=0;const groupCounts=groups.map(()=>0);let sliceStart=performance.now(),scanned=0;
    for(const p of d.passages){
+    if((++scanned&63)===0&&performance.now()-sliceStart>=12){await new Promise(resolve=>setTimeout(resolve,0));checkCancelled();sliceStart=performance.now();}
     if(typeof p?.text!=="string")continue;
     let hit=null,term=null,hitsInPassage=0;const matchedTerms=[];
     for(const q of queries){
@@ -529,22 +534,24 @@ async function searchPassages(terms,{limit=600,workId="",language="",languages=n
   }
  }
  lastDiagnostics={mode:"passages",registrySource:registered===LEGACY?"fallback":"verified-registry",
-  targeted:targets.length,loaded,failed,failures,matchedPassages:rows.length};
+  targeted:targets.length,eligible:eligible.length,preview:previewEditions>0,truncated:targets.length<eligible.length,loaded,failed,failures,matchedPassages:rows.length};
  rows.sort((a,b)=>a.ocr-b.ocr||a.author.localeCompare(b.author)||a.title.localeCompare(b.title)||a.locus.localeCompare(b.locus,undefined,{numeric:true}));
  const cap=Math.max(1,Math.min(600,limit));return allMatches?rows:groups.length?balancedPreview(rows,groups,cap):rows.slice(0,cap);
 }
 // Return representative, documented passages from works explicitly sought by author.
-async function sampleWorkPassages(workIds,{limit=24,maxPerEdition=2}={}){
+async function sampleWorkPassages(workIds,{limit=24,maxPerEdition=2,signal=null}={}){
+ const checkCancelled=()=>{if(signal?.aborted)throw new DOMException("Search cancelled","AbortError")};checkCancelled();
  const ids=new Set((workIds||[]).filter(Boolean));
  const entries=(await registry()).filter(e=>ids.has(e.workId)&&
   e.format!=="historical-ocr-pages");
  const rows=[];
  for(let offset=0;offset<entries.length&&rows.length<limit;offset+=4){
+  checkCancelled();
   await Promise.all(entries.slice(offset,offset+4).map(async e=>{
    try{
     const d=e.format==="html-text"?await loadHtml(e):
      e.format==="structured-bilingual"?await loadStructured(e):await loadJson(e);
-    if(!d?.passages?.length)return;
+    if(signal?.aborted||!d?.passages?.length)return;
     const selection=d.passages.filter(p=>typeof p.text==="string"&&p.text.trim().length>=40).slice(0,maxPerEdition);
     for(const p of selection){
      let link=e.reader||(e.format==="html-text"?e.path:
