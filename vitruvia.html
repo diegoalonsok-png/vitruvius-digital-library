@@ -5,7 +5,7 @@
 <script defer src="assets/vitruvia-data.js?v=20261111-responsive-literal-v1"></script>
 <!-- Los tres indices del catalogo (836 KB) ya no se precargan: competian con
      el texto y los estilos por el ancho de banda antes del primer pintado.
-     assets/vitruvia-search.js?v=20261129-hybrid-auto-e5-v1 los pide en cuanto el navegador queda libre, o
+     assets/vitruvia-search.js?v=20261129-hybrid-auto-e5-v2 los pide en cuanto el navegador queda libre, o
      antes si el lector toca el campo de busqueda o llega con ?q= en la URL.
      Los recuentos se muestran mientras tanto desde la instantanea
      precalculada por scripts/build-vitruvia-metrics.mjs. -->
@@ -1321,10 +1321,10 @@ html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semanti
 <button type="button" class="image-search-trigger" id="search-images-button" aria-controls="vitruvia-images" aria-label="Buscar imágenes de la consulta" title="Buscar imágenes de la consulta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-5 3.5 3.5 2.7-2.7L20 18"/></svg><span>Imágenes</span></button>
 </div>
 <p class="explain" id="mode-note">Busca cualquier tema en Wikipedia, Wikidata y catálogos abiertos; prioriza arte, historia y arquitectura y también consulta esta biblioteca.</p>
-<p class="ai-mode-help" id="ai-help">Motor BM25 sin descarga neuronal; E5 opcional (primera descarga estimada: 120 MB, cuantización q8). Consulta el registro de textos compatibles de Bibliotheca y el manifiesto de reserva; las búsquedas generales utilizan un muestreo de pasajes.</p>
+<p class="ai-mode-help" id="ai-help">BM25 responde primero; E5 refina consultas complejas en segundo plano (primera descarga estimada: 120 MB, cuantización q8), salvo ahorro de datos o modo privado automático. Consulta el registro de textos compatibles de Bibliotheca y el manifiesto de reserva; las búsquedas generales utilizan un muestreo de pasajes.</p>
 <label class="ai-mode-method" for="ai-method"><span id="ai-method-label">Motor de búsqueda</span><select id="ai-method" aria-describedby="ai-help"><option value="bm25">BM25 · académico, sin descarga</option><option value="neural">E5 · neuronal, descarga opcional</option></select></label>
 <div class="ai-mode-status" id="ai-status" role="status" aria-live="polite" hidden></div>
-<p id="semantic-scope-note" role="note" style="font:12px/1.6 system-ui,sans-serif;margin:8px 0 12px;color:inherit;opacity:.82"><strong>Alcance semántico experimental:</strong> E5, al seleccionarlo, reordena candidatos académicos de la búsqueda habitual y textos compatibles del registro de Bibliotheca; las consultas por autor u obra priorizan sus pasajes sin muestreo. La cobertura se declara en cada búsqueda. BM25 permanece disponible sin descarga neuronal. <a href="data/ai-corpora.json">Ver fuentes y límites</a>.</p>
+<p id="semantic-scope-note" role="note" style="font:12px/1.6 system-ui,sans-serif;margin:8px 0 12px;color:inherit;opacity:.82"><strong>Alcance semántico experimental:</strong> E5, en consultas complejas elegibles o al seleccionarlo, reordena candidatos académicos de la búsqueda habitual y textos compatibles del registro de Bibliotheca; las consultas por autor u obra priorizan sus pasajes sin muestreo. La cobertura se declara en cada búsqueda. BM25 permanece disponible sin descarga neuronal. <a href="data/ai-corpora.json">Ver fuentes y límites</a>.</p>
 <details class="semantic-coverage" id="semantic-coverage" aria-label="Cobertura y límites de la búsqueda semántica">
  <summary>Fuentes incluidas y método de búsqueda</summary>
  <p>El motor consulta el registro de textos compatibles y, como reserva, el manifiesto de seis fuentes. Las búsquedas dirigidas examinan los pasajes disponibles de las ediciones seleccionadas; las generales utilizan un muestreo. La inclusión no certifica integridad ni colación textual. El resto del catálogo utiliza índices bibliográficos y textuales diferentes.</p>
