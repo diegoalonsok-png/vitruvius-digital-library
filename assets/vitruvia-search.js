@@ -1471,6 +1471,18 @@ function verifiedCreatorCatalogue(row,identity){
  const names=[identity.canonical,identity.catalogName,identity.originalCanonical,...(identity.aliases||[])].map(norm).filter(n=>n.length>=4&&n.split(" ").length>1);
  return String(row.author||"").split(",").some(a=>names.includes(norm(a)));
 }
+/* A DOI or a journal name does not establish topical evidence. Crossref and
+ * OpenAlex currently supply title and bibliographic metadata, not abstracts.
+ * For recognized definitions/comparisons, retain unsupported records as
+ * complementary context rather than presenting them as relevant research. */
+function researchContentSupport(row,topics){
+ if(row.type!=="article"||!["Crossref","OpenAlex"].includes(row.source)||!Array.isArray(topics)||!topics.length)return true;
+ if(row.aiEvidence&&(row.aiSemantic||row.aiCalibrated))return true;
+ const title=new Set(queryTokens(row.title||""));
+ const anchors=topics.map(topic=>queryTokens(topic)).filter(terms=>terms.length);
+ if(!anchors.length)return true;
+ return anchors.some(terms=>terms.every(term=>title.has(term)));
+}
 function display(rows,query,phase){
  // No se eliminan resultados por umbrales de coincidencia en el título:
  // los textos, alias, autores y metadatos documentales también cuentan.
@@ -1531,7 +1543,7 @@ function display(rows,query,phase){
  const encyclopediaTypes=new Set(["wikipedia","wikidata","topic","authority"]);
  const libraryTypes=new Set(["passage","book","manuscript","edition","preface","section"]);
  const textExternalTypes=new Set(["text-external"]);
- const byGroup=r=>strictAcademic&&academicEvidenceClass(r)==="context"?"context":
+ const byGroup=r=>strictAcademic&&(academicEvidenceClass(r)==="context"||!researchContentSupport(r,S.questionTopics))?"context":
   strictAcademic&&r.aiEvidence?"semantic":
   encyclopediaTypes.has(r.type)?"encyclopedia":
   r.type==="university"?"universities":
