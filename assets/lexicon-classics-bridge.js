@@ -30,6 +30,7 @@ for(const [code,name] of [["es","Español"],["en","English"],["fr","Français"]]
 translationSelect.value="en";
 translationLabel.append(translationSelect);controls.append(translationLabel);
 const styles=document.createElement("style");
+const selectedTitleStyle=document.createElement("style");selectedTitleStyle.textContent="#lx-classics-bridge h4.lx-selected-work-title{font:600 clamp(24px,2.1vw,34px)/1.3 Georgia,serif!important;color:#e2bf80!important;margin:24px 0 8px!important;overflow-wrap:anywhere}html[data-theme=\"light\"] #lx-classics-bridge h4.lx-selected-work-title{color:#795322!important}#lx-classics-bridge .lx-selected-work-term{font:400 14px/1.4 system-ui;color:inherit;opacity:.8;margin:0 0 12px}";document.head.appendChild(selectedTitleStyle);
 styles.textContent=".lx-library-translation-label{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;font:12px system-ui;color:inherit}.lx-library-translation-label select{border:1px solid #555;background:#19191b;color:#eee;border-radius:4px;padding:7px}.lx-library-parallel{border-left:2px solid #ab8648;padding:6px 12px;margin:8px 0 16px;background:rgba(80,70,50,.10)}.lx-library-parallel .lx-library-translation-text{white-space:pre-wrap;line-height:1.65;margin:6px 0;color:inherit}.lx-library-parallel .lx-library-translation-title{font:600 12px system-ui;color:#d9ae67;margin:2px 0}.lx-library-parallel .lx-library-translation-note{font:11px/1.5 system-ui;color:#aaa}.lx-library-parallel a{font-size:12px;text-decoration:underline;text-underline-offset:3px}";
 styles.textContent+="\n#lx-classics-bridge .lx-library-highlight .lx-library-word{display:inline;position:relative;vertical-align:baseline;font:inherit;color:#241b06;background:#f2d46b;border:0;border-radius:2px;padding:1px 2px;margin:0;text-align:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#70571c}\n#lx-classics-bridge .lx-library-highlight .lx-library-word:hover,#lx-classics-bridge .lx-library-highlight .lx-library-word:focus-visible{background:#f7bb31;color:#17100a;outline:2px solid #9d6a00;outline-offset:2px}\n#lx-classics-bridge .lx-library-dictionary{border:1px solid #5a5242;border-left:3px solid #e6bc61;border-radius:6px;background:#181819;padding:10px 14px;margin:11px 0 15px;color:#ededed;min-width:0}\n#lx-classics-bridge .lx-library-dictionary>summary{cursor:pointer;font:600 13px/1.5 system-ui;color:#f1d38c;overflow-wrap:anywhere}\n#lx-classics-bridge .lx-library-dictionary .cl-dict{margin-top:8px;color:inherit;--muted:#bababa;--line:#4b4b4d}\n#lx-classics-bridge .lx-library-dictionary .cl-dict .cl-entry{border-left-color:#cfa94d}\n#lx-classics-bridge .lx-library-dictionary .cl-dict .cl-gloss{line-height:1.6;overflow-wrap:anywhere}\n#lx-classics-bridge .lx-library-dictionary .lx-library-dictionary-footer{border-top:1px solid #404040;padding-top:10px;display:flex;flex-wrap:wrap;gap:9px 16px}\n#lx-classics-bridge .lx-library-dictionary a{color:#ebd29b;font-size:12px}\nhtml[data-theme=light] #lx-classics-bridge .lx-library-dictionary{background:#faf8f4;color:#222;border-color:#a49b88}\nhtml[data-theme=light] #lx-classics-bridge .lx-library-dictionary>summary,html[data-theme=light] #lx-classics-bridge .lx-library-dictionary a{color:#624713}\nhtml[data-theme=light] #lx-classics-bridge .lx-library-dictionary .cl-dict{--muted:#5c5c5c;--line:#b1a99b}\n";
 parent.append(styles);
@@ -404,7 +405,7 @@ async function openIndexedPassages(id,meta,term,panel,trigger){
  const label=[meta.author,meta.title].filter(Boolean).join(" · ")||id;
  const active=()=>token===inlineRevision&&panel.isConnected&&input.value.trim()===term;
  panel.hidden=false;panel.replaceChildren();
- const heading=document.createElement("h4");heading.textContent=label+" · "+term;panel.append(heading);
+ const heading=document.createElement("h4");heading.className="lx-selected-work-title";heading.textContent=label;panel.append(heading);const termLabel=document.createElement("p");termLabel.className="lx-selected-work-term";termLabel.textContent=term;panel.append(termLabel);
  const message=document.createElement("p");message.setAttribute("role","status");message.textContent="Loading original passages…";panel.append(message);
  trigger.setAttribute("aria-expanded","true");
  panel.scrollIntoView({block:"start",behavior:"auto"});
@@ -513,7 +514,7 @@ function showLiteralRows(rows,editions){
   heading.className="lx-library-work-group";
   heading.dataset.workId=workId;
   const header=document.createElement("div");header.className="lx-library-work-header";
-  const name=document.createElement("h4");
+  const name=document.createElement("h4");if(selectedWorkId===workId)name.classList.add("lx-selected-work-title");
   name.textContent=(selectedWorkId===workId?"Obra seleccionada · ":"")+
    [first.author,first.title].filter(Boolean).join(" · ");
   const occ=ordered.reduce((n,row)=>n+(Number(row.hitsInPassage)||0),0);
