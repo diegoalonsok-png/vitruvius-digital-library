@@ -124,6 +124,23 @@ const safeReader=s=>typeof s==="string"&&(
  /^(?:classics-text-reader|lector-bilingue|classics-parallel-reader|classics-remote-[a-z-]+-reader)\.html\?[\w.%=&+-]+$/.test(s)||
  /^corpus\/[a-z0-9/_-]+\.html$/i.test(s))?s:null;
 const workLink=id=>"classics-work-record.html?work="+encodeURIComponent(id);
+ // Prefer the current dual reader for supported originals; keep the
+ // edition-specific legacy source accessible for unsupported formats.
+ function academicReadingLink(w){
+  const compatible=v=>["la","grc"].includes(v.language)&&(
+    (["json-passages","structured-bilingual"].includes(v.format)&&
+     (/^data\/(?:classics-corpus|structured|lexicon\/fontes)\/[a-z0-9/_-]+\.json$/.test(v.path||"")||
+      /^https:\/\/libros\.vitruvius-digital-library\.org\/corpus\/[a-z0-9_-]+\.json$/.test(v.path||"")))||
+    (w.id==="catullus-carmina"&&v.language==="la"&&v.format==="html-text"&&v.path==="corpus/catullus-carmina-la.html"));
+  const v=w.versions.find(v=>v.language===w.originalLanguage&&compatible(v))||w.versions.find(compatible);
+  if(!v)return "";
+  const u=new URL("classics-text-reader.html",location.href);
+  u.searchParams.set("work",w.id);u.searchParams.set("lang",v.language);
+  // No forced target: the dual reader prefers a documented translation,
+  // otherwise offers automatic translation in the default language.
+  return u.pathname+u.search;
+ }
+
 // Acceso transversal sin atribuir lemas ni correspondencias de loci no verificadas.
 const lexiconWorkLink=id=>"vitruvia-lexicon.html?"+new URLSearchParams({work:id,mode:"palabra",lang:"auto"});
 const facLink=id=>"buscador-facsimiles-clasicos.html?obra="+encodeURIComponent(id);
@@ -663,8 +680,8 @@ function render(){
    const link=make("a",bilingualWorkLabel(w),"bws-plain-title");
    const original=w.versions.find(v=>v.language===w.originalLanguage&&safeReader(v.reader));
    const version=original||w.versions.find(v=>safeReader(v.reader));
-   link.href=version?safeReader(version.reader):w.heritageReader?heritageLink(w.heritageReader):workLink(w.id);
-   link.title=version?"Leer edición registrada":"Consultar ficha académica";
+   link.href=academicReadingLink(w)||(version?safeReader(version.reader):w.heritageReader?heritageLink(w.heritageReader):workLink(w.id));
+   link.title=version?"Leer en el visor académico":"Consultar ficha académica";
    row.append(link);appendEditionSummary(row,w);
    const status=make("span",version?"Texto registrado":w.facsimile?"Facsímil/OCR declarado":"Ficha bibliográfica · texto no asociado","bws-plain-status");row.append(status);appendIntegrity(row,w);
    if(link.href!==new URL(workLink(w.id),location.href).href){const ficha=make("a","Ficha académica","bws-plain-record");ficha.href=workLink(w.id);row.append(ficha)}
@@ -705,7 +722,7 @@ function render(){
    meta.textContent=[w.genre||"",w.dating||"",periodLabel(w),matchedSubjects(w).slice(0,3).map(id=>subjects.find(x=>x[0]===id)?.[1]).filter(Boolean).join(" · "),languages.length?(w.r2Original?"Original R2 registrado · ":"Ediciones registradas · ")+languages.join(", "):w.heritageReader?"Edición histórica · visor de facsímiles":w.facsimile?"Facsímil disponible · OCR por comprobar":"Ficha catalográfica; texto no alojado"].filter(Boolean).join(" · ");li.append(meta);
    const actions=make("nav",null,"bws-actions");
    const o=w.versions.find(v=>["la","grc"].includes(v.language)&&safeReader(v.reader)),t=w.versions.find(v=>!["la","grc"].includes(v.language)&&safeReader(v.reader));
-   if(o)addLink(actions,"Leer original",safeReader(o.reader));
+   if(o)addLink(actions,"Leer en visor académico",academicReadingLink(w)||safeReader(o.reader));
    if(o){const u=new URL("classics-simple-parallel.html",location.href);u.searchParams.set("work",w.id);u.searchParams.set("left",o.language);u.searchParams.set("right","auto-es");addLink(actions,"Lectura simplificada",u.pathname+u.search);}
    if(t)addLink(actions,"Leer traducción · "+(lang[t.language]||t.language),safeReader(t.reader));
    if(w.heritageReader)addLink(actions,"Abrir edición histórica · "+w.heritageYear,heritageLink(w.heritageReader));
@@ -742,7 +759,7 @@ function render(){
   const actions=make("nav",null,"bws-actions");actions.setAttribute("aria-label","Acciones de "+w.title);
   const original=w.versions.find(v=>["la","grc"].includes(v.language)&&safeReader(v.reader));
   const translation=w.versions.find(v=>!["la","grc"].includes(v.language)&&safeReader(v.reader));
-  if(original)addLink(actions,"Leer original",safeReader(original.reader));
+  if(original)addLink(actions,"Leer en visor académico",academicReadingLink(w)||safeReader(original.reader));
   if(original){const u=new URL("classics-simple-parallel.html",location.href);u.searchParams.set("work",w.id);u.searchParams.set("left",original.language);u.searchParams.set("right","auto-es");addLink(actions,"Lectura simplificada",u.pathname+u.search);}
   if(translation)addLink(actions,"Leer traducción · "+(lang[translation.language]||translation.language),safeReader(translation.reader));
   if(w.heritageReader)addLink(actions,"Abrir edición histórica · "+w.heritageYear,heritageLink(w.heritageReader));
