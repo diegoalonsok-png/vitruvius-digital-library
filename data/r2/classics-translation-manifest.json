@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-29T18:55:41.260387+00:00",
+ "generated": "2026-11-30T01:40:49.909712+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2496,6 +2496,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0017-tlg012-en-c391bf17539626d7.json",
    "indexSha256": "c391bf17539626d75025871b882749a17e1d0dc89f47456373ecf81ed2103794"
+  },
+  {
+   "workId": "cts-tlg0020-tlg003",
+   "author": "Hesíodo",
+   "title": "Shield of Heracles",
+   "language": "en",
+   "filename": "cts-tlg0020-tlg003-en-2bece28c20460fb0.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0020-tlg003-en-2bece28c20460fb0.json",
+   "sha256": "2bece28c20460fb06ccd837d1d9c3b3760d196d3dcb4fd121fb9b78e61101e75",
+   "passages": 99,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg003/tlg0020.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0020.tlg003.perseus-eng2",
+   "sourceSha256": "186cd3c2bbf712f7aa8e79b43ce7fe958fffdcb2de91d1a7a6eee84fccbb9c97",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/186cd3c2bbf712f7aa8e79b43ce7fe958fffdcb2de91d1a7a6eee84fccbb9c97.xml",
+   "translators": [
+    "Hugh G. Evelyn-White"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0020-tlg003-en-f0e04e944316b3cd.json",
+   "indexSha256": "f0e04e944316b3cd442537707438b65e3bb1a5cddc0459928a482fa56400cfcd"
+  },
+  {
+   "workId": "cts-tlg0026-tlg001",
+   "author": "Esquines",
+   "title": "Against Timarchus",
+   "language": "en",
+   "filename": "cts-tlg0026-tlg001-en-fd8747b93d6f9c9f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0026-tlg001-en-fd8747b93d6f9c9f.json",
+   "sha256": "fd8747b93d6f9c9f296708882c9724638526f238a6352ccedc6d251242826c0d",
+   "passages": 216,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0026/tlg001/tlg0026.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0026.tlg001.perseus-eng2",
+   "sourceSha256": "09198581cd49184217691f9add00cb68d49599878cbc80f181e5b6c2f84f91fd",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/09198581cd49184217691f9add00cb68d49599878cbc80f181e5b6c2f84f91fd.xml",
+   "translators": [
+    "Charles Darwin Adams"
+   ],
+   "publicationYear": 1919,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0026-tlg001-en-e94cdcf40c2904ca.json",
+   "indexSha256": "e94cdcf40c2904cab0b64aea2771cebd1729e2561cd8af5a3a0756754cd4dbfc"
+  },
+  {
+   "workId": "cts-tlg0026-tlg002",
+   "author": "Esquines",
+   "title": "On the Embassy",
+   "language": "en",
+   "filename": "cts-tlg0026-tlg002-en-12d5017e0f0d546b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0026-tlg002-en-12d5017e0f0d546b.json",
+   "sha256": "12d5017e0f0d546b192f08f18ab6ad32c75760e1dab101edebecca11a3209c9a",
+   "passages": 213,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0026/tlg002/tlg0026.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0026.tlg002.perseus-eng2",
+   "sourceSha256": "293aea4d0c0b5823aaaebddb759f1c9ae97cc9c3205bd2cd47001ebae54138ec",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/293aea4d0c0b5823aaaebddb759f1c9ae97cc9c3205bd2cd47001ebae54138ec.xml",
+   "translators": [
+    "Charles Darwin Adams"
+   ],
+   "publicationYear": 1919,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0026-tlg002-en-a1318f5a0a622461.json",
+   "indexSha256": "a1318f5a0a622461ffa91dd687bac963be3eedd1d0e3c85cd5865dbc1356a8b0"
+  },
+  {
+   "workId": "cts-tlg0026-tlg003",
+   "author": "Esquines",
+   "title": "Against Ctesiphon",
+   "language": "en",
+   "filename": "cts-tlg0026-tlg003-en-79e74f532f3d86a9.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0026-tlg003-en-79e74f532f3d86a9.json",
+   "sha256": "79e74f532f3d86a960c414c55f48617c372e9ac590e2069ab2634f36f0762260",
+   "passages": 299,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0026/tlg003/tlg0026.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0026.tlg003.perseus-eng2",
+   "sourceSha256": "470eec3a991f61a83e5af95f897d47bb818988adefe6bc9fc37173f87abc80ca",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/470eec3a991f61a83e5af95f897d47bb818988adefe6bc9fc37173f87abc80ca.xml",
+   "translators": [
+    "Charles Darwin Adams"
+   ],
+   "publicationYear": 1919,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0026-tlg003-en-979b2f38c38a1eda.json",
+   "indexSha256": "979b2f38c38a1eda42b2334958dfbd72487a94196f7ca38444896e9e39a10f33"
   }
  ],
  "lastDeferred": [
@@ -2985,6 +3077,78 @@
   },
   {
    "workId": "cts-tlg0015-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg009",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg010",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg017",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg018",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg019",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg024",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg025",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg026",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg030",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg031",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg010",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg011",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0022-tlg001",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],
