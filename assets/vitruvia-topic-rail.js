@@ -78,6 +78,43 @@ function collect(rows,works,query,canonical){
  return groups;
 }
 function node(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+function orwellDossier(){
+ const q=norm(query);
+ if(!/^(?:1984|nineteen eighty four)(?: (?:book|novel|libro|novela|roman|livre|george|orwell|by|de))*$/.test(q)||q==="1984")return null;
+ const commons=(file)=>"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file.replace(/ /g,"_"));
+ const photo=(file)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=420";
+ const cover=(isbn)=>"https://covers.openlibrary.org/b/isbn/"+isbn+"-M.jpg?default=false";
+ const section=node("section",null,"vr-rail-section");section.append(node("h3",N("1984 · Biblioteca multimedia","1984 · Multimedia library","1984 · Bibliothèque multimédia")));
+ const group=(heading,items)=>{section.append(node("h3",heading));for(const [title,href,image,meta] of items){const card=node("div",null,"vr-rail-card");if(image){const im=node("img");im.src=image;im.alt=title;im.loading="lazy";im.addEventListener("error",()=>im.remove(),{once:true});card.append(im)}card.append(external(title,href));if(meta)card.append(node("small",meta));section.append(card)}};
+ group(N("Leer y consultar","Read and explore","Lire et consulter"),[
+ ["Open Library · "+N("Préstamos y ediciones","Loans and editions","Prêts et éditions"),"https://openlibrary.org/search?q=1984+George+Orwell"],
+ ["Internet Archive · "+N("Ejemplares digitales","Digital copies","Exemplaires numériques"),"https://archive.org/search?query=1984+George+Orwell"],
+ ["Google Books · "+N("Vista previa","Preview","Aperçu"),"https://books.google.com/books?q=1984+George+Orwell"],
+ ["The Orwell Foundation","https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/nineteen-eighty-four/"]]);
+ group(N("Portadas históricas","Historic covers","Couvertures historiques"),[
+ ["1949 · Secker & Warburg",commons("1984 first edition cover.jpg"),photo("1984 first edition cover.jpg")],
+ ["1984 · Progress, Moscow",commons("Nineteen Eighty-Four cover Soviet 1984.jpg"),photo("Nineteen Eighty-Four cover Soviet 1984.jpg")],
+ [N("Más ediciones y portadas","More editions and covers","Autres éditions et couvertures"),"https://commons.wikimedia.org/wiki/Category:Nineteen_Eighty-Four"]]);
+ group(N("Cine y televisión","Film and television","Cinéma et télévision"),[
+ ["1953 · Studio One",commons("1984 Norma Crane Eddie Albert Studio One 1953.jpg"),photo("1984 Norma Crane Eddie Albert Studio One 1953.jpg")],
+ ["1954 · BBC / Peter Cushing","https://www.bfi.org.uk/features/nineteen-eighty-four-adaptations"],
+ ["1956 · Michael Anderson","https://www.bfi.org.uk/features/nineteen-eighty-four-adaptations"],
+ ["1984 · Michael Radford","https://www.bfi.org.uk/features/nineteen-eighty-four-adaptations"],
+ ["1956 · Drive-in advertisement",commons("Encina Drive-in Ad - 17 October 1956, Santa Cruz, CA.jpg"),photo("Encina Drive-in Ad - 17 October 1956, Santa Cruz, CA.jpg")]]);
+ group(N("Manga y cómics","Manga and graphic novels","Mangas et bandes dessinées"),[
+ ["2014 · Herder · 1984, el manga","https://encyclopaedia.herdereditorial.com/wiki/Fonte:1984,_el_manga,_2014_1",cover("9788425433375")],
+ ["2021 · Fido Nesti","https://www.penguin.co.uk/books/316288/nineteen-eighty-four-by-orwell-george/9780141992358",cover("9780141992358")],
+ ["2021 · Xavier Coste","https://editions-sarbacane.com/bd/1984",cover("9782377316588")]]);
+ group(N("Autor y personajes","Author and characters","Auteur et personnages"),[
+ ["George Orwell · 1943",commons("George Orwell press photo.jpg"),photo("George Orwell press photo.jpg")],
+ ["George Orwell · "+N("Galería","Gallery","Galerie"),"https://commons.wikimedia.org/wiki/Category:Portraits_of_George_Orwell"],
+ ["Winston Smith · Big Brother",commons("Winston in front of a Big Brother poster (cropped).jpg"),photo("Winston in front of a Big Brother poster (cropped).jpg")],
+ ["Winston Smith · Julia · O’Brien · Syme · Parsons · Goldstein","https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"]]);
+ group(N("Contexto cultural","Cultural context","Contexte culturel"),[
+ ["Newspeak · Doublethink · Big Brother","https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"],
+ ["The Orwell Society · Orwell on Screen","https://orwellsociety.com/orwell-on-screen/"],
+ ["Google Scholar · Orwell","https://scholar.google.com/scholar?q=George+Orwell+Nineteen+Eighty+Four"]]);return section;
+}
 function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature="";return}
  const L=labels[lang()]||labels.en,authority=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&r.wikidataId);
  const groups=collect(rows,works,query,authority?.entityCanonical||authority?.title);
@@ -92,6 +129,7 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  const next=JSON.stringify([query,lang(),groups,limits,order,matchingTracks,poet,musician,complete,primary?.title,primary?.image,primary?.entityBirthYear,primary?.entityDeathYear,sources.map(x=>x.link)]);if(next===signature)return;signature=next;
  const oldScroll=rail.scrollTop;rail.replaceChildren(node("h2",L[0],"vr-rail-heading"));
  let count=0;
+ const dossier=orwellDossier();if(dossier){rail.append(dossier);count++;}
  const summary=[primary,...sources].filter(x=>x&&url(x.link)).filter((x,i,a)=>a.findIndex(y=>y.link===x.link)===i).slice(0,2);
  for(const row of summary){
   const card=node("div",null,"vr-rail-card vr-rail-source"),a=node("a",row.title,"vr-rail-title");a.href=url(row.link);a.target="_blank";a.rel="noopener noreferrer";
