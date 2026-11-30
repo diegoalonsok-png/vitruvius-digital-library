@@ -335,3 +335,59 @@ def bibliotheca_semantic(body: BibliothecaSemanticRequest):
         raise HTTPException(503, "Bibliotheca model or passage index unavailable") from exc
     finally:
         LOCK.release()
+
+
+# Optional OCR for the simple question interface. This is image text
+# recognition, not scene understanding or an E5 image embedding.
+from fastapi import Request
+from starlette.concurrency import run_in_threadpool
+
+_IMAGE_MAX_BYTES = 5 * 1024 * 1024
+_IMAGE_MIME = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
+_IMAGE_LANG = {"en": "eng", "es": "spa", "fr": "fra"}
+_IMAGE_LOCK = threading.Lock()
+
+def recognize_image_text(raw, mime, language):
+    import io
+    import subprocess
+    from PIL import Image, ImageOps
+    if mime not in _IMAGE_MIME or language not in _IMAGE_LANG or not 0 < len(raw) <= _IMAGE_MAX_BYTES:
+        raise HTTPException(422, "Invalid image or language")
+    try:
+        with Image.open(io.BytesIO(raw)) as im:
+            if im.format != _IMAGE_MIME[mime] or im.width * im.height > 12_000_000 or getattr(im, "n_frames", 1) != 1:
+                raise ValueError("Unsupported image")
+            im.load()
+            decoded = ImageOps.exif_transpose(im).convert("RGB")
+            decoded.thumbnail((2400, 2400))
+            clean = io.BytesIO()
+            decoded.save(clean, format="PNG")
+    except Exception as exc:
+        raise HTTPException(422, "Unsupported or invalid image") from exc
+    try:
+        # No shell, fixed local language, in-memory stdin/stdout, no file upload
+        # retention by the application. Proxy/access logging must be reviewed.
+        result = subprocess.run(["tesseract", "stdin", "stdout", "-l", _IMAGE_LANG[language]],
+            input=clean.getvalue(), capture_output=True, timeout=12, check=True)
+        return {"kind": "ocr", "text": result.stdout.decode("utf-8", errors="replace").strip()[:360]}
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise HTTPException(503, "Local OCR unavailable") from exc
+
+@app.post("/api/vitruvia/image-text")
+async def image_text(request: Request, language: str = "en"):
+    if os.getenv("VITRUVIA_IMAGE_OCR") != "1":
+        raise HTTPException(503, "Image text recognition disabled")
+    mime = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if mime not in _IMAGE_MIME or language not in _IMAGE_LANG:
+        raise HTTPException(415, "Unsupported image type or language")
+    if not _IMAGE_LOCK.acquire(blocking=False):
+        raise HTTPException(503, "Image recognition busy")
+    try:
+        data = bytearray()
+        async for chunk in request.stream():
+            if len(data) + len(chunk) > _IMAGE_MAX_BYTES:
+                raise HTTPException(413, "Image too large")
+            data.extend(chunk)
+        return await run_in_threadpool(recognize_image_text, bytes(data), mime, language)
+    finally:
+        _IMAGE_LOCK.release()
