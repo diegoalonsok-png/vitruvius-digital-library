@@ -1,15 +1,26 @@
 {
   "schema": "lexicon-neural-report-v1",
   "training_examples": 611,
+  "augmented_examples": 2306,
   "validation": {
-    "top1": 0.35465115308761597,
-    "top3": 0.45348837971687317,
+    "top1": 0.3255814015865326,
+    "top3": 0.43023255467414856,
     "n": 172
   },
   "baseline": {
     "top1": 0.38372093023255816,
     "top3": 0.4941860465116279,
     "n": 172
+  },
+  "typo_validation": {
+    "top1": 0.2505263090133667,
+    "top3": 0.351578950881958,
+    "n": 475
+  },
+  "typo_baseline": {
+    "top1": 0.25894736842105265,
+    "top3": 0.3705263157894737,
+    "n": 475
   },
   "previous": null,
   "promoted": false,
