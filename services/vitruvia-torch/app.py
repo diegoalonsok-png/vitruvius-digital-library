@@ -289,10 +289,22 @@ def bibliotheca_rank(body: BibliothecaRankRequest):
         raise HTTPException(503, "Neural engine busy")
     try:
         vectors = embeddings(["query: " + body.question] + ["passage: " + e for e in body.excerpts])
-        order = rank_vectors(vectors[0], vectors[1:])
+        # Default: pure E5. A reviewed calibration can be enabled manually
+        # only after separate held-out evaluation, with explicit deployment approval.
+        alpha = float(os.getenv("VITRUVIA_BIBLIOTHECA_SEMANTIC_WEIGHT", "1"))
+        if not 0 <= alpha <= 1:
+            raise ValueError("Invalid Bibliotheca calibration weight")
+        q = torch.nn.functional.normalize(vectors[:1].float(), dim=1)
+        p = torch.nn.functional.normalize(vectors[1:].float(), dim=1)
+        semantic = (p @ q.T).flatten()
+        lexical = 1 / torch.arange(1, len(semantic) + 1, device=semantic.device, dtype=semantic.dtype)
+        score = alpha * semantic + (1-alpha) * lexical
+        if not torch.isfinite(score).all():
+            raise ValueError("Invalid ranking scores")
+        order = torch.argsort(score, descending=True, stable=True).tolist()
         return {"engine": "pytorch", "embedding_model": EMBED_MODEL,
                 "order": order, "scope": "candidate_rerank_only",
-                "query_persisted": False}
+                "semantic_weight": alpha}
     except Exception as exc:
         raise HTTPException(503, "Experimental reranking unavailable") from exc
     finally:
