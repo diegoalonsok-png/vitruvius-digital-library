@@ -85506,7 +85506,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-grc-ebf77ab7221d4ff0.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-grc-ebf77ab7221d4ff0.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-en-03251760015e2e7e.json"
    },
    "localVersions": [
     {
@@ -85518,6 +85519,14 @@
       "urn:cts:greekLit:tlg0031.tlg003.perseus-grc2"
      ],
      "sha256": "ebf77ab7221d4ff0c01f11a9a920bda0fec7840b9400e4cf7c18603145f7e45f"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-en-03251760015e2e7e.json",
+     "label": "Traducción humana: Rainbow Missions, Inc.",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg003&lang=en&edition=03251760015e2e7e",
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg003.perseus-eng2",
+     "sha256": "03251760015e2e7e3970fb35b0f827a8ca1b8bbf36d8472e3fc8a5b00e2ce4c4"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -85556,7 +85565,22 @@
     "characters": 116849,
     "bytes": 417225,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-grc-ebf77ab7221d4ff0.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Rainbow Missions, Inc."
+     ],
+     "publicationYear": 1901,
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg003.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-en-03251760015e2e7e.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg003-en-a0d04f8d901e1827.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0031-tlg004",
@@ -85588,7 +85612,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-grc-08f23210d27fad1e.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-grc-08f23210d27fad1e.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-en-48709dba18eb16c5.json"
    },
    "localVersions": [
     {
@@ -85600,6 +85625,14 @@
       "urn:cts:greekLit:tlg0031.tlg004.perseus-grc2"
      ],
      "sha256": "08f23210d27fad1e87b89d3f6fffdd08f2462778f37f9f7844788d6d7f42385c"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-en-48709dba18eb16c5.json",
+     "label": "Traducción humana: Rainbow Missions, Inc.",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg004&lang=en&edition=48709dba18eb16c5",
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg004.perseus-eng2",
+     "sha256": "48709dba18eb16c5dd7402b45fd69b0e3cbb635e4a46bebea0c428710dbe3ff9"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -85638,7 +85671,22 @@
     "characters": 88239,
     "bytes": 317214,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-grc-08f23210d27fad1e.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Rainbow Missions, Inc."
+     ],
+     "publicationYear": 1901,
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg004.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-en-48709dba18eb16c5.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg004-en-5bfeb6d98db9ecc9.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0031-tlg005",
@@ -85670,7 +85718,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-en-c68f2e42fb36f88e.json"
    },
    "localVersions": [
     {
@@ -85682,6 +85731,14 @@
       "urn:cts:greekLit:tlg0031.tlg005.perseus-grc2"
      ],
      "sha256": "cb38df238cda032d47139c073a783b5210fa5b80d05fdbb5b5abe36ecfa8f228"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-en-c68f2e42fb36f88e.json",
+     "label": "Traducción humana: Rainbow Missions, Inc.",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg005&lang=en&edition=c68f2e42fb36f88e",
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg005.perseus-eng2",
+     "sha256": "c68f2e42fb36f88ec5e5a757c9d6886ca81acd7278d31171d6b090fe304ff9bb"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -85720,7 +85777,22 @@
     "characters": 115116,
     "bytes": 390652,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-grc-cb38df238cda032d.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Rainbow Missions, Inc."
+     ],
+     "publicationYear": 1901,
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg005.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-en-c68f2e42fb36f88e.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg005-en-935c19d4d9d4a974.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0627-tlg013",
@@ -86634,7 +86706,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-grc-c42bfafd4da73322.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-grc-c42bfafd4da73322.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-en-91a6562a3ec5d1cd.json"
    },
    "localVersions": [
     {
@@ -86646,6 +86719,14 @@
       "urn:cts:greekLit:tlg0031.tlg009.perseus-grc2"
      ],
      "sha256": "c42bfafd4da73322a135ea68937c5d48da3a602d77d53d42dbf16911c576e763"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-en-91a6562a3ec5d1cd.json",
+     "label": "Traducción humana: Rainbow Missions, Inc.",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg009&lang=en&edition=91a6562a3ec5d1cd",
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg009.perseus-eng2",
+     "sha256": "91a6562a3ec5d1cde9ca4a51b9ee9c1ef6945a8214d313b766ee2c42a5ca28b3"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -86684,7 +86765,22 @@
     "characters": 13599,
     "bytes": 52714,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-grc-c42bfafd4da73322.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Rainbow Missions, Inc."
+     ],
+     "publicationYear": 1901,
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg009.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-en-91a6562a3ec5d1cd.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg009-en-473d3835d7e73f5e.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0031-tlg011",

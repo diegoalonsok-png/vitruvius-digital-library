@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-30T01:40:49.909712+00:00",
+ "generated": "2026-11-30T10:37:12.179862+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2588,6 +2588,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0026-tlg003-en-979b2f38c38a1eda.json",
    "indexSha256": "979b2f38c38a1eda42b2334958dfbd72487a94196f7ca38444896e9e39a10f33"
+  },
+  {
+   "workId": "cts-tlg0031-tlg003",
+   "author": "Nuevo Testamento",
+   "title": "Luke",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg003-en-03251760015e2e7e.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg003-en-03251760015e2e7e.json",
+   "sha256": "03251760015e2e7e3970fb35b0f827a8ca1b8bbf36d8472e3fc8a5b00e2ce4c4",
+   "passages": 1151,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg003/tlg0031.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg003.perseus-eng2",
+   "sourceSha256": "8c76962eef88f19878ca4b278662b7d045d5803ac610aa2e323f5b471fa249b3",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8c76962eef88f19878ca4b278662b7d045d5803ac610aa2e323f5b471fa249b3.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg003-en-a0d04f8d901e1827.json",
+   "indexSha256": "a0d04f8d901e18274176c080f5097ad1962337c793f05437af40eb6b602bd927"
+  },
+  {
+   "workId": "cts-tlg0031-tlg004",
+   "author": "Nuevo Testamento",
+   "title": "John",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg004-en-48709dba18eb16c5.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg004-en-48709dba18eb16c5.json",
+   "sha256": "48709dba18eb16c5dd7402b45fd69b0e3cbb635e4a46bebea0c428710dbe3ff9",
+   "passages": 880,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg004/tlg0031.tlg004.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg004.perseus-eng2",
+   "sourceSha256": "5cf7ebe38590b95759170ea3a2403def4c3bf91eb4b87f91687e8ebe1422f1b1",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/5cf7ebe38590b95759170ea3a2403def4c3bf91eb4b87f91687e8ebe1422f1b1.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg004-en-5bfeb6d98db9ecc9.json",
+   "indexSha256": "5bfeb6d98db9ecc995cd3cc044aaf193f87fd32fb63540a6a76083fc9d838b34"
+  },
+  {
+   "workId": "cts-tlg0031-tlg005",
+   "author": "Nuevo Testamento",
+   "title": "Acts",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg005-en-c68f2e42fb36f88e.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg005-en-c68f2e42fb36f88e.json",
+   "sha256": "c68f2e42fb36f88ec5e5a757c9d6886ca81acd7278d31171d6b090fe304ff9bb",
+   "passages": 1005,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg005/tlg0031.tlg005.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg005.perseus-eng2",
+   "sourceSha256": "267bd2119ab3eeef7e7846a571bc5c628b57b2ecdf04669c7e320c861f8a9844",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/267bd2119ab3eeef7e7846a571bc5c628b57b2ecdf04669c7e320c861f8a9844.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg005-en-935c19d4d9d4a974.json",
+   "indexSha256": "935c19d4d9d4a974d42f1f7b88bdd6b260c8edf1d9f536f7e7f18b6452e343ec"
+  },
+  {
+   "workId": "cts-tlg0031-tlg009",
+   "author": "Nuevo Testamento",
+   "title": "Galatians",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg009-en-91a6562a3ec5d1cd.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg009-en-91a6562a3ec5d1cd.json",
+   "sha256": "91a6562a3ec5d1cde9ca4a51b9ee9c1ef6945a8214d313b766ee2c42a5ca28b3",
+   "passages": 150,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg009/tlg0031.tlg009.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg009.perseus-eng2",
+   "sourceSha256": "4cc4ca87d46858611a993467de21f1a8150371294f91188ee3d954aff9761384",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4cc4ca87d46858611a993467de21f1a8150371294f91188ee3d954aff9761384.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg009-en-473d3835d7e73f5e.json",
+   "indexSha256": "473d3835d7e73f5efe4c55a0c28751cfdedbb7c6e9b7d052030a1fdf012bdec6"
   }
  ],
  "lastDeferred": [
@@ -3150,6 +3242,42 @@
   {
    "workId": "cts-tlg0022-tlg001",
    "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0027-tlg003",
+   "reason": "Sin traducción publicable: tlg0027.tlg003.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0027-tlg004",
+   "reason": "Sin traducción publicable: tlg0027.tlg004.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0028-tlg001",
+   "reason": "Sin traducción publicable: tlg0028.tlg001.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0028-tlg005",
+   "reason": "Sin traducción publicable: tlg0028.tlg005.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0028-tlg006",
+   "reason": "Sin traducción publicable: tlg0028.tlg006.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0029-tlg004",
+   "reason": "Sin traducción publicable: tlg0029.tlg004.perseus-eng2.xml: Idioma de traducción no válido"
+  },
+  {
+   "workId": "cts-tlg0030-tlg002",
+   "reason": "Sin traducción publicable: tlg0030.tlg002.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0030-tlg003",
+   "reason": "Sin traducción publicable: tlg0030.tlg003.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0030-tlg004",
+   "reason": "Sin traducción publicable: tlg0030.tlg004.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"
