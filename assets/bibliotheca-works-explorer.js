@@ -161,7 +161,7 @@ function mount(host){
    const row=add("div","vdl-works-row",null,listing);row.setAttribute("role","listitem");
    const info=add('div','vdl-works-info',null,row);
    const link=add("a","vdl-works-name",bilingualName(item),info);
-   link.href=canRead?(path||"classics-text-reader.html?"+new URLSearchParams({work:item.id,lang:source.language}))
+   link.href=canRead?("classics-text-reader.html?"+new URLSearchParams({work:item.id,lang:source.language,to:"en"}))
     :"classics-work-record.html?"+new URLSearchParams({work:item.id});
    link.title=canRead?"Abrir lector de la obra":"Ver ficha académica y fuentes disponibles";
    const state=add("small","vdl-works-availability",canRead?" · Texto original indexado":" · Ficha y fuentes",info);
