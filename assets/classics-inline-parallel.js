@@ -31,7 +31,7 @@ for(const [value,name] of [["es","Castellano"],["en","English"],["fr","Français
  const o=el("option",null,name);o.value=value;select.append(o);
 }
 select.value=["es","en","fr"].includes(new URLSearchParams(location.search).get("to"))
- ?new URLSearchParams(location.search).get("to"):"es";
+ ?new URLSearchParams(location.search).get("to"):"en";
 languageLabel.append(select);
 const translate=el("button",null,"Activar traducción automática");
 translate.type="button";
@@ -87,7 +87,7 @@ mode.addEventListener("change",()=>{
  if(showPdf){sequence++;output.removeAttribute("aria-busy")}else showState();
 });
 // El parámetro to= indica idioma preferido; nunca autoriza por sí solo enviar texto a un proveedor externo.
-let enabled=false,current=null,sequence=0,translateSize=20,width=50;
+let enabled=false,current=null,sequence=0,translateSize=20,width=50,missingIndexedLocus=false;
 try{const stored=Number(localStorage.getItem(key));if(stored>=25&&stored<=75)width=stored}catch{}
 function setWidth(value){
  width=Math.max(25,Math.min(75,Math.round(value)));
@@ -150,9 +150,11 @@ async function presentIndexed(entry,target,stamp){
  // Una edición declarada no es una traducción automática ni una alineación certificada.
  const paragraphs=await indexedPassages(e);
  if(stamp!==sequence||current!==entry||mode.value==="pdf"||select.value!==target)return true;
- const pairing=window.ClassicsLocusPairing?.find(entry,paragraphs)||{kind:"none",passages:[]};
+ const poemPair=work==="catullus-carmina"&&entry.language==="la"&&/^\d+$/.test(entry.locus)&&e.path==="data/classics-corpus/catullus-carmina-en.json"?paragraphs.filter(p=>p.locus===entry.locus&&typeof p.text==="string"&&p.text.trim()):null;
+ const pairing=poemPair?{kind:poemPair.length?"same-poem":"none",passages:poemPair}:window.ClassicsLocusPairing?.find(entry,paragraphs)||{kind:"none",passages:[]};
  const matched=pairing.passages[0];
  output.replaceChildren();
+ missingIndexedLocus=!matched;
  if(matched){
   for(const passage of pairing.passages){
    const para=el("p",null,passage.text||passage.translation);para.lang=target;
@@ -161,8 +163,11 @@ async function presentIndexed(entry,target,stamp){
    output.append(para);
   }
   note.textContent="Traducción humana indexada: "+(e.sourceDescription||e.edition||"versión bibliográfica")+
-   (pairing.kind==="same-locus"?" · Mismo identificador de pasaje en ambas ediciones.": 
+   (pairing.kind==="same-poem"?" · Correspondencia por número de poema, no por verso.":pairing.kind==="same-locus"?" · Mismo identificador de pasaje en ambas ediciones.": 
     " · Versos comprendidos en el intervalo del original; correspondencia estructural aproximada, no cotejo filológico ni alineación palabra a palabra.");
+ }else if(work==="catullus-carmina"){
+  output.append(el("p",null,"No hay traducción humana recuperable de este poema en la edición elegida. Podés activar la traducción automática orientativa."));
+  note.textContent="Sin correspondencia por número de poema; no se muestra un poema distinto como traducción.";
  }else if(paragraphs.length){
   // Independent reading of a genuine human translation, not an invented locus alignment.
   const list=el("div","cl-indexed-edition-reading");
@@ -188,6 +193,7 @@ async function presentIndexed(entry,target,stamp){
  const a=el("a",null,"Consultar traducción indexada · "+target.toUpperCase()+" ↗");
  a.href=versionLink(e,matched?matched.locus:null);a.style.cssText="display:inline-block;margin:9px 0;color:#d5dde4;text-decoration:underline";
  output.append(a);
+ if(missingIndexedLocus){translate.hidden=enabled;stop.hidden=!enabled;translate.disabled=false;if(enabled)void runTranslation(true);}
  return true;
 }
 // El idioma elegido por el lector tiene prioridad sobre ediciones en otros idiomas.
@@ -236,9 +242,9 @@ function showState(){
  if(!current?.text){output.textContent="El pasaje todavía no está disponible.";return}
  runTranslation();
 }
-async function runTranslation(){
+async function runTranslation(forceMissing=false){
  const stamp=++sequence,entry=current,target=select.value;
- if(indexedVersions.has(target)&&entry){await presentIndexed(entry,target,stamp);return;}
+ if(!forceMissing&&indexedVersions.has(target)&&entry){await presentIndexed(entry,target,stamp);return;}
  if(mode.value==="pdf"||!enabled||!entry||!["la","grc"].includes(entry.language))return;
  output.replaceChildren();output.setAttribute("aria-busy","true");
  output.textContent="Traduciendo automáticamente el pasaje "+entry.locus+"…";
@@ -273,7 +279,7 @@ async function runTranslation(){
   note.textContent="Servicio externo no disponible ("+(error?.message||"error de acceso")+"). Podés usar el enlace externo sin alterar el original."; translate.hidden=false;translate.textContent="Reintentar traducción";
  }finally{if(stamp===sequence)output.removeAttribute("aria-busy")}
 }
-function activate(){if(indexedVersions.has(select.value)){showState();return}enabled=true;translate.hidden=true;stop.hidden=false;showState()}
+function activate(){if(indexedVersions.has(select.value)&&!missingIndexedLocus){showState();return}enabled=true;translate.hidden=true;stop.hidden=false;showState()}
 if(enabled){translate.hidden=true;stop.hidden=false;}
 translate.addEventListener("click",activate);
 stop.addEventListener("click",()=>{
@@ -292,12 +298,12 @@ larger.addEventListener("click",()=>{translateSize=Math.min(36,translateSize+2);
 document.addEventListener("vitruvia:classics-passage",event=>{
  const info=event.detail;
  if(!info||info.work!==work||typeof info.text!=="string")return;
- current=info;sequence++;
+ current=info;sequence++;missingIndexedLocus=false;
  // With no explicitly requested target, prefer an available human translation.
  // Never override an explicit language chosen by the reader.
  const requested=new URLSearchParams(location.search).get("to");
  if(!requested&&!enabled&&!(info.editions||[]).some(e=>registered(e)&&e.language===select.value)){
-  const available=["es","en","fr"].find(l=>(info.editions||[]).some(e=>registered(e)&&e.language===l));
+  const available=["en","fr","es"].find(l=>(info.editions||[]).some(e=>registered(e)&&e.language===l));
   if(available)select.value=available;
  }
  updateIndexedChoice(info);
