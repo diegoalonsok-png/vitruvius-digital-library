@@ -21,3 +21,36 @@ Offline practice: collect authorized public Latin/Greek concordance exercises fr
     python train_bibliotheca.py --labels /authorized/reviewed-lexical-practice.jsonl --out /authorized/calibration-report.json
 
 This reuses the existing supervised PyTorch calibration (E5 cosine plus reciprocal original rank), not full E5 weight training. Report held-out nDCG@8 versus lexical-only, E5-only and previous blend. Set `VITRUVIA_BIBLIOTHECA_SEMANTIC_WEIGHT` manually only after verified improvement, regression checks and authorization; otherwise default 1 (E5). Do not claim all works are indexed or trained without evidence. Training data, reports containing private data, corpus and model weights stay outside GitHub. Rollback: disable feature flag and remove the experimental URL parameter; traditional search is independent.
+
+
+## Bibliotheca semantic passage retrieval (experimental)
+Separate from the optional reranker: the Semantic search button on the same
+concordance form, visible only with `?neural=1`, queries an offline passage
+index, not just literal hits. It uses the same E5 encoder and respects work
+and original-language filters. Results retain the registered source, edition,
+locus and contiguous excerpt; technical segments are not critical loci.
+The ordinary concordance remains unchanged.
+
+On an authorized inference host, provision the existing search registry and
+its authorized local mirror (repository-relative files; R2 objects under
+mirror/r2/<object path>). No downloader is included. Run:
+
+    python bibliotheca_passages.py --registry /authorized/search-registry.json --mirror /authorized/mirror --out /authorized/bibliotheca-index-v1
+
+The pilot supports registered JSON passages with explicit identities and
+locators, including explicit bilingual fields; other formats and unavailable
+objects are recorded as skipped, never assumed complete. The index consists
+of edition shards, source rows and a final manifest, all outside GitHub.
+Large derivative corpus files must follow the R2 policy. No new books,
+downloads or changes to original texts. Count actual distinct work IDs,
+editions and chunks; chunks are not unique philological loci. The pilot
+performs a disk-shard scan and requires latency measurement before expansion.
+
+After independent relevance, coverage, source/locus, and latency tests,
+provision the authenticated rate-limited same-origin proxy and enable
+`VITRUVIA_BIBLIOTHECA_SEMANTIC=1`, `VITRUVIA_BIBLIOTHECA_INDEX_DIR` and
+a separately calibrated `VITRUVIA_BIBLIOTHECA_MIN_SIMILARITY`.
+Do not expose before privacy/access-log review and deployment approval.
+Latin/ancient Greek semantic quality must be measured, not assumed from
+modern multilingual E5 capabilities. Turn off the flag to roll back.
+No actual index build or inference is implied by these instructions.
