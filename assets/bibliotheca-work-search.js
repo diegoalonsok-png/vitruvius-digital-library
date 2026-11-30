@@ -189,6 +189,7 @@ function addRecordedEditions(actions,w){
 }
 // Align only registered, distinct textual languages. An OCR/PDF alone is not a collated edition.
 const compareLink=w=>{
+ const academic=academicReadingLink(w);if(academic)return academic;
  const originals=w.versions.filter(v=>["la","grc"].includes(v.language)&&safeReader(v.reader));
  const translations=w.versions.filter(v=>!["la","grc"].includes(v.language)&&safeReader(v.reader));
  const left=originals[0]?.language;
