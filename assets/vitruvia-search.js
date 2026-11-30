@@ -1973,7 +1973,7 @@ async function search(){
  // static catalogue; the main results are still rendered in the usual place.
  const earlyIdentity=!questionPlan&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
   ["all","wiki","external","ai"].includes(S.mode)&&window.VitruviaEntityResolver?
-  (expanded?window.VitruviaEntityResolver.resolve(q,S.lang):window.VitruviaEntityResolver.resolveFast(q,S.lang)).catch(()=>null):null;
+  window.VitruviaEntityResolver.resolveFast(q,S.lang).catch(()=>null):null;
  // Give the academically documented historical subject priority over fuzzy matches.
  const academicPrimary=questionPlan?null:primaryAcademicSubject(q)||localConceptRows[0];
  if(academicPrimary)applyFeatured(academicPrimary,9500,q,q);
@@ -2024,7 +2024,7 @@ async function search(){
  const academicEnabled=["all","external","ai"].includes(mode)&&!exactLocusRequest;
  $("results-heading").textContent=T().heading;$("result-state").textContent=T().waiting;
   $("result-list").setAttribute("aria-busy","true");
- if(!previewIdentity&&!localConceptRows.length)$("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
+ if(!previewIdentity&&!localConceptRows.length&&!window.VitruviaSearchSnapshot?.rows?.length)$("result-list").replaceChildren(node("div","empty",T().waiting));$("answer").hidden=true;
  sourceLinks(generalQuery);
  let rows=[...localConceptRows,...onomasticonSubjectRows(q),...authorCatalogueRows(q),...associatedClassicalWorks(q),...classicalSubjectRows(q),
   ...(previewIdentity?[authorityResult(previewIdentity)]:[])];
@@ -2128,7 +2128,7 @@ async function search(){
  // Resolve the subject independently of matching catalog titles.
  // Wikipedia titles and redirects supply canonical names for external retrieval.
  if(!questionPlan&&window.VitruviaEntityResolver&&wikiEnabled){
-  pending.push((earlyIdentity||window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
+  pending.push((earlyIdentity?earlyIdentity.then(hit=>hit||window.VitruviaEntityResolver.resolve(q,S.lang)):window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
    if(!identity||historicalIdentityConflict(q,identity))return {name:"Identidad externa no coincidente con el registro histórico",rows:[]};
    return {name:"Autoridad enciclopédica · "+identity.canonical,
     rows:[authorityResult(identity)],identity};
