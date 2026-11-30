@@ -408,7 +408,7 @@ async function openIndexedPassages(id,meta,term,panel,trigger){
  const heading=document.createElement("h4");heading.textContent=label+" · "+term;panel.append(heading);
  const message=document.createElement("p");message.setAttribute("role","status");message.textContent="Loading original passages…";panel.append(message);
  trigger.setAttribute("aria-expanded","true");
- panel.scrollIntoView({block:"nearest",behavior:"auto"});
+ panel.scrollIntoView({block:"start",behavior:"auto"});
  const forms=directCorpusTerms(term);
  if(isLogosQuery(term)&&isVitruviusWork(id,meta))forms.la="ratio";
  const candidates=[...new Map(meta.editions.filter(e=>forms[e.language]).map(e=>[e.source,e])).values()];
@@ -416,7 +416,7 @@ async function openIndexedPassages(id,meta,term,panel,trigger){
  if(!active())return;
  let rows=attempts.flatMap(a=>a.status==="fulfilled"?a.value:[]);
  let failed=attempts.some(a=>a.status==="rejected")||!candidates.length;
- if(!rows.length&&failed){
+ if(!rows.length){
   try{
    const found=await Promise.all(Object.entries(forms).map(([language,q])=>window.ClassicsCorpusSearch.searchPassages(q,{workId:id,language,allMatches:true,includeOCR:false})));
    rows=found.flat().filter(r=>r.originalText&&exactSpans(r.originalText,r.term||term).length);
@@ -425,11 +425,16 @@ async function openIndexedPassages(id,meta,term,panel,trigger){
  if(!active())return;
  rows=[...new Map(rows.map(r=>[r.source+"|"+r.locus,r])).values()].sort(compareLoci);
  if(!rows.length){message.textContent=failed?"The original source could not be fully verified. No quotation is available.":"No exact occurrence in the original text; the root index may include inflected forms.";return}
- selectedLiteralRows=rows;
+ selectedLiteralRows=rows.map(r=>({...r,workId:id}));
+ message.textContent=rows.length+" verified passages"+(failed?" · partial source coverage":"");
+ // Keep the first verified result directly below the clicked catalogue, independently of background rendering.
+ const first=selectedLiteralRows[0];
+ addResult(first,currentEditions);
+ const card=list.lastElementChild;
+ if(card){panel.append(card);const full=card.querySelector("details.lx-library-full-original");if(full)full.open=true;}
  showLiteralRows(currentLiteralRows,currentEditions);
- panel.hidden=true;
- const first=list.querySelector(".lx-library-work-group");
- (first||list).scrollIntoView({block:"start",behavior:"auto"});
+ panel.hidden=false;
+ panel.scrollIntoView({block:"start",behavior:"auto"});
  return;
 }
 function showIndexedWorks(rows,registry=[]){
@@ -467,7 +472,7 @@ function showIndexedWorks(rows,registry=[]){
   const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+(entries.length?page*size+1:0)+"–"+Math.min((page+1)*size,entries.length)+" de "+entries.length;prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;ol.style.setProperty('--lx-catalogue-rows',String(Math.max(1,Math.ceil(Math.min(size,Math.max(0,entries.length-page*size))/2))));empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
-   a.href="#lx-selected-original-passages";a.setAttribute("aria-expanded","false");a.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();for(const link of ol.querySelectorAll("a[aria-expanded]"))link.setAttribute("aria-expanded","false");void openIndexedPassages(id,g,input.value.trim(),inline,a).catch(error=>{if(inline.isConnected)inline.textContent="Could not open original passages: "+String(error.message||error)})}); if(directCorpusTerms(input.value.trim()).la==="symmetria"){const f=make("button","Formas del lema");f.type="button";f.className="lx-library-button";f.style.cssText="font-size:11px;margin-left:8px;padding:2px 6px";f.addEventListener("click",()=>void selectLibraryWork(id,g,true));counts.append(f);}
+   a.href="#lx-selected-original-passages";a.setAttribute("aria-expanded",String(id===selectedWorkId));a.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();for(const link of ol.querySelectorAll("a[aria-expanded]"))link.setAttribute("aria-expanded","false");void openIndexedPassages(id,g,input.value.trim(),inline,a).catch(error=>{if(inline.isConnected)inline.textContent="Could not open original passages: "+String(error.message||error)})}); if(directCorpusTerms(input.value.trim()).la==="symmetria"){const f=make("button","Formas del lema");f.type="button";f.className="lx-library-button";f.style.cssText="font-size:11px;margin-left:8px;padding:2px 6px";f.addEventListener("click",()=>void selectLibraryWork(id,g,true));counts.append(f);}
    counts.prepend(document.createTextNode(g.editions.map(v=>(langs[v.language]||v.language)+(v.conceptEquivalent?" · equivalente "+v.conceptEquivalent:"")+": "+v.count).join(" · ")));
    li.append(a,counts);ol.append(li);
   }
