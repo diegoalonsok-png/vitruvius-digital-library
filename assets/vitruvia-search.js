@@ -1893,7 +1893,8 @@ async function search(){
  S.semanticRanks=null;
  let questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
  S.questionTopics=questionPlan?.kind==="comparison"&&questionPlan.queries?.length===2?questionPlan.queries.slice(0,2):questionPlan?.kind==="definition"?[questionPlan.topic]:[];
- const comparisonTerms=questionPlan?.kind==="comparison"?S.questionTopics:[];
+ const queryTopics=S.questionTopics.slice();
+ const comparisonTerms=questionPlan?.kind==="comparison"?queryTopics:[];
  const aiStatus=$("ai-status");if(aiStatus){aiStatus.hidden=true;aiStatus.textContent="";}
  // Reading is an explicit action. Do not send the command to 17 bibliographic providers.
  document.body.classList.toggle("vr-direct-reading",questionPlan?.kind==="reading");
@@ -2176,7 +2177,7 @@ async function search(){
      limit:36,maxPerEdition:2
     });
    }else if(!isPerson||!mentionNames.length){
-    const baseTerms=S.questionTopics.length?S.questionTopics:[q];
+    const baseTerms=queryTopics.length?queryTopics:[q];
     const spellings=[...new Set(baseTerms.flatMap(term=>[term,...(norm(term)==="logos"?["λόγος"]:[]),...(["all","ai","concept"].includes(mode)?window.VitruviaTorchRank?.variants(term)||[]:[])]))].slice(0,12);
     verified=await window.ClassicsCorpusSearch.searchPassages(spellings,{
      limit:180,maxPerEdition:7,includeOCR:false
@@ -2298,7 +2299,7 @@ async function search(){
    timingState.dataset.e5="pending";
    void (async()=>{
     try{
-     const refined=await refineAcademicResults(contextualRetrieval!==q?contextualRetrieval:originalQuery,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal,{budget:explicitE5?32:16});
+     const refined=await refineAcademicResults(follow?turn.query:contextualRetrieval!==q?contextualRetrieval:originalQuery,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal,{budget:explicitE5?32:16});
      if(id!==S.searchId||searchSignal.aborted)return;
      timingState.dataset.e5=refined?.size?"ran":"fallback";
      timingState.dataset.e5CompleteMs=String(Math.round(performance.now()-S.searchStarted));
