@@ -18,7 +18,8 @@ const strings={
 const language=()=>{let l;try{l=localStorage.getItem("vitruvius-ui-lang")}catch{}return strings[document.getElementById("lx-ui")?.value]&&document.getElementById("lx-ui")?.value|| (strings[l]?l:"en")};
 let t=strings[language()],dialog,manifest,manifestPromise,letter="α",group="",page=0,filter="",rows=[],sequence=0,groups=[],cache=new Map();
 const PAGE=25;
-let suggestRevision=0,suggestTimer=null,suggestHits=[],activeSuggestion=-1,seekKey="",seekId="";
+let suggestRevision=0,suggestTimer=null,suggestHits=[],activeSuggestion=-1,seekKey="",seekId="",openedId="";
+let philosophyPromise=null;
 const node=(tag,text,attrs={})=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
 const fetchJSON=async name=>{const r=await fetch(new URL(name,base));if(!r.ok)throw Error("HTTP "+r.status);return r.json()};
 function getManifest(){if(!manifestPromise)manifestPromise=fetchJSON("manifest.json").then(m=>{if(m.schema!=="vitruvia-lsj-full-v1"||!Array.isArray(m.buckets)||m.entries<110000)throw Error("LSJ manifest");return m}).catch(e=>{manifestPromise=null;throw e});return manifestPromise}
@@ -100,7 +101,7 @@ async function autocomplete(k,rev){
 function chooseSuggestion(hit){
  if(!hit)return;
  ++suggestRevision;clearTimeout(suggestTimer);hideSuggestions();
- ui.input.value=hit.head;group=hit.group;seekKey=hit.key;seekId=hit.id;filter="";page=0;void load();
+ ui.input.value=hit.head;group=hit.group;seekKey=hit.key;seekId=hit.id;openedId=hit.id;filter="";page=0;void load();
 }
 async function jumpToInput(){
  const k=fold(ui.input.value),rev=++suggestRevision;clearTimeout(suggestTimer);hideSuggestions();
@@ -111,6 +112,28 @@ async function jumpToInput(){
  }catch(e){if(rev===suggestRevision)ui.status.textContent=t.error}
 }
 function link(label,href){return node("a",label,{href,target:"_blank",rel:"noopener noreferrer"})}
+function renderPhilosophy(entry,host){
+ if(host.dataset.loaded)return;host.dataset.loaded="1";
+ if(!philosophyPromise)philosophyPromise=fetch(new URL("../philosophical-context.json?v=20261130-passages-v1",base)).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).catch(e=>{philosophyPromise=null;throw e});
+ philosophyPromise.then(data=>{
+  if(!host.isConnected)return;
+  const context=data.entries?.find(e=>e.aliases?.some(a=>fold(a)===fold(entry.head)));if(!context)return;
+  const l=language(),es=l==="es",fr=l==="fr";
+  const labels=es?["Contexto filosófico","Texto griego original","Traducción editorial","Interpretación","Tradición filosófica","Buscar pasajes en Lexicon"]:fr?["Contexte philosophique","Texte grec original","Traduction éditoriale","Interprétation","Tradition philosophique","Chercher les passages dans Lexicon"]:["Philosophical context","Original Greek text","Editorial translation","Interpretation","Philosophical tradition","Search passages in Lexicon"];
+  host.style.cssText="border-top:1px solid #7776;margin:16px 0;padding:12px 0";
+  host.append(node("h3",labels[0]+" · "+context.title),node("p",es?context.summary:context.en?.summary||context.summary));
+  for(const p of context.passages||[]){
+   const a=node("article");a.style.cssText="border:1px solid #7775;border-radius:9px;padding:12px;margin:10px 0";
+   a.append(node("strong",p.author+" · "+p.reference),node("p",labels[1]),node("p",p.greek,{lang:"grc",style:"font:21px/1.65 Georgia,serif"}),node("small",labels[2]),node("p",p.translations?.[l]||p.translations?.en||"",{lang:l}),node("p",labels[3]+": "+(es?p.comment:p.commentEn||p.comment),{lang:es?"es":"en"}));
+   if(p.url)a.append(link(t.source,p.url));host.append(a);
+  }
+  if(context.readings?.length){
+   const more=node("details"),title=node("summary",labels[4]);more.append(title);
+   for(const r of context.readings){const v=es?r:r.en||r;const a=node("p");a.append(node("strong",v.author+" · "+v.reference+" — "),document.createTextNode(v.meaning));if(r.url)a.append(" · ",link(t.source,r.url));more.append(a)}host.append(more);
+  }
+  host.append(link(labels[5],"vitruvia-lexicon.html?mode=palabra&lang=grc&q="+encodeURIComponent(entry.head)));
+ }).catch(()=>{delete host.dataset.loaded});
+}
 function render(){
  const start=page*PAGE,end=Math.min(start+PAGE,rows.length);ui.list.replaceChildren();
  for(const e of rows.slice(start,end)){
@@ -119,7 +142,9 @@ function render(){
   summary.append(term,node("span",excerpt,{class:"lsjb-excerpt",lang:"en"}));
   const text=node("p",raw,{class:"lsjb-text",lang:"en"}),source=node("p",null,{class:"lsjb-note"});
   source.append(link("Logeion","https://logeion.uchicago.edu/"+encodeURIComponent(e.head))," · ",link(t.source,manifest.source+"/blob/"+manifest.revision+"/"+e.file)," · "+e.id," · ",link(t.corpus,"vitruvia-lexicon.html?mode=palabra&lang=grc&q="+encodeURIComponent(e.head)));
-  details.append(summary,text,source);ui.list.append(details)
+  const context=node("section");details.append(summary,text,source,context);ui.list.append(details);
+  details.addEventListener("toggle",()=>{if(details.open)renderPhilosophy(e,context)});
+  if(e.id===openedId){details.open=true;renderPhilosophy(e,context);requestAnimationFrame(()=>{if(details.isConnected)details.scrollIntoView({block:"nearest"})})}
  }
  ui.status.textContent=rows.length?manifest.entries.toLocaleString(language())+" "+t.entries+" · "+t.group+" "+decode(group):t.none;
  ui.count.textContent=rows.length?(start+1)+"–"+end+" / "+rows.length:"0";
@@ -127,6 +152,7 @@ function render(){
  ui.prev.disabled=page===0&&(!!filter||index<=0);ui.next.disabled=end>=rows.length&&(!!filter||index<0||index===groups.length-1);
 }
 function navigate(delta){
+ openedId="";
  if(delta<0&&page>0){page--;render();return}
  if(delta>0&&(page+1)*PAGE<rows.length){page++;render();return}
  if(filter)return;
