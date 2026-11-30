@@ -136,7 +136,37 @@
       "en": {
         "title": "λόγος · lógos",
         "summary": "Word, discourse, account, reason and, in certain schools, a rational principle. Its sense depends on the author and passage; not every use is metaphysical."
-      }
+      },
+      "passages": [
+        {
+          "author": "Aristotle / Aristóteles",
+          "reference": "Politics I.2, 1253a9–10",
+          "greek": "λόγον δὲ μόνον ἄνθρωπος ἔχει τῶν ζῴων",
+          "translations": {
+            "es": "De los animales, solo el ser humano posee el discurso racional.",
+            "en": "Of the animals, only the human being possesses rational speech.",
+            "fr": "Parmi les animaux, seul l'être humain possède le discours rationnel."
+          },
+          "url": "https://www.greek-language.gr/digitalResources/ancient_greek/anthology/literature/browse.html?text_id=324",
+          "comment": "El discurso racional permite expresar juicios de valor y fundamenta la vida política.",
+          "commentEn": "Rational speech enables judgments of value and underpins political life.",
+          "translationStatus": "Editorial translation, not an attributed published translation"
+        },
+        {
+          "author": "Plato / Platón",
+          "reference": "Apology 26b",
+          "greek": "τούτων τῶν θεῶν ὧν νῦν ὁ λόγος ἐστίν",
+          "translations": {
+            "es": "Estos dioses de los que ahora estamos hablando.",
+            "en": "These gods who are now the subject of our discussion.",
+            "fr": "Ces dieux dont il est maintenant question."
+          },
+          "url": "classics-text-reader.html?work=plato-apology&lang=grc&locus=26",
+          "comment": "Aquí λόγος significa asunto del discurso, no un principio cósmico.",
+          "commentEn": "Here logos means the subject of discussion, not a cosmic principle.",
+          "translationStatus": "Editorial translation, not an attributed published translation"
+        }
+      ]
     },
     {
       "id": "decor",
@@ -215,6 +245,131 @@
         "title": "συμμετρία · symmetria",
         "summary": "Commensurability and correspondence of measures; not necessarily mirror symmetry."
       }
+    },
+    {
+      "id": "theos",
+      "aliases": [
+        "θεός",
+        "θεος",
+        "theos",
+        "deus",
+        "dios",
+        "god"
+      ],
+      "title": "θεός · theós / deus",
+      "summary": "Dios o divinidad. La concepción del principio divino varía entre los autores y las escuelas; no debe confundirse con una definición monoteísta universal.",
+      "en": {
+        "title": "θεός · theós / deus",
+        "summary": "God or deity. Ancient philosophical conceptions of divinity vary across authors and schools."
+      },
+      "readings": [
+        {
+          "author": "Jenófanes",
+          "meaning": "Critica el antropomorfismo y describe una divinidad suprema distinta de los mortales.",
+          "reference": "DK 21 B23",
+          "en": {
+            "author": "Xenophanes",
+            "meaning": "Criticizes anthropomorphism and describes a supreme deity unlike mortals.",
+            "reference": "DK 21 B23"
+          }
+        },
+        {
+          "author": "Sócrates (según Platón)",
+          "meaning": "Interpreta el oráculo délfico como una enseñanza sobre los límites del saber humano.",
+          "reference": "Apología 23a–b",
+          "en": {
+            "author": "Socrates (as portrayed by Plato)",
+            "meaning": "Interprets the Delphic oracle as a lesson about the limits of human wisdom.",
+            "reference": "Apology 23a–b"
+          }
+        },
+        {
+          "author": "Epicteto",
+          "meaning": "La piedad estoica exige pensar rectamente acerca de los dioses y del gobierno del universo.",
+          "reference": "Enchiridion 31.1",
+          "en": {
+            "author": "Epictetus",
+            "meaning": "Stoic piety requires correct beliefs about the gods and the governance of the cosmos.",
+            "reference": "Enchiridion 31.1"
+          }
+        }
+      ],
+      "passages": [
+        {
+          "author": "Xenophanes / Jenófanes",
+          "reference": "DK 21 B23",
+          "greek": "εἷς θεὸς ἔν τε θεοῖσι καὶ ἀνθρώποισι μέγιστος, οὔτε δέμας θνητοῖσιν ὁμοίιος οὔτε νόημα.",
+          "translations": {
+            "es": "Un dios, el más grande entre dioses y hombres, no semejante a los mortales ni en cuerpo ni en pensamiento.",
+            "en": "One god, greatest among gods and humans, resembling mortals neither in body nor in thought.",
+            "fr": "Un dieu, le plus grand parmi les dieux et les hommes, semblable aux mortels ni par le corps ni par la pensée."
+          },
+          "url": "https://adfonteslibrary.org/work-presocratics-xenophanes-fragments",
+          "comment": "La divinidad se distingue de las representaciones antropomórficas.",
+          "commentEn": "Divinity is distinguished from anthropomorphic representations.",
+          "translationStatus": "Editorial translation, not an attributed published translation"
+        },
+        {
+          "author": "Plato / Platón",
+          "reference": "Apology 23a",
+          "greek": "τῷ ὄντι ὁ θεὸς σοφὸς εἶναι",
+          "translations": {
+            "es": "Que el dios es verdaderamente sabio.",
+            "en": "That the god is truly wise.",
+            "fr": "Que le dieu est véritablement sage."
+          },
+          "url": "classics-text-reader.html?work=plato-apology&lang=grc&locus=23",
+          "comment": "Sócrates contrapone la sabiduría divina a los límites de la humana.",
+          "commentEn": "Socrates contrasts divine wisdom with the limits of human wisdom.",
+          "translationStatus": "Editorial translation, not an attributed published translation"
+        },
+        {
+          "author": "Epictetus / Epicteto",
+          "reference": "Enchiridion 31.1",
+          "greek": "ὀρθὰς ὑπολήψεις περὶ αὐτῶν ἔχειν ὡς ὄντων καὶ διοικούντων τὰ ὅλα καλῶς καὶ δικαίως",
+          "translations": {
+            "es": "Tener opiniones correctas acerca de ellos: que existen y gobiernan todas las cosas bien y justamente.",
+            "en": "To hold correct beliefs about them: that they exist and govern all things well and justly.",
+            "fr": "Avoir à leur sujet des opinions justes : ils existent et gouvernent toutes choses bien et avec justice."
+          },
+          "url": "classics-text-reader.html?work=epictetus-enchiridion&lang=grc&locus=31",
+          "comment": "La piedad se vincula al orden providencial del cosmos.",
+          "commentEn": "Piety is connected with the providential order of the cosmos.",
+          "translationStatus": "Editorial translation, not an attributed published translation"
+        }
+      ]
+    },
+    {
+      "id": "psyche",
+      "aliases": [
+        "ψυχή",
+        "ψυχη",
+        "psyche",
+        "anima"
+      ],
+      "title": "ψυχή · psychḗ / anima",
+      "summary": "Alma o principio vital; su interpretación depende del texto.",
+      "en": {
+        "title": "ψυχή · psychḗ / anima",
+        "summary": "Soul or vital principle; interpretation depends on the text."
+      },
+      "readings": [],
+      "passages": [
+        {
+          "author": "Plato / Platón",
+          "reference": "Apology 30b",
+          "greek": "τῆς ψυχῆς ὅπως ὡς ἀρίστη ἔσται",
+          "translations": {
+            "es": "Del alma, para que sea lo mejor posible.",
+            "en": "Of the soul, so that it may be as excellent as possible.",
+            "fr": "De l'âme, afin qu'elle soit la meilleure possible."
+          },
+          "url": "classics-text-reader.html?work=plato-apology&lang=grc&locus=30",
+          "comment": "El cuidado del alma precede al de las riquezas y el cuerpo.",
+          "commentEn": "Care of the soul takes precedence over wealth and the body.",
+          "translationStatus": "Editorial translation, not an attributed published translation"
+        }
+      ]
     }
   ]
 }
