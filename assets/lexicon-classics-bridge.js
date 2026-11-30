@@ -31,6 +31,7 @@ translationSelect.value="en";
 translationLabel.append(translationSelect);controls.append(translationLabel);
 const styles=document.createElement("style");
 const selectedTitleStyle=document.createElement("style");selectedTitleStyle.textContent="#lx-classics-bridge h4.lx-selected-work-title{font:600 clamp(24px,2.1vw,34px)/1.3 Georgia,serif!important;color:#e2bf80!important;margin:24px 0 8px!important;overflow-wrap:anywhere}html[data-theme=\"light\"] #lx-classics-bridge h4.lx-selected-work-title{color:#795322!important}#lx-classics-bridge .lx-selected-work-term{font:400 14px/1.4 system-ui;color:inherit;opacity:.8;margin:0 0 12px}";document.head.appendChild(selectedTitleStyle);
+selectedTitleStyle.textContent+="#lx-classics-bridge h4.lx-selected-work-title .lx-selected-work-reader{display:inline-flex;vertical-align:middle;margin-inline-start:16px;padding:6px 12px;border:1px solid currentColor;border-radius:6px;font:500 13px/1.4 system-ui!important;color:inherit!important;text-decoration:none!important;white-space:normal;letter-spacing:0}#lx-classics-bridge .lx-selected-work-reader:hover{text-decoration:underline!important}";
 const locusLayoutStyle=document.createElement("style");locusLayoutStyle.textContent="#lx-classics-bridge .lx-passage-locus{font:600 15px/1.5 system-ui;color:#d7b77e;margin:8px 0 10px;overflow-wrap:anywhere}html[data-theme=\"light\"] #lx-classics-bridge .lx-passage-locus{color:#795322}#lx-classics-bridge .lx-library-result .lx-library-excerpt,#lx-classics-bridge .lx-library-result .lx-auto-passage>p,#lx-classics-bridge .lx-library-result .lx-library-translation-text{box-sizing:border-box;text-align:justify!important;text-align-last:start!important;padding-inline:clamp(8px,1.5vw,24px);hyphens:auto;overflow-wrap:break-word}#lx-classics-bridge .lx-library-result .lx-auto-passage>p{white-space:pre-wrap}";document.head.appendChild(locusLayoutStyle);
 styles.textContent=".lx-library-translation-label{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;font:12px system-ui;color:inherit}.lx-library-translation-label select{border:1px solid #555;background:#19191b;color:#eee;border-radius:4px;padding:7px}.lx-library-parallel{border-left:2px solid #ab8648;padding:6px 12px;margin:8px 0 16px;background:rgba(80,70,50,.10)}.lx-library-parallel .lx-library-translation-text{white-space:pre-wrap;line-height:1.65;margin:6px 0;color:inherit}.lx-library-parallel .lx-library-translation-title{font:600 12px system-ui;color:#d9ae67;margin:2px 0}.lx-library-parallel .lx-library-translation-note{font:11px/1.5 system-ui;color:#aaa}.lx-library-parallel a{font-size:12px;text-decoration:underline;text-underline-offset:3px}";
 styles.textContent+="\n#lx-classics-bridge .lx-library-highlight .lx-library-word{display:inline;position:relative;vertical-align:baseline;font:inherit;color:#241b06;background:#f2d46b;border:0;border-radius:2px;padding:1px 2px;margin:0;text-align:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#70571c}\n#lx-classics-bridge .lx-library-highlight .lx-library-word:hover,#lx-classics-bridge .lx-library-highlight .lx-library-word:focus-visible{background:#f7bb31;color:#17100a;outline:2px solid #9d6a00;outline-offset:2px}\n#lx-classics-bridge .lx-library-dictionary{border:1px solid #5a5242;border-left:3px solid #e6bc61;border-radius:6px;background:#181819;padding:10px 14px;margin:11px 0 15px;color:#ededed;min-width:0}\n#lx-classics-bridge .lx-library-dictionary>summary{cursor:pointer;font:600 13px/1.5 system-ui;color:#f1d38c;overflow-wrap:anywhere}\n#lx-classics-bridge .lx-library-dictionary .cl-dict{margin-top:8px;color:inherit;--muted:#bababa;--line:#4b4b4d}\n#lx-classics-bridge .lx-library-dictionary .cl-dict .cl-entry{border-left-color:#cfa94d}\n#lx-classics-bridge .lx-library-dictionary .cl-dict .cl-gloss{line-height:1.6;overflow-wrap:anywhere}\n#lx-classics-bridge .lx-library-dictionary .lx-library-dictionary-footer{border-top:1px solid #404040;padding-top:10px;display:flex;flex-wrap:wrap;gap:9px 16px}\n#lx-classics-bridge .lx-library-dictionary a{color:#ebd29b;font-size:12px}\nhtml[data-theme=light] #lx-classics-bridge .lx-library-dictionary{background:#faf8f4;color:#222;border-color:#a49b88}\nhtml[data-theme=light] #lx-classics-bridge .lx-library-dictionary>summary,html[data-theme=light] #lx-classics-bridge .lx-library-dictionary a{color:#624713}\nhtml[data-theme=light] #lx-classics-bridge .lx-library-dictionary .cl-dict{--muted:#5c5c5c;--line:#b1a99b}\n";
@@ -404,6 +405,13 @@ async function readCandidate(candidate,workId,term,meta){
  }
  return rows;
 }
+function selectedWorkReaderLink(workId,language){
+ if(!/^[a-z0-9-]{3,100}$/.test(workId||"")||!["la","grc"].includes(language))return null;
+ const a=document.createElement("a");a.className="lx-selected-work-reader";
+ const url=new URL("classics-simple-parallel.html",location.href);
+ url.search=new URLSearchParams({work:workId,left:language,right:"auto-"+(translationSelect.value||"en")}).toString();
+ a.href=url.href;a.textContent="Simplified reader";a.setAttribute("aria-label","Read complete work in simplified reader");return a;
+}
 async function openIndexedPassages(id,meta,term,panel,trigger){
  const token=++inlineRevision;
  selectedWorkId=id;selectedPage=0;selectedLiteralRows=[];translationContext=null;
@@ -435,6 +443,7 @@ async function openIndexedPassages(id,meta,term,panel,trigger){
  message.textContent=rows.length+" verified passages"+(failed?" · partial source coverage":"");
  // Keep the first verified result directly below the clicked catalogue, independently of background rendering.
  const first=selectedLiteralRows[0];
+ const readerLink=selectedWorkReaderLink(id,first.language);if(readerLink)heading.append(readerLink);
  addResult(first,currentEditions,true);
  const card=list.lastElementChild;
  if(card){panel.append(card);const full=card.querySelector("details.lx-library-full-original");if(full)full.open=true;}
@@ -527,6 +536,7 @@ function showLiteralRows(rows,editions){
   const stats=document.createElement("p");stats.className="lx-library-meta";
   stats.textContent=occ+" coincidencia"+(occ===1?"":"s")+" · "+ordered.length+" pasaje"+(ordered.length===1?"":"s")+
    (selectedWorkId===workId?" · ordenados por locus":" · vista global limitada por edición");
+  if(selectedWorkId===workId){const readerLink=selectedWorkReaderLink(workId,first.language);if(readerLink)name.append(readerLink)}
   header.append(name,stats);
   if(selectedWorkId===workId&&translationContext?.workId===workId){
    const tr=document.createElement("p");tr.className="lx-library-meta";
