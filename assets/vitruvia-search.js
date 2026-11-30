@@ -1889,6 +1889,13 @@ async function search(){
  }
  if(semanticQuestion)q=semanticQuestion.subject;
  const localConceptRows=window.VitruviaEntityResolver?.documentedConceptRows?.(q,S.lang)||[];
+ // Preserve the literal query and seed a documented literary identity independently of remote APIs.
+ const literaryQuery=window.VitruviaEntityResolver?.canonicalLiteraryTitle?.(originalQuery);
+ if(literaryQuery==="1984 (novela)"){
+  localConceptRows.unshift({type:"topic",title:"Nineteen Eighty-Four (1984) — George Orwell",entityCanonical:"Nineteen Eighty-Four",aliases:["1984","1984 book","1984 novel","1984 novela","George Orwell"],author:"George Orwell",source:"The Orwell Foundation",link:"https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/nineteen-eighty-four/",rating:15000,curatedAcademic:true,year:1949,meta:"1949 · Secker & Warburg",excerpt:S.lang==="es"?"Novela distópica publicada en 1949 sobre el poder totalitario, la vigilancia y la manipulación del lenguaje.":S.lang==="fr"?"Roman dystopique publié en 1949 sur le totalitarisme, la surveillance et la manipulation du langage.":"Dystopian novel published in 1949 about totalitarian power, surveillance and manipulation of language."});
+  q="1984 book George Orwell";
+  semanticQuestion=null;
+ }
  q=window.VitruviaEntityResolver?.canonicalConcept?.(q)||q;
  S.semanticRanks=null;
  let questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
