@@ -410,7 +410,7 @@ function selectedWorkReaderLink(workId,language){
  const a=document.createElement("a");a.className="lx-selected-work-reader";
  const url=new URL("classics-simple-parallel.html",location.href);
  url.search=new URLSearchParams({work:workId,left:language,right:"auto-"+(translationSelect.value||"en")}).toString();
- a.href=url.href;a.textContent="Simplified reader";a.setAttribute("aria-label","Read complete work in simplified reader");return a;
+ a.href=url.href;a.textContent="Leer obra · Visor simple";a.setAttribute("aria-label","Read complete work in simplified reader");return a;
 }
 async function openIndexedPassages(id,meta,term,panel,trigger){
  const token=++inlineRevision;
@@ -536,7 +536,7 @@ function showLiteralRows(rows,editions){
   const stats=document.createElement("p");stats.className="lx-library-meta";
   stats.textContent=occ+" coincidencia"+(occ===1?"":"s")+" · "+ordered.length+" pasaje"+(ordered.length===1?"":"s")+
    (selectedWorkId===workId?" · ordenados por locus":" · vista global limitada por edición");
-  if(selectedWorkId===workId){const readerLink=selectedWorkReaderLink(workId,first.language);if(readerLink)name.append(readerLink)}
+  if(selectedWorkId===workId){const readerLink=selectedWorkReaderLink(workId,first.language);if(readerLink){name.append(document.createTextNode(" "),readerLink)}}
   header.append(name,stats);
   if(selectedWorkId===workId&&translationContext?.workId===workId){
    const tr=document.createElement("p");tr.className="lx-library-meta";
