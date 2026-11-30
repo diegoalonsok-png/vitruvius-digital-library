@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 import threading
+import time
+from urllib.parse import urlsplit
 from functools import lru_cache
 
 import torch
@@ -126,6 +128,13 @@ class AskRequest(BaseModel):
     language: str = Field(default="en", pattern="^(es|en|fr)$")
     history: list[Turn] = Field(default_factory=list, max_length=3)
 
+def valid_source_url(value):
+    try:
+        u = urlsplit(value)
+        return u.scheme in ("http", "https") and bool(u.hostname) and not u.username and not u.password and not any(ch.isspace() or ord(ch) < 32 for ch in value)
+    except (TypeError, ValueError):
+        return False
+
 @lru_cache(maxsize=1)
 def documentary_index():
     root = Path(os.environ["VITRUVIA_INDEX_DIR"])
@@ -137,22 +146,27 @@ def documentary_index():
     matrix = torch.load(root / "vectors.pt", map_location="cpu", weights_only=True)
     if not isinstance(matrix, torch.Tensor) or matrix.ndim != 2 or len(records) != matrix.shape[0] or not records:
         raise ValueError("Invalid index")
-    if not torch.isfinite(matrix).all() or any(not re.match(r"^https?://[^/\\s]+", r.url) for r in records):
+    if not torch.isfinite(matrix).all() or (matrix.norm(dim=1) == 0).any() or any(not valid_source_url(r.url) for r in records):
         raise ValueError("Invalid evidence or vectors")
     return records, torch.nn.functional.normalize(matrix.float(), dim=1)
 
 @app.post("/api/vitruvia/ask")
 def ask(body: AskRequest):
+    started = time.perf_counter()
+    if not body.question.strip():
+        raise HTTPException(422, "Question must not be blank")
     if not LOCK.acquire(blocking=False):
         raise HTTPException(503, "Neural engine busy")
     try:
         records, matrix = documentary_index()
+        indexed = time.perf_counter()
         # Only previous questions provide context, not unverified generated answers.
         context = " ".join(t.question for t in body.history[-2:])
         queries = ["query: " + body.question]
         if context:
             queries.append("query: " + context + " " + body.question)
         vectors = torch.nn.functional.normalize(embeddings(queries).float().cpu(), dim=1)
+        embedded = time.perf_counter()
         scores = matrix @ vectors.T
         score = scores[:, 0] if len(queries) == 1 else .8 * scores[:, 0] + .2 * scores[:, 1]
         if not torch.isfinite(score).all():
@@ -177,7 +191,11 @@ def ask(body: AskRequest):
         # Extractive organization: no second generative model, no fabricated synthesis.
         return {"engine": "pytorch", "status": "retrieved" if chosen else "insufficient",
                 "answer": None, "sources": [item.model_dump() for item in chosen],
-                "embedding_model": EMBED_MODEL, "coverage": len(records)}
+                "embedding_model": EMBED_MODEL, "coverage": len(records),
+                "timing_ms": {"index": round((indexed-started)*1000, 2),
+                              "embedding": round((embedded-indexed)*1000, 2),
+                              "ranking": round((time.perf_counter()-embedded)*1000, 2),
+                              "total": round((time.perf_counter()-started)*1000, 2)}}
     except Exception as exc:
         raise HTTPException(503, "Semantic index or model unavailable") from exc
     finally:
