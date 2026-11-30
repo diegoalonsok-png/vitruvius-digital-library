@@ -40,4 +40,11 @@ function exportData(format){
  status("citation-status","Export requested. Check browser downloads. Researcher-supplied metadata is not verified.");
 }
 document.querySelectorAll("[data-studium-export]").forEach(e=>e.addEventListener("click",()=>exportData(e.dataset.studiumExport)));
+function bibliography(){
+ const q=$("collection-filter").value.toLowerCase();
+ return [...new Set(load().filter(r=>r.bib.title&&[r.collection,r.note.hypothesis,r.bib.title,r.bib.author].some(v=>v.toLowerCase().includes(q))).map(r=>citation(r.bib)))].sort((a,b)=>a.localeCompare(b)).join("\n\n");
+}
+$("collection-bibliography").addEventListener("click",()=>{try{$("collection-bibliography-text").value=bibliography();status("collection-status",$("collection-bibliography-text").value?"Bibliography generated from matching local snapshots.":"No matching bibliographic records.");}catch{status("collection-status","Local records unavailable.");}});
+$("collection-bibliography-export").addEventListener("click",()=>{try{const b=bibliography();if(!b){status("collection-status","No matching bibliographic records.");return;}download("studium-bibliography.txt","text/plain",b+"\n");status("collection-status","Bibliography export requested.");}catch{status("collection-status","Local records unavailable.");}});
+$("dispute-note").addEventListener("click",()=>{const a=$("dispute-a").value.trim(),b=$("dispute-b").value.trim();if(!a||!b){status("dispute-status","Enter both positions and their sources.");return;}const target=$("evidence");target.value+=(target.value?"\n\n":"")+"Disputationes — researcher-supplied positions\nA: "+a+"\nB: "+b;status("dispute-status","Both positions appended to evidence. Record your own assessment separately.");});
 })();
