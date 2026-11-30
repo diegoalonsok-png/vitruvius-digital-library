@@ -39,6 +39,17 @@ class PassageIndexTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build({"entries":entries},root,out,fixture_encode,"fixture")
 
+    def test_long_locus_does_not_crowd_out_other_loci(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            (root/"work.json").write_text(json.dumps({"workId":"work","language":"la",
+                "passages":[{"locus":"1","text":"alpha "*3000},{"locus":"2","text":"alpha"},{"locus":"3","text":"alpha"}]}))
+            entry={"workId":"work","language":"la","format":"json-passages","path":"work.json",
+                "reader":"classics-text-reader.html?work=work&lang=la"}
+            build({"entries":[entry]},root,root/"out",fixture_encode,"fixture")
+            result=retrieve(root/"out",torch.tensor([1.,0.]),"fixture",limit=2,threshold=.5)
+            self.assertEqual([r["locus"] for r in result["results"]],["1","2"])
+
     def test_no_invented_loci_or_source_path(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
