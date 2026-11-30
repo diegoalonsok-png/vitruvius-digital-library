@@ -794,12 +794,7 @@ translationSelect.addEventListener("change",async()=>{
  status.textContent="Se muestra el pasaje original y la traducción al "+translationNames[translationSelect.value]+
   " cuando ambos comparten un locus editorial único. Si falta, se indica expresamente.";
 });
-document.getElementById("lx-ui")?.addEventListener("change",()=>{
- const lang=document.getElementById("lx-ui")?.value;
- if(["es","en","fr"].includes(lang)&&translationSelect.value!==lang){
-  translationSelect.value=lang;translationSelect.dispatchEvent(new Event("change"));
- }
-});
+// Translation language is independent of the interface language; English is the default.
 button.addEventListener("click",()=>{const full=window.VitruviaFullConcordance;if(full?.startFromSearch){full.startFromSearch();return}const panel=document.getElementById("lx-full-concordance");if(panel){panel.open=true;panel.scrollIntoView({block:"start"});return}status.textContent="La concordancia completa no se ha cargado. Recargá la página para acceder al recorrido integral."});
 semantic.addEventListener("click",()=>execute("semantic"));
 // Corpus complementario explícitamente bajo demanda: el buscador principal
