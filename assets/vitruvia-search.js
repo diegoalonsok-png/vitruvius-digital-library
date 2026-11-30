@@ -1486,7 +1486,7 @@ function display(rows,query,phase){
   !["wikipedia","wikidata"].includes(r.type)||r.preferredWiki||r.preferredAuthority||
   queryTokens(query).length<2||entityEvidence(r,query)
  )&&(!["passage","book","edition","manuscript","preface","section"].includes(r.type)||
-  documentarySubjectEvidence(r,query)||r.aiEvidence&&(r.aiSemantic||r.aiCalibrated)&&academicEvidenceClass(r)==="document"))
+  documentarySubjectEvidence(r,query)||(S.questionTopics?.length&&r.type==="passage"&&r.curatedAcademic&&r.matchedQuery&&r.originalText&&S.questionTopics.some(t=>norm(t)===norm(r.matchedQuery)||(window.VitruviaTorchRank?.variants(t)||[]).some(v=>norm(v)===norm(r.matchedQuery))))||r.aiEvidence&&(r.aiSemantic||r.aiCalibrated)&&academicEvidenceClass(r)==="document"))
   // Compute expensive evidence scores once per row, rather than on every sort comparison.
   .map(row=>({row,rank:(row.rating||0)+titleMatch(row,query)+(S.mode==="ai"&&row.aiEvidence?2800:0)+(S.semanticRanks?.get(scholarlyRecordKey(row))||0)+(torchQuery?torch.boost(torchQuery,row):0)}))
   .sort((a,b)=>b.rank-a.rank).map(item=>item.row);
@@ -1707,7 +1707,8 @@ function display(rows,query,phase){
  $("result-list").setAttribute("aria-busy",String(!S.searchComplete));
  if(S.searchComplete)$("result-state").dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
  $("result-state").textContent=ordered.length+" "+titles.matching+" · "+Math.min(S.visibleResultCount,shown.length)+" "+titles.visible+(strictAcademic&&complementary.length?" · "+complementary.length+" "+(S.lang==="en"?"complementary":S.lang==="fr"?"complémentaires":"complementarios"):"")+(phase?" · "+phase:"");
- const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId};
+ const evidenceRows=S.questionTopics?.length?deduped.map(r=>({...r,evidenceClass:academicEvidenceClass(r)})):[];
+ const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId,evidenceGroups:window.VitruviaQuestionIntent?.evidenceGroups?.(evidenceRows,S.questionTopics)||[]};
  window.VitruviaSearchSnapshot=snapshot;
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
@@ -1832,19 +1833,15 @@ function renderFastLexicon(entry,query,id){
  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query,originalQuery:query,lexical:true,fastLocal:true}}));
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
-let conversationSubject="";
+let conversationState={subject:""};
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
  const planner=window.VitruviaQuestionIntent;
- const follow=planner?.followup?.(q,conversationSubject);
- const needsSubject=!follow&&!!planner?.followup?.(q,"__context__");
- if(follow)q=follow.query;
- else if(!needsSubject){
-  const intent=planner?.plan?.(q),fact=window.VitruviaUnderstand?.parseQuestion?.(q);
-  const candidate=intent?.kind==="definition"||intent?.kind==="reading"?intent.topic:fact?.prop?fact.subject:!intent&&!fact?.question&&!/[?!¿¡]/.test(q)&&q.split(/\s+/).length<=6?q:"";
-  conversationSubject=candidate&&candidate.length<=160?candidate:"";
- }
+ const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
+ const follow=turn.followup,needsSubject=turn.requiresContext;
+ conversationState={subject:turn.subject};q=turn.query;
+ S.questionTopics=[];
  const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete engineTrace.dataset[key];
  document.body.classList.remove("vr-fast-local");
  const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
@@ -1895,6 +1892,8 @@ async function search(){
  q=window.VitruviaEntityResolver?.canonicalConcept?.(q)||q;
  S.semanticRanks=null;
  let questionPlan=window.VitruviaQuestionIntent?.plan(q)||null;
+ S.questionTopics=questionPlan?.kind==="comparison"&&questionPlan.queries?.length===2?questionPlan.queries.slice(0,2):questionPlan?.kind==="definition"?[questionPlan.topic]:[];
+ const comparisonTerms=questionPlan?.kind==="comparison"?S.questionTopics:[];
  const aiStatus=$("ai-status");if(aiStatus){aiStatus.hidden=true;aiStatus.textContent="";}
  // Reading is an explicit action. Do not send the command to 17 bibliographic providers.
  document.body.classList.toggle("vr-direct-reading",questionPlan?.kind==="reading");
@@ -1931,8 +1930,8 @@ async function search(){
  // Mostrar la ficha inicial sin esperar bibliotecas extensas ni APIs secundarias.
  document.body.classList.add("vitruvia-reading");
  window.VitruviaSearchSnapshot={query:q,rows:[]};
- window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,semanticQuestion,originalQuery}}));
- const contextualRetrieval=window.VitruviaConversation?.retrievalQuery(q)||q;
+ window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,semanticQuestion,originalQuery,conversation:follow?{subject:turn.subject,resolved:turn.query}:null}}));
+ const contextualRetrieval=follow?q:window.VitruviaConversation?.retrievalQuery(q)||q;
  if(contextualRetrieval!==q)questionPlan={...questionPlan,kind:"followup",topic:contextualRetrieval,queries:[]};
  $("clear-search").hidden=false;
  restoreFeature();
@@ -2177,15 +2176,15 @@ async function search(){
      limit:36,maxPerEdition:2
     });
    }else if(!isPerson||!mentionNames.length){
-    const equivalents=["all","ai","concept"].includes(mode)?window.VitruviaTorchRank?.variants(q)||[]:[];
-    const spellings=[...new Set([q,...(normalized==="logos"?["λόγος"]:[]),...equivalents])].slice(0,5);
+    const baseTerms=S.questionTopics.length?S.questionTopics:[q];
+    const spellings=[...new Set(baseTerms.flatMap(term=>[term,...(norm(term)==="logos"?["λόγος"]:[]),...(["all","ai","concept"].includes(mode)?window.VitruviaTorchRank?.variants(term)||[]:[])]))].slice(0,12);
     verified=await window.ClassicsCorpusSearch.searchPassages(spellings,{
      limit:180,maxPerEdition:7,includeOCR:false
     });
    }
    return verified.map((p,index)=>({
     type:"passage",kind:"classic-passage",curatedAcademic:true,exactTextMatch:!authorIds.length&&(!p.term||norm(p.term)===norm(q)),
-    semanticVariant:!authorIds.length&&p.term&&norm(p.term)!==norm(q)?p.term:null,
+    semanticVariant:!authorIds.length&&p.term&&norm(p.term)!==norm(q)?p.term:null,matchedQuery:!authorIds.length?p.term:null,
     workId:p.workId,locus:p.locus,edition:p.edition||p.source,sourcePath:p.source,language:p.language,originalText:p.originalText,
     title:p.author+" · "+p.title+" · "+(p.locus||"pasaje"),
     author:(languageNames[p.language]||p.language)+(p.edition?" · "+p.edition:""),
@@ -2226,6 +2225,7 @@ async function search(){
   };
   const names={wikidata:"Wikidata",openLibrary:"Open Library",googleBooks:"Google Books",museum:"The Met",
    crossref:"Crossref",openAlex:"OpenAlex",gettyAat:"Getty AAT",europePmc:"Europe PMC"};
+  if(comparisonTerms.length)for(const term of comparisonTerms){pending.push(crossref(term).then(rows=>({name:"Crossref · "+term,rows:rows.slice(0,4)})).catch(()=>({name:"Crossref · "+term+" unavailable",rows:[]})));}
   const started=new Set(route.providers);
   for(const provider of route.providers){
    if(!providers[provider])continue;
@@ -2550,7 +2550,7 @@ function updateClearControl(){
  clearControl.hidden=empty;clearAll.hidden=empty;
 }
 function clearSearch(options){
- conversationSubject="";
+ conversationState={subject:""};S.questionTopics=[];
  document.body.classList.remove("vr-fast-local");
  S.expandedFor="";
  const preserveUrl=options?.preserveUrl===true;
