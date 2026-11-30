@@ -7,6 +7,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 from functools import lru_cache
+from query_plan import retrieval_focus
 
 import torch
 from fastapi import FastAPI, HTTPException
@@ -205,15 +206,27 @@ def ask(body: AskRequest):
         queries = ["query: " + body.question]
         if context:
             queries.append("query: " + context + " " + body.question)
-        vectors = torch.nn.functional.normalize(embeddings(queries).float().cpu(), dim=1)
+        # Opt-in only: use an additional query view without replacing the original.
+        # The experimental mixture requires independently calibrated thresholds.
+        weight = float(os.getenv("VITRUVIA_FOCUS_WEIGHT", "0"))
+        if not 0 <= weight <= .5:
+            raise ValueError("Invalid focus weight")
+        focus = retrieval_focus(body.question) if weight else None
+        base_count = len(queries)
+        if focus:
+            queries.append("query: " + focus)
+        all_vectors = torch.nn.functional.normalize(embeddings(queries).float().cpu(), dim=1)
+        vectors = all_vectors[:base_count]
         embedded = time.perf_counter()
-        scores = matrix @ vectors.T
-        score = scores[:, 0] if len(queries) == 1 else .8 * scores[:, 0] + .2 * scores[:, 1]
+        scores = matrix @ all_vectors.T
+        score = scores[:, 0] if base_count == 1 else .8 * scores[:, 0] + .2 * scores[:, 1]
+        if focus:
+            score = (1 - weight) * score + weight * scores[:, -1]
         if not torch.isfinite(score).all():
             raise ValueError("Invalid scores")
         # E5 scores are similarities, not calibrated probabilities. Deployment
         # must supply an empirically calibrated threshold rather than guess.
-        threshold = float(os.environ["VITRUVIA_MIN_SIMILARITY"])
+        threshold = float(os.environ["VITRUVIA_MIN_FOCUS_SIMILARITY" if focus else "VITRUVIA_MIN_SIMILARITY"])
         if not -1 <= threshold <= 1:
             raise ValueError("Invalid threshold")
         chosen, seen = [], set()
@@ -242,6 +255,7 @@ def ask(body: AskRequest):
                 "answer": None, "answer_kind": "extractive" if answer_sentences else "none",
                 "answer_sentences": answer_sentences, "sources": [item.model_dump() for item in chosen],
                 "embedding_model": EMBED_MODEL, "coverage": len(records),
+                "retrieval_mode": "focused-experimental" if focus else "baseline",
                 "timing_ms": {"index": round((indexed-started)*1000, 2),
                               "embedding": round((embedded-indexed)*1000, 2),
                               "ranking": round((ranked_at-embedded)*1000, 2),
