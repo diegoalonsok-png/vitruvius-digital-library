@@ -20,6 +20,8 @@ class QueryPlanTests(unittest.TestCase):
         self.assertIsNone(retrieval_focus('Give references for the original treatise.'))
     def test_negation(self):
         self.assertIsNone(retrieval_focus('Explain medieval vaulting. Do not cite references.'))
+    def test_newline_without_format(self):
+        self.assertIsNone(retrieval_focus("Explain medieval vaulting.\nCompare Roman concrete."))
     def test_partial(self):
         self.assertEqual(retrieval_focus('Explain medieval vaulting. Compare Gothic and Roman systems. Give references.'), 'Explain medieval vaulting. Compare Gothic and Roman systems.')
 
