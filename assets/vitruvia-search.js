@@ -1832,18 +1832,28 @@ function renderFastLexicon(entry,query,id){
  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query,originalQuery:query,lexical:true,fastLocal:true}}));
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
+let conversationSubject="";
 async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
+ const planner=window.VitruviaQuestionIntent;
+ const follow=planner?.followup?.(q,conversationSubject);
+ const needsSubject=!follow&&!!planner?.followup?.(q,"__context__");
+ if(follow)q=follow.query;
+ else if(!needsSubject){
+  const intent=planner?.plan?.(q),fact=window.VitruviaUnderstand?.parseQuestion?.(q);
+  const candidate=intent?.kind==="definition"||intent?.kind==="reading"?intent.topic:fact?.prop?fact.subject:!intent&&!fact?.question&&!/[?!¿¡]/.test(q)&&q.split(/\s+/).length<=6?q:"";
+  conversationSubject=candidate&&candidate.length<=160?candidate:"";
+ }
  const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete engineTrace.dataset[key];
  document.body.classList.remove("vr-fast-local");
  const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
  if(fastEntry){renderFastLexicon(fastEntry,q,id);return;}
- if(window.VitruviaDialogueUI?.contextIntent(q)){
+ if(needsSubject||(!follow&&window.VitruviaDialogueUI?.contextIntent(q))){
   document.body.classList.add("vitruvia-reading");document.body.classList.remove("vr-direct-reading");
   $("clear-search").hidden=false;$("expand-search-sources").hidden=true;$("answer").hidden=true;$("source-links").replaceChildren();window.VitruviaArticles?.begin?.(q);
   const state=$("result-state"),list=$("result-list");list.replaceChildren();list.setAttribute("aria-busy","false");
-  state.textContent="Falta identificar el referente";state.dataset.searchId=String(id);state.dataset.searchQuery=q;delete state.dataset.firstResultMs;state.dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));S.searchComplete=true;
+  state.textContent=S.lang==="en"?"Please identify the subject of your follow-up.":S.lang==="fr"?"Précisez le sujet de votre question.":"Indique el autor, la obra o el concepto de su repregunta.";state.dataset.searchId=String(id);state.dataset.searchQuery=q;delete state.dataset.firstResultMs;state.dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));S.searchComplete=true;
   history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode}));
   const snapshot={query:q,rows:[],academicRows:[],complete:true,searchId:id};
   window.VitruviaSearchSnapshot=snapshot;
@@ -2540,6 +2550,7 @@ function updateClearControl(){
  clearControl.hidden=empty;clearAll.hidden=empty;
 }
 function clearSearch(options){
+ conversationSubject="";
  document.body.classList.remove("vr-fast-local");
  S.expandedFor="";
  const preserveUrl=options?.preserveUrl===true;
