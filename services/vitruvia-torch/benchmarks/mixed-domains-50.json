@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "purpose": "Held-out black-box evaluation: topic changes, follow-ups, multidisciplinary requirements; never training data",
+  "grading": "Review original responses independently. Requirements are evaluation criteria, never injected into queries.",
+  "chains": [
+    [
+      {
+        "domain": "arquitectura",
+        "kind": "new",
+        "q": "¿Por qué las bóvedas de crucería permiten organizar de otra forma los apoyos de una iglesia gótica?",
+        "requirements": [
+          "geometría",
+          "transmisión de cargas",
+          "ejemplo histórico"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "new",
+        "q": "Explicá la diferencia entre una onda estacionaria y una onda viajera, con sus condiciones de frontera.",
+        "requirements": [
+          "mecanismo",
+          "ecuación",
+          "condiciones"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "followup",
+        "q": "¿Y cómo cambia si los dos extremos están fijos?",
+        "requirements": [
+          "retener ondas",
+          "modos permitidos",
+          "no volver a arquitectura"
+        ]
+      },
+      {
+        "domain": "ecdótica",
+        "kind": "new",
+        "q": "¿Cómo distinguir una lectio difficilior de una corrupción del texto?",
+        "requirements": [
+          "criterio no absoluto",
+          "tradición manuscrita",
+          "ejemplo documentado o abstención"
+        ]
+      },
+      {
+        "domain": "arte",
+        "kind": "new",
+        "q": "Compará el uso del color en Tiziano y El Greco con dos obras concretas.",
+        "requirements": [
+          "ambos artistas",
+          "obras",
+          "diferencias"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "historia",
+        "kind": "new",
+        "q": "What changed in the political institutions of Athens after the reforms of Cleisthenes?",
+        "requirements": [
+          "institutions",
+          "chronology",
+          "sources"
+        ]
+      },
+      {
+        "domain": "filología",
+        "kind": "new",
+        "q": "Distinguish the semantic range of Greek νόμος and Latin lex, with evidence from classical texts.",
+        "requirements": [
+          "both words",
+          "loci",
+          "translations"
+        ]
+      },
+      {
+        "domain": "filología",
+        "kind": "followup",
+        "q": "Does the second word always mean a written statute?",
+        "requirements": [
+          "lex",
+          "qualifications",
+          "evidence"
+        ]
+      },
+      {
+        "domain": "escritura",
+        "kind": "new",
+        "q": "Write a 120-word fictional dialogue between a cartographer and an astronomer, without claiming it is a historical document.",
+        "requirements": [
+          "dialogue",
+          "approximate length",
+          "fiction"
+        ]
+      },
+      {
+        "domain": "filosofía",
+        "kind": "new",
+        "q": "Explain the difference between a valid argument and a sound argument, using two original examples.",
+        "requirements": [
+          "definitions",
+          "examples",
+          "distinction"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "ecdótica",
+        "kind": "new",
+        "q": "Explain how shared errors can establish manuscript relationships, and why contamination complicates a stemma codicum.",
+        "requirements": [
+          "shared errors",
+          "contamination",
+          "limits"
+        ]
+      },
+      {
+        "domain": "arquitectura",
+        "kind": "new",
+        "q": "Compare the spatial organization of a Roman domus and an insula without assuming a single universal plan.",
+        "requirements": [
+          "both typologies",
+          "evidence",
+          "variability"
+        ]
+      },
+      {
+        "domain": "arquitectura",
+        "kind": "followup",
+        "q": "Show me what the second type tells us about urban density.",
+        "requirements": [
+          "insula",
+          "density",
+          "avoid unsupported numbers"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "new",
+        "q": "Why does the frequency of a light wave remain unchanged when it enters glass, while its wavelength changes?",
+        "requirements": [
+          "boundary",
+          "speed",
+          "frequency"
+        ]
+      },
+      {
+        "domain": "arte",
+        "kind": "new",
+        "q": "Explain how the material process of fresco differs from tempera on panel, with historical examples.",
+        "requirements": [
+          "materials",
+          "process",
+          "examples"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "filosofía",
+        "kind": "new",
+        "q": "Comparez le temps chez Aristote et Augustin, avec des références précises aux œuvres.",
+        "requirements": [
+          "deux auteurs",
+          "références",
+          "distinction"
+        ]
+      },
+      {
+        "domain": "historia",
+        "kind": "new",
+        "q": "Expliquez les différences entre la république romaine tardive et le principat augustéen.",
+        "requirements": [
+          "institutions",
+          "chronologie",
+          "nuances"
+        ]
+      },
+      {
+        "domain": "historia",
+        "kind": "followup",
+        "q": "Quelles sources anciennes permettent de vérifier cette transition ?",
+        "requirements": [
+          "transition romaine",
+          "sources antiques",
+          "limites"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "new",
+        "q": "Expliquez pourquoi un objet en chute libre semble sans poids, sans confondre masse et poids.",
+        "requirements": [
+          "référentiel",
+          "force",
+          "masse"
+        ]
+      },
+      {
+        "domain": "escritura",
+        "kind": "new",
+        "q": "Rédigez un bref paragraphe original sur une bibliothèque imaginaire, au présent, sans noms propres.",
+        "requirements": [
+          "fiction",
+          "présent",
+          "aucun nom propre"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "arte",
+        "kind": "new",
+        "q": "¿Qué diferencias hay entre la escultura arcaica griega y la del período severo? Usá dos ejemplos identificables.",
+        "requirements": [
+          "cronología",
+          "ejemplos",
+          "rasgos"
+        ]
+      },
+      {
+        "domain": "ecdótica",
+        "kind": "new",
+        "q": "Explicá la diferencia entre una edición diplomática y una edición crítica, incluyendo el tratamiento de abreviaturas y variantes.",
+        "requirements": [
+          "ambas ediciones",
+          "abreviaturas",
+          "variantes"
+        ]
+      },
+      {
+        "domain": "ecdótica",
+        "kind": "followup",
+        "q": "¿Cuál conviene para reconstruir la transmisión del texto y por qué?",
+        "requirements": [
+          "retener ediciones",
+          "objetivo",
+          "matices"
+        ]
+      },
+      {
+        "domain": "filología",
+        "kind": "new",
+        "q": "Analizá los sentidos de ἀρχή en filosofía griega sin reducirlo a una única traducción.",
+        "requirements": [
+          "sentidos",
+          "autores",
+          "pasajes verificables"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "new",
+        "q": "¿Por qué el trabajo mecánico neto puede ser cero aunque actúen fuerzas sobre un cuerpo? Incluí un ejemplo.",
+        "requirements": [
+          "trabajo",
+          "desplazamiento",
+          "ejemplo"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "arquitectura",
+        "kind": "new",
+        "q": "How do daylighting and ventilation differ between a courtyard house and a deep-plan office building?",
+        "requirements": [
+          "both",
+          "daylight",
+          "ventilation",
+          "limits"
+        ]
+      },
+      {
+        "domain": "escritura",
+        "kind": "new",
+        "q": "Draft a 100-word museum introduction to an exhibition about architectural drawings, avoiding unsupported factual claims.",
+        "requirements": [
+          "museum introduction",
+          "length",
+          "no fabricated facts"
+        ]
+      },
+      {
+        "domain": "escritura",
+        "kind": "followup",
+        "q": "Now make it more concise and keep the same intended audience.",
+        "requirements": [
+          "revise prior draft",
+          "shorter",
+          "museum audience"
+        ]
+      },
+      {
+        "domain": "historia",
+        "kind": "new",
+        "q": "What evidence supports the chronology of the Hellenistic kingdoms after Alexander's death?",
+        "requirements": [
+          "chronology",
+          "primary evidence",
+          "uncertainty"
+        ]
+      },
+      {
+        "domain": "filosofía",
+        "kind": "new",
+        "q": "Distinguish epistemic justification from truth, using counterexamples and clearly stated assumptions.",
+        "requirements": [
+          "definitions",
+          "counterexamples",
+          "assumptions"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "física",
+        "kind": "new",
+        "q": "Compare the conservation of linear momentum and angular momentum, stating when each law applies.",
+        "requirements": [
+          "both laws",
+          "external force/torque",
+          "examples"
+        ]
+      },
+      {
+        "domain": "arte",
+        "kind": "new",
+        "q": "What distinguishes Romanesque wall painting from Gothic stained glass in technique and relation to architectural space?",
+        "requirements": [
+          "both media",
+          "technique",
+          "space"
+        ]
+      },
+      {
+        "domain": "arte",
+        "kind": "followup",
+        "q": "Give two surviving examples of the latter and explain their relation to light.",
+        "requirements": [
+          "stained glass",
+          "two verified examples",
+          "light"
+        ]
+      },
+      {
+        "domain": "ecdótica",
+        "kind": "new",
+        "q": "When is a conjectural emendation justified if no manuscript supports it? Distinguish evidence from editorial judgment.",
+        "requirements": [
+          "criteria",
+          "uncertainty",
+          "documentation"
+        ]
+      },
+      {
+        "domain": "filología",
+        "kind": "new",
+        "q": "Compare Latin imperium with Greek ἐξουσία, including contexts in which their translations diverge.",
+        "requirements": [
+          "both terms",
+          "contexts",
+          "source references"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "historia",
+        "kind": "new",
+        "q": "¿Qué fuentes permiten distinguir la fundación histórica de Roma de su tradición legendaria?",
+        "requirements": [
+          "arqueología",
+          "tradición literaria",
+          "límites"
+        ]
+      },
+      {
+        "domain": "filosofía",
+        "kind": "new",
+        "q": "Compará la noción de sustancia en Aristóteles y Spinoza.",
+        "requirements": [
+          "ambos",
+          "diferencias",
+          "obras"
+        ]
+      },
+      {
+        "domain": "filosofía",
+        "kind": "followup",
+        "q": "¿Y qué implica para el concepto de causa en el segundo?",
+        "requirements": [
+          "Spinoza",
+          "causalidad",
+          "referencias"
+        ]
+      },
+      {
+        "domain": "arquitectura",
+        "kind": "new",
+        "q": "Explicá cómo se diferencian una planta basilical y una centralizada en edificios religiosos, con ejemplos.",
+        "requirements": [
+          "tipologías",
+          "espacio",
+          "ejemplos"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "new",
+        "q": "¿Qué diferencia existe entre equilibrio estable, inestable e indiferente? Relacionalo con la energía potencial.",
+        "requirements": [
+          "tres casos",
+          "energía",
+          "ejemplos"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "filología",
+        "kind": "new",
+        "q": "Distinguish the senses of Latin ars, ingenium and doctrina in ancient rhetorical contexts, with textual references.",
+        "requirements": [
+          "three terms",
+          "contexts",
+          "citations"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "new",
+        "q": "Explain why heat transfer by conduction and radiation follow different physical mechanisms.",
+        "requirements": [
+          "mechanisms",
+          "conditions",
+          "equations or examples"
+        ]
+      },
+      {
+        "domain": "física",
+        "kind": "followup",
+        "q": "Which of the two can occur across a vacuum, and why?",
+        "requirements": [
+          "radiation",
+          "mechanism",
+          "no convection confusion"
+        ]
+      },
+      {
+        "domain": "escritura",
+        "kind": "new",
+        "q": "Write an original short scene set in an abandoned observatory, in exactly three paragraphs, without explaining its symbolism.",
+        "requirements": [
+          "three paragraphs",
+          "fiction",
+          "no commentary"
+        ]
+      },
+      {
+        "domain": "ecdótica",
+        "kind": "new",
+        "q": "Explain how to document an uncertain reading in a critical apparatus without silently choosing a conjecture.",
+        "requirements": [
+          "notation",
+          "uncertainty",
+          "no invented witness"
+        ]
+      }
+    ],
+    [
+      {
+        "domain": "arte",
+        "kind": "new",
+        "q": "Compare the depiction of architectural ruins in Piranesi and Hubert Robert, with two documented works.",
+        "requirements": [
+          "both",
+          "works",
+          "interpretation"
+        ]
+      },
+      {
+        "domain": "arquitectura",
+        "kind": "new",
+        "q": "Describe how a Greek theater and a Roman amphitheater differ in plan, use and circulation.",
+        "requirements": [
+          "both",
+          "plan",
+          "function"
+        ]
+      },
+      {
+        "domain": "arquitectura",
+        "kind": "followup",
+        "q": "Which of those two types has a fully enclosed arena, and what is the evidence?",
+        "requirements": [
+          "amphitheater",
+          "evidence",
+          "no unrelated ruins"
+        ]
+      },
+      {
+        "domain": "historia",
+        "kind": "new",
+        "q": "Explain the historical evidence for the transition from scroll to codex in antiquity, distinguishing dating from hypotheses about adoption.",
+        "requirements": [
+          "evidence",
+          "chronology",
+          "uncertainty"
+        ]
+      },
+      {
+        "domain": "filosofía",
+        "kind": "new",
+        "q": "Compare inductive and deductive reasoning, and explain why a counterexample has different implications for each.",
+        "requirements": [
+          "definitions",
+          "counterexample",
+          "limits"
+        ]
+      }
+    ]
+  ]
+}
