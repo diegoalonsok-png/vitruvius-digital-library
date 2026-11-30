@@ -780,6 +780,7 @@ main.library .bibliotheca-resources-2026{display:none!important}
 <p class="bibliotheca-seo-discovery" style="font:15px/1.6 system-ui;margin:12px 0 18px"><a href="obras-clasicas-indexadas.html"><strong>Explorar obras clásicas griegas y latinas por autor y título · fichas con texto original indexado</strong></a> · <a href="index-auctorum-operum.html">Índice alfabético de autores y obras</a></p>
 <p id="intro" class="intro">Busca una palabra o frase en todos los libros indexados, o selecciona una obra. Consulta cuántas veces aparece en cada libro y dónde se encuentra.</p>
 <p id="bibliotheca-corpus-summary" class="bibliotheca-corpus-summary" aria-label="Resumen actualizado del catálogo" hidden></p>
+<p id="bibliotheca-review-summary" class="bibliotheca-corpus-summary" data-no-ui-i18n><a href="index-auctorum-operum.html?review=pending">Bibliological review status</a></p>
 </header>
 
 <section class="bibliotheca-lexicon-simple" aria-label="Buscador de Vitruvia Lexicon">
@@ -927,6 +928,20 @@ main.library .bibliotheca-resources-2026{display:none!important}
   if(footer){footer.textContent=[part(total,0),part(registrados,2),part(indexadas,3)].join(" · ");footer.title=stamp}
   if(summary){summary.textContent=[part(total,0),part(versiones,1),part(registrados,2),part(indexadas,3)].join(" · ");summary.title=stamp+". "+l[6];summary.hidden=false}
  }
+ const reviewRoot=document.getElementById("bibliotheca-review-summary");
+ let reviewData=null;
+ function renderReview(){
+  if(!reviewRoot)return;
+  const lang=document.documentElement.lang.slice(0,2);
+  const t=({en:["with individual audit records","pending individual review","Snapshot","Audit records do not certify bibliographic accuracy or full indexing.","Review pending works"],es:["con registro de auditoría individual","pendientes de revisión individual","Corte","Un registro de auditoría no certifica exactitud bibliográfica ni indexación completa.","Consultar obras pendientes"],fr:["avec dossier d’audit individuel","en attente de révision individuelle","État au","Un dossier d’audit ne certifie ni l’exactitude bibliographique ni l’indexation intégrale.","Consulter les œuvres en attente"]})[lang]||["with individual audit records","pending individual review","Snapshot","Audit records do not certify bibliographic accuracy or full indexing.","Review pending works"];
+  const a=document.createElement("a");a.href="index-auctorum-operum.html?review=pending";a.textContent=t[4];
+  reviewRoot.replaceChildren();
+  if(reviewData)reviewRoot.append(document.createTextNode(reviewData.counts.auditRecords+" "+t[0]+" · "+reviewData.counts.pending+" "+t[1]+" · "+t[2]+" "+reviewData.asOf+". "+t[3]+" · "));
+  reviewRoot.append(a);
+ }
+ document.addEventListener("vitruvius:language-changed",renderReview);
+ renderReview();
+ fetch("data/bibliotheca-audit/pending-review.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(j=>{if(j.schema!=="vdl-bibliological-review-queue-v1"||j.counts.pending!==j.records.length||j.counts.pending+j.counts.auditRecords!==j.counts.catalogue)throw Error("Invalid review summary");reviewData=j;renderReview()}).catch(()=>renderReview());
  document.addEventListener("vitruvius:language-changed",render);
  render();
  fetch("data/cifras-corpus.json",{cache:"no-store"}).then(r=>{
