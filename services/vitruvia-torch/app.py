@@ -271,3 +271,20 @@ def ask(body: AskRequest):
         raise HTTPException(503, "Semantic index or model unavailable") from exc
     finally:
         LOCK.release()
+
+
+# Experimental documentary profile; shares the existing encoder and lock.
+@app.post("/api/bibliotheca/ask")
+def bibliotheca_ask(body: AskRequest):
+    # Require explicit scope and a matching index manifest.
+    if os.getenv("VITRUVIA_INDEX_SCOPE") != "bibliotheca":
+        raise HTTPException(503, "Bibliotheca index not configured")
+    try:
+        root = Path(os.environ["VITRUVIA_INDEX_DIR"])
+        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        if manifest.get("scope") != "bibliotheca":
+            raise ValueError("Index scope mismatch")
+    except Exception as exc:
+        raise HTTPException(503, "Bibliotheca index unavailable") from exc
+    result = ask(body)
+    return {**result, "scope": "bibliotheca", "coverage_unit": "indexed passages"}
