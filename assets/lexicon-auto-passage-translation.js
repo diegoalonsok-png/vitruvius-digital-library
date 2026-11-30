@@ -132,7 +132,7 @@ async function improveHighlight(node,value,term,source,target,work,isCurrent=()=
  if(!isCurrent())return 0;
  return highlight(node,value,[...(Array.isArray(term)?term:[term]),...found.lemmas],source,target,found.glosses);
 }
-function mount(host,{text,source,term,work}){
+function mount(host,{text,source,term,work,immediate=false,targetLanguage="en"}){
  if(!host||!["la","grc"].includes(source)||!String(text||"").trim())return;
  const original=String(text).trim();
  const el=(tag,content)=>{const node=document.createElement(tag);if(content)node.textContent=content;return node};
@@ -142,7 +142,7 @@ function mount(host,{text,source,term,work}){
  const select=el("select");
  select.setAttribute("aria-label","Automatic translation language");
  for(const [value,name] of Object.entries(names)){const option=el("option",name);option.value=value;select.append(option)}
- select.value="en";label.append(select);
+ select.value=Object.hasOwn(names,targetLanguage)?targetLanguage:"en";label.append(select);
  const output=el("p","Translation loading…");output.setAttribute("role","status");output.style.whiteSpace="pre-wrap";
  const note=el("small","Machine translation, not a critical edition. Public source text may be sent to external translation services. Ancient Greek accuracy is limited.");
  note.style.cssText="display:block;opacity:.8;font-size:12px";
@@ -167,7 +167,8 @@ function mount(host,{text,source,term,work}){
  }
  retry.onclick=()=>void run(true);
  select.onchange=()=>void run(true);
- if("IntersectionObserver" in window){
+ if(immediate){queueMicrotask(()=>{if(block.isConnected&&!started)void run()});}
+ else if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{
    if(entries.some(e=>e.isIntersecting)){observer.disconnect();if(!started)void run()}
   },{rootMargin:"32px"});
