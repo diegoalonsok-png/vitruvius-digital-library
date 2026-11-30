@@ -165,7 +165,7 @@ def retrieve(root, question_vector, model, language="", work_id="", threshold=0.
             scores = (matrix @ q.T).flatten()
             for row, score in zip(rows,scores.tolist()):
                 scanned += 1
-                if (language and row["language"] != language) or (work_id and row["workId"] != work_id):
+                if (language and row["language"] != language) or (not language and row["language"] not in {"la","grc"}) or (work_id and row["workId"] != work_id):
                     continue
                 eligible += 1
                 if score < threshold:
