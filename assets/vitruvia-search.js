@@ -1651,7 +1651,10 @@ function display(rows,query,phase){
  const complementary=strictAcademic?ordered.filter(r=>academicEvidenceClass(r)==="context"):[];
  if(strictAcademic)ordered=ordered.filter(r=>academicEvidenceClass(r)!=="context");
  // Display verified general identity separately from scholarly evidence.
- const directContext=S.mode==="all"&&!siteFirst&&!S.facet?complementary.find(r=>r.type==="wikipedia"&&r.excerpt&&(r.preferredWiki||norm(r.title)===norm(query)||norm(r.title)===norm(window.VitruviaEntityResolver?.subject(query)))):null;
+ const documentaryIntent=codexIntent||locusIntent||textualIntent||!!window.VitruviaLocalPriority?.plan(query,S.lexicon)?.focused;
+ const directContext=S.mode==="all"&&!documentaryIntent&&!S.facet?complementary.find(r=>r.type==="wikipedia"&&r.excerpt&&(
+  /^Q[0-9]+$/.test(authorityId||"")?r.wikidataId===authorityId:
+  (r.preferredWiki||norm(r.title)===norm(query)||norm(r.title)===norm(window.VitruviaEntityResolver?.subject(query))))):null;
  if(directContext){const h=node("h3","vitruvia-result-group",S.lang==="en"?"Direct answer · encyclopedic context":S.lang==="fr"?"Réponse directe · contexte encyclopédique":"Respuesta directa · contexto enciclopédico");h.setAttribute("data-result-group","direct-context");list.append(h,cardFor(directContext));}
  const titles={...(RESULT_TEXT[S.lang]||RESULT_TEXT.es),context:S.lang==="en"?"Complementary context · not scholarly evidence":S.lang==="fr"?"Contexte complémentaire · hors preuve scientifique":"Contexto complementario · no es evidencia académica"};
  if(!document.getElementById("vitruvia-facet-style")){const st=document.createElement("style");st.id="vitruvia-facet-style";
@@ -1956,6 +1959,10 @@ async function search(){
   $("results-heading").textContent=S.lang==="en"?"Read the work":S.lang==="fr"?"Lire l’œuvre":"Leer la obra";
   $("result-state").textContent="";
   S.searchComplete=true;
+  $("result-state").dataset.searchId=String(id);
+  $("result-state").dataset.searchQuery=originalQuery;
+  $("result-state").dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
+  delete $("result-state").dataset.firstResultMs;
   window.VitruviaSearchSnapshot={query:q,rows:[],complete:true,searchId:id};
   history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode}));
   window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,originalQuery}}));
@@ -1987,7 +1994,8 @@ async function search(){
  // Reset once at query start; early authority results must retain their timing.
  const timingState=$("result-state");
  timingState.dataset.searchId=String(id);
- timingState.dataset.searchQuery=q;
+ timingState.dataset.searchQuery=originalQuery;
+ timingState.dataset.resolvedQuery=q;
  delete timingState.dataset.firstResultMs;delete timingState.dataset.completeMs;
  timingState.dataset.bm25="pending";timingState.dataset.e5="not-requested";timingState.dataset.torchRank=window.VitruviaTorchRank?.version||"unavailable";
  $("result-state").textContent="Identificando el tema y preparando fuentes académicas…";
@@ -2307,7 +2315,7 @@ async function search(){
  }
  if(!pending.length){remoteFinished=true;S.searchComplete=!!S.ready;display(rows,q,"Índice interno");return}
  let completed=0,updateTimer=null;
- const sourceWarnings=[];
+ const sourceWarnings=[],enrichedWorkIds=new Set();
  await Promise.all(pending.map(p=>p.then(value=>{
   if(id!==S.searchId)return;
   const incoming=value.rows||[];
@@ -2322,7 +2330,9 @@ async function search(){
   // catalogued manuscripts automatically, even when the author/title was not typed.
   const workIds=[...new Set(incoming.filter(r=>r.type==="passage"&&r.exactTextMatch&&r.workId).map(r=>r.workId))].slice(0,3);
   for(const workId of workIds){
+   if(enrichedWorkIds.has(workId))continue;
    const identified=S.works.find(w=>w.id===workId);if(!identified)continue;
+   enrichedWorkIds.add(workId);
    rows.push(...liveManuscripts(identified.title));
    const work=liveBooks(identified.title,false).find(w=>norm(w.title)===norm(identified.title));
    if(work)rows.push(work);
