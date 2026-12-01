@@ -92,16 +92,40 @@ def health():
             "downloads_allowed": ALLOW_DOWNLOAD,
             "embedding_model": EMBED_MODEL, "chat_model": CHAT_MODEL}
 
+def retrieve(body: ResearchRequest):
+    """Rank all supplied passages with E5 independently of generation."""
+    vectors = embeddings(["query: " + body.question] + ["passage: " + s.title + ". " + s.excerpt for s in body.sources])
+    return rank_vectors(vectors[0], vectors[1:])
+
+
+@app.post("/rank")
+def rank(body: ResearchRequest):
+    if not LOCK.acquire(blocking=False):
+        raise HTTPException(503, "Neural engine busy")
+    try:
+        ranked = retrieve(body)
+        return {"status": "ranked", "source_indices": ranked,
+                "engine": "pytorch", "embedding_model": EMBED_MODEL,
+                "generation_used": False}
+    except Exception:
+        raise HTTPException(503, "Local embedding model unavailable or inference failed")
+    finally:
+        LOCK.release()
+
+
 @app.post("/research")
 def research(body: ResearchRequest):
     if not LOCK.acquire(blocking=False):
         raise HTTPException(503, "Neural engine busy")
     try:
-        vectors = embeddings(["query: " + body.question] + ["passage: " + s.title + ". " + s.excerpt for s in body.sources])
-        ranked = rank_vectors(vectors[0], vectors[1:])[:6]
+        ranked = retrieve(body)[:6]
         selected = [body.sources[i] for i in ranked]
-        answer = synthesize(body.question, selected, body.language)
-        return {"status": "generated" if answer else "unverified", "answer": answer,
+        try:
+            answer = synthesize(body.question, selected, body.language)
+            status = "generated" if answer else "unverified"
+        except Exception:
+            answer, status = None, "retrieval_only"
+        return {"status": status, "answer": answer,
                 "source_indices": ranked, "citation_check": "format only; entailment not independently verified",
                 "engine": "pytorch", "embedding_model": EMBED_MODEL, "chat_model": CHAT_MODEL}
     except Exception:
