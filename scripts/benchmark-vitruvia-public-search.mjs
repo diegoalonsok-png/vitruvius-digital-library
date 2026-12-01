@@ -24,12 +24,12 @@ const testCases=[
 ];
 mkdirSync("reports",{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROME?{executablePath:process.env.CHROME}:{})});
-const now=new Date().toISOString(),report={schema:"vitruvia-public-query-benchmark-v2",date:now,base:BASE,
+const now=new Date().toISOString(),report={schema:"vitruvia-public-query-benchmark-v3",date:now,base:BASE,
  origin:"GitHub Actions Chromium · hosted Vitruvia · one cold navigation per query",
- caveat:"No son estadísticas de usuarios reales ni evaluación independiente de veracidad. Las coincidencias de nombre son pistas de relevancia, no un juicio filológico. Fuentes externas pueden tener disponibilidad variable.",
+ caveat:"No son estadísticas de usuarios reales ni evaluación independiente de veracidad. La latencia de coincidencia de título es sólo una aproximación a relevancia; no certifica exactitud. Las coincidencias de nombre son pistas de relevancia, no un juicio filológico. Fuentes externas pueden tener disponibilidad variable.",
  queries:[],failures:[]};
 const norm=t=>String(t||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
-const take=()=>Date.now();
+const take=()=>performance.now();
 const ms=(start,end)=>end===null?null:end-start;
 async function audit(c){
  const context=await browser.newContext({viewport:{width:1365,height:900},locale:"es-AR"});
@@ -37,23 +37,31 @@ async function audit(c){
  page.on("pageerror",e=>errors.push(e.message.slice(0,160)));
  page.on("response",r=>{if(r.status()>=400&&r.url().startsWith(origin+"/"))http.push(r.status()+" "+r.url().slice(0,150))});
  const url=BASE+"?q="+encodeURIComponent(c.term)+"&mode=all";
- const start=take(),row={term:c.term,type:c.type,url,expectedIdentity:c.aliases,code:null,domMs:null,loadMs:null,ttfbMs:null,firstResultMs:null,settledMs:null,completionObserved:false,emptyObserved:false,firstResultTitles:[],results:0,articleExcerpt:"",sourceLinks:0,academicLinks:0,rightRail:{visible:false,width:0,hasContent:false},hadExpectedIdentity:null,jsErrors:[],internalHTTPFailures:[],error:null};
+ const start=take(),row={term:c.term,type:c.type,url,expectedIdentity:c.aliases,code:null,domMs:null,loadMs:null,ttfbMs:null,firstResultMs:null,firstIdentityMatchMs:null,settledMs:null,completionObserved:false,emptyObserved:false,firstResultTitles:[],results:0,articleExcerpt:"",sourceLinks:0,academicLinks:0,rightRail:{visible:false,width:0,hasContent:false},hadExpectedIdentity:null,jsErrors:[],internalHTTPFailures:[],error:null};
  try{
   const r=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});row.code=r?.status()||null;
   const nav=await page.evaluate(()=>{const x=performance.getEntriesByType("navigation")[0];return {dom:x?.domContentLoadedEventEnd,load:x?.loadEventEnd,ttfb:x?.responseStart-x?.requestStart}});
   row.domMs=Math.round(nav.dom||0);row.ttfbMs=Math.round(nav.ttfb||0);
   // Only visible result cards or a substantive visible answer count.
   // Empty states and collapsed complementary records are not useful results.
-  await page.waitForFunction(()=>{
+  const visibleTask=page.waitForFunction(()=>{
    const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden";
    const cards=[...document.querySelectorAll("#result-list .result-card")].some(visible);
    const article=document.querySelector("#article-body");
    return cards||(visible(article)&&article.innerText.trim().length>120);
   },null,{timeout:17000}).then(()=>{row.firstResultMs=ms(start,take())}).catch(()=>{});
-  await page.waitForFunction(term=>{
+  const identityTask=page.waitForFunction(aliases=>{
+   const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+   const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility==="visible"&&!e.closest("details:not([open])");
+   const names=aliases.map(norm).filter(Boolean);
+   const titles=[...document.querySelectorAll("#result-list .result-card h3, #result-list .result-card h2")].filter(visible).map(e=>norm(e.innerText));
+   return titles.some(t=>names.some(n=>(" "+t+" ").includes(" "+n+" ")));
+  },c.aliases,{timeout:17000}).then(()=>{row.firstIdentityMatchMs=ms(start,take())}).catch(()=>{});
+  const completeTask=page.waitForFunction(term=>{
    const state=document.querySelector("#result-state"),list=document.querySelector("#result-list");
    return state?.dataset.searchQuery===term&&Number.isFinite(Number(state.dataset.completeMs))&&state.dataset.completeMs!==""&&state.dataset.completeMs!==undefined&&list?.getAttribute("aria-busy")==="false";
   },c.term,{timeout:15000}).then(()=>{row.completionObserved=true;row.settledMs=ms(start,take())}).catch(()=>{});
+  await Promise.all([visibleTask,identityTask,completeTask]);
   row.emptyObserved=await page.evaluate(()=>/No hay resultados|Sin resultados|No confirmed|Aucun résultat|No se recuperaron registros académicos/i.test(document.querySelector("#result-list")?.innerText||""));
   row.loadMs=Math.round((await page.evaluate(()=>performance.getEntriesByType("navigation")[0]?.loadEventEnd||0))||0);
   const result=await page.evaluate(()=>{
@@ -89,6 +97,8 @@ try{
   queries:report.queries.length,http200:report.queries.filter(q=>q.code===200).length,
   noJsErrors:report.queries.filter(q=>!q.jsErrors.length).length,
   firstResultObserved:report.queries.filter(q=>q.firstResultMs!==null).length,
+  firstIdentityMatchObserved:report.queries.filter(q=>q.firstIdentityMatchMs!==null).length,
+  p50FirstIdentityMatchMs:percentile("firstIdentityMatchMs",.5),p95FirstIdentityMatchMs:percentile("firstIdentityMatchMs",.95),
   completionObserved:report.queries.filter(q=>q.completionObserved).length,
   emptyObserved:report.queries.filter(q=>q.emptyObserved).length,
   p50CompleteMs:percentile("settledMs",.5),p95CompleteMs:percentile("settledMs",.95),
