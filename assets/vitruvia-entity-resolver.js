@@ -559,10 +559,21 @@ async function fastResolve(query,q,lang){
  if(!candidates.length||Date.now()>=deadline)return null;
  try{
   const rows=await fastTitles(candidates,language,ms());
-  const hits=candidates.map(candidate=>rows.find(r=>accepted(r)&&[r.canonical,...r.aliases].some(n=>norm(n)===norm(candidate)))).filter(Boolean);
-  const unique=[...new Map(hits.map(r=>[r.pageid,r])).values()];
-  if(unique.length>1&&distance(norm(target),norm(unique[0].canonical))===distance(norm(target),norm(unique[1].canonical)))return null;
-  const hit=unique[0];
+  // Compare the matched candidate spelling, not the canonical redirect target.
+  // Distinct entities tied at the best edit distance remain ambiguous.
+  const matches=new Map();
+  for(const candidate of candidates){
+   const score=distance(norm(target),norm(candidate));
+   for(const row of rows){
+    if(!accepted(row)||![row.canonical,...row.aliases].some(n=>norm(n)===norm(candidate)))continue;
+    const id=row.pageid??row.url;
+    const previous=matches.get(id);
+    if(!previous||score<previous.score)matches.set(id,{row,score});
+   }
+  }
+  const unique=[...matches.values()].sort((a,b)=>a.score-b.score);
+  if(unique.length>1&&unique[0].score===unique[1].score)return null;
+  const hit=unique[0]?.row;
   if(hit)return {...hit,spellingMatch:norm(target)===norm(hit.canonical)?null:target};
  }catch{}
  return null;
