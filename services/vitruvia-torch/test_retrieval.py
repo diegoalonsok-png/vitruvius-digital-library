@@ -37,6 +37,20 @@ class RetrievalContract(unittest.TestCase):
         self.assertEqual(core.rank_vectors(q, p), [0, 1, 2, 3])
         self.assertEqual(core.rank_vectors(q, p * 100), [0, 1, 2, 3])
 
+    def test_duplicate_passages_encode_once_and_preserve_indices(self):
+        payload = dict(self.body)
+        payload["sources"] = [self.body["sources"][0], self.body["sources"][1], self.body["sources"][0]]
+        request = core.ResearchRequest(**payload)
+        vectors = torch.tensor([[1., 0.], [1., 0.], [0., 1.]])
+        with patch.object(core, "embeddings", return_value=vectors) as encode:
+            self.assertEqual(core.retrieve(request), [0, 2, 1])
+            self.assertEqual(len(encode.call_args.args[0]), 3)
+
+    def test_malformed_embedding_batch_is_rejected(self):
+        with patch.object(core, "embeddings", return_value=torch.ones(2, 2)):
+            with self.assertRaises(ValueError):
+                core.retrieve(core.ResearchRequest(**self.body))
+
     def test_rank_without_generation(self):
         with patch.object(core, "embeddings", return_value=self.vectors), patch.object(core, "synthesize", side_effect=AssertionError("must not generate")) as gen:
             response = self.client.post("/rank", json=self.body)
