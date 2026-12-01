@@ -31,7 +31,8 @@ function frequencyPlan(raw){
  const unsupported=/\b(?:declinaciones|flexionadas|lema|lemma|inflections|castellano|espa[nñ]ol|ingl[eé]s|franc[eé]s|griego|greek|translations?|traducci[oó]n)\b/i.test(q);
  return {kind:"classical-research",subject:q,question:q,actions:[{kind:"frequency",word:m[1],edition,unsupported}]};
 }
-const frequencyEditions={"recensio-es":"Kurilo V514","recensio-fr":"Kurilo V554","theory-en":"Kurilo V297"};
+const frequencyEditions={"recensio-es":"Kurilo V514","recensio-fr":"Kurilo V554","theory-en":"Kurilo V297",krohn:"Fritz Krohn 1912",rose:"Valentin Rose 1899"};
+const historicalFrequency={krohn:{edition:"krohn-1912",path:"data/critical-editions/krohn-1912-tei-loci.json"},rose:{edition:"rose-1899",path:"data/critical-editions/rose-1899-transcribed-loci.json"}};
 function literalCount(passages,word){
  const key=word.normalize("NFC").toLowerCase();
  let total=0;const hits=[];
@@ -44,16 +45,17 @@ function literalCount(passages,word){
 }
 async function frequencyAnswer(a,locale,signal){
  const tr=(es,en,fr)=>locale==="en"?en:locale==="fr"?fr:es;
- const reader="lector-bilingue.html?edition="+encodeURIComponent(frequencyEditions[a.edition]?a.edition:"recensio-es");
+ const historical=historicalFrequency[a.edition];
+ const reader=historical?"apparatus-bude.html?edition="+encodeURIComponent(historical.edition):"lector-bilingue.html?edition="+encodeURIComponent(frequencyEditions[a.edition]?a.edition:"recensio-es");
  const name=frequencyEditions[a.edition];
- if(!name||a.unsupported)return [row(tr("Recuento no disponible para esta modalidad","Count unavailable for this request","Comptage indisponible pour cette demande"),tr("No se sustituye una edición histórica por otra ni se confunden formas literales con lemas o traducciones. Seleccione Kurilo V514, V554 o V297 y una forma latina literal.","No edition substitution or mixing of exact forms, lemmas and translations. Choose Kurilo V514, V554 or V297 and an exact Latin form.","Aucune substitution d’édition ni confusion entre forme, lemme et traduction. Choisissez Kurilo V514, V554 ou V297 et une forme latine exacte."), "bibliotheca-graeca-latina.html?work=vitruvius","Bibliotheca",{partial:true})];
+ if(!name||a.unsupported)return [row(tr("Recuento no disponible para esta modalidad","Count unavailable for this request","Comptage indisponible pour cette demande"),tr("No se sustituye una edición histórica por otra ni se confunden formas literales con lemas o traducciones. Seleccione una edición y una forma latina literal.","No edition substitution or mixing of exact forms, lemmas and translations. Choose an edition and an exact Latin form.","Aucune substitution d’édition ni confusion entre forme, lemme et traduction. Choisissez une édition et une forme latine exacte."), "bibliotheca-graeca-latina.html?work=vitruvius","Bibliotheca",{partial:true})];
  try{
-  const path="data/structured/"+a.edition+".json";
+  const path=historical?.path||("data/structured/"+a.edition+".json");
   const data=await (root.VitruviaData?.json(path,{signal,timeoutMs:5000})||fetch(path,{signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}));
-  if(data.edition!==a.edition||!Array.isArray(data.passages)||!data.passages.length)throw Error("Edition unavailable");
+  if(data.edition!==(historical?.edition||a.edition)||!Array.isArray(data.passages)||!data.passages.length||(historical&&data.passages.length!==731))throw Error("Edition unavailable or incomplete");
   const result=literalCount(data.passages,a.word);
   const details=result.hits.map(h=>h.locus+" ("+h.count+")").join(" · ");
-  return [row("«"+a.word+"» · "+result.total+" "+tr("apariciones","occurrences","occurrences")+" · "+name,tr("Recuento literal del campo latino, sin distinguir mayúsculas, sin flexiones ni traducciones. Pasajes examinados: ","Exact Latin field count, case-insensitive, excluding inflections and translations. Passages examined: ","Comptage exact du champ latin, sans distinction de casse, hors flexions et traductions. Passages examinés : ")+data.passages.length+". "+tr("Loci (recuento): ","Loci (count): ","Loci (nombre) : ")+(details||"—"),reader,name,{workId:"vitruvius",exactCount:result.total,frequencyHits:result.hits,passagesExamined:data.passages.length}),...result.hits.slice(0,50).map(h=>row("De architectura · "+h.locus,h.count+" "+tr("apariciones de la forma exacta","occurrences of the exact form","occurrences de la forme exacte"),reader+"&locus="+encodeURIComponent(h.locus),name,{workId:"vitruvius",locus:h.locus}))];
+  return [row("«"+a.word+"» · "+result.total+" "+tr("apariciones","occurrences","occurrences")+" · "+name,tr("Recuento literal del campo latino, sin distinguir mayúsculas, sin flexiones ni traducciones. Pasajes examinados: ","Exact Latin field count, case-insensitive, excluding inflections and translations. Passages examined: ","Comptage exact du champ latin, sans distinction de casse, hors flexions et traductions. Passages examinés : ")+data.passages.length+". "+(historical?tr("Transcripción digital indexada; cotejo integral del impreso pendiente. ","Indexed digital transcription; full collation with print pending. ","Transcription numérique indexée ; collation intégrale de l’imprimé à vérifier. "):"")+tr("Loci (recuento): ","Loci (count): ","Loci (nombre) : ")+(details||"—"),reader,name,{workId:"vitruvius",exactCount:result.total,frequencyHits:result.hits,passagesExamined:data.passages.length}),...result.hits.slice(0,50).map(h=>row("De architectura · "+h.locus,h.count+" "+tr("apariciones de la forma exacta","occurrences of the exact form","occurrences de la forme exacte"),reader+"&locus="+encodeURIComponent(h.locus),name,{workId:"vitruvius",locus:h.locus}))];
  }catch(error){return [row(tr("Recuento no verificado","Unverified count","Comptage non vérifié"),tr("No se pudo leer el archivo íntegro de la edición seleccionada; no se informa un cero ni una estimación.","The complete selected edition file could not be read; no zero or estimate is reported.","Le fichier complet de l’édition choisie n’a pas pu être lu ; aucun zéro ni estimation n’est indiqué."),reader,name,{partial:true})]}
 }
 function plan(raw){
