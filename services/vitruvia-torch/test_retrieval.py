@@ -62,7 +62,16 @@ class RetrievalContract(unittest.TestCase):
             answer = self.client.post("/research", json=payload)
             self.assertEqual(answer.status_code, 200)
             self.assertEqual(answer.json()["source_indices"], [0, 2])
+            self.assertEqual(answer.json()["citation_sources"], {"1": 0, "2": 2})
             self.assertEqual(len(gen.call_args.args[1]), 2)
+
+    def test_citations_follow_reranked_source_indices(self):
+        vectors = torch.tensor([[1., 0.], [0., 1.], [-1., 0.], [1., 0.]])
+        with patch.object(core, "embeddings", return_value=vectors), patch.object(core, "synthesize", return_value="Respuesta [1]"):
+            response = self.client.post("/research", json=self.body)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["source_indices"], [2, 0, 1])
+            self.assertEqual(response.json()["citation_sources"], {"1": 2, "2": 0, "3": 1})
 
     def test_rank_without_generation(self):
         with patch.object(core, "embeddings", return_value=self.vectors), patch.object(core, "synthesize", side_effect=AssertionError("must not generate")) as gen:
