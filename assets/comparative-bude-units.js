@@ -194,8 +194,8 @@ async function render(query){
  const grid=E("div",null,"bude-grid");grid.append(card("Textus Latinus · "+BIB.v514,p?.latin,"la"));
  if(data.fr?.loadError)grid.append(E("p","El índice francés V554 no pudo cargarse en esta solicitud: "+data.fr.loadError+". La edición está catalogada en los archivos del proyecto; consultar sus fuentes documentales.","bude-note"));
  for(const [id,title,lang] of [["es","Interpretatio Hispanica · "+BIB.v514,"es"],["fr","Interpretatio Gallica · "+BIB.v554,"fr"],["en","Interpretatio Anglica · "+BIB.v297,"en"]]){
-  const t=data[id].passages.find(x=>x.locus===locus)?.translation||"";
-  grid.append(card(title,/^\s*(apparatus criticus|critical apparatus)\s*\(/i.test(t)?"Entrada de aparato; no traducción alineada.":t,lang));
+  const grouped=id==="en"?({"7.7.2":"7.7.1","7.7.3":"7.7.1","7.7.5":"7.7.4"})[locus]:null,entry=data[id].passages.find(x=>x.locus===locus)||(grouped?data[id].passages.find(x=>x.locus===grouped):null),t=entry?.translation||"";
+  grid.append(card(title+(grouped&&entry?" · bloque conjunto "+entry.locus+"–"+entry.book+"."+entry.chapter+"."+entry.section_end+" (no traducción individual)":""),/^\s*(apparatus criticus|critical apparatus)\s*\(/i.test(t)?"Entrada de aparato; no traducción alineada.":t,lang));
  }
  root.append(E("h3","Vitr., De architectura "+fmt(locus)));root.append(grid);
  // Comparación textual completa para cada locus, independiente del aparato de variantes.
