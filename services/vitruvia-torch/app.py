@@ -123,12 +123,28 @@ def rank(body: ResearchRequest):
         LOCK.release()
 
 
+def unique_evidence(sources, ranked, limit=6):
+    """Keep the highest-ranked copy of each identical evidence passage."""
+    seen = set()
+    selected = []
+    for i in ranked:
+        source = sources[i]
+        key = (source.title, source.excerpt)
+        if key in seen:
+            continue
+        seen.add(key)
+        selected.append(i)
+        if len(selected) >= limit:
+            break
+    return selected
+
+
 @app.post("/research")
 def research(body: ResearchRequest):
     if not LOCK.acquire(blocking=False):
         raise HTTPException(503, "Neural engine busy")
     try:
-        ranked = retrieve(body)[:6]
+        ranked = unique_evidence(body.sources, retrieve(body), limit=6)
         selected = [body.sources[i] for i in ranked]
         try:
             answer = synthesize(body.question, selected, body.language)
