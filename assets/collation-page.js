@@ -153,7 +153,8 @@ async function show(locus){
  // Cuadros de lectura sin nuevos visores: reutilizan los mismos JSON por locus.
  const grid=el("section","coll-translation-grid");grid.setAttribute("aria-label","Traducciones disponibles del pasaje");
  for(const spec of translations){
-  const passage=spec.byLocus.get(locus);
+  const grouped=spec.id==="theory-en"?({"7.7.2":"7.7.1","7.7.3":"7.7.1","7.7.5":"7.7.4"})[locus]:null;
+  const passage=spec.byLocus.get(locus)||(grouped?spec.byLocus.get(grouped):null);
   // V297 10.1.1 is indexed as an apparatus note, not a translated passage.
   // Do not present philological commentary as the English translation.
   const translation=String(passage?.translation||"").trim();
@@ -172,7 +173,7 @@ async function show(locus){
   }
   const card=el("article","coll-translation");
   card.lang=spec.lang;
-  const passageText=el("p",null,translation);card.append(el("h3",null,spec.label),passageText);addReadTools(card,passageText,locus,spec.id);
+  const passageText=el("p",null,translation);card.append(el("h3",null,spec.label),passageText);if(grouped&&passage)card.insertBefore(el("p","coll-warning","V297: bloque conjunto "+passage.locus+"–"+passage.book+"."+passage.chapter+"."+passage.section_end+"; no traducción individual."),passageText);addReadTools(card,passageText,locus,spec.id);
   const a=el("a",null,"Abrir en el lector existente →");
   a.href="lector-bilingue.html?edition="+encodeURIComponent(spec.id)+"&locus="+encodeURIComponent(locus);
   card.append(a);grid.append(card);
