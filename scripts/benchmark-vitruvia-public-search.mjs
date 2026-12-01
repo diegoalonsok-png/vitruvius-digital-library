@@ -4,11 +4,11 @@
  * Reports observations, not ground-truth precision, and never fabricates ranking scores.
  */
 import {chromium} from "playwright";
-import {mkdirSync,writeFileSync} from "node:fs";
+import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
 const BASE=process.env.VITRUVIA_BENCH_BASE||"https://vitruvius-digital-library.org/vitruvia";
 const origin=new URL(BASE).origin;
 const searchOnly=process.env.VITRUVIA_SEARCH_ONLY==="1";
-const testCases=[
+const defaultCases=[
  {term:"Akhenaten",type:"egyptian-person",aliases:["Akhenaten","Akenatón","Ajenatón","Akhenatón"]},
  {term:"Cicerón",type:"classical-person",aliases:["Cicerón","Cicero"]},
  {term:"Vitruvio",type:"classical-person",aliases:["Vitruvio","Vitruvius"]},
@@ -22,9 +22,13 @@ const testCases=[
  {term:"Nilo",type:"geography",aliases:["Nilo","Nile"]},
  {term:"Julius Caesar",type:"historical-person",aliases:["Julius Caesar","Julio César","César"]}
 ];
+const ambiguity=process.env.VITRUVIA_AMBIGUITY==="1";
+const fixture=ambiguity?JSON.parse(readFileSync(new URL("./fixtures/vitruvia-ambiguity-100.json",import.meta.url),"utf8")):null;
+if(ambiguity&&(fixture.cases.length!==100||new Set(fixture.cases.map(c=>c.id)).size!==100))throw Error("Invalid ambiguity fixture");
+const testCases=ambiguity?fixture.cases.map(c=>({term:c.term,type:c.category,aliases:c.referenceSenses,caseId:c.id})):defaultCases;
 mkdirSync("reports",{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROME?{executablePath:process.env.CHROME}:{})});
-const now=new Date().toISOString(),report={schema:"vitruvia-public-query-benchmark-v3",date:now,base:BASE,
+const now=new Date().toISOString(),report={schema:"vitruvia-public-query-benchmark-v3",date:now,base:BASE,fixture:ambiguity?"ambiguity-100":"default-12",
  origin:"GitHub Actions Chromium · hosted Vitruvia · one cold navigation per query",
  caveat:"No son estadísticas de usuarios reales ni evaluación independiente de veracidad. La latencia de coincidencia de título es sólo una aproximación a relevancia; no certifica exactitud. Las coincidencias de nombre son pistas de relevancia, no un juicio filológico. Fuentes externas pueden tener disponibilidad variable.",
  queries:[],failures:[]};
@@ -37,7 +41,7 @@ async function audit(c){
  page.on("pageerror",e=>errors.push(e.message.slice(0,160)));
  page.on("response",r=>{if(r.status()>=400&&r.url().startsWith(origin+"/"))http.push(r.status()+" "+r.url().slice(0,150))});
  const url=BASE+"?q="+encodeURIComponent(c.term)+"&mode=all";
- const start=take(),row={term:c.term,type:c.type,url,expectedIdentity:c.aliases,code:null,domMs:null,loadMs:null,ttfbMs:null,firstResultMs:null,firstIdentityMatchMs:null,settledMs:null,completionObserved:false,emptyObserved:false,firstResultTitles:[],results:0,articleExcerpt:"",sourceLinks:0,academicLinks:0,rightRail:{visible:false,width:0,hasContent:false},hadExpectedIdentity:null,jsErrors:[],internalHTTPFailures:[],error:null};
+ const start=take(),row={term:c.term,type:c.type,caseId:c.caseId||null,url,expectedIdentity:c.aliases,code:null,domMs:null,loadMs:null,ttfbMs:null,firstResultMs:null,firstIdentityMatchMs:null,settledMs:null,completionObserved:false,emptyObserved:false,firstResultTitles:[],results:0,articleExcerpt:"",sourceLinks:0,academicLinks:0,rightRail:{visible:false,width:0,hasContent:false},hadExpectedIdentity:null,jsErrors:[],internalHTTPFailures:[],error:null};
  try{
   const r=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});row.code=r?.status()||null;
   const nav=await page.evaluate(()=>{const x=performance.getEntriesByType("navigation")[0];return {dom:x?.domContentLoadedEventEnd,load:x?.loadEventEnd,ttfb:x?.responseStart-x?.requestStart}});
