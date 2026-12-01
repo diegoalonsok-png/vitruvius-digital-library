@@ -18,6 +18,25 @@ class RetrievalContract(unittest.TestCase):
         self.assertEqual(core.rank_vectors(self.vectors[0], self.vectors[1:]), [0, 1, 2])
         self.assertEqual(core.rank_vectors(torch.tensor([1., 0.]), torch.tensor([[1., 0.], [1., 0.]])), [0, 1])
 
+    def test_invalid_vectors_are_rejected(self):
+        q = torch.tensor([1., 0.])
+        p = torch.tensor([[1., 0.], [.5, .5], [0., 1.], [-1., 0.]])
+        cases = [(torch.zeros(2), p), (q, torch.zeros(1, 2)),
+                 (q, torch.tensor([[float("nan"), 0.]])),
+                 (q, torch.tensor([[float("inf"), 0.]])),
+                 (q, torch.empty(0, 2)), (q, torch.ones(1, 3)),
+                 (q.reshape(1, 2), p), (torch.empty(0), torch.empty(1, 0))]
+        for a, b in cases:
+            with self.subTest(query_shape=a.shape, passage_shape=b.shape):
+                with self.assertRaises(ValueError):
+                    core.rank_vectors(a, b)
+
+    def test_cosine_scale_invariance(self):
+        q = torch.tensor([1., 0.])
+        p = torch.tensor([[1., 0.], [.5, .5], [0., 1.], [-1., 0.]])
+        self.assertEqual(core.rank_vectors(q, p), [0, 1, 2, 3])
+        self.assertEqual(core.rank_vectors(q, p * 100), [0, 1, 2, 3])
+
     def test_rank_without_generation(self):
         with patch.object(core, "embeddings", return_value=self.vectors), patch.object(core, "synthesize", side_effect=AssertionError("must not generate")) as gen:
             response = self.client.post("/rank", json=self.body)
