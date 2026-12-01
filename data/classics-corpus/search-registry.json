@@ -1,9 +1,9 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1327,
- "works": 986,
+ "count": 1340,
+ "works": 999,
  "entries": [
   {
    "workId": "aeneas-tacticus-poliorketika",
@@ -5820,6 +5820,45 @@
    "passages": 36
   },
   {
+   "workId": "cts-tlg0044-tlg001",
+   "author": "Antiochus Epistolographus",
+   "title": "Epistulae",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0044-tlg001-grc-6b43319ec203c708.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0044-tlg001&lang=grc&edition=6b43319ec203c708",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0044.tlg001.1st1K-grc1",
+   "sha256": "6b43319ec203c70855dc5636e958fab9d81fb6b8ffdc8134029cde881bd1ccd6",
+   "passages": 2
+  },
+  {
+   "workId": "cts-tlg0045-tlg001",
+   "author": "Artaxerxis Epistulae",
+   "title": "Epistulae",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0045-tlg001-grc-16b675725c1fd3e9.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0045-tlg001&lang=grc&edition=16b675725c1fd3e9",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0045.tlg001.1st1K-grc1",
+   "sha256": "16b675725c1fd3e9616ab930701cb9a763952491da36eacec05359f6a4f416bd",
+   "passages": 4
+  },
+  {
+   "workId": "cts-tlg0046-tlg001",
+   "author": "Niciae Epistula",
+   "title": "Epistula",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0046-tlg001-grc-38020e18e4c65a74.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0046-tlg001&lang=grc&edition=38020e18e4c65a74",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0046.tlg001.1st1K-grc1",
+   "sha256": "38020e18e4c65a74bec57a8c9a2e62156be996271bf4385ac760d84971c29245",
+   "passages": 2
+  },
+  {
    "workId": "cts-tlg0057-tlg001",
    "author": "Galeno",
    "title": "Adhortatio ad artes addiscendas",
@@ -8168,6 +8207,19 @@
    "passages": 27
   },
   {
+   "workId": "cts-tlg0062-tlg037",
+   "author": "Luciano de Samósata",
+   "title": "Rhetorum praeceptor",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg037-grc-b23980a6fe98f20c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg037&lang=grc&edition=b23980a6fe98f20c",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg037.perseus-grc2",
+   "sha256": "b23980a6fe98f20c0469f23979680a95f7f23869278b9558f38f19b3ab595c0b",
+   "passages": 36
+  },
+  {
    "workId": "cts-tlg0062-tlg038",
    "author": "Luciano de Samósata",
    "title": "Alexander",
@@ -9231,6 +9283,84 @@
    "passages": 62
   },
   {
+   "workId": "cts-tlg0093-tlg010x04",
+   "author": "Teofrasto",
+   "title": "De Lassitudine",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0093-tlg010x04-grc-fd57078bbd998365.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0093-tlg010x04&lang=grc&edition=fd57078bbd998365",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0093.tlg010x04.1st1K-grc1",
+   "sha256": "fd57078bbd9983655ba3e81dd99633b18bd109c43ab3c39c479694d16c5e660c",
+   "passages": 18
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x05",
+   "author": "Teofrasto",
+   "title": "De Vertigine",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0093-tlg010x05-grc-5e793e6ec192167c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0093-tlg010x05&lang=grc&edition=5e793e6ec192167c",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0093.tlg010x05.1st1K-grc1",
+   "sha256": "5e793e6ec192167cce96f313f978f7f4032a8dcf314b2b73a1947e4c13f71f57",
+   "passages": 13
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x06",
+   "author": "Teofrasto",
+   "title": "De Sudore",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0093-tlg010x06-grc-dc167fc45565ee11.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0093-tlg010x06&lang=grc&edition=dc167fc45565ee11",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0093.tlg010x06.1st1K-grc1",
+   "sha256": "dc167fc45565ee11c13d427d616ae44c9a6f11d061f59e8752f2d16106e84c0e",
+   "passages": 40
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x07",
+   "author": "Teofrasto",
+   "title": "De Animi Defectione",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0093-tlg010x07-grc-a8fa89c29040e3ee.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0093-tlg010x07&lang=grc&edition=a8fa89c29040e3ee",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0093.tlg010x07.1st1K-grc1",
+   "sha256": "a8fa89c29040e3ee3c4b40d7cc7d04817efab21c9c01b5b52bee6d4a065bf56d",
+   "passages": 7
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x08",
+   "author": "Teofrasto",
+   "title": "De Nervorum Resolutione",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0093-tlg010x08-grc-db4f00e59e0455db.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0093-tlg010x08&lang=grc&edition=db4f00e59e0455db",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0093.tlg010x08.1st1K-grc1",
+   "sha256": "db4f00e59e0455dbefde44a2772b07c7c495ae12eb93060574c6cc7314eadecd",
+   "passages": 1
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x09",
+   "author": "Teofrasto",
+   "title": "Fragmenta varia",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0093-tlg010x09-grc-f50e85efad9e3d6e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0093-tlg010x09&lang=grc&edition=f50e85efad9e3d6e",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0093.tlg010x09.1st1K-grc1",
+   "sha256": "f50e85efad9e3d6e7d17db8db29157cd525b92d3343289f850db03520ea8a279",
+   "passages": 437
+  },
+  {
    "workId": "cts-tlg0094-tlg001",
    "author": "Pseudo-Plutarco",
    "title": "De Fluviis",
@@ -9268,6 +9398,45 @@
    "sourceUrn": "urn:cts:greekLit:tlg0094.tlg003.perseus-grc2",
    "sha256": "8c67fde5396202cfc042d79f0a360daad013291dad4af72561f43a295aa7b78b",
    "passages": 657
+  },
+  {
+   "workId": "cts-tlg0099-tlg004",
+   "author": "Estrabón",
+   "title": "Geographiae Chrestomathia",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0099-tlg004-grc-ca7afe5acafb91bc.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0099-tlg004&lang=grc&edition=ca7afe5acafb91bc",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0099.tlg004.1st1K-grc1",
+   "sha256": "ca7afe5acafb91bc831eedb850aabf2b29b3fcdc69a1f88901085c1b264389ff",
+   "passages": 851
+  },
+  {
+   "workId": "cts-tlg0363-tlg007",
+   "author": "Claudio Ptolomeo",
+   "title": "Tetrabiblos",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0363-tlg007-grc-d935b1c8d77b4e6a.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0363-tlg007&lang=grc&edition=d935b1c8d77b4e6a",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0363.tlg007.perseus-grc2",
+   "sha256": "d935b1c8d77b4e6a498555579cf0b13e0057e75be05b38fd6dfa35127e0172f3",
+   "passages": 70
+  },
+  {
+   "workId": "cts-tlg0363-tlg011",
+   "author": "Claudio Ptolomeo",
+   "title": "Musica",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0363-tlg011-grc-438791372f168cac.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0363-tlg011&lang=grc&edition=438791372f168cac",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0363.tlg011.1st1K-grc1",
+   "sha256": "438791372f168cac1e6251e6883052a297f3b414ab714eae807f59bd47d53710",
+   "passages": 33
   },
   {
    "workId": "cts-tlg0530-tlg005",
