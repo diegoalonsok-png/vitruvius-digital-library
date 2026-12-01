@@ -417,11 +417,11 @@ function load(locus){
  set("#left-locus",format(locus));set("#right-locus",format(locus));
  const edition=$("#edition").value,roseText=roseDigital?.get(locus)||collation?.loci?.[locus]?.["rose-1899"]?.text;
  set("#latin",edition==="rose"?(roseText||"No existe texto digital Rose para este locus; consultar el facsímil."):passage.latin||"Texto latino no documentado");
- const lang=$("#translation-edition").value,trow=translations[lang]?.passages?.find(x=>x.locus===locus);
+ const lang=$("#translation-edition").value,grouped=lang==="en"?({"7.7.2":"7.7.1","7.7.3":"7.7.1","7.7.5":"7.7.4"})[locus]:null,trow=translations[lang]?.passages?.find(x=>x.locus===locus)||(grouped?translations[lang]?.passages?.find(x=>x.locus===grouped):null);
  set("#translation",trow?.translation||"Traducción no disponible para este locus en la versión seleccionada.");
  const trMeta={es:["Traducción castellana","KURILO · V514"],fr:["Traduction française","KURILO · V554"],en:["English translation","KURILO · V297"]}[lang];
  set("#translation-heading",trMeta[0]);document.querySelector("#translation-leaf").lang=lang;
- document.querySelector("#translation-leaf .ab-edition").textContent=trMeta[1]+" · traducción independiente de Rose y Krohn";
+ document.querySelector("#translation-leaf .ab-edition").textContent=trMeta[1]+" · traducción independiente de Rose y Krohn"+(grouped&&trow?" · bloque conjunto "+trow.locus+"–"+trow.book+"."+trow.chapter+"."+trow.section_end+" (no traducción individual)":"");
  const c=collation?.loci?.[locus]||{};
  // Visible ecdotic labels must follow the locus, independent of saved scroll positions.
  // Alignment percentages are machine measurements, not verified manuscript readings.

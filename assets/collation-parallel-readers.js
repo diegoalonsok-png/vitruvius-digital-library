@@ -61,7 +61,7 @@ function highlighted(element,text,query){
 }
 function render(cardId){
  const x=state.get(cardId);if(!x)return;
- const selected=editions.find(e=>e.lang===x.lang),record=index.get(selected.key)?.get(current);
+ const selected=editions.find(e=>e.lang===x.lang),grouped=selected.key==="theory-en"?({"7.7.2":"7.7.1","7.7.3":"7.7.1","7.7.5":"7.7.4"})[current]:null,record=index.get(selected.key)?.get(current)||(grouped?index.get(selected.key)?.get(grouped):null);
  const value=String(record?.[selected.field]||"").trim();
  x.content.replaceChildren();x.content.lang=x.lang;
  const title=make("p",null,value||"No hay un pasaje alineado y verificable para este locus en esta versión. Consulta el lector de la edición.");
@@ -74,7 +74,7 @@ function render(cardId){
    x.content.append(make("p","coll-parallel-note","Subrayado personal: "+phrase))
   }
  }
- x.note.textContent=(record?"Pasaje indexado por locus "+current+". ":"Sin pasaje alineado para "+current+". ")+
+ x.note.textContent=(record?(grouped?"V297: bloque conjunto "+record.locus+"–"+record.book+"."+record.chapter+"."+record.section_end+"; no traducción individual. ":"Pasaje indexado por locus "+current+". "):"Sin pasaje alineado para "+current+". ")+
  "Texto editorial de Diego Kurilo. La imagen del facsímil se propone mediante el índice de ese mismo PDF. Al recorrer imágenes manualmente, este texto conserva el locus seleccionado.";
 }
 function build(card,n){

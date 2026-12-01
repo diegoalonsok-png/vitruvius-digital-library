@@ -100,6 +100,20 @@
           "amended_in_version": "corrección publicada en la fe de erratas; fuente histórica conservada para una emisión revisada identificada",
           "status": "errata_publicada_sin_modificar_pdf",
           "severity": "moderado"
+        },
+        {
+          "id": "V297-4.3.10-entasis-pronaos",
+          "version": "V297",
+          "locus_or_page": "IV.3.10 · DOCX, párrs. 3385–3387 (índices desde cero); PDF anterior p. 545; PDF revisado p. 551 (impresa 537)",
+          "kind": "error_de_traduccion_y_omision_en_indice",
+          "reading_printed": "As for the addition to it, whereby half is added, as is recorded in the third volume on Ionic matters, so too it is carried over in these. Since the external appearance of the symmetrical, Corinthian, Doric and Ionic cells has been recorded, it is also necessary to explain the internal distribution of the cells and their inclinations.",
+          "reading_corrected": "As for the swelling by which the column is enlarged at its middle, the directions set out for Ionic columns in the third book are to be applied to these as well. Since the external proportions of the Corinthian, Doric and Ionic orders have been described, it is necessary also to explain the internal arrangements of the cellae and pronaos.",
+          "rationale": "Media se refiere al centro de la columna, no a una mitad añadida; symmetriarum se refiere a proporciones, y pronaos no significa inclinaciones. La segunda frase estaba en el original impreso pero faltaba en el índice digital. Se conserva el latín.",
+          "evidence": "DOCX original V297, SHA-256 5812cbc7c9c246db46a2e66d9e9291307afc03d6a7d3349eeb7ab80260b11c99, párrs. 3385–3387; DOCX revisado SHA-256 8c7b2a62ce0696a21f75601b132cac72b6b0ac1ef64d0a53a970ceb5579ad954; PDF de Pages revisado, 1057 páginas, SHA-256 c1b8ff6a2afe426eb37632c09502f9e6e1992030d16300aa488cd426d5a4c145, p. 551, inspección visual. El PDF público anterior aún no se ha sustituido.",
+          "date": "2026-12-01",
+          "amended_in_version": "Índice digital corregido; DOCX y PDF revisados verificados, pendientes de sustitución pública y reindexación de páginas",
+          "status": "errata_publicada_sin_modificar_pdf",
+          "severity": "moderado"
         }
       ]
     }
@@ -118,7 +132,7 @@
     "status",
     "severity"
   ],
-  "note": "6 erratas de libro documentadas, 3 casos de revisión y 12 correcciones digitales separadas. Los originales publicados se conservan.",
+  "note": "7 erratas de libro documentadas, 3 casos de revisión y 12 correcciones digitales separadas. Los originales publicados se conservan.",
   "review_queue": [
     {
       "id": "V297-9.2.1-duplicacion",
