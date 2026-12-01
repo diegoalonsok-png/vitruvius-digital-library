@@ -1632,6 +1632,9 @@ function display(rows,query,phase){
  }
  const complementary=strictAcademic?ordered.filter(r=>academicEvidenceClass(r)==="context"):[];
  if(strictAcademic)ordered=ordered.filter(r=>academicEvidenceClass(r)!=="context");
+ // Display verified general identity separately from scholarly evidence.
+ const directContext=S.mode==="all"&&!siteFirst&&!S.facet?complementary.find(r=>r.type==="wikipedia"&&r.excerpt&&(r.preferredWiki||norm(r.title)===norm(query)||norm(r.title)===norm(window.VitruviaEntityResolver?.subject(query)))):null;
+ if(directContext){const h=node("h3","vitruvia-result-group",S.lang==="en"?"Direct answer · encyclopedic context":S.lang==="fr"?"Réponse directe · contexte encyclopédique":"Respuesta directa · contexto enciclopédico");h.setAttribute("data-result-group","direct-context");list.append(h,cardFor(directContext));}
  const titles={...(RESULT_TEXT[S.lang]||RESULT_TEXT.es),context:S.lang==="en"?"Complementary context · not scholarly evidence":S.lang==="fr"?"Contexte complémentaire · hors preuve scientifique":"Contexto complementario · no es evidencia académica"};
  if(!document.getElementById("vitruvia-facet-style")){const st=document.createElement("style");st.id="vitruvia-facet-style";
   st.textContent=".result-facets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.result-facet{font:12px/1.3 system-ui,-apple-system,sans-serif;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;opacity:.72;padding:5px 11px;cursor:pointer}.result-facet:hover{opacity:1}.result-facet.active{opacity:1;background:#1B2A4A;color:#fff;border-color:#1B2A4A}html[data-theme=dark] .result-facet.active{background:#C9A84C;color:#14120e;border-color:#C9A84C}";
@@ -1662,8 +1665,8 @@ function display(rows,query,phase){
   if(method)note.append(method);
   list.append(note);
  }
- if(!shown.length)list.append(node("div","empty",strictAcademic?(S.lang==="en"?"No sufficiently documented academic records retrieved. Complementary references remain available below.":S.lang==="fr"?"Aucune notice académique suffisamment documentée. Le contexte complémentaire reste disponible ci-dessous.":"No se recuperaron registros académicos suficientemente documentados. Las referencias complementarias siguen disponibles abajo."):T().none));
- else {
+ if(!shown.length&&!directContext)list.append(node("div","empty",strictAcademic?(S.lang==="en"?"No sufficiently documented academic records retrieved. Complementary references remain available below.":S.lang==="fr"?"Aucune notice académique suffisamment documentée. Le contexte complémentaire reste disponible ci-dessous.":"No se recuperaron registros académicos suficientemente documentados. Las referencias complementarias siguen disponibles abajo."):T().none));
+ else if(shown.length){
   let lastGroup="",lastBlock="";
   for(const r of shown.slice(0,S.visibleResultCount)){
    // The source-first manuscript card has already been displayed above the
@@ -1701,15 +1704,16 @@ function display(rows,query,phase){
   more.addEventListener("click",()=>{S.visibleResultCount+=50;display(rows,query,phase)});
   list.append(more);
  }
- if(strictAcademic&&complementary.length){
+ const remainingContext=complementary.filter(r=>r!==directContext);
+ if(strictAcademic&&remainingContext.length){
   const details=node("details","vitruvia-complementary-results");
   details.style.cssText="margin:22px 0;border:1px solid var(--line);padding:12px;border-radius:8px";
   details.open=!!liveList.querySelector(".vitruvia-complementary-results[open]");
-  details.append(node("summary",null,titles.context+" ("+complementary.length+")"));
+  details.append(node("summary",null,titles.context+" ("+remainingContext.length+")"));
   const note=node("p",null,S.lang==="en"?"Encyclopedias, general catalogues and unverified sources. Not used as academic evidence.":S.lang==="fr"?"Encyclopédies, catalogues généraux et sources non vérifiées. Ne constituent pas des preuves scientifiques.":"Enciclopedias, catálogos generales y fuentes sin acreditación suficiente. No se presentan como evidencia académica.");
   details.append(note);
-  for(const r of complementary.slice(0,30))details.append(cardFor(r));
-  if(complementary.length>30)details.append(node("p",null,S.lang==="en"?"First 30 complementary records shown.":S.lang==="fr"?"30 premières notices complémentaires.":"Se muestran los primeros 30 registros complementarios."));
+  for(const r of remainingContext.slice(0,30))details.append(cardFor(r));
+  if(remainingContext.length>30)details.append(node("p",null,S.lang==="en"?"First 30 complementary records shown.":S.lang==="fr"?"30 premières notices complémentaires.":"Se muestran los primeros 30 registros complementarios."));
   list.append(details);
  }
  if(window.VitruviaData)window.VitruviaData.reconcile(liveList,desired);else liveList.replaceChildren(...desired);
@@ -1718,7 +1722,7 @@ function display(rows,query,phase){
  if(deduped.length&&S.firstResultAt==null){S.firstResultAt=performance.now()-S.searchStarted;$("result-state").dataset.firstResultMs=String(Math.round(S.firstResultAt))}
  $("result-list").setAttribute("aria-busy",String(!S.searchComplete));
  if(S.searchComplete)$("result-state").dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
- $("result-state").textContent=ordered.length+" "+titles.matching+" · "+Math.min(S.visibleResultCount,shown.length)+" "+titles.visible+(strictAcademic&&complementary.length?" · "+complementary.length+" "+(S.lang==="en"?"complementary":S.lang==="fr"?"complémentaires":"complementarios"):"")+(phase?" · "+phase:"");
+ $("result-state").textContent=(directContext?(S.lang==="en"?"Direct answer found · ":S.lang==="fr"?"Réponse directe trouvée · ":"Respuesta directa encontrada · "):"")+ordered.length+" "+titles.matching+" · "+Math.min(S.visibleResultCount,shown.length)+" "+titles.visible+(strictAcademic&&complementary.length?" · "+complementary.length+" "+(S.lang==="en"?"complementary":S.lang==="fr"?"complémentaires":"complementarios"):"")+(phase?" · "+phase:"");
  const evidenceRows=S.questionTopics?.length?deduped.map(r=>({...r,evidenceClass:academicEvidenceClass(r)})):[];
  const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId,evidenceGroups:window.VitruviaQuestionIntent?.evidenceGroups?.(evidenceRows,S.questionTopics,term=>window.VitruviaTorchRank?.variants(term)||[])||[]};
  window.VitruviaSearchSnapshot=snapshot;
@@ -1941,7 +1945,7 @@ async function search(){
  S.expansion=window.VitruviaPhilology?window.VitruviaPhilology.expand(q,{onomastica:onomastica()}):null;
  // General search uses the local catalogue and fast authority resolution first.
  // Full external and corpus expansion remains available through the existing button and dedicated modes.
- const expanded=S.expandedFor===q||["external","ai","concept"].includes(S.mode);
+ const expanded=S.expandedFor===q||S.expandedFor===originalQuery||["external","ai","concept"].includes(S.mode);
  const broadQuestion=window.VitruviaQuestionIntent?.isBroadQuestion(q)===true;
  const aiCoreReady=["all","ai"].includes(S.mode)?window.VitruviaFeatures?.load("research-core").catch(()=>{}):null;
  const researchReady=expanded?window.VitruviaFeatures?.load(broadQuestion?"research-core":"research").catch(()=>{}):null;
