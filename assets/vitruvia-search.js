@@ -633,17 +633,10 @@ async function wiki(q,language){const providerSignal=S.searchController?.signal;
  const p=new URLSearchParams({action:"query",list:"search",srsearch:q,srlimit:"10",srprop:"snippet|wordcount",format:"json",utf8:"1",origin:"*"});
  const d=await request("https://"+lang+".wikipedia.org/w/api.php?"+p);
  const found=(d.query?.search||[]).filter(w=>Number.isInteger(w.pageid)&&w.pageid>0);
- let pictures={};
- if(found.length){
-  const picturesParams=new URLSearchParams({action:"query",prop:"pageimages",pageids:found.slice(0,6).map(x=>x.pageid).join("|"),piprop:"thumbnail|name",pithumbsize:"240",format:"json",origin:"*"});
-  const photos=await request("https://"+lang+".wikipedia.org/w/api.php?"+picturesParams,2000).catch(()=>null);
-  pictures=photos?.query?.pages||{};
- }
+ // Search snippets are text-first. The separate contextual image module
+ // and explicit image/reader actions supply illustrations without blocking retrieval.
  return found.map((w,i)=>{
-  const photo=pictures[w.pageid],name=photo?.pageimage;
-  const image=photo?.thumbnail?.source;
-  const picturePage=name?"https://"+lang+".wikipedia.org/wiki/File:"+encodeURIComponent(name.replace(/ /g,"_")):null;
-  return {type:"wikipedia",title:w.title,author:"Wikipedia · "+lang.toUpperCase(),excerpt:brief(htmlText(w.snippet),260),meta:"Artículo enciclopédico · Wikimedia",rating:42-i*2+culturalWeight(w.title,w.snippet),link:"https://"+lang+".wikipedia.org/?curid="+w.pageid,source:"Wikipedia ("+lang.toUpperCase()+")",image,imageRights:picturePage,imageCredit:"Wikipedia / Wikimedia Commons · consultar autor y licencia",imageKind:"documentary",pageid:w.pageid,wikiLang:lang};
+  return {type:"wikipedia",title:w.title,author:"Wikipedia · "+lang.toUpperCase(),excerpt:brief(htmlText(w.snippet),260),meta:"Artículo enciclopédico · Wikimedia",rating:42-i*2+culturalWeight(w.title,w.snippet),link:"https://"+lang+".wikipedia.org/?curid="+w.pageid,source:"Wikipedia ("+lang.toUpperCase()+")",pageid:w.pageid,wikiLang:lang};
  })
 }
 async function wikidata(generalQuery){const providerSignal=S.searchController?.signal;const request=(url,ms)=>fetchJSON(url,ms,providerSignal);
@@ -918,7 +911,7 @@ function renderCard(d){
   const imageLink=makeLink("",d.imageRights||d.link);
   if(imageLink){
    imageLink.className="result-thumbnail";imageLink.title=d.imageCredit||d.title;
-   const image=node("img");image.src=d.image;image.alt=d.title;image.loading="lazy";image.decoding="async";
+   const image=node("img");image.alt=d.title;image.loading="lazy";image.decoding="async";image.setAttribute("fetchpriority","low");image.src=d.image;
    image.addEventListener("error",()=>imageLink.remove());imageLink.append(image);card.append(imageLink);
   }
  }
@@ -1395,7 +1388,7 @@ function documentarySubjectEvidence(row,query){
  // Actual passage evidence is in its indexed Latin or translation, not necessarily
  // in the short excerpt used by the card.
  const fields=[row.title,row.author,row.excerpt,row.meta,row.entityCanonical,...(row.aliases||[])];
- if(row.type==="passage")fields.push(row.latin,row.translation);
+ if(row.type==="passage")fields.push(row.latin,row.translation,row.originalText);
  const tokens=new Set(queryTokens(fields.filter(Boolean).join(" ")));
  return terms.every(term=>tokens.has(term));
 }
@@ -1490,7 +1483,7 @@ async function refineAcademicResults(query,rows,signal,{budget=16}={}){
   if(category==="context"||!row.title)continue;
   const id=scholarlyRecordKey(row);
   if(seen.has(id))continue;seen.add(id);
-  const text=[row.title,row.author,row.latin,row.translation,row.excerpt].filter(Boolean).join(" · ");
+  const text=[row.title,row.author,row.originalText||row.latin,row.translation,row.excerpt].filter(Boolean).join(" · ");
   candidates.push({id,text,priority:(row.rating||0)+titleMatch(row,query)});
  }
  candidates.sort((a,b)=>b.priority-a.priority);
