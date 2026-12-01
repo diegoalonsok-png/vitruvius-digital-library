@@ -14,9 +14,18 @@ function term(raw){
 function frequencyPlan(raw){
  const q=clean(raw);
  if(!/\b(?:cu[aá]ntas?\s+veces|n[uú]mero\s+de\s+apariciones|frecuencia|how\s+many\s+times|combien\s+de\s+fois)\b/i.test(q))return null;
- if(!/\b(?:vitruvio|vitruvius|vitruve|de\s+architectura)\b/i.test(q))return null;
+ const vitruvian=/\b(?:vitruvio|vitruvius|vitruve|de\s+architectura)\b/i.test(q);
  const m=q.match(/\b(?:palabra|t[eé]rmino|forma|word|term|mot)\s+["“«']?([\p{L}\p{M}]+)["”»']?/iu)||q.match(/\b(?:aparece|ocurre|occurs?|appears?)\s+["“«']?([\p{L}\p{M}]+)["”»']?/iu);
  if(!m||/^(?:la|el|the|en|in|le|les)$/i.test(m[1]))return null;
+ if(!vitruvian){
+  const tail=q.match(/\b(?:en|in|chez|dans)\s+(?:(?:la obra|las obras|el corpus|los libros)\s+de\s+)?(.+)$/iu);
+  if(!tail)return null;
+  const target=tail[1].replace(/^(?:griego|lat[ií]n|greek|latin)\s+(?:en|in)\s+/iu,"").trim();
+  if(!target||target.length>100)return null;
+  const language=/\b(?:lat[ií]n|latin)\b/i.test(q)?"la":/[\u0370-\u03ff\u1f00-\u1fff]/u.test(m[1])||/\b(?:griego|greek)\b/i.test(q)||fold(m[1])==="logos"?"grc":"";
+  const unsupported=/\b(?:declinaciones|flexionadas|lema|lemma|inflections|traducci[oó]n|translations?)\b/i.test(q);
+  return {kind:"classical-research",subject:q,question:q,actions:[{kind:"corpus-frequency",word:m[1],target,language,unsupported}]};
+ }
  // Refuse silently substituting a different edition or language.
  const edition=/\bkrohn\b/i.test(q)?"krohn":/\brose\b/i.test(q)?"rose":/\bV554\b/i.test(q)?"recensio-fr":/\bV297\b/i.test(q)?"theory-en":"recensio-es";
  const unsupported=/\b(?:declinaciones|flexionadas|lema|lemma|inflections|castellano|espa[nñ]ol|ingl[eé]s|franc[eé]s|griego|greek|translations?|traducci[oó]n)\b/i.test(q);
@@ -93,8 +102,21 @@ function forms(t,data){
 function groupPassages(rows,limit=8){
  const seen=new Set();return (rows||[]).filter(x=>x.author&&x.title&&x.link&&x.locus&&!x.ocr).filter(x=>{const k=fold(x.author);if(seen.has(k))return false;seen.add(k);return true}).slice(0,limit).map(x=>row(x.author+" · "+x.title+" "+x.locus,String(x.excerpt||x.originalText||"").slice(0,450),x.link,"Testimonio textual · "+(x.edition||x.source),{author:x.author,attestation:true}));
 }
+async function corpusFrequencyAnswer(a,locale,signal){
+ const tr=(es,en,fr)=>locale==="en"?en:locale==="fr"?fr:es;
+ const bib="bibliotheca-graeca-latina.html?q="+encodeURIComponent(a.target);
+ if(a.unsupported||!root.ClassicsCorpusSearch?.countRegisteredForm)return [row(tr("Consulta no verificable","Query not verifiable","Requête non vérifiable"),tr("Esta operación cuenta formas literales, no lemas ni traducciones.","This operation counts literal forms, not lemmas or translations.","Cette opération compte les formes littérales, non les lemmes ni les traductions."),bib,"Bibliotheca",{partial:true})];
+ let r;
+ try{r=await root.ClassicsCorpusSearch.countRegisteredForm(a.word,{target:a.target,language:a.language,signal})}catch{r=null}
+ if(signal?.aborted)return [];
+ const valid=(r?.results||[]).filter(x=>x.status==="verified-file");
+ const title=tr("Recuento por edición","Count by edition","Comptage par édition")+" · "+a.target;
+ const summary=tr("Archivos verificados: ","Verified files: ","Fichiers vérifiés : ")+valid.length+"/"+(r?.registeredEditions??"?")+". "+tr("No se suman ediciones duplicadas, obras colectivas ni versiones alternativas. No constituye un total del autor. Las formas flexionadas se excluyen.","Duplicate editions, collected works and alternative versions are not added together. This is not an author-wide total. Inflected forms are excluded.","Les éditions en double, recueils et versions alternatives ne sont pas additionnés. Ce n’est pas un total pour l’auteur. Les formes fléchies sont exclues.");
+ return [row(title,summary,bib,"Bibliotheca",{partial:!r?.complete||!valid.length}),...valid.sort((x,y)=>x.entry.title.localeCompare(y.entry.title)).map(x=>row(x.entry.title+" · "+x.count+" "+tr("apariciones","occurrences","occurrences"),tr("Forma: ","Form: ","Forme : ")+x.form+" · "+x.passages+" "+tr("pasajes; loci: ","passages; loci: ","passages ; loci : ")+(x.hits.slice(0,20).map(h=>h.locus+" ("+h.count+")").join(" · ")||"—"),x.entry.reader,x.entry.sourceDescription||"Bibliotheca",{workId:x.entry.workId,exactCount:x.count,frequencyHits:x.hits,passagesExamined:x.passages}))];
+}
 async function execute(p,locale,signal){
  if(p.actions.length===1&&p.actions[0].kind==="frequency")return frequencyAnswer(p.actions[0],locale,signal);
+ if(p.actions.length===1&&p.actions[0].kind==="corpus-frequency")return corpusFrequencyAnswer(p.actions[0],locale,signal);
  const out=[];let data=null;
  try{data=await root.VitruviaData?.json("data/latin-lexicon.json",{signal,timeoutMs:1300})}catch{}
  for(const a of p.actions){
