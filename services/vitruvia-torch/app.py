@@ -25,12 +25,16 @@ class ResearchRequest(BaseModel):
     language: str = Field(default="es", pattern="^(es|en|fr)$")
 
 def rank_vectors(query, passages):
-    """Cosine similarity over actual Torch tensors; preserve source indexes."""
-    q = torch.nn.functional.normalize(query.reshape(1, -1).float(), dim=1)
-    p = torch.nn.functional.normalize(passages.float(), dim=1)
-    scores = (p @ q.T).flatten()
-    if not torch.isfinite(scores).all():
-        raise ValueError("Non-finite embedding")
+    """Cosine ranking with strict tensor validation and stable source indexes."""
+    if query.ndim != 1 or passages.ndim != 2 or not query.numel() or not passages.shape[0] or passages.shape[1] != query.shape[0]:
+        raise ValueError("Invalid embedding dimensions")
+    q = query.float()
+    p = passages.float()
+    qnorm = torch.linalg.vector_norm(q)
+    pnorm = torch.linalg.vector_norm(p, dim=1)
+    if not (torch.isfinite(qnorm) & (qnorm > 0) & (torch.isfinite(pnorm) & (pnorm > 0)).all()).item():
+        raise ValueError("Non-finite or zero-norm embedding")
+    scores = (p / pnorm.unsqueeze(1)) @ (q / qnorm)
     return torch.argsort(scores, descending=True, stable=True).tolist()
 
 @lru_cache(maxsize=1)
