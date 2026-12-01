@@ -139,6 +139,11 @@ def unique_evidence(sources, ranked, limit=6):
     return selected
 
 
+def citation_map(ranked):
+    """Map one-based answer citations to zero-based original source indices."""
+    return {str(i+1): source_index for i, source_index in enumerate(ranked)}
+
+
 @app.post("/research")
 def research(body: ResearchRequest):
     if not LOCK.acquire(blocking=False):
@@ -152,7 +157,8 @@ def research(body: ResearchRequest):
         except Exception:
             answer, status = None, "retrieval_only"
         return {"status": status, "answer": answer,
-                "source_indices": ranked, "citation_check": "format only; entailment not independently verified",
+                "source_indices": ranked, "citation_sources": citation_map(ranked),
+                "citation_check": "format only; entailment not independently verified",
                 "engine": "pytorch", "embedding_model": EMBED_MODEL, "chat_model": CHAT_MODEL}
     except Exception:
         raise HTTPException(503, "Local model unavailable or inference failed; consult service logs")
