@@ -1459,7 +1459,8 @@ function academicEvidenceClass(row){
  * existing documentary/source hierarchy; change relevance within it. */
 async function refineAcademicResults(query,rows,signal,{budget=16}={}){
  const model=window.VitruviaAI;
- if(!model?.rank||signal.aborted)return null;
+ if(signal.aborted)return null;
+ if(!model?.rank)throw Error("E5 module unavailable");
  const candidates=[],seen=new Set();
  for(const row of rows){
   const category=academicEvidenceClass(row);
@@ -1470,9 +1471,10 @@ async function refineAcademicResults(query,rows,signal,{budget=16}={}){
   candidates.push({id,text,priority:(row.rating||0)+titleMatch(row,query)});
  }
  candidates.sort((a,b)=>b.priority-a.priority);
- if(!candidates.length)return null;
+ if(!candidates.length)throw Error("No eligible academic candidates for E5");
  const ranked=await model.rank(query,candidates.slice(0,budget),{limit:budget,candidates:budget});
- if(signal.aborted||ranked.mode!=="neural")return null;
+ if(signal.aborted)return null;
+ if(ranked.mode!=="neural")throw Error(ranked.warning||("E5 returned "+ranked.mode));
  return new Map(ranked.rows.map((r,i)=>[r.doc.id,Math.max(0,budget-i)*12]));
 }
 // Bibliographic catalogue records by an identified author are useful even when
@@ -1858,7 +1860,7 @@ async function search(){
  const follow=turn.followup,needsSubject=turn.requiresContext;
  conversationState={subject:turn.subject,topics:turn.topics||[]};q=turn.query;
  S.questionTopics=[];
- const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete engineTrace.dataset[key];
+ const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs","e5Error"])delete engineTrace.dataset[key];
  document.body.classList.remove("vr-fast-local");
  const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
  if(fastEntry){renderFastLexicon(fastEntry,q,id);return;}
@@ -1975,9 +1977,10 @@ async function search(){
  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:originalQuery,mode:S.mode,...(["all","ai"].includes(S.mode)&&$("ai-method").value==="neural"?{engine:"e5"}:{})}));
  // Start authority lookup immediately, in parallel with loading the large
  // static catalogue; the main results are still rendered in the usual place.
- const earlyIdentity=!questionPlan&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
+ const identitySubject=questionPlan?.kind==="definition"?questionPlan.topic:q;
+ const earlyIdentity=(!questionPlan||questionPlan.kind==="definition")&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(identitySubject)&&
   ["all","wiki","external","ai"].includes(S.mode)&&window.VitruviaEntityResolver?
-  (expanded?window.VitruviaEntityResolver.resolve(q,S.lang):window.VitruviaEntityResolver.resolveFast(q,S.lang)).catch(()=>null):null;
+  (expanded?window.VitruviaEntityResolver.resolve(identitySubject,S.lang):window.VitruviaEntityResolver.resolveFast(identitySubject,S.lang)).catch(()=>null):null;
  // Give the academically documented historical subject priority over fuzzy matches.
  const academicPrimary=questionPlan?null:primaryAcademicSubject(q)||localConceptRows[0];
  if(academicPrimary)applyFeatured(academicPrimary,9500,q,q);
@@ -2131,8 +2134,8 @@ async function search(){
  }
  // Resolve the subject independently of matching catalog titles.
  // Wikipedia titles and redirects supply canonical names for external retrieval.
- if(!questionPlan&&window.VitruviaEntityResolver&&wikiEnabled){
-  pending.push((earlyIdentity||window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
+ if((!questionPlan||questionPlan.kind==="definition")&&window.VitruviaEntityResolver&&wikiEnabled){
+  pending.push((earlyIdentity||window.VitruviaEntityResolver.resolve(identitySubject,S.lang)).then(identity=>{
    if(!identity||historicalIdentityConflict(q,identity))return {name:"Identidad externa no coincidente con el registro histórico",rows:[]};
    return {name:"Autoridad enciclopédica · "+identity.canonical,
     rows:[authorityResult(identity)],identity};
@@ -2336,7 +2339,7 @@ async function search(){
      timingState.dataset.e5=refined?.size?"ran":"fallback";
      timingState.dataset.e5CompleteMs=String(Math.round(performance.now()-S.searchStarted));
      if(refined?.size){const textCompleteMs=timingState.dataset.completeMs;S.semanticRanks=refined;display(rows,q,phase);if(textCompleteMs)timingState.dataset.completeMs=textCompleteMs;timingState.title=sourceWarnings.join("; ")}
-    }catch{if(id===S.searchId&&!searchSignal.aborted)timingState.dataset.e5="fallback"}
+    }catch(e){if(id===S.searchId&&!searchSignal.aborted){timingState.dataset.e5="fallback";timingState.dataset.e5Error=String(e?.message||e).slice(0,240);timingState.dataset.e5CompleteMs=String(Math.round(performance.now()-S.searchStarted));timingState.title=[sourceWarnings.join("; "),"E5: "+timingState.dataset.e5Error].filter(Boolean).join("; ");}}
    })();
   }
  }
