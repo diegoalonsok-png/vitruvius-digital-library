@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "2026-11-03",
+  "revision": "2026-12-01",
   "description": "Índice de autoridad de los manuscritos vitruvianos descritos en el repositorio. Los accesos externos corresponden a referencias archivísticas, no a lectores internos ni implican la posesión de facsímiles.",
   "records": [
     {
@@ -24,8 +24,12 @@
       "library": "Londres, British Library",
       "date": "s. IX¹ (c. 800–825)",
       "description": "Testimonio carolingio de De architectura. La biblioteca ofrece 341 imágenes, lectura de folio único y apertura de doble hoja; el catálogo institucional permite verificar la signatura.",
-      "reader": "codex-h-doble-folio.html",
+      "reader": "concordancia-folios.html",
       "secondaryReaders": [
+        {
+          "title": "Doble hoja",
+          "url": "codex-h-doble-folio.html"
+        },
         {
           "title": "Folio individual",
           "url": "codex-h-folios-local.html"
@@ -147,7 +151,8 @@
       "source": "https://iiif.biblissima.fr/collections/manifest/31fffbc12aa4358a793393a55a30643bc94b4a62",
       "sourceLabel": "Biblissima · manifiesto IIIF",
       "group": "vitruvian",
-      "date": "s. XIII"
+      "date": "s. XIII",
+      "reader": "laurenzianus-plut-30-13.html"
     },
     {
       "id": "vatican-codices",
@@ -160,7 +165,14 @@
         "Codex W",
         "Reg lat 1328",
         "Reg lat 2079",
-        "Vaticano Vitruvio"
+        "Vaticano Vitruvio",
+        "Urb. lat. 293",
+        "Urbinas Latinus 293",
+        "Arch. Cap. S. Pietro H.34",
+        "Reg. lat. 1504",
+        "Reginensis Latinus 1504",
+        "Reginensis Latinus 1328",
+        "Reginensis Latinus 2079"
       ],
       "library": "Ciudad del Vaticano, Biblioteca Apostolica Vaticana",
       "description": "Catálogo del proyecto con cinco referencias vaticanas, signaturas y enlaces a fondos externos. No se republican fotografías sin autorización.",
