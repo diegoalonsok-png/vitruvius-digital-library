@@ -665,7 +665,7 @@ async function countRegisteredForm(word,{target,language="",signal,timeoutMs=430
  const eligible=all.filter(e=>requested&&["la","grc"].includes(e.language)&&(!language||e.language===language)&&
   (subject(e.author)===subject(target)||norm(e.title)===requested||norm(e.workId)===requested)&&
   ["json-passages","structured-bilingual","critical-indexed-latin","remote-json-passages"].includes(e.format));
- const targets=[...new Map(eligible.map(e=>[[e.workId,e.language,e.path].join("|"),e])).values()];
+ const targets=[...new Map(eligible.map(e=>[[e.workId,e.language,e.path].join("|"),e])).values()].sort((a,b)=>Number(/^https:/.test(a.path))-Number(/^https:/.test(b.path))||a.workId.localeCompare(b.workId));
  const results=[];let cursor=0,closed=false,timer;
  const deadline=Date.now()+timeoutMs;
  const scan=async e=>{
@@ -691,7 +691,7 @@ async function countRegisteredForm(word,{target,language="",signal,timeoutMs=430
  }};
  try{await Promise.race([Promise.all(Array.from({length:Math.min(4,targets.length)},worker)),new Promise(resolve=>{timer=setTimeout(resolve,timeoutMs)})])}
  finally{closed=true;clearTimeout(timer)}
- return {results,registeredEditions:targets.length,registrySource:registered===LEGACY?"fallback":"registry",complete:results.length===targets.length&&results.every(r=>r.status==="verified-file")&&!signal?.aborted};
+ return {results,registeredEditions:targets.length,registrySource:registered===LEGACY?"fallback":"registry",complete:registered!==LEGACY&&targets.length>0&&results.length===targets.length&&results.every(r=>r.status==="verified-file")&&!signal?.aborted};
 }
 window.ClassicsCorpusSearch={balancedPreview,countRegisteredForm,
  search:literalSearch,semanticSearch:conceptSearch,combinedSearch,searchPassages,sampleWorkPassages,indexSummary,auditConcordance,
