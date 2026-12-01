@@ -5,7 +5,9 @@
  */
 import {chromium} from "playwright";
 import {mkdirSync,writeFileSync} from "node:fs";
-const BASE="https://vitruvius-digital-library.org/vitruvia";
+const BASE=process.env.VITRUVIA_BENCH_BASE||"https://vitruvius-digital-library.org/vitruvia";
+const origin=new URL(BASE).origin;
+const searchOnly=process.env.VITRUVIA_SEARCH_ONLY==="1";
 const testCases=[
  {term:"Akhenaten",type:"egyptian-person",aliases:["Akhenaten","Akenatón","Ajenatón","Akhenatón"]},
  {term:"Cicerón",type:"classical-person",aliases:["Cicerón","Cicero"]},
@@ -22,7 +24,7 @@ const testCases=[
 ];
 mkdirSync("reports",{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROME?{executablePath:process.env.CHROME}:{})});
-const now=new Date().toISOString(),report={schema:"vitruvia-public-query-benchmark-v1",date:now,
+const now=new Date().toISOString(),report={schema:"vitruvia-public-query-benchmark-v2",date:now,base:BASE,
  origin:"GitHub Actions Chromium · hosted Vitruvia · one cold navigation per query",
  caveat:"No son estadísticas de usuarios reales ni evaluación independiente de veracidad. Las coincidencias de nombre son pistas de relevancia, no un juicio filológico. Fuentes externas pueden tener disponibilidad variable.",
  queries:[],failures:[]};
@@ -33,29 +35,34 @@ async function audit(c){
  const context=await browser.newContext({viewport:{width:1365,height:900},locale:"es-AR"});
  const page=await context.newPage(),errors=[],http=[];
  page.on("pageerror",e=>errors.push(e.message.slice(0,160)));
- page.on("response",r=>{if(r.status()>=400&&r.url().startsWith("https://vitruvius-digital-library.org/"))http.push(r.status()+" "+r.url().slice(0,150))});
+ page.on("response",r=>{if(r.status()>=400&&r.url().startsWith(origin+"/"))http.push(r.status()+" "+r.url().slice(0,150))});
  const url=BASE+"?q="+encodeURIComponent(c.term)+"&mode=all";
- const start=take(),row={term:c.term,type:c.type,url,expectedIdentity:c.aliases,code:null,domMs:null,loadMs:null,ttfbMs:null,firstResultMs:null,settledMs:null,firstResultTitles:[],results:0,articleExcerpt:"",sourceLinks:0,academicLinks:0,rightRail:{visible:false,width:0,hasContent:false},hadExpectedIdentity:null,jsErrors:[],internalHTTPFailures:[],error:null};
+ const start=take(),row={term:c.term,type:c.type,url,expectedIdentity:c.aliases,code:null,domMs:null,loadMs:null,ttfbMs:null,firstResultMs:null,settledMs:null,completionObserved:false,emptyObserved:false,firstResultTitles:[],results:0,articleExcerpt:"",sourceLinks:0,academicLinks:0,rightRail:{visible:false,width:0,hasContent:false},hadExpectedIdentity:null,jsErrors:[],internalHTTPFailures:[],error:null};
  try{
   const r=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});row.code=r?.status()||null;
   const nav=await page.evaluate(()=>{const x=performance.getEntriesByType("navigation")[0];return {dom:x?.domContentLoadedEventEnd,load:x?.loadEventEnd,ttfb:x?.responseStart-x?.requestStart}});
   row.domMs=Math.round(nav.dom||0);row.ttfbMs=Math.round(nav.ttfb||0);
+  // Only visible result cards or a substantive visible answer count.
+  // Empty states and collapsed complementary records are not useful results.
   await page.waitForFunction(()=>{
-   const a=document.querySelector("#result-list")?.textContent||"";
-   const b=document.querySelector("#article-body")?.textContent||"";
-   const cards=document.querySelectorAll("#result-list .result-card").length;
-   return cards>0||b.trim().length>120||/No hay resultados|Sin resultados|No confirmed|Aucun résultat/i.test(a);
-  },{timeout:17000}).then(()=>{row.firstResultMs=ms(start,take())}).catch(()=>{});
-  await page.waitForTimeout(2200);
-  row.settledMs=ms(start,take());
+   const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden";
+   const cards=[...document.querySelectorAll("#result-list .result-card")].some(visible);
+   const article=document.querySelector("#article-body");
+   return cards||(visible(article)&&article.innerText.trim().length>120);
+  },null,{timeout:17000}).then(()=>{row.firstResultMs=ms(start,take())}).catch(()=>{});
+  await page.waitForFunction(term=>{
+   const state=document.querySelector("#result-state"),list=document.querySelector("#result-list");
+   return state?.dataset.searchQuery===term&&Number.isFinite(Number(state.dataset.completeMs))&&state.dataset.completeMs!==""&&state.dataset.completeMs!==undefined&&list?.getAttribute("aria-busy")==="false";
+  },c.term,{timeout:15000}).then(()=>{row.completionObserved=true;row.settledMs=ms(start,take())}).catch(()=>{});
+  row.emptyObserved=await page.evaluate(()=>/No hay resultados|Sin resultados|No confirmed|Aucun résultat|No se recuperaron registros académicos/i.test(document.querySelector("#result-list")?.innerText||""));
   row.loadMs=Math.round((await page.evaluate(()=>performance.getEntriesByType("navigation")[0]?.loadEventEnd||0))||0);
   const result=await page.evaluate(()=>{
    const rail=document.querySelector("#vitruvia-context"),rr=rail?.getBoundingClientRect();
    const article=document.querySelector("#article-body");
-   const titles=[...document.querySelectorAll("#result-list .result-card h3, #result-list .result-card h2")].slice(0,8).map(e=>e.textContent.trim());
+   const titles=[...document.querySelectorAll("#result-list .result-card h3, #result-list .result-card h2")].filter(e=>e.getClientRects().length>0).slice(0,8).map(e=>e.textContent.trim());
    return {titles,resultCount:document.querySelectorAll("#result-list .result-card").length,
     preview:(document.querySelector("#result-list")?.innerText||"").slice(0,350),
-    article:(article?.textContent||"").trim().slice(0,420),
+    article:(article?.getClientRects().length?article.innerText:"").trim().slice(0,420),
     sourceLinks:document.querySelectorAll("#source-links a, #article-sources a").length,
     academicLinks:document.querySelectorAll("#vitruvia-academic-links a, .academic-pill").length,
     rail:{visible:!!rail&&!rail.hidden&&!!rr&&rr.width>0,width:Math.round(rr?.width||0),hasContent:(rail?.textContent||"").trim().length>40}
@@ -82,6 +89,9 @@ try{
   queries:report.queries.length,http200:report.queries.filter(q=>q.code===200).length,
   noJsErrors:report.queries.filter(q=>!q.jsErrors.length).length,
   firstResultObserved:report.queries.filter(q=>q.firstResultMs!==null).length,
+  completionObserved:report.queries.filter(q=>q.completionObserved).length,
+  emptyObserved:report.queries.filter(q=>q.emptyObserved).length,
+  p50CompleteMs:percentile("settledMs",.5),p95CompleteMs:percentile("settledMs",.95),
   identityHeuristicMatches:report.queries.filter(q=>q.hadExpectedIdentity).length,
   p50DomMs:percentile("domMs",.5),p95DomMs:percentile("domMs",.95),
   p50FirstResultMs:percentile("firstResultMs",.5),p95FirstResultMs:percentile("firstResultMs",.95),
@@ -96,6 +106,7 @@ try{
  // Extended cross-site audit: all root HTML pages, every visible button
  // inventory, plus representative real interactions on the site's searchers.
  // Never click unknown controls: they may download, print or alter user state.
+ if(!searchOnly){
  const SITE="https://vitruvius-digital-library.org/";
  const {readdirSync}=await import("node:fs");
  const allPages=readdirSync(".").filter(name=>name.endsWith(".html")&&!name.startsWith("google")).sort();
@@ -231,6 +242,7 @@ try{
  writeFileSync("reports/vitruvius-total-public-audit.json",JSON.stringify(siteAudit,null,2)+"\n");
  console.log("TOTAL_SITE_AUDIT "+JSON.stringify(siteAudit.summary));
  console.log("SEARCH_LATENCIES "+JSON.stringify(siteAudit.searches.map(x=>({name:x.name,ms:x.submitToResponseMs,error:x.error,popup:x.lexicalPopupVisible}))));
+ }
 
 }finally{
  await browser.close();
