@@ -1939,9 +1939,9 @@ async function search(){
     flexion, escritura cruzada, onomastica y citas. Si el modulo no estuviera
     disponible, el buscador sigue funcionando como antes. */
  S.expansion=window.VitruviaPhilology?window.VitruviaPhilology.expand(q,{onomastica:onomastica()}):null;
- // Ordinary searches include books, primary texts and cultural works again.
- // Load their tools in parallel with the first identity; do not restart the query.
- const expanded=S.expandedFor===q||["all","external","ai","concept"].includes(S.mode);
+ // General search uses the local catalogue and fast authority resolution first.
+ // Full external and corpus expansion remains available through the existing button and dedicated modes.
+ const expanded=S.expandedFor===q||["external","ai","concept"].includes(S.mode);
  const broadQuestion=window.VitruviaQuestionIntent?.isBroadQuestion(q)===true;
  const aiCoreReady=["all","ai"].includes(S.mode)?window.VitruviaFeatures?.load("research-core").catch(()=>{}):null;
  const researchReady=expanded?window.VitruviaFeatures?.load(broadQuestion?"research-core":"research").catch(()=>{}):null;
@@ -2322,7 +2322,7 @@ async function search(){
   // in private mode or on data-saving connections. Exact fast lexical and
   // reading routes are handled above.
   const explicitE5=$("ai-method")?.value==="neural";
-  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion||originalQuery.trim().split(/\s+/).length>=3);
+  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion);
   if(["all","ai"].includes(mode)&&(explicitE5||autoE5)&&!(mode==="ai"&&explicitE5)&&!searchSignal.aborted){
    timingState.dataset.e5="pending";
    void (async()=>{
