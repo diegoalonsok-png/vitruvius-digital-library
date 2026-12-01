@@ -15,7 +15,7 @@ function frequencyPlan(raw){
  const q=clean(raw);
  if(!/\b(?:cu[aá]ntas?\s+veces|n[uú]mero\s+de\s+apariciones|frecuencia|how\s+many\s+times|combien\s+de\s+fois)\b/i.test(q))return null;
  if(!/\b(?:vitruvio|vitruvius|vitruve|de\s+architectura)\b/i.test(q))return null;
- const m=q.match(/(?:\b(?:palabra|t[eé]rmino|forma|word|term|mot)\s+|\b(?:aparece|ocurre|occurs?|appears?)\s+)["“«']?([\p{L}\p{M}]+)["”»']?/iu);
+ const m=q.match(/\b(?:palabra|t[eé]rmino|forma|word|term|mot)\s+["“«']?([\p{L}\p{M}]+)["”»']?/iu)||q.match(/\b(?:aparece|ocurre|occurs?|appears?)\s+["“«']?([\p{L}\p{M}]+)["”»']?/iu);
  if(!m||/^(?:la|el|the|en|in|le|les)$/i.test(m[1]))return null;
  // Refuse silently substituting a different edition or language.
  const edition=/\bkrohn\b/i.test(q)?"krohn":/\brose\b/i.test(q)?"rose":/\bV554\b/i.test(q)?"recensio-fr":/\bV297\b/i.test(q)?"theory-en":"recensio-es";
