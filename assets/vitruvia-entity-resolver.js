@@ -111,7 +111,7 @@ function entityMetadata(entity){
 }
 // Remove generic *intent* expressions but do not hard-code personalities.
 const clean=q=>{
- const full=String(q||"").trim();
+ const full=String(q||"").trim().replace(/^[¿¡]+|[?!]+$/g,"").trim();
  const concept=canonicalConcept(full);if(concept)return concept;
  // Search intent is separated from the referenced person or work, not erased
  // from the original query that drives vertical filters (books, music, plans).
@@ -133,7 +133,10 @@ const clean=q=>{
  // A royal qualifier disambiguates "Tut"; a bare nickname remains ambiguous.
  const original=norm(full);
  if(/^(?:(?:el|the) )?(?:rey|king|faraon|pharaoh) tut$/.test(original))return "Tutankhamun";
- if(/^(?:lecorbusier|le corbusier)$/.test(norm(subject)))return "Le Corbusier";
+ // Explicit conventional aliases; never infer identity from arbitrary surnames.
+ const compact=norm(subject).replace(/ /g,"");
+ if(compact==="leonardodavinci"||compact==="davinci")return "Leonardo da Vinci";
+ if(compact==="lecorbusier")return "Le Corbusier";
  return subject.length>=3?subject:full;
 };
 const invalid=p=>!p||p.missing!==undefined||p.pageprops?.disambiguation!==undefined||/(?:desambiguaci[oó]n|disambiguation|homonymie)/i.test(p.title||"");
