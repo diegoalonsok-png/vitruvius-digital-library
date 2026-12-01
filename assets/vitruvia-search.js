@@ -1014,7 +1014,8 @@ function renderCard(d){
    if(l)acts.append(l);
   }
  }
- if(d.type==="book"&&d.workId){
+ if((d.type==="book"||d.type==="passage"||d.kind==="classic-text")&&d.workId){
+  // Shared catalogue links: do not replace the passage-specific reader or assume edition alignment.
   const access=classicalAccessLinks(d.workId);
   for(const item of access.slice().reverse()){
    const target=new URL(item.url,location.href).href;
