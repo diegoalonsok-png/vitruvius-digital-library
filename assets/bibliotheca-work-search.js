@@ -142,7 +142,7 @@ function renderVitruvianCodices(item,w){
   const facts=[c.date,c.library].filter(Boolean).join(" · ");if(facts)li.append(make("div",facts,"bws-meta"));
   if(c.description)li.append(make("div",c.description,"bws-meta"));
   const actions=make("nav",null,"bws-actions");
-  const local=typeof c.reader==="string"&&/^[a-z0-9-]+\.html(?:\?[a-z0-9&=._-]*)?$/i.test(c.reader)?c.reader:"";
+  const local=c.id==="harley-2767"?"concordancia-folios.html":c.id==="laurenziana-plut-30-13"?"laurenzianus-plut-30-13.html":typeof c.reader==="string"&&/^[a-z0-9-]+\.html(?:\?[a-z0-9&=._-]*)?$/i.test(c.reader)?c.reader:"";
   const external=typeof c.source==="string"&&/^https:\/\//.test(c.source)?c.source:"";
   if(local)addLink(actions,"Abrir visor o ficha",local);
   if(external)addLink(actions,"Fuente institucional",external);
@@ -487,6 +487,11 @@ function addLink(parent,text,href){
 }
 
 const notableEditions=[
+{"id":"sulpizio-1486","type":"Edición histórica de De architectura","author":"Giovanni Sulpizio da Veroli","title":"De architectura · Giovanni Sulpizio da Veroli","date":"1486–1487","url":"sulpizio-1486.html","forms":["Giovanni Sulpizio da Veroli","Vitruvio Giovanni Sulpizio da Veroli"]},
+{"id":"giocondo-1511","type":"Edición histórica de De architectura","author":"Fra Giocondo","title":"De architectura · Fra Giocondo","date":"1511","url":"giocondo-1511.html","forms":["Fra Giocondo","Vitruvio Fra Giocondo"]},
+{"id":"cesariano-1521","type":"Edición histórica de De architectura","author":"Cesare Cesariano","title":"De architectura · Cesare Cesariano","date":"1521","url":"cesariano-1521.html","forms":["Cesare Cesariano","Vitruvio Cesare Cesariano"]},
+{"id":"barbaro-1567","type":"Edición histórica de De architectura","author":"Daniele Barbaro","title":"De architectura · Daniele Barbaro","date":"1567","url":"barbaro-1567.html","forms":["Daniele Barbaro","Vitruvio Daniele Barbaro"]},
+{"id":"perrault-1673","type":"Edición histórica de De architectura","author":"Claude Perrault","title":"De architectura · Claude Perrault","date":"1673","url":"perrault-1673.html","forms":["Claude Perrault","Vitruvio Claude Perrault"]},
  {id:"rose-1899",type:"Edición crítica histórica",author:"Marcus Vitruvius Pollio · Valentinus Rose (editor)",title:"Vitruvii De architectura libri decem",date:"1899",url:"rose-1899.html",source:"https://archive.org/details/vitruviidearchit00vitr_0",forms:["Rose","Valentin Rose","Vitruvio Rose 1899","De architectura Rose","edición Rose"]},
  {id:"krohn-1912",type:"Edición crítica histórica",author:"Marcus Vitruvius Pollio · Fritz Krohn (editor)",title:"Vitruvii De architectura libri decem",date:"1912",url:"krohn-1912.html",source:"documents/krohn-1912.pdf",forms:["Krohn","Fritz Krohn","Vitruvio Krohn 1912","De architectura Krohn","edición Krohn"]},
  {id:"kurilo-v514",type:"Edición bilingüe contemporánea · latín y castellano",author:"Diego Kurilo",title:"Vitruvio. De architectura. Nueva recensio académica bilingüe: El arquitecto de la teoría",date:"2026",url:"lector-bilingue.html?edition=recensio-es&locus=1.1.1",doi:"10.5281/zenodo.23884757",isbn:"978-631-01-6651-3",forms:["V514","Kurilo español","Vitruvio castellano"]},
@@ -504,8 +509,8 @@ function renderNotable(q,append=false){
  if(!append){list.replaceChildren();more.hidden=true}
  const result=[...notableEditions,...vitruvianCodices.map(c=>({
   id:c.id,type:"Testimonio manuscrito · "+(c.date||"fecha no consignada"),title:c.title,
-  author:c.library||"Tradición manuscrita de Vitruvio",date:c.date||"",url:c.reader||"index-codicum.html",
-  source:c.source||"",forms:[...(c.aliases||[]),"vitruvio","vitruvius","codex"]
+  author:c.library||"Tradición manuscrita de Vitruvio",date:c.date||"",url:c.id==="harley-2767"?"concordancia-folios.html":c.id==="laurenziana-plut-30-13"?"laurenzianus-plut-30-13.html":c.reader||"index-codicum.html",
+  source:c.source||"",manuscript:true,description:c.description||"",forms:[...(c.aliases||[]),"vitruvio","vitruvius","codex"]
  }))];
  const term=q.trim(),author=model.authorFilter.value.trim(),vitruvius=isVitruviusQuery(term);
  const authorKurilo=isKuriloEditionQuery(author);
@@ -527,7 +532,9 @@ function renderNotable(q,append=false){
   const li=make("li",null,"bws-item"),heading=make("div",null,"bws-heading");heading.append(make("strong",e.title),make("span"," · "+e.author));li.append(heading);
   li.append(make("p",(e.id.startsWith("kurilo-")?e.id.split("-")[1].toUpperCase()+" · ":"")+e.type+(e.date?" · "+e.date:""),"bws-meta"));
   if(e.isbn||e.doi){const p=make("p",(e.isbn?"ISBN editorial declarado (atribución individual sin verificar): "+e.isbn:"")+(e.doi?" · DOI: "+e.doi:""),"bws-meta");li.append(p)}
-  const links=make("nav",null,"bws-actions");addLink(links,e.id.startsWith("kurilo-")?"Leer edición":e.id==="rose-1899"||e.id==="krohn-1912"?"Consultar edición":"Consultar visor o ficha",e.url);
+  const links=make("nav",null,"bws-actions");addLink(links,e.id.startsWith("kurilo-")?"Leer edición":e.id==="rose-1899"||e.id==="krohn-1912"?"Consultar edición":e.id==="harley-2767"?"Leer códice · concordancia de folios":e.manuscript?"Consultar manuscrito o ficha":"Consultar edición",e.url);
+  if(e.manuscript&&e.description)li.append(make("p",e.description,"bws-meta"));
+  if(e.id==="harley-2767")addLink(links,"Leer folios en doble hoja","codex-h-doble-folio.html");
   if(e.source)addLink(links,e.id==="krohn-1912"?"Leer PDF histórico de Krohn":e.id==="rose-1899"?"Leer facsímil de Rose":"Fuente documental",e.source);
   if(e.doi)addLink(links,"DOI de la edición","https://doi.org/"+e.doi);
    if(e.id==="krohn-1912"||e.id==="rose-1899")addLink(links,"Cotejar edición por loci","colacion.html?locus=1.1.1");
@@ -656,7 +663,7 @@ function render(){
    list.replaceChildren();
   model.region.hidden=false;
   count.textContent=(browsing?(initial?"Inicial «"+searched+"» · ":"Catálogo alfabético · "):"")+scored.length+" fichas"+(scored.length>limit?" · mostrando "+limit:"");
-  if(!scored.length){list.append(make("li","No se encontraron obras en el catálogo. Pruebe otra grafía.","bws-empty"));list.removeAttribute("aria-busy");return;}
+  if(!scored.length){if(isVitruvianEditionQuery(searched))renderNotable(searched);else list.append(make("li","No se encontraron obras en el catálogo. Pruebe otra grafía.","bws-empty"));list.removeAttribute("aria-busy");return;}
   const fragment=document.createDocumentFragment();
   for(const w of scored.slice(0,limit)){
    const row=make("li",null,"bws-item");
@@ -672,6 +679,7 @@ function render(){
    fragment.append(row);
   }
   list.append(fragment);
+  if(isVitruvianEditionQuery(searched))renderNotable(searched,true);
   if(scored.length>limit){more.hidden=false;more.textContent="Mostrar más obras ("+(scored.length-limit)+" restantes)";}
   list.removeAttribute("aria-busy");
   }).catch(error=>{if(!isCurrent())return;list.removeAttribute("aria-busy");list.replaceChildren();count.textContent="No se pudo consultar el catálogo. Vuelva a intentar.";console.warn("Bibliotheca catalogue search",error)});
