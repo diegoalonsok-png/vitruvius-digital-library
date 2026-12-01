@@ -1717,9 +1717,9 @@ function display(rows,query,phase){
  // Viewer links and explicit user-click actions remain available in result cards.
  if(shown.length>S.visibleResultCount){
   const left=shown.length-S.visibleResultCount;
-  const label=S.lang==="en"?"View "+Math.min(left,50)+" more results":S.lang==="fr"?"Voir "+Math.min(left,50)+" résultats supplémentaires":"Ver "+Math.min(left,50)+" resultados más";
+  const label=S.lang==="en"?"View "+Math.min(left,15)+" more results":S.lang==="fr"?"Voir "+Math.min(left,15)+" résultats supplémentaires":"Ver "+Math.min(left,15)+" resultados más";
   const more=node("button","show-more-results",label);more.type="button";
-  more.addEventListener("click",()=>{S.visibleResultCount+=50;display(rows,query,phase)});
+  more.addEventListener("click",()=>{S.visibleResultCount+=15;display(rows,query,phase)});
   list.append(more);
  }
  const remainingContext=complementary.filter(r=>r!==directContext);
@@ -1730,7 +1730,12 @@ function display(rows,query,phase){
   details.append(node("summary",null,titles.context+" ("+remainingContext.length+")"));
   const note=node("p",null,S.lang==="en"?"Encyclopedias, general catalogues and unverified sources. Not used as academic evidence.":S.lang==="fr"?"Encyclopédies, catalogues généraux et sources non vérifiées. Ne constituent pas des preuves scientifiques.":"Enciclopedias, catálogos generales y fuentes sin acreditación suficiente. No se presentan como evidencia académica.");
   details.append(note);
-  for(const r of remainingContext.slice(0,30))details.append(cardFor(r));
+  const mountContext=()=>{
+   if(details.dataset.mounted)return;
+   details.dataset.mounted="1";
+   for(const r of remainingContext.slice(0,30))details.append(cardFor(r));
+  };
+  if(details.open)mountContext();else details.addEventListener("toggle",()=>{if(details.open)mountContext()});
   if(remainingContext.length>30)details.append(node("p",null,S.lang==="en"?"First 30 complementary records shown.":S.lang==="fr"?"30 premières notices complémentaires.":"Se muestran los primeros 30 registros complementarios."));
   list.append(details);
  }
@@ -1869,7 +1874,7 @@ function renderFastLexicon(entry,query,id){
 }
 let conversationState={subject:""};
 async function search(){
- let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
+ let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=15;S.facet="";if(!q)return;
  const originalQuery=q;
  const planner=window.VitruviaQuestionIntent;
  const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
