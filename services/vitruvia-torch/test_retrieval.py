@@ -1,0 +1,44 @@
+"""CPU contract tests; embedding fixtures are synthetic, not semantic accuracy."""
+import unittest
+from unittest.mock import patch
+import torch
+from fastapi.testclient import TestClient
+import app as core
+
+class RetrievalContract(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(core.app)
+        self.body = {"question": "¿Quién fue Leonardo da Vinci?", "sources": [
+            {"title": "Leonardo da Vinci", "excerpt": "Pintor e inventor del Renacimiento."},
+            {"title": "Vitruvio", "excerpt": "Autor de De architectura."},
+            {"title": "Astronomía", "excerpt": "Estudio de los cuerpos celestes."}]}
+        self.vectors = torch.tensor([[1., 0.], [1., 0.], [.5, .5], [0., 1.]])
+
+    def test_cosine_order_and_stable_ties(self):
+        self.assertEqual(core.rank_vectors(self.vectors[0], self.vectors[1:]), [0, 1, 2])
+        self.assertEqual(core.rank_vectors(torch.tensor([1., 0.]), torch.tensor([[1., 0.], [1., 0.]])), [0, 1])
+
+    def test_rank_without_generation(self):
+        with patch.object(core, "embeddings", return_value=self.vectors), patch.object(core, "synthesize", side_effect=AssertionError("must not generate")) as gen:
+            response = self.client.post("/rank", json=self.body)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["source_indices"], [0, 1, 2])
+            self.assertFalse(response.json()["generation_used"])
+            gen.assert_not_called()
+
+    def test_generation_failure_preserves_retrieval(self):
+        with patch.object(core, "embeddings", return_value=self.vectors), patch.object(core, "synthesize", side_effect=RuntimeError("weights missing")):
+            response = self.client.post("/research", json=self.body)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["status"], "retrieval_only")
+            self.assertIsNone(response.json()["answer"])
+            self.assertEqual(response.json()["source_indices"], [0, 1, 2])
+
+    def test_embedding_failure_is_not_success(self):
+        with patch.object(core, "embeddings", side_effect=RuntimeError("model missing")):
+            response = self.client.post("/rank", json=self.body)
+            self.assertEqual(response.status_code, 503)
+            self.assertFalse(core.LOCK.locked())
+
+if __name__ == "__main__":
+    unittest.main()
