@@ -1031,9 +1031,10 @@ function appendLocalRepositoryResources(rows,query){
   r.type==="edition"&&/^(?:lector-bilingue|bibliotheca-graeca-latina)\.html(?:\?|$)/.test(r.link||""));
  let local=hosted;
  if(query){
-  const related=hosted.filter(r=>localResourceMatches(r,query));
-  // A term found inside De architectura keeps the Vitruvian readers; otherwise only related holdings.
-  local=related.length?related:((rows||[]).some(r=>r.type==="passage")?hosted.filter(r=>/vitruv/.test(normalized([r.title,r.author].join(" ")))):[]);
+  const passageWorks=new Set((rows||[]).filter(r=>(r.type==="passage"||r.kind==="classic-text")&&r.workId).map(r=>r.workId));
+  const related=hosted.filter(r=>localResourceMatches(r,query)||passageWorks.has(r.workId)||(r.workIds||[]).some(id=>passageWorks.has(id)));
+  // Keep only catalogue holdings related to the query or to an identified classical work.
+  local=related;
  }
  if(!local.length)return;
  const unique=[],seen=new Set();
