@@ -1,0 +1,1057 @@
+{
+  "schema": "vitruvia-ambiguity-benchmark-v1",
+  "locale": "es-AR",
+  "cases": [
+    {
+      "id": "polisemia-clasica-1",
+      "term": "logos",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "λόγος",
+        "razón",
+        "discurso",
+        "verbo"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-2",
+      "term": "ethos",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "ἦθος",
+        "carácter",
+        "ética"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-3",
+      "term": "pathos",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "πάθος",
+        "emoción",
+        "sufrimiento"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-4",
+      "term": "arche",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "ἀρχή",
+        "principio",
+        "origen",
+        "poder"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-5",
+      "term": "nous",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "νοῦς",
+        "intelecto",
+        "mente"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-6",
+      "term": "pneuma",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "πνεῦμα",
+        "aliento",
+        "espíritu"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-7",
+      "term": "doxa",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "δόξα",
+        "opinión",
+        "gloria"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-8",
+      "term": "sophia",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "σοφία",
+        "sabiduría",
+        "nombre"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-9",
+      "term": "physis",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "φύσις",
+        "naturaleza"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "polisemia-clasica-10",
+      "term": "nomos",
+      "category": "polisemia-clasica",
+      "referenceSenses": [
+        "νόμος",
+        "ley",
+        "costumbre"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-1",
+      "term": "Augusto",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "emperador romano",
+        "nombre propio"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-2",
+      "term": "César",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "Julio César",
+        "título imperial",
+        "nombre propio"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-3",
+      "term": "Alejandro",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "Alejandro Magno",
+        "nombre propio"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-4",
+      "term": "Constantino",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "Constantino I",
+        "nombre propio"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-5",
+      "term": "Trajano",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "emperador romano",
+        "nombre"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-6",
+      "term": "Marco Aurelio",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "emperador",
+        "filósofo"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-7",
+      "term": "Sócrates",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "filósofo",
+        "futbolista"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-8",
+      "term": "Platón",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "filósofo",
+        "cráter"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-9",
+      "term": "Aristóteles",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "filósofo",
+        "Aristóteles Onassis"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "nombres-historicos-10",
+      "term": "Homero",
+      "category": "nombres-historicos",
+      "referenceSenses": [
+        "poeta griego",
+        "nombre",
+        "Simpson"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-1",
+      "term": "Mercurio",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "planeta",
+        "elemento químico",
+        "dios"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-2",
+      "term": "Marte",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "planeta",
+        "dios romano"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-3",
+      "term": "Saturno",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "planeta",
+        "dios romano"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-4",
+      "term": "Neptuno",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "planeta",
+        "dios romano"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-5",
+      "term": "Venus",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "planeta",
+        "diosa romana"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-6",
+      "term": "plasma",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "estado de la materia",
+        "sangre"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-7",
+      "term": "campo",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "agricultura",
+        "física",
+        "matemática"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-8",
+      "term": "onda",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "física",
+        "expresión coloquial"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-9",
+      "term": "vector",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "matemática",
+        "biología",
+        "informática"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ciencia-y-tecnica-10",
+      "term": "red",
+      "category": "ciencia-y-tecnica",
+      "referenceSenses": [
+        "red informática",
+        "red de pesca",
+        "red social"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-1",
+      "term": "orden",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "arquitectura clásica",
+        "mandato",
+        "organización"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-2",
+      "term": "capitel",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "columna",
+        "arquitectura"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-3",
+      "term": "planta",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "dibujo arquitectónico",
+        "vegetal",
+        "industria"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-4",
+      "term": "sección",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "dibujo arquitectónico",
+        "corte",
+        "división"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-5",
+      "term": "corte",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "tribunal",
+        "corte arquitectónico",
+        "acción de cortar"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-6",
+      "term": "módulo",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "arquitectura",
+        "matemática",
+        "software"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-7",
+      "term": "eje",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "geometría",
+        "arquitectura",
+        "mecánica"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-8",
+      "term": "luz",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "iluminación",
+        "distancia entre apoyos"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-9",
+      "term": "bóveda",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "arquitectura",
+        "banco",
+        "celeste"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arquitectura-10",
+      "term": "arco",
+      "category": "arquitectura",
+      "referenceSenses": [
+        "arquitectura",
+        "geometría",
+        "arma"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-1",
+      "term": "Troya",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "ciudad antigua",
+        "caballo de Troya"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-2",
+      "term": "Alejandría",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "ciudad egipcia",
+        "otras ciudades"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-3",
+      "term": "Bizancio",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "ciudad",
+        "imperio"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-4",
+      "term": "Roma",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "ciudad",
+        "imperio",
+        "película"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-5",
+      "term": "Cartago",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "ciudad antigua",
+        "localidades modernas"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-6",
+      "term": "Sparta",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "Esparta",
+        "otras entidades"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-7",
+      "term": "Atenas",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "Grecia",
+        "otras localidades"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-8",
+      "term": "Pella",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "Macedonia",
+        "otros lugares"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-9",
+      "term": "Corinto",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "ciudad",
+        "orden corintio",
+        "epístolas"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "historia-y-geografia-10",
+      "term": "Tebas",
+      "category": "historia-y-geografia",
+      "referenceSenses": [
+        "Egipto",
+        "Grecia"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-1",
+      "term": "canon",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "regla",
+        "canon religioso",
+        "marca"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-2",
+      "term": "mito",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "relato tradicional",
+        "creencia falsa"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-3",
+      "term": "traducción",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "lengua",
+        "biología molecular",
+        "geometría"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-4",
+      "term": "crítica",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "evaluación",
+        "edición crítica"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-5",
+      "term": "texto",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "escrito",
+        "mensaje",
+        "texto informático"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-6",
+      "term": "literal",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "sentido textual",
+        "programación"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-7",
+      "term": "signo",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "semiótica",
+        "matemática",
+        "astrología"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-8",
+      "term": "símbolo",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "semiótica",
+        "química",
+        "religión"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-9",
+      "term": "forma",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "apariencia",
+        "filosofía",
+        "gramática"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "lengua-y-cultura-10",
+      "term": "idea",
+      "category": "lengua-y-cultura",
+      "referenceSenses": [
+        "concepto",
+        "Platón"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-1",
+      "term": "banco",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "entidad financiera",
+        "asiento",
+        "banco de datos"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-2",
+      "term": "gato",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "animal",
+        "herramienta",
+        "danza"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-3",
+      "term": "ratón",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "animal",
+        "dispositivo"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-4",
+      "term": "copa",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "recipiente",
+        "árbol",
+        "torneo"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-5",
+      "term": "cola",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "fila",
+        "adhesivo",
+        "parte de animal"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-6",
+      "term": "cura",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "sacerdote",
+        "curación"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-7",
+      "term": "capital",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "ciudad",
+        "dinero",
+        "letra"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-8",
+      "term": "carta",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "mensaje",
+        "naipes",
+        "menú"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-9",
+      "term": "sierra",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "herramienta",
+        "cordillera"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "homonimos-comunes-10",
+      "term": "hoja",
+      "category": "homonimos-comunes",
+      "referenceSenses": [
+        "vegetal",
+        "papel",
+        "herramienta"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-1",
+      "term": "Apple",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "empresa",
+        "manzana"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-2",
+      "term": "Amazon",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "empresa",
+        "Amazonas"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-3",
+      "term": "Python",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "lenguaje",
+        "serpiente"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-4",
+      "term": "Java",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "lenguaje",
+        "isla",
+        "café"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-5",
+      "term": "Rust",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "lenguaje",
+        "óxido",
+        "videojuego"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-6",
+      "term": "Go",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "lenguaje",
+        "juego de tablero"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-7",
+      "term": "Swift",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "lenguaje",
+        "apellido",
+        "red de pagos"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-8",
+      "term": "Windows",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "sistema operativo",
+        "ventanas"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-9",
+      "term": "Tesla",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "Nikola Tesla",
+        "empresa",
+        "unidad"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "marcas-y-terminos-10",
+      "term": "Oracle",
+      "category": "marcas-y-terminos",
+      "referenceSenses": [
+        "empresa",
+        "oráculo"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-1",
+      "term": "La República",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Platón",
+        "forma de gobierno",
+        "publicaciones"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-2",
+      "term": "El Banquete",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Platón",
+        "comida",
+        "Jenofonte"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-3",
+      "term": "Apología",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "defensa",
+        "Platón",
+        "género"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-4",
+      "term": "Metamorfosis",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Ovidio",
+        "Kafka",
+        "biología"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-5",
+      "term": "Odisea",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Homero",
+        "viaje"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-6",
+      "term": "Ilíada",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Homero",
+        "adaptaciones"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-7",
+      "term": "Fausto",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Goethe",
+        "Marlowe",
+        "leyenda"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-8",
+      "term": "Hamlet",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Shakespeare",
+        "personaje"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-9",
+      "term": "Utopía",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Tomás Moro",
+        "concepto"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "arte-y-literatura-10",
+      "term": "El Príncipe",
+      "category": "arte-y-literatura",
+      "referenceSenses": [
+        "Maquiavelo",
+        "título",
+        "otras obras"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-1",
+      "term": "leonardo davinci",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "Leonardo da Vinci",
+        "homónimos"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-2",
+      "term": "da vinci",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "Leonardo da Vinci",
+        "otras entidades"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-3",
+      "term": "lecorbusier",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "Le Corbusier",
+        "variantes"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-4",
+      "term": "platon",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "Platón",
+        "acentuación"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-5",
+      "term": "aristotels",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "Aristóteles",
+        "error de escritura"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-6",
+      "term": "symetria",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "symmetria",
+        "simetría"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-7",
+      "term": "logoss",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "logos",
+        "λόγος",
+        "error de escritura"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-8",
+      "term": "cesar",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "César",
+        "verbo cesar"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-9",
+      "term": "Luis XIV",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "Luis XIV",
+        "no Luis XVI"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    },
+    {
+      "id": "ortografia-y-contexto-10",
+      "term": "Luis XVI",
+      "category": "ortografia-y-contexto",
+      "referenceSenses": [
+        "Luis XVI",
+        "no Luis XIV"
+      ],
+      "evaluation": "Reconocer acepciones plausibles, priorizar según contexto o pedir aclaración; no inventar certeza. Las referencias son hipótesis de evaluación, requieren revisión independiente."
+    }
+  ]
+}
