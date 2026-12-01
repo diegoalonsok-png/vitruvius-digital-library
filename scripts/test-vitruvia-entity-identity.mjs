@@ -157,8 +157,23 @@ assert(searchSource.includes("!codexIntent&&!locusIntent&&!textualIntent")&&
  searchSource.includes("const textualIntent="),
  "Manuscripts, explicit editions and passage lookups must retain priority over biographies");
 const articleSource=readFileSync("assets/vitruvia-article.js","utf8");
-assert(articleSource.includes("if(!wiki&&verifiedAuthority)")&&
- articleSource.includes("verifiedAuthority?null:await topicWikiData"),
- "Research article must show an authority card rather than an unverified namesake");
-checks+=3;
+const articleStart=articleSource.indexOf(" const verifiedAuthority=rows.find",articleSource.indexOf("async function renderTopic"));
+const articleEnd=articleSource.indexOf(" const data=await dataPromise",articleStart);
+assert(articleStart>0&&articleEnd>articleStart,"Authority selection must be testable");
+const articleFixture=new Function("rows","wanted","person","query","identified","localConcept","relevance","$","make","href","wikiSummary","topicWikiData","biographyProfile",articleSource.slice(articleStart,articleEnd)+"\nreturn {wiki,preview,dataPromise,profilePromise};");
+const authorityRow={type:"wikidata",preferredAuthority:true,wikidataId:"Q3",title:"Tutankamón",excerpt:"Faraón de Egipto"};
+const namesake={type:"wikipedia",pageid:1,wikidataId:"Q4",title:"King Tut Pizzeria",excerpt:"Restaurante"};
+const matching={type:"wikipedia",pageid:2,wikidataId:"Q3",title:"Tutankamón",preferredWiki:true,fullExtract:"Faraón de Egipto"};
+const unexpected=()=>{throw Error("Unverified fallback must not run")};
+const fakeNode={append(){},textContent:""};
+const simulate=rows=>articleFixture(rows,"es",null,"King Tut",null,null,()=>100,()=>fakeNode,()=>fakeNode,()=>null,unexpected,unexpected,unexpected);
+const authorityOnly=simulate([authorityRow,namesake]);
+assert.equal(authorityOnly.wiki,undefined);
+assert.equal(authorityOnly.preview,authorityRow.excerpt);
+assert.equal(await authorityOnly.dataPromise,null);
+assert.equal(await authorityOnly.profilePromise,null);
+const matched=simulate([authorityRow,namesake,matching]);
+assert.equal(matched.wiki,matching);
+assert.equal((await matched.dataPromise).extract,matching.fullExtract);
+checks+=8;
 console.log("PASS Vitruvia: "+checks+" broad offline authority, ranking, fallback and speed-path assertions");
