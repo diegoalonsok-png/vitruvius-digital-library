@@ -15,7 +15,7 @@ concurrency:
 jobs:
   public-ambiguity:
     if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/vitruvia-fast-routing-20261130'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       VITRUVIA_AMBIGUITY: '1'
