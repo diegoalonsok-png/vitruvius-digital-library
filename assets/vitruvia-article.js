@@ -1054,7 +1054,7 @@ function appendLocalRepositoryResources(rows,query){
   card.append(make("p",[r.author,r.meta].filter(Boolean).join(" · "),"article-license"));
   if(r.excerpt)card.append(make("p",cut(r.excerpt,260),"article-note"));
   const nav=make("div",undefined,"article-local-actions");
-  const internal=[r.localViewer?{label:phrase("Leer folios locales","Read local folios","Lire les folios locaux"),url:r.localViewer}:null,
+  const internal=[...(r.type==="book"&&r.workId?(window.VitruviaClassicalAccess?.forWork(r.workId)||[]):[]),r.localViewer?{label:phrase("Leer folios locales","Read local folios","Lire les folios locaux"),url:r.localViewer}:null,
    ...((r.links||[]).filter(x=>/^(?:codex-h-folios-local|lector-bilingue|bibliotheca-graeca-latina|corpus\/[a-z0-9/_-]+|documents\/[a-z0-9/_-]+)\.html|^documents\/(?:classics\/)?[a-z0-9-]+\.pdf/i.test(x.url||"")).slice(0,5)),
    r.pdf?{label:phrase("Abrir PDF","Open PDF","Ouvrir PDF"),url:r.pdf}:null,
    {label:phrase("Ficha de la obra","Work record","Notice de l’œuvre"),url:r.link}
