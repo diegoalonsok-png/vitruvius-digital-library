@@ -139,6 +139,7 @@ function renderEntity(){
  const loci=e.loci.slice(0,limit);
  for(const l of loci){const p=byLocus.get(l);if(p)content.append(referenceCard(p));}
  if(e.loci.length>limit){const b=document.createElement("button");b.className="ov-button";b.type="button";b.textContent="Ver "+fmt(e.loci.length-limit)+" menciones restantes";b.onclick=()=>{limit=1e6;renderEntity();};content.append(b);}
+ if(e.technical_attestation?.length){const details=document.createElement("details");const heading=document.createElement("summary");heading.textContent="Concordancia técnica / Technical concordance · "+e.technical_attestation.length+" loci (no geográficos / non-geographic)";details.append(heading);for(const t of e.technical_attestation){const p=byLocus.get(t.locus);if(p){const label=document.createElement("p");label.textContent=t.forms.join(" · ");details.append(label,referenceCard(p));}}content.append(details);}
  root.append(content);updateActions();
 }
 function renderTextSearch(){
