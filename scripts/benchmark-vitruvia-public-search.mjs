@@ -89,13 +89,17 @@ async function audit(c){
    return {titles,resultCount:document.querySelectorAll("#result-list .result-card").length,
     preview:(document.querySelector("#result-list")?.innerText||"").slice(0,350),
     article:(article?.getClientRects().length?article.innerText:"").trim().slice(0,420),
+    answerObservation:{visibleText:(article?.getClientRects().length?article.innerText:"").trim().slice(0,12000),
+     headings:[...document.querySelectorAll("#article-body h2,#article-body h3")].filter(e=>e.getClientRects().length>0&&!e.closest("details:not([open])")).slice(0,30).map(e=>e.innerText.trim()),
+     sourceUrls:[...new Set([...document.querySelectorAll("#article-body a[href],#article-sources a[href]")].filter(e=>e.getClientRects().length>0&&!e.closest("details:not([open])")).map(e=>e.href))].slice(0,60),
+     visibleCardCount:[...document.querySelectorAll("#result-list .result-card")].filter(e=>e.getClientRects().length>0&&!e.closest("details:not([open])")).length},
     sourceLinks:document.querySelectorAll("#source-links a, #article-sources a").length,
     academicLinks:document.querySelectorAll("#vitruvia-academic-links a, .academic-pill").length,
     rail:{visible:!!rail&&!rail.hidden&&!!rr&&rr.width>0,width:Math.round(rr?.width||0),hasContent:(rail?.textContent||"").trim().length>40}
    };
   });
   row.firstResultTitles=result.titles;row.results=result.resultCount;
-  row.preview=result.preview;row.articleExcerpt=result.article;
+  row.preview=result.preview;row.articleExcerpt=result.article;row.answerObservation=result.answerObservation;
   row.sourceLinks=result.sourceLinks;row.academicLinks=result.academicLinks;row.rightRail=result.rail;
   const text=norm([result.article,result.preview,...result.titles].join(" "));
   row.hadExpectedIdentity=c.aliases.some(v=>text.includes(norm(v)));
