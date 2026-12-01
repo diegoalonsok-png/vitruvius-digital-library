@@ -1374,21 +1374,22 @@ async function renderTopic(top,rows,query,token,person=null){
  const ark=topic.includes("arca de la alianza")||topic.includes("ark of the covenant")||topic.includes("arca del pacto");
  const sources=rows.filter(x=>x.link&&relevance({...x,title:[x.title,x.author||""].join(" ")},query)>=35&&["wikipedia","article","wikidata","openlibrary","googlebook","museum","book","edition","manuscript"].includes(x.type));
  const wanted=document.documentElement.lang||"es";
+ const verifiedAuthority=rows.find(r=>r.preferredAuthority&&/^Q\d+$/.test(r.wikidataId||""));
  const candidates=rows.filter(x=>x.type==="wikipedia"&&x.pageid&&(
-  x.preferredWiki||relevance(x,person?.name||query)>=40
+  verifiedAuthority?x.wikidataId===verifiedAuthority.wikidataId:
+  (x.preferredWiki||relevance(x,person?.name||query)>=40)
  ));
  const wiki=candidates.sort((x,y)=>
   Number(!!y.preferredWiki)-Number(!!x.preferredWiki)||
   Number(y.wikiLang===wanted)-Number(x.wikiLang===wanted)||
   relevance(y,person?.name||query)-relevance(x,person?.name||query))[0];
  if(wiki?.preferredWiki&&wiki.title)$("article-title").textContent=wiki.title;
- const verifiedAuthority=rows.find(r=>r.preferredAuthority&&r.wikidataId);
- if(!wiki&&verifiedAuthority?.title)$("article-title").textContent=verifiedAuthority.title;
- const preview=wiki?.excerpt||localConcept?.excerpt||verifiedAuthority?.excerpt||verifiedAuthority?.entityDescription||"";
+ if(!wiki&&verifiedAuthority){if(verifiedAuthority.title)$("article-title").textContent=verifiedAuthority.title;}
+ const preview=wiki?.excerpt||verifiedAuthority?.excerpt||verifiedAuthority?.entityDescription||localConcept?.excerpt||"";
  const previewNode=preview&&!identified?make("p",preview,"article-lead article-subject-preview"):null;
  if(previewNode){$("article-body").append(previewNode);if(localConcept&&!wiki){const ref=href(localConcept.link,localConcept.source);if(ref)$("article-body").append(ref);}}
- const profilePromise=wanted==="es"?biographyProfile(person?.name||query).catch(()=>null):Promise.resolve(null);
- const dataPromise=identified?Promise.resolve(null):wiki?.fullExtract?Promise.resolve({extract:wiki.fullExtract,fullurl:wiki.link,title:wiki.title,lang:wiki.wikiLang}):wiki?wikiSummary(wiki).then(d=>d?{...d,lang:wiki.wikiLang}:null):topicWikiData(verifiedAuthority?.entityCanonical||person?.name||query);
+ const profilePromise=wanted==="es"&&!verifiedAuthority?biographyProfile(person?.name||query).catch(()=>null):Promise.resolve(null);
+ const dataPromise=identified?Promise.resolve(null):wiki?.fullExtract?Promise.resolve({extract:wiki.fullExtract,fullurl:wiki.link,title:wiki.title,lang:wiki.wikiLang}):wiki?wikiSummary(wiki).then(d=>d?{...d,lang:wiki.wikiLang}:null):verifiedAuthority?Promise.resolve(null):topicWikiData(person?.name||query);
  const data=await dataPromise.catch(()=>null);
  if(token!==active)return;
  if(data?.extract){
