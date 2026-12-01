@@ -55,7 +55,7 @@ def raiz(w):
     return k
 
 
-def ficha_de(formas):
+def ficha_de(formas, loci):
     """Ficha redactada del autor, si alguna forma atestiguada la tiene.
 
     Se separa lo que está verificado de lo que no: la atestiguación textual
@@ -69,6 +69,10 @@ def ficha_de(formas):
         if not e:
             continue
         la = e.get("latin_attestation") or {}
+        if not set(loci).intersection(la.get("loci") or []):
+            continue
+        if fold(f) not in {fold(x) for x in e.get("latin_forms", [])}:
+            continue
         return {
             "id": e["id"], "nombre": e["name"], "clase": e.get("kind"),
             "periodo": e.get("period"), "resumen": e.get("summary"),
@@ -185,7 +189,7 @@ def main():
             "formasAtestiguadas": [{"forma": f, "apariciones": n} for f, n in formas.most_common()],
             "apariciones": sum(formas.values()),
             "loci": loci,
-            "ficha": ficha_de(formas),
+            "ficha": ficha_de(formas, loci),
             "aparatoQueLoMenciona": ap,
             "foliosDelCodice": fol,
             "glosarioDelAutor": {"lemma": gl["lemma"], "graecum": gl.get("graecum")} if gl else None,

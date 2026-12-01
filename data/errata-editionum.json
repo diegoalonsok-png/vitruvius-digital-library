@@ -249,6 +249,14 @@
       "title": "Onomasticon · Alejandría y cobertura de testimonios latinos",
       "correction": "El campo latin_attestation.loci de Alejandría pasa de cinco a siete loci; se restituyen 9.7.1 y 9.8.2. Se comprueba la coincidencia de palabras completas para todas las fichas y se amplían 13 campos de testimonios (incluida Alejandría). La coincidencia léxica no equivale a una validación semántica integral.",
       "evidence": "Stephen Gadd, 1 de diciembre de 2026. V514, Krohn y Rose contienen Alexandriae en 9.7.1 y Alexandriae / Alexandrino en 9.8.2. Verificación automatizada contra los 731 loci V514. Cotejo digital; no certificación de signos editoriales de los impresos."
+    },
+    {
+      "id": "SITE-20261201-onomasticon-plenum-sync",
+      "date": "2026-12-01",
+      "status": "corregido_en_codigo",
+      "title": "Onomasticon plenum · sincronización de fichas y Alexandriam",
+      "correction": "Se sincronizan las fichas duplicadas del índice ampliado con el índice principal. Rhodanus se vincula al Ródano, no a Rodas; Corinthium (IV.1.8) no recibe ficha geográfica; Alexandriam se vincula a Alejandría, no a Alejandro Magno. Se actualizan los campos de atestiguación, preservando el repertorio léxico.",
+      "evidence": "V514: II.praef.4 civitatem Alexandriam constituere; VII.praef.8 Alexandriam venit; IV.1.8 quod Corinthium dicitur; VIII.2.6 Gallia Rhodanus. Sin cambios en el texto latino."
     }
   ]
 }

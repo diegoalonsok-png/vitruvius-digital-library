@@ -10,7 +10,7 @@
    un resumen del autor y se rotula como tal mientras no cite autoridad externa. */
 (()=>{
 "use strict";
-const URL_DATA="data/onomasticon-plenum.json?v=20261112";
+const URL_DATA="data/onomasticon-plenum.json?v=20261201-geo-review-02";
 const R=["","I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const KIND={get person(){return tr("Persona")},get place(){return tr("Lugar")}};
 /* Traducción de la interfaz del repertorio. Clave: el texto castellano. Los
