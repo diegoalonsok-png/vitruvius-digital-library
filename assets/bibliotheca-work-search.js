@@ -498,12 +498,20 @@ const notableEditions=[
  {id:"kurilo-v554",type:"Edición bilingüe contemporánea · latín y francés",author:"Diego Kurilo",title:"Vitruve. De architectura. Nouvelle recensio académique bilingue: L’architecte de la théorie",date:"2026",url:"lector-bilingue.html?edition=recensio-fr&locus=1.1.1",doi:"10.5281/zenodo.23885110",isbn:"978-631-01-6651-3",forms:["V554","Kurilo francés","Vitruvio francés"]},
  {id:"kurilo-v297",type:"Edición bilingüe contemporánea · latín e inglés",author:"Diego Kurilo",title:"The Architect of Theory: Vitruvius and the Intellectual World of Roman Antiquity",date:"2026",url:"lector-bilingue.html?edition=theory-en&locus=1.1.1",doi:"10.5281/zenodo.23885404",isbn:"978-631-01-6651-3",forms:["V297","Kurilo inglés","Vitruvius English"]}
 ];
-function isVitruviusQuery(q){return /vitruv|vitruvii|de architectura/i.test(foldAuthority(q))}
+function isVitruviusQuery(q){return /vitruv|vitrubio|de architectura|los diez libros de arquitectura/i.test(foldAuthority(q))}
 function isKuriloEditionQuery(q){
  const text=foldAuthority(q);
  return /\bkurilo\b|\bdiego kurilo\b|\bv514\b|\bv554\b|\bv297\b|architect of theory|arquitecto de la teoria|architecte de la theorie|nueva recensio academica|nouvelle recensio academique/i.test(text);
 }
-function isVitruvianEditionQuery(q){return isVitruviusQuery(q)||isKuriloEditionQuery(q)||/\b(?:krohn|fritz krohn|valentin rose|rose 1899)\b/i.test(foldAuthority(q))}
+function isVitruvianEditionQuery(q){
+ const key=foldAuthority(q);
+ if(!key)return false;
+ return isVitruviusQuery(q)||isKuriloEditionQuery(q)||/\b(?:krohn|rose|sulpizio|giocondo|cesariano|barbaro|perrault|harleianus|harley|gudianus|pithoeanus|selestadiensis|etonensis|laurenzianus|codex [hgepsvw])\b/i.test(key)||
+ vitruvianCodices.some(c=>(c.aliases||[]).some(a=>foldAuthority(a)===key));
+}
+function isGeneralVitruviusQuery(q){
+ return /^(?:vitruvio|vitruvius|vitruvia|vitruve|vitruvii|vitrubio|marcus vitruvius pollio|marco vitruvio polion|de architectura|los diez libros de arquitectura)$/.test(foldAuthority(q));
+}
 function renderNotable(q,append=false){
  const {list,count,more}=model;model.region.hidden=false;
  if(!append){list.replaceChildren();more.hidden=true}
@@ -512,11 +520,12 @@ function renderNotable(q,append=false){
   author:c.library||"Tradición manuscrita de Vitruvio",date:c.date||"",url:c.id==="harley-2767"?"concordancia-folios.html":c.id==="laurenziana-plut-30-13"?"laurenzianus-plut-30-13.html":c.reader||"index-codicum.html",
   source:c.source||"",manuscript:true,description:c.description||"",forms:[...(c.aliases||[]),"vitruvio","vitruvius","codex"]
  }))];
- const term=q.trim(),author=model.authorFilter.value.trim(),vitruvius=isVitruviusQuery(term);
+ const term=q.trim(),author=model.authorFilter.value.trim(),vitruvius=isGeneralVitruviusQuery(term);
  const authorKurilo=isKuriloEditionQuery(author);
  const matches=result.filter(e=>{
   const record={id:e.id,title:e.title,author:e.author,forms:e.forms||[]};
-  const byQuery=!term||((vitruvius&&!isKuriloEditionQuery(term))?true:rank(record,term)>0);
+  const specific=foldAuthority(term).replace(/\b(?:vitruvio|vitruvius|vitruvia|vitruve|vitruvii|vitrubio|de architectura)\b/g," ").trim();
+  const byQuery=!term||vitruvius||rank(record,specific||term)>=55;
   const byAuthor=!author||(authorKurilo&&e.id.startsWith("kurilo-"))||rank({...record,title:"",forms:[e.author,...(e.forms||[])]},author)>60;
   return byQuery&&byAuthor&&(!authorKurilo||e.id.startsWith("kurilo-"));
  });
