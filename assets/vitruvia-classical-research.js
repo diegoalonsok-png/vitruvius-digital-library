@@ -10,7 +10,45 @@ function term(raw){
  s=s.replace(/^(?:grieg[oa]|latin[oa]?|lat[ií]n|greek)\s+/i,"").replace(/\s+(?:(?:en|in)\s+)?(?:grieg[oa]|latin[oa]?|lat[ií]n|greek)$/i,"").replace(/["“”«»']/g,"").trim();
  return /^[\p{L}\p{M}]+$/u.test(s)?{word:s,language}:null;
 }
+// Exact occurrence questions are documentary computations, not generated estimates.
+function frequencyPlan(raw){
+ const q=clean(raw);
+ if(!/\b(?:cu[aá]ntas?\s+veces|n[uú]mero\s+de\s+apariciones|frecuencia|how\s+many\s+times|combien\s+de\s+fois)\b/i.test(q))return null;
+ if(!/\b(?:vitruvio|vitruvius|vitruve|de\s+architectura)\b/i.test(q))return null;
+ const m=q.match(/(?:\b(?:palabra|t[eé]rmino|forma|word|term|mot)\s+|\b(?:aparece|ocurre|occurs?|appears?)\s+)["“«']?([\p{L}\p{M}]+)["”»']?/iu);
+ if(!m||/^(?:la|el|the|en|in|le|les)$/i.test(m[1]))return null;
+ // Refuse silently substituting a different edition or language.
+ const edition=/\bkrohn\b/i.test(q)?"krohn":/\brose\b/i.test(q)?"rose":/\bV554\b/i.test(q)?"recensio-fr":/\bV297\b/i.test(q)?"theory-en":"recensio-es";
+ const unsupported=/\b(?:declinaciones|flexionadas|lema|lemma|inflections|castellano|espa[nñ]ol|ingl[eé]s|franc[eé]s|griego|greek|translations?|traducci[oó]n)\b/i.test(q);
+ return {kind:"classical-research",subject:q,question:q,actions:[{kind:"frequency",word:m[1],edition,unsupported}]};
+}
+const frequencyEditions={"recensio-es":"Kurilo V514","recensio-fr":"Kurilo V554","theory-en":"Kurilo V297"};
+function literalCount(passages,word){
+ const key=word.normalize("NFC").toLowerCase();
+ let total=0;const hits=[];
+ for(const p of passages){
+  if(typeof p.latin!=="string"||!p.locus)throw Error("Missing Latin text or locus");
+  const count=(p.latin.normalize("NFC").toLowerCase().match(/[\p{L}\p{M}]+/gu)||[]).filter(t=>t===key).length;
+  if(count){total+=count;hits.push({locus:p.locus,count})}
+ }
+ return {total,hits};
+}
+async function frequencyAnswer(a,locale,signal){
+ const tr=(es,en,fr)=>locale==="en"?en:locale==="fr"?fr:es;
+ const reader="lector-bilingue.html?edition="+encodeURIComponent(frequencyEditions[a.edition]?a.edition:"recensio-es");
+ const name=frequencyEditions[a.edition];
+ if(!name||a.unsupported)return [row(tr("Recuento no disponible para esta modalidad","Count unavailable for this request","Comptage indisponible pour cette demande"),tr("No se sustituye una edición histórica por otra ni se confunden formas literales con lemas o traducciones. Seleccione Kurilo V514, V554 o V297 y una forma latina literal.","No edition substitution or mixing of exact forms, lemmas and translations. Choose Kurilo V514, V554 or V297 and an exact Latin form.","Aucune substitution d’édition ni confusion entre forme, lemme et traduction. Choisissez Kurilo V514, V554 ou V297 et une forme latine exacte."), "bibliotheca-graeca-latina.html?work=vitruvius","Bibliotheca",{partial:true})];
+ try{
+  const path="data/structured/"+a.edition+".json";
+  const data=await (root.VitruviaData?.json(path,{signal,timeoutMs:5000})||fetch(path,{signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}));
+  if(data.edition!==a.edition||!Array.isArray(data.passages)||!data.passages.length)throw Error("Edition unavailable");
+  const result=literalCount(data.passages,a.word);
+  const details=result.hits.map(h=>h.locus+" ("+h.count+")").join(" · ");
+  return [row("«"+a.word+"» · "+result.total+" "+tr("apariciones","occurrences","occurrences")+" · "+name,tr("Recuento literal del campo latino, sin distinguir mayúsculas, sin flexiones ni traducciones. Pasajes examinados: ","Exact Latin field count, case-insensitive, excluding inflections and translations. Passages examined: ","Comptage exact du champ latin, sans distinction de casse, hors flexions et traductions. Passages examinés : ")+data.passages.length+". "+tr("Loci (recuento): ","Loci (count): ","Loci (nombre) : ")+(details||"—"),reader,name,{workId:"vitruvius",exactCount:result.total,frequencyHits:result.hits,passagesExamined:data.passages.length}),...result.hits.slice(0,50).map(h=>row("De architectura · "+h.locus,h.count+" "+tr("apariciones de la forma exacta","occurrences of the exact form","occurrences de la forme exacte"),reader+"&locus="+encodeURIComponent(h.locus),name,{workId:"vitruvius",locus:h.locus}))];
+ }catch(error){return [row(tr("Recuento no verificado","Unverified count","Comptage non vérifié"),tr("No se pudo leer el archivo íntegro de la edición seleccionada; no se informa un cero ni una estimación.","The complete selected edition file could not be read; no zero or estimate is reported.","Le fichier complet de l’édition choisie n’a pas pu être lu ; aucun zéro ni estimation n’est indiqué."),reader,name,{partial:true})]}
+}
 function plan(raw){
+ const frequency=frequencyPlan(raw);if(frequency)return frequency;
  const q=clean(raw);if(!q||q.length>180)return null;
  const parts=q.split(/\s+(?:y|adem[aá]s|and)\s+(?=(?:lista(?:r|me)?|enumera(?:r|me)?|muestra(?:me)?|qu[eé]|cu[aá]les|qui[eé]nes|list|which)\s+(?:(?:los|las)\s+)?(?:pensadores|fil[oó]sofos|autores|escritores|poetas|thinkers|philosophers|authors)\b)/i);
  const actions=[];
@@ -56,6 +94,7 @@ function groupPassages(rows,limit=8){
  const seen=new Set();return (rows||[]).filter(x=>x.author&&x.title&&x.link&&x.locus&&!x.ocr).filter(x=>{const k=fold(x.author);if(seen.has(k))return false;seen.add(k);return true}).slice(0,limit).map(x=>row(x.author+" · "+x.title+" "+x.locus,String(x.excerpt||x.originalText||"").slice(0,450),x.link,"Testimonio textual · "+(x.edition||x.source),{author:x.author,attestation:true}));
 }
 async function execute(p,locale,signal){
+ if(p.actions.length===1&&p.actions[0].kind==="frequency")return frequencyAnswer(p.actions[0],locale,signal);
  const out=[];let data=null;
  try{data=await root.VitruviaData?.json("data/latin-lexicon.json",{signal,timeoutMs:1300})}catch{}
  for(const a of p.actions){
@@ -81,5 +120,5 @@ async function execute(p,locale,signal){
  }
  return out;
 }
-root.VitruviaClassicalResearch={plan,reviewed,forms,groupPassages,execute};
+root.VitruviaClassicalResearch={plan,reviewed,forms,groupPassages,execute,literalCount};
 })(window);
