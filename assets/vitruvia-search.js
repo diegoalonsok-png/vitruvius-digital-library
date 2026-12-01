@@ -177,6 +177,37 @@ function witnessesFor(id){
  }
  return byWorkCache.witnesses.get(id)||[];
 }
+// Catalogue-backed reading actions shared by search cards and research articles.
+function classicalAccessLinks(id,language=S.lang){
+ const w=S.works.find(item=>item.id===id);
+ if(!w)return [];
+ const lang=["es","en","fr"].includes(language)?language:"es";
+ const tr=(es,en,fr)=>({es,en,fr})[lang];
+ const links=[],seen=new Set();
+ const add=(label,url)=>{if(url&&!seen.has(url)){seen.add(url);links.push({label,url})}};
+ const original=w.language;
+ const indexed=["la","grc"].includes(original)&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(w.corpusFiles?.[original]||"");
+ if(indexed){
+  add(tr("Visor académico","Academic reader","Lecteur académique"),"classics-text-reader.html?"+new URLSearchParams({work:id,lang:original,to:lang}));
+  add(tr("Visor simplificado bilingüe","Simplified bilingual reader","Lecteur bilingue simplifié"),"classics-simple-parallel.html?"+new URLSearchParams({work:id,left:original,right:"auto-"+lang}));
+ }else{
+  if(id==="vitruvius")add(tr("Leer De architectura","Read De architectura","Lire De architectura"),"lector-bilingue.html");
+  const local=(w.localVersions||[]).find(v=>v.language===original&&v.kind!=="translation"&&/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(v.path||""));
+  if(local)add(tr("Leer texto original","Read original text","Lire le texte original"),local.path);
+  else if(/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(w.localHtml||""))add(tr("Leer texto de la biblioteca","Read library text","Lire le texte de la bibliothèque"),w.localHtml);
+  else if(w.localReader?.verified)add(tr("Leer texto de la biblioteca","Read library text","Lire le texte de la bibliothèque"),libraryURL(id,"text"));
+  else if(/^documents\/(?:classics\/)?[a-z0-9-]+\.pdf$/i.test(w.pdf?.url||""))add(tr("Leer edición PDF","Read PDF edition","Lire l’édition PDF"),libraryURL(id,"pdf"));
+ }
+ add(tr("Ficha bibliográfica","Bibliographic record","Notice bibliographique"),libraryURL(id));
+ for(const ms of witnessesFor(id)){
+  if(!ms.id)continue;
+  const name=ms.shelfmark||ms.title||ms.id;
+  add(tr("Ficha codicológica","Codicological record","Notice codicologique")+" · "+name,ms.id==="vitruvius-h"?"harleianus.html":libraryURL(id,"manuscript",ms.id));
+  if(ms.localViewer||ms.viewer)add(tr("Leer códice","Read manuscript","Lire le manuscrit")+" · "+name,ms.localViewer||ms.viewer);
+ }
+ return links;
+}
+window.VitruviaClassicalAccess={forWork:classicalAccessLinks};
 function editionsFor(id){
  if(byWorkCache.editionRef!==S.editions){
   byWorkCache.editionRef=S.editions;byWorkCache.editions=new Map();
@@ -984,27 +1015,15 @@ function renderCard(d){
   }
  }
  if(d.type==="book"&&d.workId){
-  const work=S.works.find(w=>w.id===d.workId);
-  const originalLang=work?.language;
-  const hasLocalOriginal=work&&["la","grc"].includes(originalLang)&&(
-   /^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(work.corpusFiles?.[originalLang]||"")||
-   /^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(work.localHtml||"")||
-   (work.localVersions||[]).some(v=>v.language===originalLang&&v.kind!=="translation"&&/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(v.path||"")));
-  if(hasLocalOriginal){
-   const parallelReader="classics-simple-parallel.html?"+new URLSearchParams({work:work.id,left:originalLang,right:"en"});
-   const label=S.lang==="en"?"Read original and translation · Bibliotheca":S.lang==="fr"?"Lire original et traduction · Bibliotheca":"Leer original y traducción · Bibliotheca";
-   const a=makeLink(S.lang==="en"?"Simplified bilingual reader":S.lang==="fr"?"Lecteur bilingue simplifié":"Visor simplificado bilingüe",parallelReader);if(a){a.classList.add("primary-codex-viewer");acts.prepend(a)}
-   const academicReader="classics-text-reader.html?"+new URLSearchParams({work:work.id,lang:originalLang,to:"en"});
-   const academic=makeLink(S.lang==="en"?"Academic reader":S.lang==="fr"?"Lecteur académique":"Visor académico",academicReader);if(academic){academic.classList.add("primary-codex-viewer");acts.prepend(academic)}
-  }
-  const corpus=work?.corpusFiles?.[work.language];
-  if(corpus&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(corpus)){
-   const reader="classics-text-reader.html?"+new URLSearchParams({work:work.id,lang:work.language});
-   const label=work.language==="grc"?"Leer texto griego indexado":work.language==="la"?"Leer texto latino indexado":"Leer texto original indexado";
-   const a=makeLink(label,reader);if(a)acts.append(a);
+  const access=classicalAccessLinks(d.workId);
+  for(const item of access.slice().reverse()){
+   const target=new URL(item.url,location.href).href;
+   const existing=[...acts.querySelectorAll("a")].find(a=>a.href===target);
+   const a=existing||makeLink(item.label,item.url);
+   if(a){a.textContent=item.label;acts.prepend(a)}
   }
   const oldest=earliestSourceFor(d.workId);
-  if(oldest){const a=makeLink(oldest.label,oldest.url);if(a)acts.append(a)}
+  if(oldest&&!Array.from(acts.querySelectorAll("a")).some(a=>a.href===new URL(oldest.url,location.href).href)){const a=makeLink(oldest.label,oldest.url);if(a)acts.append(a)}
  }
  if(d.type==="passage"){
   const word=$("query")?.value.trim()||"";
@@ -1135,6 +1154,8 @@ function matchingAuthorWorks(query){
  const people=S.people||[],named=people.find(p=>[p.name,...(p.aliases||[]),...(p.latin_forms||[])].some(a=>norm(a)===q));
  const names=new Set([q]);
  if(named)for(const n of [named.name,...(named.aliases||[]),...(named.latin_forms||[])])names.add(norm(n));
+ // The catalogue already uses these two stable work identifiers for Caesar.
+ if(/^(?:julio cesar|julius caesar|gaius julius caesar|caius julius caesar|cayo julio cesar|cesar|caesar|jules cesar)$/.test(q))return S.works.filter(w=>["caesar-gallico","caesar-civili"].includes(w.id));
  return S.works.filter(w=>{
   const author=norm(w.author||"");
   if(!author)return false;
@@ -1151,6 +1172,7 @@ function authorCatalogueRows(query){
    "Ficha bibliográfica del catálogo: consultar disponibilidad y estado de transcripción.",
   meta:"CATÁLOGO ACADÉMICO · "+(w.publicStatus||"verificar disponibilidad"),rating:14500-i,
   curatedAcademic:true,workId:w.id,link:libraryURL(w.id),
+  localHosted:!!(w.corpusFiles?.[w.language]||w.localHtml||w.localVersions?.length||w.localReader?.verified||w.pdf?.url),readable:!!(w.corpusFiles?.[w.language]||verified(w)),aliases:w.aliases||[],
   links:(w.localVersions||[]).filter(v=>/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(v.path||"")).slice(0,4).map(v=>({
    label:v.label||("Lectura · "+v.language),url:v.path
   })),
