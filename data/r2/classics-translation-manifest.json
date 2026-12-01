@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-11-30T23:46:42.497671+00:00",
+ "generated": "2026-12-01T18:09:58.173597+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2864,6 +2864,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg023-en-71a9937d3e1967ed.json",
    "indexSha256": "71a9937d3e1967ede29812244fd6f968dd4d3ca5fd732b38dfbd4e0e69f6ab35"
+  },
+  {
+   "workId": "cts-tlg0031-tlg027",
+   "author": "Nuevo Testamento",
+   "title": "Revelation",
+   "language": "en",
+   "filename": "cts-tlg0031-tlg027-en-f4cdf99587b00f65.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-en-f4cdf99587b00f65.json",
+   "sha256": "f4cdf99587b00f652e0f2bd3cfad8c083027c9b8dc74fa5c5b98f623e1922f89",
+   "passages": 405,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0031/tlg027/tlg0031.tlg027.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg027.perseus-eng2",
+   "sourceSha256": "60b71159cc8628794c31d637c2a596bc0f9605ad306bf92166a4a262acc7b77d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/60b71159cc8628794c31d637c2a596bc0f9605ad306bf92166a4a262acc7b77d.xml",
+   "translators": [
+    "Rainbow Missions, Inc."
+   ],
+   "publicationYear": 1901,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg027-en-5ac3f0facc5472fd.json",
+   "indexSha256": "5ac3f0facc5472fd80ce75056593f888899107a4bf5434d90c2c20766bae3455"
+  },
+  {
+   "workId": "cts-tlg0032-tlg003",
+   "author": "Jenofonte",
+   "title": "Economics",
+   "language": "en",
+   "filename": "cts-tlg0032-tlg003-en-45cebcdcad46986f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-en-45cebcdcad46986f.json",
+   "sha256": "45cebcdcad46986f057640ca1665151eba7b2a69080593e21760f6459a0adc08",
+   "passages": 397,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg003/tlg0032.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg003.perseus-eng2",
+   "sourceSha256": "cf633ea3aa750489be4c6b771b811eb9bab1444085bb94a05c1c0e5b125a2302",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/cf633ea3aa750489be4c6b771b811eb9bab1444085bb94a05c1c0e5b125a2302.xml",
+   "translators": [
+    "Edgar Carew Marchant"
+   ],
+   "publicationYear": 1923,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg003-en-0c2dedf90e157b1f.json",
+   "indexSha256": "0c2dedf90e157b1f7425aca8a62c706b2fc0dc13d7129cc9debe5e4ae0f0212f"
+  },
+  {
+   "workId": "cts-tlg0032-tlg004",
+   "author": "Jenofonte",
+   "title": "Symposium",
+   "language": "en",
+   "filename": "cts-tlg0032-tlg004-en-8cd7a08b32e72fd6.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-en-8cd7a08b32e72fd6.json",
+   "sha256": "8cd7a08b32e72fd63c13e1bb072a3f9aedf43855c2237ba3bbfeb4c1f2b65f2b",
+   "passages": 196,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg004/tlg0032.tlg004.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg004.perseus-eng2",
+   "sourceSha256": "ea071528c76a64e9c07ad2be21f2b31e4c3052ad07ecb54c3c795427290f4ddd",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ea071528c76a64e9c07ad2be21f2b31e4c3052ad07ecb54c3c795427290f4ddd.xml",
+   "translators": [
+    "Otis Johnson Todd"
+   ],
+   "publicationYear": 1923,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg004-en-ef927f6b9b0df0c4.json",
+   "indexSha256": "ef927f6b9b0df0c48b8edf3c422c2cc63570a96cb1cba7964d09a46a33ac89ec"
+  },
+  {
+   "workId": "cts-tlg0032-tlg005",
+   "author": "Jenofonte",
+   "title": "Apology",
+   "language": "en",
+   "filename": "cts-tlg0032-tlg005-en-8fc2ca751df02bfe.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-en-8fc2ca751df02bfe.json",
+   "sha256": "8fc2ca751df02bfe9ca68b74df735d40fbe7395b9810de7316f2e8631d6ec6b2",
+   "passages": 34,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg005/tlg0032.tlg005.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg005.perseus-eng2",
+   "sourceSha256": "b32fd78b63572bf7185b8f5f48283c1738a2b08333ba451eaa6c45a4d83dc7ad",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b32fd78b63572bf7185b8f5f48283c1738a2b08333ba451eaa6c45a4d83dc7ad.xml",
+   "translators": [
+    "Otis Johnson Todd"
+   ],
+   "publicationYear": 1923,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg005-en-c7cce84c2b66ca83.json",
+   "indexSha256": "c7cce84c2b66ca8304cdc63343fc528273caafd45a8f7e45ac97dccd0151ce02"
   }
  ],
  "lastDeferred": [

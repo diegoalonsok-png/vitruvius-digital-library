@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-01",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1340,
+ "count": 1344,
  "works": 999,
  "entries": [
   {
@@ -5615,6 +5615,19 @@
    "workId": "cts-tlg0031-tlg027",
    "author": "Nuevo Testamento",
    "title": "Revelation",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-en-f4cdf99587b00f65.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0031-tlg027&lang=en&edition=f4cdf99587b00f65",
+   "sourceDescription": "Traducción humana acreditada: Rainbow Missions, Inc.; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0031.tlg027.perseus-eng2",
+   "sha256": "f4cdf99587b00f652e0f2bd3cfad8c083027c9b8dc74fa5c5b98f623e1922f89",
+   "passages": 405
+  },
+  {
+   "workId": "cts-tlg0031-tlg027",
+   "author": "Nuevo Testamento",
+   "title": "Revelation",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-grc-0f064c42ea8bf5c0.json",
@@ -5623,6 +5636,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0031.tlg027.perseus-grc2",
    "sha256": "0f064c42ea8bf5c0d41412b4456a8c4f26cb12647df48b4fa8d3d9657b52da7f",
    "passages": 406
+  },
+  {
+   "workId": "cts-tlg0032-tlg003",
+   "author": "Jenofonte",
+   "title": "Economics",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-en-45cebcdcad46986f.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg003&lang=en&edition=45cebcdcad46986f",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg003.perseus-eng2",
+   "sha256": "45cebcdcad46986f057640ca1665151eba7b2a69080593e21760f6459a0adc08",
+   "passages": 397
   },
   {
    "workId": "cts-tlg0032-tlg003",
@@ -5641,6 +5667,19 @@
    "workId": "cts-tlg0032-tlg004",
    "author": "Jenofonte",
    "title": "Symposium",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-en-8cd7a08b32e72fd6.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg004&lang=en&edition=8cd7a08b32e72fd6",
+   "sourceDescription": "Traducción humana acreditada: Otis Johnson Todd; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg004.perseus-eng2",
+   "sha256": "8cd7a08b32e72fd63c13e1bb072a3f9aedf43855c2237ba3bbfeb4c1f2b65f2b",
+   "passages": 196
+  },
+  {
+   "workId": "cts-tlg0032-tlg004",
+   "author": "Jenofonte",
+   "title": "Symposium",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-grc-a051e51a662cecb8.json",
@@ -5649,6 +5688,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0032.tlg004.perseus-grc2",
    "sha256": "a051e51a662cecb8f23166b5e99b7314db01a2b451ab59bb712a2452d3355d21",
    "passages": 196
+  },
+  {
+   "workId": "cts-tlg0032-tlg005",
+   "author": "Jenofonte",
+   "title": "Apology",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-en-8fc2ca751df02bfe.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg005&lang=en&edition=8fc2ca751df02bfe",
+   "sourceDescription": "Traducción humana acreditada: Otis Johnson Todd; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg005.perseus-eng2",
+   "sha256": "8fc2ca751df02bfe9ca68b74df735d40fbe7395b9810de7316f2e8631d6ec6b2",
+   "passages": 34
   },
   {
    "workId": "cts-tlg0032-tlg005",

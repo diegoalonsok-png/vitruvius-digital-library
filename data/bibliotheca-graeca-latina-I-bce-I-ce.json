@@ -50214,7 +50214,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-grc-a051e51a662cecb8.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-grc-a051e51a662cecb8.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-en-8cd7a08b32e72fd6.json"
    },
    "localVersions": [
     {
@@ -50226,6 +50227,14 @@
       "urn:cts:greekLit:tlg0032.tlg004.perseus-grc2"
      ],
      "sha256": "a051e51a662cecb8f23166b5e99b7314db01a2b451ab59bb712a2452d3355d21"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-en-8cd7a08b32e72fd6.json",
+     "label": "Traducción humana: Otis Johnson Todd",
+     "reader": "classics-text-reader.html?work=cts-tlg0032-tlg004&lang=en&edition=8cd7a08b32e72fd6",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg004.perseus-eng2",
+     "sha256": "8cd7a08b32e72fd63c13e1bb072a3f9aedf43855c2237ba3bbfeb4c1f2b65f2b"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50262,7 +50271,22 @@
     "characters": 56698,
     "bytes": 143881,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-grc-a051e51a662cecb8.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Otis Johnson Todd"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg004.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg004-en-8cd7a08b32e72fd6.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg004-en-ef927f6b9b0df0c4.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0032-tlg005",
@@ -50294,7 +50318,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-grc-5f19674de5161987.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-grc-5f19674de5161987.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-en-8fc2ca751df02bfe.json"
    },
    "localVersions": [
     {
@@ -50306,6 +50331,14 @@
       "urn:cts:greekLit:tlg0032.tlg005.perseus-grc2"
      ],
      "sha256": "5f19674de51619870359713481cab60066d6b80ec542755a2e90bf580398a6a4"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-en-8fc2ca751df02bfe.json",
+     "label": "Traducción humana: Otis Johnson Todd",
+     "reader": "classics-text-reader.html?work=cts-tlg0032-tlg005&lang=en&edition=8fc2ca751df02bfe",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg005.perseus-eng2",
+     "sha256": "8fc2ca751df02bfe9ca68b74df735d40fbe7395b9810de7316f2e8631d6ec6b2"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50340,7 +50373,22 @@
     "characters": 12447,
     "bytes": 31716,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-grc-5f19674de5161987.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Otis Johnson Todd"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg005.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg005-en-8fc2ca751df02bfe.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg005-en-c7cce84c2b66ca83.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0032-tlg003",
@@ -50372,7 +50420,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-grc-7384407f91d0a92c.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-grc-7384407f91d0a92c.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-en-45cebcdcad46986f.json"
    },
    "localVersions": [
     {
@@ -50384,6 +50433,14 @@
       "urn:cts:greekLit:tlg0032.tlg003.perseus-grc2"
      ],
      "sha256": "7384407f91d0a92c287aea0a1c151a0dcaf276467254f1cf6d49f9b8ed94e26f"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-en-45cebcdcad46986f.json",
+     "label": "Traducción humana: Edgar Carew Marchant",
+     "reader": "classics-text-reader.html?work=cts-tlg0032-tlg003&lang=en&edition=45cebcdcad46986f",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg003.perseus-eng2",
+     "sha256": "45cebcdcad46986f057640ca1665151eba7b2a69080593e21760f6459a0adc08"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50420,7 +50477,22 @@
     "characters": 107568,
     "bytes": 275388,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-grc-7384407f91d0a92c.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edgar Carew Marchant"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg003.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg003-en-45cebcdcad46986f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg003-en-0c2dedf90e157b1f.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0032-tlg008",
@@ -89963,7 +90035,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-grc-0f064c42ea8bf5c0.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-grc-0f064c42ea8bf5c0.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-en-f4cdf99587b00f65.json"
    },
    "localVersions": [
     {
@@ -89975,6 +90048,14 @@
       "urn:cts:greekLit:tlg0031.tlg027.perseus-grc2"
      ],
      "sha256": "0f064c42ea8bf5c0d41412b4456a8c4f26cb12647df48b4fa8d3d9657b52da7f"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-en-f4cdf99587b00f65.json",
+     "label": "Traducción humana: Rainbow Missions, Inc.",
+     "reader": "classics-text-reader.html?work=cts-tlg0031-tlg027&lang=en&edition=f4cdf99587b00f65",
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg027.perseus-eng2",
+     "sha256": "f4cdf99587b00f652e0f2bd3cfad8c083027c9b8dc74fa5c5b98f623e1922f89"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -90013,7 +90094,22 @@
     "characters": 56790,
     "bytes": 178729,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-grc-0f064c42ea8bf5c0.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Rainbow Missions, Inc."
+     ],
+     "publicationYear": 1901,
+     "sourceUrn": "urn:cts:greekLit:tlg0031.tlg027.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0031-tlg027-en-f4cdf99587b00f65.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0031-tlg027-en-5ac3f0facc5472fd.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0033-tlg003",
