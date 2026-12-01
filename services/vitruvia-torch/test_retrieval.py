@@ -51,6 +51,19 @@ class RetrievalContract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 core.retrieve(core.ResearchRequest(**self.body))
 
+    def test_generation_deduplicates_evidence_not_ranking(self):
+        payload = dict(self.body)
+        payload["sources"] = [self.body["sources"][0], self.body["sources"][0], self.body["sources"][1]]
+        vectors = torch.tensor([[1., 0.], [1., 0.], [0., 1.]])
+        with patch.object(core, "embeddings", return_value=vectors), patch.object(core, "synthesize", return_value="Respuesta [1]") as gen:
+            rank = self.client.post("/rank", json=payload)
+            self.assertEqual(rank.status_code, 200)
+            self.assertEqual(rank.json()["source_indices"], [0, 1, 2])
+            answer = self.client.post("/research", json=payload)
+            self.assertEqual(answer.status_code, 200)
+            self.assertEqual(answer.json()["source_indices"], [0, 2])
+            self.assertEqual(len(gen.call_args.args[1]), 2)
+
     def test_rank_without_generation(self):
         with patch.object(core, "embeddings", return_value=self.vectors), patch.object(core, "synthesize", side_effect=AssertionError("must not generate")) as gen:
             response = self.client.post("/rank", json=self.body)
