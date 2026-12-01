@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-01",
+  "source": {
+    "path": "reports/bibliotheca/indexation-backlog-2026-11-26.json",
+    "blob": "c1e46fc43edd17fce1992ff90fa9b957417bc1c5"
+  },
+  "recordsExamined": 40,
+  "groups": [
+    {
+      "sha256": "cea9ced8736203b9003970fcc58bdb41bc51c87d9463aeb1615bcab94c6f3457",
+      "records": [
+        {
+          "id": "apollodorus-poliorcetics",
+          "editionId": "apollodorus-poliorcetics",
+          "title": "Poliorktika kai poliorkiai diaphorn polen = Poliorcétique des Grecs : traités thoriques, récits historiques ; ouvrage publié par l'Imprimerie impériale ;",
+          "pdf": "https://libros.vitruvius-digital-library.org/clasicos/pdf/apollodorus-poliorcetics.pdf",
+          "text": "https://libros.vitruvius-digital-library.org/clasicos/texto/apollodorus-poliorcetics.json",
+          "year": 1867
+        },
+        {
+          "id": "athenaeus-mechanicus",
+          "editionId": "athenaeus-mechanicus",
+          "title": "Poliorktika kai poliorkiai diaphorn polen = Poliorcétique des Grecs : traités thoriques, récits historiques ; ouvrage publié par l'Imprimerie impériale ;",
+          "pdf": "https://libros.vitruvius-digital-library.org/clasicos/pdf/athenaeus-mechanicus.pdf",
+          "text": "https://libros.vitruvius-digital-library.org/clasicos/texto/athenaeus-mechanicus.json",
+          "year": 1867
+        },
+        {
+          "id": "philo-belopoeica",
+          "editionId": "philo-belopoeica",
+          "title": "Poliorktika kai poliorkiai diaphorn polen = Poliorcétique des Grecs : traités thoriques, récits historiques ; ouvrage publié par l'Imprimerie impériale ;",
+          "pdf": "https://libros.vitruvius-digital-library.org/clasicos/pdf/philo-belopoeica.pdf",
+          "text": "https://libros.vitruvius-digital-library.org/clasicos/texto/philo-belopoeica.json",
+          "year": 1867
+        },
+        {
+          "id": "biton-kataskeuai",
+          "editionId": "biton-kataskeuai",
+          "title": "Poliorktika kai poliorkiai diaphorn polen = Poliorcétique des Grecs : traités thoriques, récits historiques ; ouvrage publié par l'Imprimerie impériale ;",
+          "pdf": "https://libros.vitruvius-digital-library.org/clasicos/pdf/biton-kataskeuai.pdf",
+          "text": "https://libros.vitruvius-digital-library.org/clasicos/texto/biton-kataskeuai.json",
+          "year": 1867
+        }
+      ],
+      "bibliographicStatus": "pending review",
+      "documentStatus": "pending verification",
+      "textIndexStatus": "unknown",
+      "reason": "Shared collective edition; verify distinct work boundaries and loci, retain all work identities."
+    },
+    {
+      "sha256": "11e93b0bd7a3afcdf772b925e121734a2b0032de79f29df7d9864eb813c03942",
+      "records": [
+        {
+          "id": "galeno-opera-kuhn",
+          "editionId": "galeno-opera-kuhn",
+          "title": "Galeni opera omnia / vol. 14",
+          "pdf": "https://libros.vitruvius-digital-library.org/clasicos/pdf/galeno-opera-kuhn.pdf",
+          "text": "https://libros.vitruvius-digital-library.org/clasicos/texto/galeno-opera-kuhn.json",
+          "year": 1821
+        },
+        {
+          "id": "galeno-kuhn-vol01",
+          "editionId": "galeno-kuhn-vol01",
+          "title": "Galeni opera omnia / vol. 14",
+          "pdf": "https://libros.vitruvius-digital-library.org/clasicos/pdf/galeno-kuhn-vol01.pdf",
+          "text": "https://libros.vitruvius-digital-library.org/clasicos/texto/galeno-kuhn-vol01.json",
+          "year": 1821
+        }
+      ],
+      "bibliographicStatus": "pending review",
+      "documentStatus": "pending verification",
+      "textIndexStatus": "unknown",
+      "reason": "Volume 01 identifier conflicts with declared volume 14; inspect title page and actual object before correction."
+    }
+  ],
+  "physicalHashVerified": false,
+  "certifiedWorks": 0,
+  "policy": "Declared hashes only; no deletion, replacement, R2 write or automatic merge."
+}
