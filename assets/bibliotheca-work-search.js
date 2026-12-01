@@ -130,6 +130,11 @@ const facLink=id=>"buscador-facsimiles-clasicos.html?obra="+encodeURIComponent(i
 const safeR2Pdf=url=>typeof url==="string"&&/^https:\/\/libros\.vitruvius-digital-library\.org\/clasicos\/pdf\/[a-z0-9-]+\.pdf$/.test(url)?url:"";
 // Manuscript witnesses are records linked to a work, never additional works.
 let vitruvianCodices=[];
+function addCodexSecondaryReaders(actions,readers){
+ for(const entry of Array.isArray(readers)?readers:[]){
+  if(typeof entry.title==="string"&&typeof entry.url==="string"&&/^[a-z0-9-]+\.html(?:\?[a-z0-9&=._-]*)?$/i.test(entry.url))addLink(actions,entry.title,entry.url);
+ }
+}
 function renderVitruvianCodices(item,w){
  if(w.id!=="vitruvius"||!vitruvianCodices.length)return;
  const details=make("details",null,"bws-codices");
@@ -145,6 +150,7 @@ function renderVitruvianCodices(item,w){
   const local=c.id==="harley-2767"?"concordancia-folios.html":c.id==="laurenziana-plut-30-13"?"laurenzianus-plut-30-13.html":typeof c.reader==="string"&&/^[a-z0-9-]+\.html(?:\?[a-z0-9&=._-]*)?$/i.test(c.reader)?c.reader:"";
   const external=typeof c.source==="string"&&/^https:\/\//.test(c.source)?c.source:"";
   if(local)addLink(actions,"Abrir visor o ficha",local);
+  addCodexSecondaryReaders(actions,c.secondaryReaders);
   if(external)addLink(actions,"Fuente institucional",external);
   if(!local&&!external)addLink(actions,"Índice codicológico","index-codicum.html");
   li.append(actions);ul.append(li);
@@ -516,16 +522,18 @@ function renderNotable(q,append=false){
  const {list,count,more}=model;model.region.hidden=false;
  if(!append){list.replaceChildren();more.hidden=true}
  const result=[...notableEditions,...vitruvianCodices.map(c=>({
-  id:c.id,type:"Testimonio manuscrito · "+(c.date||"fecha no consignada"),title:c.title,
+  id:c.id,type:c.id==="vatican-codices"?"Catálogo colectivo de manuscritos":"Testimonio manuscrito",title:c.title,
   author:c.library||"Tradición manuscrita de Vitruvio",date:c.date||"",url:c.id==="harley-2767"?"concordancia-folios.html":c.id==="laurenziana-plut-30-13"?"laurenzianus-plut-30-13.html":c.reader||"index-codicum.html",
-  source:c.source||"",manuscript:true,description:c.description||"",forms:[...(c.aliases||[]),"vitruvio","vitruvius","codex"]
+  source:c.source||"",sourceLabel:c.sourceLabel||"",secondaryReaders:c.secondaryReaders||[],manuscript:true,description:c.description||"",forms:[...(c.aliases||[]),"vitruvio","vitruvius","codex"]
  }))];
  const term=q.trim(),author=model.authorFilter.value.trim(),vitruvius=isGeneralVitruviusQuery(term);
  const authorKurilo=isKuriloEditionQuery(author);
  const matches=result.filter(e=>{
   const record={id:e.id,title:e.title,author:e.author,forms:e.forms||[]};
   const specific=foldAuthority(term).replace(/\b(?:vitruvio|vitruvius|vitruvia|vitruve|vitruvii|vitrubio|de architectura)\b/g," ").trim();
-  const byQuery=!term||vitruvius||rank(record,specific||term)>=55;
+  const needle=specific||term;
+  const siglum=foldAuthority(needle).match(/^codex ([a-z])$/);
+  const byQuery=!term||vitruvius||(siglum?e.manuscript&&e.forms.some(a=>foldAuthority(a)===foldAuthority(needle)):rank(record,needle)>=55);
   const byAuthor=!author||(authorKurilo&&e.id.startsWith("kurilo-"))||rank({...record,title:"",forms:[e.author,...(e.forms||[])]},author)>60;
   return byQuery&&byAuthor&&(!authorKurilo||e.id.startsWith("kurilo-"));
  });
@@ -543,8 +551,8 @@ function renderNotable(q,append=false){
   if(e.isbn||e.doi){const p=make("p",(e.isbn?"ISBN editorial declarado (atribución individual sin verificar): "+e.isbn:"")+(e.doi?" · DOI: "+e.doi:""),"bws-meta");li.append(p)}
   const links=make("nav",null,"bws-actions");addLink(links,e.id.startsWith("kurilo-")?"Leer edición":e.id==="rose-1899"||e.id==="krohn-1912"?"Consultar edición":e.id==="harley-2767"?"Leer códice · concordancia de folios":e.manuscript?"Consultar manuscrito o ficha":"Consultar edición",e.url);
   if(e.manuscript&&e.description)li.append(make("p",e.description,"bws-meta"));
-  if(e.id==="harley-2767")addLink(links,"Leer folios en doble hoja","codex-h-doble-folio.html");
-  if(e.source)addLink(links,e.id==="krohn-1912"?"Leer PDF histórico de Krohn":e.id==="rose-1899"?"Leer facsímil de Rose":"Fuente documental",e.source);
+  if(e.manuscript)addCodexSecondaryReaders(links,e.secondaryReaders);
+  if(e.source)addLink(links,e.id==="krohn-1912"?"Leer PDF histórico de Krohn":e.id==="rose-1899"?"Leer facsímil de Rose":e.sourceLabel||"Fuente documental",e.source);
   if(e.doi)addLink(links,"DOI de la edición","https://doi.org/"+e.doi);
    if(e.id==="krohn-1912"||e.id==="rose-1899")addLink(links,"Cotejar edición por loci","colacion.html?locus=1.1.1");
    if(e.id.startsWith("kurilo-"))addLink(links,"Ficha bibliográfica","classics-work-record.html?work="+(e.id==="kurilo-v514"?"vitruvio-v514-pdf":e.id==="kurilo-v554"?"vitruvio-v554-pdf":"theory-v297-pdf"));
