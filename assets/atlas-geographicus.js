@@ -4,7 +4,7 @@ const byId=(id)=>document.getElementById(id);
 const html=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fold=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const latinCanonical={
- alexandria:"Alexandria",asia:"Asia",athens:"Athenae",babylon:"Babylon",campania:"Campania",carthage:"Carthago",corinth:"Corinthus",croton:"Croton",ephesus:"Ephesus",egypt:"Aegyptus",sparta:"Sparta",halicarnassus:"Halicarnassus",italy:"Italia",miletus:"Miletus",pergamum:"Pergamum",puteoli:"Puteoli",euphrates:"Euphrates",ganges:"Ganges",nile:"Nilus",tiber:"Tiberis",tigris:"Tigris",rhodes:"Rhodos",rome:"Roma",samos:"Samos",sicily:"Sicilia",syracuse:"Syracusae",tarentum:"Tarentum","fanum-fortunae":"Fanum Fortunae"
+ alexandria:"Alexandria",asia:"Asia",athens:"Athenae",babylon:"Babylon",campania:"Campania",carthage:"Carthago",corinth:"Corinthus",croton:"Croton",ephesus:"Ephesus",egypt:"Aegyptus",rhodanus:"Rhodanus",halicarnassus:"Halicarnassus",italy:"Italia",miletus:"Miletus",pergamum:"Pergamum",puteoli:"Puteoli",euphrates:"Euphrates",ganges:"Ganges",nile:"Nilus",tiber:"Tiberis",tigris:"Tigris",rhodes:"Rhodos",rome:"Roma",samos:"Samos",sicily:"Sicilia",syracuse:"Syracusae",tarentum:"Tarentum","fanum-fortunae":"Fanum Fortunae"
 };
 let all=[],results=[],selected=null,map=null,pins=null;
 let geometryById=new Map(),passagesByLocus=new Map(),activePassageLocus=null;
@@ -290,7 +290,7 @@ async function start(){
  byId("place-query").addEventListener("input",filter);
  for(const id of ["place-book","place-type"])byId(id).addEventListener("change",filter);
  byId("place-list").addEventListener("click",e=>{const b=e.target.closest("[data-place-id]");if(b)selectPlace(b.dataset.placeId,true,true);});
- const [rx,rg,rGeometry,rPassages]=await Promise.all([fetch("data/onomasticon-vitruvianum.json"),fetch("data/atlas-geographicus-vitruvianus.json"),fetch("data/atlas-geographicus-geometrias.json"),fetch("data/atlas-geographicus-pasajes.json")]);
+ const [rx,rg,rGeometry,rPassages]=await Promise.all([fetch("data/onomasticon-vitruvianum.json?v=20261201-geo-review-01"),fetch("data/atlas-geographicus-vitruvianus.json?v=20261201-geo-review-01"),fetch("data/atlas-geographicus-geometrias.json"),fetch("data/atlas-geographicus-pasajes.json")]);
  if(!rx.ok||!rg.ok)throw Error("No fue posible leer los registros geográficos y filológicos.");
  const [source,geo]=await Promise.all([rx.json(),rg.json()]);
  if(rGeometry.ok){const data=await rGeometry.json();geometryById=new Map([...data.regions,...data.rivers].map(g=>[g.id,g]));}

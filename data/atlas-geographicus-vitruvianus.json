@@ -1,6 +1,6 @@
 {
   "schema": "atlas-geographicus-1",
-  "updated": "2026-11-03",
+  "updated": "2026-12-01",
   "evidence": "Coordenadas de referencia espacial aproximadas para facilitar la navegación; no señalan la extensión exacta de la ciudad antigua ni la ubicación de un edificio. Entrada y loci provienen del Onomasticon editorial V514, salvo Fanum Fortunae (añadido a partir de V.1.6–10).",
   "source": "data/onomasticon-vitruvianum.json",
   "geo": [
@@ -213,12 +213,13 @@
       "confidence": "no puntual"
     },
     {
-      "id": "sparta",
+      "id": "rhodanus",
       "lat": null,
       "lon": null,
-      "geotype": "revisión filológica",
-      "modern": "Sparta: revisar «sparto» en V514; no se considera nombre de ciudad confirmado",
-      "confidence": "no acreditado"
+      "geotype": "río",
+      "modern": "Ródano (Rhône): curso fluvial",
+      "confidence": "no puntual",
+      "note": "V514 VIII.2.6: Gallia Rhodanus; confirmado en las transcripciones digitales de Krohn y Rose. Sin geometría ni identificador externo validado."
     }
   ],
   "extra": [
@@ -366,7 +367,7 @@
     "Una mención en el Onomasticon V514 no equivale a una lectura certificada en el manuscrito Harley 2767.",
     "Las formas griegas del índice son referencias eruditas y no se presentan como testimonios griegos del manuscrito de Vitruvio.",
     "Señalar una ciudad en el mapa no localiza templos, basílicas ni otros edificios.",
-    "Los topónimos derivados de adjetivos, etnónimos o vocablos homógrafos requieren control filológico; en particular «sparto» no prueba por sí solo una mención de Esparta.",
+    "Los adjetivos, etnónimos y homógrafos requieren control filológico. «Sparto hispanico» (VII.3.2) designa esparto y se excluye del índice geográfico; «Rhodanus» (VIII.2.6) designa el Ródano. Los usos técnicos corintios se separan de las menciones geográficas.",
     "Los ríos y regiones no reciben pines puntuales ficticios."
   ]
 }

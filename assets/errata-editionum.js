@@ -52,6 +52,6 @@
    }
   }
  }
- fetch("data/errata-editionum.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()})
+ fetch("data/errata-editionum.json?v=20261201-geo-review-01").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()})
  .then(load).catch(e=>{status.textContent="No se pudo consultar el registro de erratas: "+e.message});
 })();
