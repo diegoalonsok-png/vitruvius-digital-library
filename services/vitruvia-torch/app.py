@@ -97,9 +97,15 @@ def health():
             "embedding_model": EMBED_MODEL, "chat_model": CHAT_MODEL}
 
 def retrieve(body: ResearchRequest):
-    """Rank all supplied passages with E5 independently of generation."""
-    vectors = embeddings(["query: " + body.question] + ["passage: " + s.title + ". " + s.excerpt for s in body.sources])
-    return rank_vectors(vectors[0], vectors[1:])
+    """Encode distinct passages once per request; retain every source index."""
+    texts = ["passage: " + s.title + ". " + s.excerpt for s in body.sources]
+    unique = list(dict.fromkeys(texts))
+    positions = {text: i for i, text in enumerate(unique)}
+    vectors = embeddings(["query: " + body.question] + unique)
+    if vectors.ndim != 2 or vectors.shape[0] != len(unique) + 1:
+        raise ValueError("Unexpected embedding batch shape")
+    indices = torch.tensor([positions[text] for text in texts], dtype=torch.long, device=vectors.device)
+    return rank_vectors(vectors[0], vectors[1:].index_select(0, indices))
 
 
 @app.post("/rank")
