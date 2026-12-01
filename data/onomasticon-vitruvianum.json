@@ -7,7 +7,7 @@
   "scope": "El índice estadístico cuenta palabras del texto editorial latino V514, NO las grafías de los folios del manuscrito H.",
   "tokenization": "Secuencias Unicode de letras de alfabeto latino o griego. No equivale a lematización; no distingue homógrafos. Los nombres se cotejan por patrones expresos.",
   "verifiedScope": "Las coincidencias de nombres se extraen del campo latino de la edición; es un índice editorial, no reconocimiento diplomático de todo el códice.",
-  "onomastic_policy": "Latín: formas literales halladas en los loci del texto editorial V514, con flexión según el contexto. Griego: formas históricas de referencia, no denominadas 'grafías griegas de Vitruvio' salvo que consten en el texto latino con caracteres griegos; no se infieren grafías de los folios de H.",
+  "onomastic_policy": "Latín: formas literales halladas en los loci del texto editorial V514, con flexión según el contexto. Griego: formas históricas de referencia, no denominadas 'grafías griegas de Vitruvio' salvo que consten en el texto latino con caracteres griegos; no se infieren grafías de los folios de H. Los usos técnicos derivados de topónimos se registran separadamente cuando han sido revisados; los loci sin coincidencia léxica de formas declaradas quedan pendientes.",
   "greek_reference": "Bibliografía griega de referencia: catálogo Perseus y léxicos de nombres antiguos; para Arquímedes, https://catalog.perseus.org/catalog/urn:cite:perseus:author.176. La correspondencia griega está normalizada para localizar nombres; las lecturas de los manuscritos requieren cotejo."
  },
  "totals": {
@@ -23,7 +23,7 @@
   "places": 27,
   "personsWithLocus": 32,
   "placesWithLocus": 27,
-  "greekNameReferences": 54,
+  "greekNameReferences": 53,
   "entriesWithLiteralLatinForms": 59,
   "entriesWithProsopographicAuthority": 1
  },
@@ -1114,7 +1114,9 @@
      "7.praef.4",
      "7.praef.8",
      "7.11.1",
-     "9.1.1"
+     "9.1.1",
+     "9.7.1",
+     "9.8.2"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1161,7 +1163,9 @@
      "2.praef.2",
      "2.praef.3",
      "2.praef.4",
-     "7.praef.2"
+     "7.praef.2",
+     "8.3.16",
+     "10.13.3"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1354,7 +1358,8 @@
      "1.1.17",
      "7.praef.14",
      "8.5.3",
-     "9.praef.9"
+     "9.praef.9",
+     "9.praef.10"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1434,7 +1439,8 @@
      "2.6.5",
      "3.3.8",
      "4.1.4",
-     "8.2.6"
+     "8.2.6",
+     "9.2.1"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1497,7 +1503,24 @@
      "2.1.5",
      "2.8.9",
      "3.praef.2",
-     "3.2.8"
+     "3.2.8",
+     "4.1.4",
+     "4.1.10",
+     "4.8.4",
+     "5.9.1",
+     "6.praef.3",
+     "6.praef.4",
+     "7.praef.11",
+     "7.praef.12",
+     "7.praef.15",
+     "7.praef.17",
+     "7.7.1",
+     "7.7.2",
+     "8.praef.1",
+     "8.3.6",
+     "9.1.1",
+     "9.7.1",
+     "10.16.4"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1661,71 +1684,229 @@
    "kind": "place",
    "name": "Corinto",
    "period": "Peloponeso, Grecia",
-   "summary": "Ciudad griega tradicionalmente vinculada al orden arquitectónico corintio y a la circulación comercial del Mediterráneo.",
+   "summary": "Ciudad griega del Peloponeso. V514 acredita relaciones geográficas o gentilicios en 3.praef.2 (Chion Corinthius), 4.1.9 (virgo civis Corinthia), 4.1.10 (apud Corinthios) y 5.5.8 (theatro Corinthiorum). Los usos del orden corintio y del vaso corintio se conservan separadamente como concordancia técnica, no como testimonios geográficos (incluidas las formas corinthiarum, corinthiisque y corinthiorum).",
    "aliases": [
     "Corinthus"
    ],
    "source": "",
    "sourceLabel": "",
    "loci": [
-    "1.2.5",
     "3.praef.2",
-    "3.5.15",
-    "4.praef.2",
-    "4.1.1",
-    "4.1.2",
-    "4.1.3",
-    "4.1.8",
     "4.1.9",
     "4.1.10",
-    "4.1.12",
-    "4.2.6",
-    "4.3.10",
-    "4.6.6",
-    "4.8.5",
-    "5.5.8",
-    "5.9.3",
-    "5.9.4",
-    "6.3.1",
-    "6.3.8",
-    "6.3.9",
-    "7.praef.12",
-    "7.praef.17",
-    "8.4.1"
+    "5.5.8"
    ],
-   "mentions": 24,
+   "mentions": 4,
    "sourceStatus": "Resumen editorial, biografía ampliada pendiente de contrastar",
    "latin_forms": [
-    "corinthia",
+    "Corinthius",
     "Corinthia",
-    "corinthii",
-    "Corinthii",
-    "corinthio",
-    "corinthiae",
-    "corinthiis",
-    "corinthios",
     "Corinthios",
-    "corinthium",
-    "Corinthium",
-    "Corinthius"
+    "Corinthiorum"
    ],
    "latin_attestation": {
     "source": "V514 · texto latino editorial",
     "loci": [
-     "1.2.5",
      "3.praef.2",
-     "3.5.15",
-     "4.praef.2",
-     "4.1.1"
+     "4.1.9",
+     "4.1.10",
+     "5.5.8"
     ],
-    "status": "verbatim_case_forms"
+    "status": "verbatim_case_forms",
+    "by_locus": [
+     {
+      "locus": "3.praef.2",
+      "forms": [
+       "Corinthius"
+      ],
+      "role": "geographical_or_ethnic"
+     },
+     {
+      "locus": "4.1.9",
+      "forms": [
+       "Corinthia"
+      ],
+      "role": "geographical_or_ethnic"
+     },
+     {
+      "locus": "4.1.10",
+      "forms": [
+       "Corinthios"
+      ],
+      "role": "geographical_or_ethnic"
+     },
+     {
+      "locus": "5.5.8",
+      "forms": [
+       "Corinthiorum"
+      ],
+      "role": "geographical_or_ethnic"
+     }
+    ]
    },
    "greek_name": "Κόρινθος",
    "greek_attestation": {
     "status": "not_attested_in_v514",
     "loci": [],
     "role": "Conventional historical Greek name; not a Greek witness reading of Codex H"
-   }
+   },
+   "technical_attestation": [
+    {
+     "locus": "1.2.5",
+     "forms": [
+      "corinthio",
+      "corinthiorum"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "3.5.15",
+     "forms": [
+      "corinthiarum"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.praef.2",
+     "forms": [
+      "corinthiisque"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.1.1",
+     "forms": [
+      "corinthiae",
+      "corinthii",
+      "corinthiarum"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.1.2",
+     "forms": [
+      "corinthiis",
+      "corinthium"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.1.3",
+     "forms": [
+      "corinthia"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.1.8",
+     "forms": [
+      "Corinthium"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.1.12",
+     "forms": [
+      "corinthia",
+      "corinthiis"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.2.6",
+     "forms": [
+      "corinthiis"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.3.10",
+     "forms": [
+      "corinthiorum"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.6.6",
+     "forms": [
+      "corinthiisque"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "4.8.5",
+     "forms": [
+      "corinthiorum"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "5.9.3",
+     "forms": [
+      "corinthio"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "5.9.4",
+     "forms": [
+      "corinthia"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "6.3.1",
+     "forms": [
+      "corinthium",
+      "corinthiis"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "6.3.8",
+     "forms": [
+      "corinthii"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "6.3.9",
+     "forms": [
+      "corinthios",
+      "Corinthii",
+      "corinthiorum"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "7.praef.12",
+     "forms": [
+      "corinthiis"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "7.praef.17",
+     "forms": [
+      "corinthiis"
+     ],
+     "role": "architectural_term"
+    },
+    {
+     "locus": "8.4.1",
+     "forms": [
+      "corinthium"
+     ],
+     "role": "material_or_vessel"
+    },
+    {
+     "locus": "4.1.10",
+     "forms": [
+      "Corinthii"
+     ],
+     "role": "architectural_term"
+    }
+   ]
   },
   {
    "id": "croton",
@@ -1797,7 +1978,9 @@
      "7.praef.14",
      "9.8.2",
      "9.8.4",
-     "10.7.1"
+     "10.7.1",
+     "10.7.4",
+     "10.7.5"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1842,7 +2025,9 @@
      "7.praef.2",
      "7.praef.11",
      "9.praef.2",
-     "9.praef.14"
+     "9.praef.14",
+     "9.5.4",
+     "9.6.3"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1933,7 +2118,15 @@
      "2.9.13",
      "3.praef.2",
      "3.2.7",
-     "4.1.4"
+     "4.1.4",
+     "7.praef.12",
+     "7.praef.16",
+     "7.6.1",
+     "7.8.1",
+     "7.9.4",
+     "10.praef.1",
+     "10.2.11",
+     "10.2.15"
     ],
     "status": "verbatim_case_forms"
    },
@@ -1985,7 +2178,12 @@
      "4.5.2",
      "6.1.1",
      "6.3.8",
-     "6.3.9"
+     "6.3.9",
+     "7.7.2",
+     "8.praef.4",
+     "8.2.6",
+     "8.3.7",
+     "9.5.4"
     ],
     "status": "verbatim_case_forms"
    },
@@ -2078,36 +2276,38 @@
    }
   },
   {
-   "id": "sparta",
+   "id": "rhodanus",
    "kind": "place",
-   "name": "Esparta",
-   "period": "Laconia, Grecia",
-   "summary": "Ciudad griega y comunidad política del Peloponeso, mencionada ocasionalmente en el texto del tratado.",
+   "name": "Ródano",
+   "period": "Galia / río Ródano",
+   "summary": "Río de la Galia mencionado en el catálogo de cursos fluviales de V514, VIII.2.6: Gallia Rhodanus. No corresponde a la isla de Rodas. Sin identificación externa reconciliada ni geometría histórica validada.",
    "aliases": [
-    "Sparta"
+    "Rhodanus",
+    "Rhône",
+    "Rodano"
    ],
    "source": "",
    "sourceLabel": "",
    "loci": [
-    "7.3.2"
+    "8.2.6"
    ],
    "mentions": 1,
-   "sourceStatus": "Resumen editorial, biografía ampliada pendiente de contrastar",
+   "sourceStatus": "Identificación textual verificada en V514 y cotejada con transcripciones digitales de Krohn y Rose; facsímiles y autoridad externa pendientes",
    "latin_forms": [
-    "sparto"
+    "Rhodanus"
    ],
    "latin_attestation": {
     "source": "V514 · texto latino editorial",
     "loci": [
-     "7.3.2"
+     "8.2.6"
     ],
     "status": "verbatim_case_forms"
    },
-   "greek_name": "Σπάρτη",
+   "greek_name": null,
    "greek_attestation": {
     "status": "not_attested_in_v514",
     "loci": [],
-    "role": "Conventional historical Greek name; not a Greek witness reading of Codex H"
+    "role": "No se incorpora forma griega sin verificación"
    }
   },
   {
@@ -2397,7 +2597,14 @@
      "2.8.9",
      "5.1.1",
      "5.5.8",
-     "5.11.1"
+     "5.11.1",
+     "6.1.11",
+     "6.3.10",
+     "6.7.7",
+     "7.7.1",
+     "8.2.6",
+     "8.3.17",
+     "8.3.20"
     ],
     "status": "verbatim_case_forms"
    },
@@ -2713,7 +2920,10 @@
      "5.praef.3",
      "8.praef.1",
      "9.praef.2",
-     "9.praef.6"
+     "9.praef.6",
+     "9.praef.7",
+     "9.6.3",
+     "10.6.4"
     ],
     "status": "verbatim_case_forms"
    },
@@ -3106,7 +3316,7 @@
    "kind": "place",
    "name": "Rodas",
    "period": "Isla griega del Dodecaneso",
-   "summary": "Ciudad e isla egea destacada por su comercio y su tradición artística. Vitruvio recoge ejemplos vinculados con sus obras y su historia.",
+   "summary": "Ciudad e isla egea destacada por su comercio y su tradición artística. Vitruvio recoge ejemplos vinculados con sus obras y su historia. Se distingue el término técnico rhodiacum (6.7.3) y se excluye Rhodanus (8.2.6), que designa el río Ródano.",
    "aliases": [
     "Rhodos"
    ],
@@ -3117,10 +3327,8 @@
     "2.8.14",
     "2.8.15",
     "6.praef.1",
-    "6.7.3",
     "7.12.1",
     "7.13.2",
-    "8.2.6",
     "9.7.1",
     "10.16.2",
     "10.16.3",
@@ -3128,19 +3336,17 @@
     "10.16.6",
     "10.16.8"
    ],
-   "mentions": 14,
+   "mentions": 12,
    "sourceStatus": "Resumen editorial, biografía ampliada pendiente de contrastar",
    "latin_forms": [
-    "Rhodo",
-    "Rhodii",
-    "Rhodum",
-    "Rhodiis",
     "Rhodius",
-    "Rhodanus",
-    "rhodiacum",
+    "Rhodii",
     "Rhodiorum",
+    "Rhodum",
+    "Rhodo",
     "Rhodiensium",
-    "Rhodiensibus"
+    "Rhodiensibus",
+    "Rhodiis"
    ],
    "latin_attestation": {
     "source": "V514 · texto latino editorial",
@@ -3149,7 +3355,14 @@
      "2.8.14",
      "2.8.15",
      "6.praef.1",
-     "6.7.3"
+     "7.12.1",
+     "7.13.2",
+     "9.7.1",
+     "10.16.2",
+     "10.16.3",
+     "10.16.4",
+     "10.16.6",
+     "10.16.8"
     ],
     "status": "verbatim_case_forms"
    },
@@ -3158,7 +3371,16 @@
     "status": "not_attested_in_v514",
     "loci": [],
     "role": "Conventional historical Greek name; not a Greek witness reading of Codex H"
-   }
+   },
+   "technical_attestation": [
+    {
+     "locus": "6.7.3",
+     "forms": [
+      "rhodiacum"
+     ],
+     "role": "architectural_term"
+    }
+   ]
   },
   {
    "id": "rome",
@@ -3196,7 +3418,12 @@
      "3.2.8",
      "3.3.8",
      "5.5.7",
-     "5.5.8"
+     "5.5.8",
+     "6.1.1",
+     "7.9.4",
+     "9.1.1",
+     "9.7.1",
+     "9.7.2"
     ],
     "status": "verbatim_case_forms"
    },
@@ -3714,6 +3941,12 @@
    "date": "2026-11-12",
    "change": "Totales recalculados desde el texto. La cifra anterior de palabras latinas (57639) no era reproducible con ninguna convención aplicada al texto vigente; el recuento declarado da 57654. Las demás cifras se verificaron exactas y se recalculan igual para que no se desfasen.",
    "script": "scripts/recount-onomasticon-totals.py"
+  },
+  {
+   "date": "2026-12-01",
+   "change": "Revisión semántica del índice a partir de observaciones de Stephen Gadd: Rhodanus reasignado al Ródano; sparto hispanico excluido de lugares; Corinthus y Rhodos separan usos técnicos; latin_attestation.loci ampliado por coincidencia de palabras completas, con loci sin coincidencia explícitamente pendientes. No se altera el texto de las ediciones.",
+   "evidence": "V514; Krohn 1912 TEI Perseus; Rose 1899 transcripción Gutenberg. Cotejo digital; no certificación del impreso.",
+   "status": "pilot_not_external_integration"
   }
  ]
 }
