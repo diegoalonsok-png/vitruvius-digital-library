@@ -654,7 +654,46 @@ async function auditConcordance(forms,{onStart,onEdition,signal,english=true,tra
  return {checked,total:unique.length,failed,cancelled:!!signal?.aborted,registrySource:registered===LEGACY?"fallback":"verified-registry"};
 }
 
-window.ClassicsCorpusSearch={balancedPreview,
+/* Quantitative documentary research over selected registry entries.
+   Counts are per edition, never added across duplicate or composite works. */
+async function countRegisteredForm(word,{target,language="",signal,timeoutMs=4300}={}){
+ const all=await registry();
+ const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ").trim();
+ const requested=norm(target);
+ const aliases={plato:"platon",aristotle:"aristoteles",homer:"homero",cicero:"ciceron",virgil:"virgilio"};
+ const subject=s=>aliases[norm(s)]||norm(s);
+ const eligible=all.filter(e=>requested&&["la","grc"].includes(e.language)&&(!language||e.language===language)&&
+  (subject(e.author)===subject(target)||norm(e.title)===requested||norm(e.workId)===requested)&&
+  ["json-passages","structured-bilingual","critical-indexed-latin","remote-json-passages"].includes(e.format));
+ const targets=[...new Map(eligible.map(e=>[[e.workId,e.language,e.path].join("|"),e])).values()];
+ const results=[];let cursor=0,closed=false,timer;
+ const deadline=Date.now()+timeoutMs;
+ const scan=async e=>{
+  const form=e.language==="grc"&&norm(word)==="logos"?"λόγος":word;
+  const normalize=s=>e.language==="grc"?norm(s):String(s||"").normalize("NFC").toLowerCase();
+  const key=normalize(form);
+  if(!/^[\p{L}\p{M}]+$/u.test(key)||(e.language==="grc"&&!/[\u0370-\u03ff\u1f00-\u1fff]/u.test(key)))return {entry:e,status:"unsupported-form",count:null};
+  const load=e.format==="structured-bilingual"?loadStructured:e.format==="critical-indexed-latin"?loadCriticalIndexed:loadJson;
+  const d=await load(e);
+  if(!d?.passages?.length||d.passages.some(p=>typeof p.text!=="string"||!p.locus)||(Number.isInteger(e.passages)&&e.passages!==d.passages.length))throw Error("Incomplete edition");
+  let count=0;const hits=[];
+  for(const p of d.passages){
+   if(closed||signal?.aborted||Date.now()>=deadline)throw Error("Cancelled");
+   const n=(normalize(p.text).match(/[\p{L}\p{M}]+/gu)||[]).filter(t=>t===key).length;
+   if(n){count+=n;hits.push({locus:p.locus,count:n})}
+  }
+  return {entry:e,status:"verified-file",form,count,hits,passages:d.passages.length};
+ };
+ const worker=async()=>{while(!closed&&!signal?.aborted&&Date.now()<deadline&&cursor<targets.length){
+  const e=targets[cursor++];let result;
+  try{result=await scan(e)}catch{result={entry:e,status:"unavailable",count:null}}
+  if(!closed&&!signal?.aborted)results.push(result);
+ }};
+ try{await Promise.race([Promise.all(Array.from({length:Math.min(4,targets.length)},worker)),new Promise(resolve=>{timer=setTimeout(resolve,timeoutMs)})])}
+ finally{closed=true;clearTimeout(timer)}
+ return {results,registeredEditions:targets.length,registrySource:registered===LEGACY?"fallback":"registry",complete:results.length===targets.length&&results.every(r=>r.status==="verified-file")&&!signal?.aborted};
+}
+window.ClassicsCorpusSearch={balancedPreview,countRegisteredForm,
  search:literalSearch,semanticSearch:conceptSearch,combinedSearch,searchPassages,sampleWorkPassages,indexSummary,auditConcordance,
  works:LEGACY.map(e=>({id:e.workId,lang:e.language,author:e.author,title:e.title})),
  registry,diagnostics:()=>({...lastDiagnostics})
