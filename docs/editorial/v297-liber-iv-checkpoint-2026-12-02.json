@@ -1,0 +1,95 @@
+{
+  "edition": "Kurilo V297",
+  "date": "2026-12-02",
+  "scope": "IV.3.7–IV.9.1",
+  "status": "partial editorial checkpoint; not a live index or new published PDF",
+  "base_index_blob": "171986ec4b2134384dbafbb84a4baf34a10bc386",
+  "latin_reference_blob": "7751967bf31d8eec2716ba3e11e52f796249ec29",
+  "source": "V297-EN-revision-notas.docx, retrieved from library; IV.3.10 already corrected in this DOCX",
+  "policy": "Preserve correct translation and Latin; no stylistic rewrite or changes to comments. Krohn TEI transcription, not collation against printed facsimile.",
+  "changes": [
+    [
+      "IV.3.8",
+      3756,
+      "Correct addition of half-triglyph plus equivalent space; central intercolumniation affords room to approach temple"
+    ],
+    [
+      "IV.3.9",
+      3758,
+      "Square side equals flute width, compass at square centre, circle passes through corners"
+    ],
+    [
+      "IV.4.4",
+      3772,
+      "Stones overlap joints at their midpoints"
+    ],
+    [
+      "IV.5.1",
+      3776,
+      "Restore contueri: images gaze upon and listen to worshippers"
+    ],
+    [
+      "IV.6.1",
+      3783,
+      "Secondary translation: eighth not seventh, VIII"
+    ],
+    [
+      "IV.6.6",
+      3793,
+      "Neither latticed nor double, but folding; preserve two sevenths in Kurilo/Krohn despite Morgan's different reading"
+    ],
+    [
+      "IV.7.3",
+      3803,
+      "Plinth is the abacus, not on it"
+    ],
+    [
+      "IV.7.4",
+      3805,
+      "Beam width equals necking at column top"
+    ],
+    [
+      "IV.7.5",
+      3807,
+      "Fascia boards, not door casings"
+    ],
+    [
+      "IV.8.1",
+      3814,
+      "Column height equals outer diameter of stylobate"
+    ],
+    [
+      "IV.8.4",
+      3821,
+      "Restore first construction of type in Athens and Sunium"
+    ],
+    [
+      "IV.8.7",
+      3827,
+      "Restore sense of description and altars, not areas"
+    ]
+  ],
+  "unchanged": [
+    "IV.3.7",
+    "IV.4.1",
+    "IV.4.2",
+    "IV.4.3",
+    "IV.5.2",
+    "IV.6.3",
+    "IV.6.4 (ratio textual uncertainty)",
+    "IV.6.5",
+    "IV.7.1",
+    "IV.7.2",
+    "IV.8.2",
+    "IV.8.3",
+    "IV.8.5",
+    "IV.8.6",
+    "IV.9.1 (last sentence is present separately in DOCX, absent from index)"
+  ],
+  "pending": [
+    "Full layout and pagination audit; previous proof 826 pages versus Pages proof 1057 pages",
+    "Reconcile previous editorial records against exact master",
+    "Publish matching DOCX/PDF, regenerate index and verify viewers only after canonical pagination is established"
+  ],
+  "next_locus": "V.praef.1"
+}
