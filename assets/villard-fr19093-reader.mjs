@@ -13,7 +13,7 @@ function fromCanvas(c,i){
  const url=resource?.id||resource?.["@id"],root=safe(id)?id.replace(/\/$/,""):null;
  return {n:i+1,label:str(c.label),image:root?root+"/full/1800,/0/default.jpg":url,thumb:root?root+"/full/260,/0/default.jpg":url,original:root?root+"/full/full/0/default.jpg":url};
 }
-async function get(url){const r=await fetch(url,{headers:{Accept:"application/json,application/ld+json"},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
+async function get(url){const r=await fetch(url,{headers:{Accept:"application/json,application/ld+json"},cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
 const editions=[
  {id:key+"-commons",name:"Manuscrito · copia de estudio (66 imágenes)",min:66,max:66,source:"https://commons.wikimedia.org/wiki/File:Villard_de_Honnecourt.djvu",credit:"Bibliothèque nationale de France, Français 19093. Reproducción de estudio vía Wikimedia Commons (2009), identificada como dominio público por Commons.",description:"Copia de estudio de resolución limitada (420 × 630 px). Conserva la secuencia de 66 caras."},
  {id:"villard-honnecourt-getty-1895",name:"Facsímil de 1895 · Getty · alta resolución (96 páginas)",min:96,max:96,source:"https://archive.org/details/gri_33125015342203",credit:"Getty Research Institute, ejemplar de la edición facsimilar de 1895. Digitalización accesible en Internet Archive; conservar los créditos y condiciones del ejemplar.",description:"Edición facsimilar histórica independiente de 1895, con páginas editoriales incluidas. No se equiparan sus 96 páginas digitales con los 66 folios recto/verso de la copia de estudio."},
@@ -33,18 +33,24 @@ async function start(){
  $("edition").textContent="Siglo XIII · Bibliothèque nationale de France · Français 19093";
  $("credit").textContent="Source gallica.bnf.fr / Bibliothèque nationale de France, Français 19093.";
  $("source").href=source;$("manifest").href=manifest;$("original").href=source;
- const candidates=await Promise.all(editions.map(async e=>{try{const d=await get("data/r2/folios/"+e.id+".json");return {...e,pages:r2Pages(d,e),rights:d.derechos||""}}catch{return null}}));
+ const candidates=await Promise.all(editions.map(async e=>{
+  for(const url of ["data/r2/folios/"+e.id+".json?v=20261202-hd", "https://libros.vitruvius-digital-library.org/folios/"+e.id+"/indice-folios.json"]){
+   try{const d=await get(url);return {...e,pages:r2Pages(d,e),rights:d.derechos||""}}catch{}
+  }
+  return null;
+ }));
  const available=candidates.filter(Boolean);
  if(!available.length){$("status").textContent="El índice completo todavía no está disponible. Consulta el ejemplar original en Gallica.";return;}
  const preferred=q.get("edicion"),legacy=q.has("imagen")&&!preferred;
- const chosen=available.find(e=>e.id===preferred)||(!legacy&&available.find(e=>e.id===key))||(!legacy&&available.find(e=>e.id==="villard-honnecourt-getty-1895"))||available[0];
+ const chosen=available.find(e=>e.id===preferred)||(!legacy&&available.find(e=>e.id==="villard-honnecourt-getty-1895"))||(!legacy&&available.find(e=>e.id===key))||available[0];
  const select=$("work");select.replaceChildren();
  for(const e of available){const option=document.createElement("option");option.value=e.id;option.textContent=e.name;select.append(option)}
  select.value=chosen.id;
  if(available.length>1){select.parentElement.hidden=false;select.parentElement.firstChild.textContent="Edición o testimonio ";select.onchange=()=>{const u=new URL(location.href);u.searchParams.set("edicion",select.value);u.searchParams.delete("imagen");location.href=u.href;}}
  pages=chosen.pages;origin=chosen.name+" · R2";
+ if(preferred&&preferred!==chosen.id){$("description").dataset.fallback="1";}
  $("edition").textContent="Siglo XIII · Français 19093 · "+chosen.name;
- $("description").textContent="Cuaderno de dibujos de arquitectura, geometría y mecanismos. "+chosen.description;
+ $("description").textContent="Cuaderno de dibujos de arquitectura, geometría y mecanismos. "+chosen.description+(preferred&&preferred!==chosen.id?" La edición solicitada no está disponible en este momento; se muestra una copia alternativa.":"");
  $("credit").textContent=chosen.credit+(chosen.rights?" Derechos declarados: "+chosen.rights:"");
  $("source").href=chosen.source;
  const pdf=document.createElement("a");pdf.target="_blank";pdf.rel="noopener noreferrer";
