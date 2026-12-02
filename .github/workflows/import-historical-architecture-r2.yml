@@ -1,0 +1,173 @@
+name: Historical architecture facsimiles — verified R2 import
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/renaissance-facsimiles-20261202]
+    paths: ['.github/workflows/import-historical-architecture-r2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: historical-architecture-facsimiles-r2
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/feat/renaissance-facsimiles-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - key: escurialensis-egger-1905-plates
+            item: codexescurialensegge
+            pages: 150
+            title_match: escurialensis
+            edition: 'Egger, 1905; volume Tafeln (plates)'
+          - key: martini-saluzzo-1841-v1
+            item: gri_33125011099757
+            pages: 366
+            title_match: architettura
+            edition: 'Saluzzo / Promis, 1841; volume I, historical printed edition'
+          - key: martini-saluzzo-1841-v2
+            item: gri_33125011099690
+            pages: 366
+            title_match: architettura
+            edition: 'Saluzzo / Promis, 1841; volume II, historical printed commentary'
+          - key: filarete-oettingen-1890
+            item: antonioaverlinof00fila
+            pages: 774
+            title_match: filarete
+            edition: 'Oettingen, 1890; historical printed edition, not original manuscript'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pymupdf pillow 'boto3>=1.36'
+      - name: Validate source, resolution, and upload original PDF and full folio sequence
+        env:
+          KEY: ${{ matrix.key }}
+          ITEM: ${{ matrix.item }}
+          PAGES: ${{ matrix.pages }}
+          TITLE_MATCH: ${{ matrix.title_match }}
+          EDITION: ${{ matrix.edition }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.error, os, json, io, hashlib, pathlib, statistics, time
+          import fitz, boto3
+          from PIL import Image
+          from botocore.config import Config
+          key,item=os.environ['KEY'],os.environ['ITEM']
+          expected=int(os.environ['PAGES'])
+          source='https://archive.org/details/'+item
+          base='https://libros.vitruvius-digital-library.org/folios/'+key+'/'
+          headers={'User-Agent':'VitruviusDigitalLibrary/1.0 (academic; https://vitruvius-digital-library.org)'}
+          def get(url,limit=150000000):
+              for n in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=120) as r: raw=r.read(limit+1)
+                      assert len(raw)<=limit
+                      return raw
+                  except (urllib.error.URLError,TimeoutError):
+                      if n==2: raise
+                      time.sleep(3*(n+1))
+          meta=json.loads(get('https://archive.org/metadata/'+item,5000000))['metadata']
+          rights=' '.join(str(meta.get(k,'')) for k in ('rights','licenseurl','possible-copyright-status','copyright'))
+          norm=' '.join(rights.lower().replace('_',' ').replace('-',' ').split())
+          assert any(t in norm for t in ('public domain','publicdomain','not in copyright','no known copyright','no known restrictions')), 'Source rights require manual confirmation'
+          assert os.environ['TITLE_MATCH'] in str(meta.get('title','')).lower()
+          pdf=get('https://archive.org/download/'+item+'/'+item+'.pdf')
+          assert pdf.startswith(b'%PDF')
+          doc=fitz.open(stream=pdf,filetype='pdf')
+          assert len(doc)==expected, (len(doc),expected)
+          # Use original scan resolution rather than artificially enlarging compressed PDFs.
+          manifest=None
+          try:
+              m=json.loads(get('https://iiif.archive.org/iiif/3/'+item+'/manifest.json',10000000))
+              c=m.get('items',[])
+              if len(c)==expected:
+                  seq=[]
+                  for canvas in c:
+                      body=canvas['items'][0]['items'][0]['body']
+                      service=body.get('service',[])
+                      if isinstance(service,dict): service=[service]
+                      sid=next((v.get('id') or v.get('@id') for v in service if v.get('id') or v.get('@id')),None)
+                      assert sid and sid.startswith('https://')
+                      w,h=int(canvas['width']),int(canvas['height'])
+                      assert w>0 and h>0
+                      seq.append((sid,w,h))
+                  if statistics.median(v[2] for v in seq)>=2000: manifest=seq
+          except Exception as e: print('IIIF unavailable or incompatible:',str(e))
+          details=[]
+          for p in doc:
+              images=[i for i in p.get_image_info() if i['width']>=200 and i['height']>=300]
+              best=max(images,key=lambda i:i['width']*i['height'],default=None)
+              details.append(best)
+          native=statistics.median([v['height'] for v in details if v] or [0])
+          print('PDF median native height:',native,'IIIF full scan sequence:',bool(manifest),'Pages:',expected)
+          assert manifest or native>=1800, 'Source resolution below threshold; do not publish a blurry facsimile'
+          root=pathlib.Path('/tmp/facsimile');root.mkdir(exist_ok=True)
+          s=boto3.client('s3',endpoint_url='https://4e936bf2c4f185a87075ca506de93e69.r2.cloudflarestorage.com',region_name='auto',aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],config=Config(request_checksum_calculation='when_required',response_checksum_validation='when_required'))
+          bucket='vitruvius-bibliotheca'
+          def put_verify(name,raw,mime):
+              sha=hashlib.sha256(raw).hexdigest()
+              s.put_object(Bucket=bucket,Key='folios/'+key+'/'+name,Body=raw,ContentType=mime,Metadata={'sha256':sha})
+              actual=s.get_object(Bucket=bucket,Key='folios/'+key+'/'+name)['Body'].read()
+              assert hashlib.sha256(actual).hexdigest()==sha
+              return sha
+          rows=[]
+          for n,page in enumerate(doc,1):
+              if manifest:
+                  sid,w,h=manifest[n-1]
+                  width=min(w,round(w*min(1,3000/h)))
+                  raw=get(sid.rstrip('/')+f'/full/{width},/0/default.jpg',40000000)
+                  with Image.open(io.BytesIO(raw)) as inp:
+                      inp.load(); im=inp.convert('RGB')
+                  assert im.width<=w+2 and im.height<=h+2
+                  native_w,native_h=w,h
+              else:
+                  best=details[n-1]
+                  if best:
+                      native_w,native_h=best['width'],best['height']
+                      scale=min(native_w/page.rect.width,native_h/page.rect.height,3000/page.rect.height)
+                  else:
+                      native_w=native_h=None
+                      scale=1500/page.rect.height
+                  pix=page.get_pixmap(matrix=fitz.Matrix(scale,scale),colorspace=fitz.csRGB,alpha=False)
+                  im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
+              w,h=im.size
+              full=io.BytesIO();im.save(full,format='JPEG',quality=94,subsampling=0);raw=full.getvalue()
+              fn=f'f{n:04d}.jpg';tn=f't{n:04d}.jpg'
+              sha=put_verify(fn,raw,'image/jpeg')
+              im.thumbnail((260,1000));small=io.BytesIO();im.save(small,format='JPEG',quality=88)
+              put_verify(tn,small.getvalue(),'image/jpeg')
+              rows.append({'imagenDigital':n,'folio':'','paginaImpresa':'','etiquetaFuente':f'Página digital {n}','imagen':base+fn,'miniatura':base+tn,'sha256':sha,'bytes':len(raw),'ancho':w,'alto':h,'anchoNativo':native_w,'altoNativo':native_h})
+              if n%25==0: print('Verified',n,'of',expected,flush=True)
+          assert len(rows)==expected
+          put_verify('original.pdf',pdf,'application/pdf')
+          d={'schema':'vdl-folios-obra-1','obra':key,'titulo':meta['title'],'edicion':os.environ['EDITION'],'institucion':'Getty Research Institute / Internet Archive','fuente':source,'derechos':rights,'nota':'Historical printed edition, separate from original manuscript. Digital page sequence, not inferred historical foliation.','imagenes':expected,'imagenesEnLaFuente':expected,'folios':rows,'base':base,'resolucionMediana':statistics.median(r['alto'] for r in rows),'fuenteImagenes':'IIIF full scan' if manifest else 'PDF native'}
+          raw=json.dumps(d,ensure_ascii=False,indent=2).encode()
+          put_verify('indice-folios.json',raw,'application/json')
+          out=pathlib.Path('data/r2/folios')/(key+'.json');out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(raw)
+          print('VERIFIED',key,expected,'images and thumbnails; median height',d['resolucionMediana'])
+          PY
+      - name: Save only the verified index
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "data/r2/folios/$KEY.json"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Verified R2 facsimile index: $KEY"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin feat/renaissance-facsimiles-20261202
+            git rebase FETCH_HEAD
+            if git push origin HEAD:feat/renaissance-facsimiles-20261202; then exit 0; fi
+            sleep 5
+          done
+          exit 1
