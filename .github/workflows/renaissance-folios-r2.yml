@@ -1,0 +1,86 @@
+name: Renaissance folios - R2 import and verification
+on:
+  push:
+    branches: [feat/renaissance-iiif-readers-20261202]
+    paths: ['.github/workflows/renaissance-folios-r2.yml']
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/renaissance-folios-r2.yml', 'data/r2/folios-fuentes.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: renaissance-r2-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: (github.ref == 'refs/heads/feat/renaissance-iiif-readers-20261202') || (github.event_name == 'pull_request' && github.head_ref == 'feat/renaissance-iiif-readers-20261202' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        obra: [serlio-1584, vignola-1607, scamozzi-1615]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/renaissance-iiif-readers-20261202
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet 'boto3>=1.36' pillow
+      - run: node --check assets/renacimiento-iiif.mjs
+      - name: Download and upload with Python
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          OBRA: ${{ matrix.obra }}
+        run: |
+          if test -s "data/r2/folios/$OBRA.json"; then echo "Existing index; verify below"; else python scripts/r2-folios-obra.py --obra "$OBRA" --ancho 1800 --miniatura 260; fi
+      - name: Verify complete R2 index and every image and thumbnail
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          OBRA: ${{ matrix.obra }}
+        run: |
+          python - <<'PY'
+          import os,json,importlib.util
+          from pathlib import Path
+          import boto3
+          from PIL import Image
+          from io import BytesIO
+          obra=os.environ["OBRA"]
+          spec=importlib.util.spec_from_file_location("importer","scripts/r2-folios-obra.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          d=json.loads(Path(f"data/r2/folios/{obra}.json").read_text())
+          source=json.loads(Path("data/r2/folios-fuentes.json").read_text())["obras"][obra]
+          doc=json.loads(m.pedir(source["manifiesto"]))
+          canvases=[c for s in doc.get("sequences",[]) for c in s.get("canvases",[])] or doc.get("items",[])
+          assert len(canvases)==d["imagenes"]==d["imagenesEnLaFuente"]==len(d["folios"])>0
+          s3=boto3.client("s3",endpoint_url=m.ENDPOINT,region_name="auto",aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
+          base=f"folios/{obra}/"
+          for n,f in enumerate(d["folios"],1):
+              assert f["imagenDigital"]==n and f["sha256"] and f["bytes"]>0
+              for name in ("imagen","miniatura"):
+                  assert f[name].startswith(m.PUBLICO+"/"+base)
+                  key=f[name].removeprefix(m.PUBLICO+"/")
+                  h=s3.head_object(Bucket=m.BUCKET,Key=key)
+                  assert h["ContentLength"]>0 and h["ContentType"]=="image/jpeg",(n,name)
+                  if name=="imagen": assert h["Metadata"].get("sha256")==f["sha256"] and h["ContentLength"]==f["bytes"],n
+                  if n in (1,max(1,len(canvases)//2),len(canvases)):
+                      Image.open(BytesIO(s3.get_object(Bucket=m.BUCKET,Key=key)["Body"].read())).verify()
+          assert json.loads(s3.get_object(Bucket=m.BUCKET,Key=base+"indice-folios.json")["Body"].read())==d
+          print(f"Verified {len(canvases)} complete folios and thumbnails: {obra}")
+          PY
+      - name: Save verified index to feature branch
+        env:
+          OBRA: ${{ matrix.obra }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/r2/folios/$OBRA.json"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Verify and index R2 folios: $OBRA"
+          git pull --rebase origin feat/renaissance-iiif-readers-20261202
+          git push origin HEAD:feat/renaissance-iiif-readers-20261202

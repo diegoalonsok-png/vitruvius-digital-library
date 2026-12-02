@@ -61,6 +61,51 @@
       "rehospedar": false,
       "visorInstitucional": "https://www.deutsche-digitale-bibliothek.de/item/QVD63T4GPDGPXMJ6NEGRRJP2HHJOLVVC",
       "pendiente": "Buscar un ejemplar latino con derechos que permitan alojar las imágenes (1485, 1512 París o 1541 Estrasburgo)."
+    },
+    "serlio-1584": {
+      "titulo": "Tutte l’opere d’architettura",
+      "autor": "Sebastiano Serlio",
+      "edicion": "Venecia, Francesco de’ Franceschi, 1584",
+      "lengua": "it",
+      "tipo": "iiif",
+      "manifiesto": "https://www.e-rara.ch/i3f/v20/8693020/manifest",
+      "enlaceFuente": "https://doi.org/10.3931/e-rara-26987",
+      "derechos": "Public Domain Mark 1.0. ETH-Bibliothek Zürich solicita atribución completa y notificación de la reutilización.",
+      "rehospedar": true,
+      "institucion": "ETH-Bibliothek Zürich · e-rara",
+      "signatura": "Rar 6799",
+      "colacion": "[24], 219, [1], 27 hojas + [5] hojas, 243 páginas; ilustraciones; 24,5 cm.",
+      "visorInstitucional": "https://www.e-rara.ch/zut/content/titleinfo/8693020"
+    },
+    "vignola-1607": {
+      "titulo": "Regola delli cinque ordini d’architettura",
+      "autor": "Giacomo Barozzi da Vignola",
+      "edicion": "Roma, Andreas Vaccarius, 1607",
+      "lengua": "it",
+      "tipo": "iiif",
+      "manifiesto": "https://www.e-rara.ch/i3f/v20/2921653/manifest",
+      "enlaceFuente": "https://doi.org/10.3931/e-rara-9949",
+      "derechos": "Public Domain Mark 1.0. ETH-Bibliothek Zürich solicita atribución completa y notificación de la reutilización.",
+      "rehospedar": true,
+      "institucion": "ETH-Bibliothek Zürich · e-rara",
+      "signatura": "Rar 116",
+      "colacion": "45 láminas; ilustraciones, retrato; 38 cm.",
+      "visorInstitucional": "https://www.e-rara.ch/zut/content/titleinfo/2921653"
+    },
+    "scamozzi-1615": {
+      "titulo": "Dell’ idea architettura universale",
+      "autor": "Vincenzo Scamozzi",
+      "edicion": "Venecia, presso l’autore, 1615",
+      "lengua": "it",
+      "tipo": "iiif",
+      "manifiesto": "https://www.e-rara.ch/i3f/v20/1979214/manifest",
+      "enlaceFuente": "https://doi.org/10.3931/e-rara-7579",
+      "derechos": "Public Domain Mark 1.0. ETH-Bibliothek Zürich solicita atribución completa y notificación de la reutilización.",
+      "rehospedar": true,
+      "institucion": "ETH-Bibliothek Zürich · e-rara",
+      "signatura": "Rar 9240",
+      "colacion": "Dos partes en un volumen; ilustraciones; 35 cm.",
+      "visorInstitucional": "https://www.e-rara.ch/zut/content/titleinfo/1979214"
     }
   }
 }
