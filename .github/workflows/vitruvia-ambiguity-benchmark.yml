@@ -1,0 +1,37 @@
+name: Vitruvia - evaluación de 100 consultas ambiguas
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/vitruvia-ambiguity-benchmark.yml'
+      - 'scripts/fixtures/vitruvia-ambiguity-100.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vitruvia-ambiguity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-ambiguity:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/vitruvia-fast-routing-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VITRUVIA_AMBIGUITY: '1'
+      VITRUVIA_SEARCH_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install chromium
+      - run: node --check scripts/benchmark-vitruvia-public-search.mjs
+      - run: node scripts/benchmark-vitruvia-public-search.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vitruvia-ambiguity-100-public
+          path: reports/vitruvia-search-benchmark.json
+          retention-days: 7

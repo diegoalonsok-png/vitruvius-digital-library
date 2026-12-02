@@ -177,6 +177,37 @@ function witnessesFor(id){
  }
  return byWorkCache.witnesses.get(id)||[];
 }
+// Catalogue-backed reading actions shared by search cards and research articles.
+function classicalAccessLinks(id,language=S.lang){
+ const w=S.works.find(item=>item.id===id);
+ if(!w)return [];
+ const lang=["es","en","fr"].includes(language)?language:"es";
+ const tr=(es,en,fr)=>({es,en,fr})[lang];
+ const links=[],seen=new Set();
+ const add=(label,url)=>{if(url&&!seen.has(url)){seen.add(url);links.push({label,url})}};
+ const original=w.language;
+ const indexed=["la","grc"].includes(original)&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(w.corpusFiles?.[original]||"");
+ if(indexed){
+  add(tr("Visor académico","Academic reader","Lecteur académique"),"classics-text-reader.html?"+new URLSearchParams({work:id,lang:original,to:lang}));
+  add(tr("Visor simplificado bilingüe","Simplified bilingual reader","Lecteur bilingue simplifié"),"classics-simple-parallel.html?"+new URLSearchParams({work:id,left:original,right:"auto-"+lang}));
+ }else{
+  if(id==="vitruvius")add(tr("Leer De architectura","Read De architectura","Lire De architectura"),"lector-bilingue.html");
+  const local=(w.localVersions||[]).find(v=>v.language===original&&v.kind!=="translation"&&/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(v.path||""));
+  if(local)add(tr("Leer texto original","Read original text","Lire le texte original"),local.path);
+  else if(/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(w.localHtml||""))add(tr("Leer texto de la biblioteca","Read library text","Lire le texte de la bibliothèque"),w.localHtml);
+  else if(w.localReader?.verified)add(tr("Leer texto de la biblioteca","Read library text","Lire le texte de la bibliothèque"),libraryURL(id,"text"));
+  else if(/^documents\/(?:classics\/)?[a-z0-9-]+\.pdf$/i.test(w.pdf?.url||""))add(tr("Leer edición PDF","Read PDF edition","Lire l’édition PDF"),libraryURL(id,"pdf"));
+ }
+ add(tr("Ficha bibliográfica","Bibliographic record","Notice bibliographique"),libraryURL(id));
+ for(const ms of witnessesFor(id)){
+  if(!ms.id)continue;
+  const name=ms.shelfmark||ms.title||ms.id;
+  add(tr("Ficha codicológica","Codicological record","Notice codicologique")+" · "+name,ms.id==="vitruvius-h"?"harleianus.html":libraryURL(id,"manuscript",ms.id));
+  if(ms.localViewer||ms.viewer)add(tr("Leer códice","Read manuscript","Lire le manuscrit")+" · "+name,ms.localViewer||ms.viewer);
+ }
+ return links;
+}
+window.VitruviaClassicalAccess={forWork:classicalAccessLinks};
 function editionsFor(id){
  if(byWorkCache.editionRef!==S.editions){
   byWorkCache.editionRef=S.editions;byWorkCache.editions=new Map();
@@ -602,17 +633,10 @@ async function wiki(q,language){const providerSignal=S.searchController?.signal;
  const p=new URLSearchParams({action:"query",list:"search",srsearch:q,srlimit:"10",srprop:"snippet|wordcount",format:"json",utf8:"1",origin:"*"});
  const d=await request("https://"+lang+".wikipedia.org/w/api.php?"+p);
  const found=(d.query?.search||[]).filter(w=>Number.isInteger(w.pageid)&&w.pageid>0);
- let pictures={};
- if(found.length){
-  const picturesParams=new URLSearchParams({action:"query",prop:"pageimages",pageids:found.slice(0,6).map(x=>x.pageid).join("|"),piprop:"thumbnail|name",pithumbsize:"240",format:"json",origin:"*"});
-  const photos=await request("https://"+lang+".wikipedia.org/w/api.php?"+picturesParams,2000).catch(()=>null);
-  pictures=photos?.query?.pages||{};
- }
+ // Search snippets are text-first. The separate contextual image module
+ // and explicit image/reader actions supply illustrations without blocking retrieval.
  return found.map((w,i)=>{
-  const photo=pictures[w.pageid],name=photo?.pageimage;
-  const image=photo?.thumbnail?.source;
-  const picturePage=name?"https://"+lang+".wikipedia.org/wiki/File:"+encodeURIComponent(name.replace(/ /g,"_")):null;
-  return {type:"wikipedia",title:w.title,author:"Wikipedia · "+lang.toUpperCase(),excerpt:brief(htmlText(w.snippet),260),meta:"Artículo enciclopédico · Wikimedia",rating:42-i*2+culturalWeight(w.title,w.snippet),link:"https://"+lang+".wikipedia.org/?curid="+w.pageid,source:"Wikipedia ("+lang.toUpperCase()+")",image,imageRights:picturePage,imageCredit:"Wikipedia / Wikimedia Commons · consultar autor y licencia",imageKind:"documentary",pageid:w.pageid,wikiLang:lang};
+  return {type:"wikipedia",title:w.title,author:"Wikipedia · "+lang.toUpperCase(),excerpt:brief(htmlText(w.snippet),260),meta:"Artículo enciclopédico · Wikimedia",rating:42-i*2+culturalWeight(w.title,w.snippet),link:"https://"+lang+".wikipedia.org/?curid="+w.pageid,source:"Wikipedia ("+lang.toUpperCase()+")",pageid:w.pageid,wikiLang:lang};
  })
 }
 async function wikidata(generalQuery){const providerSignal=S.searchController?.signal;const request=(url,ms)=>fetchJSON(url,ms,providerSignal);
@@ -887,7 +911,7 @@ function renderCard(d){
   const imageLink=makeLink("",d.imageRights||d.link);
   if(imageLink){
    imageLink.className="result-thumbnail";imageLink.title=d.imageCredit||d.title;
-   const image=node("img");image.src=d.image;image.alt=d.title;image.loading="lazy";image.decoding="async";
+   const image=node("img");image.alt=d.title;image.loading="lazy";image.decoding="async";image.setAttribute("fetchpriority","low");image.src=d.image;
    image.addEventListener("error",()=>imageLink.remove());imageLink.append(image);card.append(imageLink);
   }
  }
@@ -983,28 +1007,17 @@ function renderCard(d){
    if(l)acts.append(l);
   }
  }
- if(d.type==="book"&&d.workId){
-  const work=S.works.find(w=>w.id===d.workId);
-  const originalLang=work?.language;
-  const hasLocalOriginal=work&&["la","grc"].includes(originalLang)&&(
-   /^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(work.corpusFiles?.[originalLang]||"")||
-   /^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(work.localHtml||"")||
-   (work.localVersions||[]).some(v=>v.language===originalLang&&v.kind!=="translation"&&/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(v.path||"")));
-  if(hasLocalOriginal){
-   const parallelReader="classics-simple-parallel.html?"+new URLSearchParams({work:work.id,left:originalLang,right:"en"});
-   const label=S.lang==="en"?"Read original and translation · Bibliotheca":S.lang==="fr"?"Lire original et traduction · Bibliotheca":"Leer original y traducción · Bibliotheca";
-   const a=makeLink(S.lang==="en"?"Simplified bilingual reader":S.lang==="fr"?"Lecteur bilingue simplifié":"Visor simplificado bilingüe",parallelReader);if(a){a.classList.add("primary-codex-viewer");acts.prepend(a)}
-   const academicReader="classics-text-reader.html?"+new URLSearchParams({work:work.id,lang:originalLang,to:"en"});
-   const academic=makeLink(S.lang==="en"?"Academic reader":S.lang==="fr"?"Lecteur académique":"Visor académico",academicReader);if(academic){academic.classList.add("primary-codex-viewer");acts.prepend(academic)}
-  }
-  const corpus=work?.corpusFiles?.[work.language];
-  if(corpus&&/^data\/classics-corpus\/[a-z0-9-]+\.json$/i.test(corpus)){
-   const reader="classics-text-reader.html?"+new URLSearchParams({work:work.id,lang:work.language});
-   const label=work.language==="grc"?"Leer texto griego indexado":work.language==="la"?"Leer texto latino indexado":"Leer texto original indexado";
-   const a=makeLink(label,reader);if(a)acts.append(a);
+ if((d.type==="book"||d.type==="passage"||d.kind==="classic-text")&&d.workId){
+  // Shared catalogue links: do not replace the passage-specific reader or assume edition alignment.
+  const access=classicalAccessLinks(d.workId);
+  for(const item of access.slice().reverse()){
+   const target=new URL(item.url,location.href).href;
+   const existing=[...acts.querySelectorAll("a")].find(a=>a.href===target);
+   const a=existing||makeLink(item.label,item.url);
+   if(a){a.textContent=item.label;acts.prepend(a)}
   }
   const oldest=earliestSourceFor(d.workId);
-  if(oldest){const a=makeLink(oldest.label,oldest.url);if(a)acts.append(a)}
+  if(oldest&&!Array.from(acts.querySelectorAll("a")).some(a=>a.href===new URL(oldest.url,location.href).href)){const a=makeLink(oldest.label,oldest.url);if(a)acts.append(a)}
  }
  if(d.type==="passage"){
   const word=$("query")?.value.trim()||"";
@@ -1135,6 +1148,8 @@ function matchingAuthorWorks(query){
  const people=S.people||[],named=people.find(p=>[p.name,...(p.aliases||[]),...(p.latin_forms||[])].some(a=>norm(a)===q));
  const names=new Set([q]);
  if(named)for(const n of [named.name,...(named.aliases||[]),...(named.latin_forms||[])])names.add(norm(n));
+ // The catalogue already uses these two stable work identifiers for Caesar.
+ if(/^(?:julio cesar|julius caesar|gaius julius caesar|caius julius caesar|cayo julio cesar|cesar|caesar|jules cesar)$/.test(q))return S.works.filter(w=>["caesar-gallico","caesar-civili"].includes(w.id));
  return S.works.filter(w=>{
   const author=norm(w.author||"");
   if(!author)return false;
@@ -1151,6 +1166,7 @@ function authorCatalogueRows(query){
    "Ficha bibliográfica del catálogo: consultar disponibilidad y estado de transcripción.",
   meta:"CATÁLOGO ACADÉMICO · "+(w.publicStatus||"verificar disponibilidad"),rating:14500-i,
   curatedAcademic:true,workId:w.id,link:libraryURL(w.id),
+  localHosted:!!(w.corpusFiles?.[w.language]||w.localHtml||w.localVersions?.length||w.localReader?.verified||w.pdf?.url),readable:!!(w.corpusFiles?.[w.language]||verified(w)),aliases:w.aliases||[],
   links:(w.localVersions||[]).filter(v=>/^(?:corpus|documents)\/[a-z0-9/_-]+\.html$/i.test(v.path||"")).slice(0,4).map(v=>({
    label:v.label||("Lectura · "+v.language),url:v.path
   })),
@@ -1372,7 +1388,7 @@ function documentarySubjectEvidence(row,query){
  // Actual passage evidence is in its indexed Latin or translation, not necessarily
  // in the short excerpt used by the card.
  const fields=[row.title,row.author,row.excerpt,row.meta,row.entityCanonical,...(row.aliases||[])];
- if(row.type==="passage")fields.push(row.latin,row.translation);
+ if(row.type==="passage")fields.push(row.latin,row.translation,row.originalText);
  const tokens=new Set(queryTokens(fields.filter(Boolean).join(" ")));
  return terms.every(term=>tokens.has(term));
 }
@@ -1459,20 +1475,22 @@ function academicEvidenceClass(row){
  * existing documentary/source hierarchy; change relevance within it. */
 async function refineAcademicResults(query,rows,signal,{budget=16}={}){
  const model=window.VitruviaAI;
- if(!model?.rank||signal.aborted)return null;
+ if(signal.aborted)return null;
+ if(!model?.rank)throw Error("E5 module unavailable");
  const candidates=[],seen=new Set();
  for(const row of rows){
   const category=academicEvidenceClass(row);
   if(category==="context"||!row.title)continue;
   const id=scholarlyRecordKey(row);
   if(seen.has(id))continue;seen.add(id);
-  const text=[row.title,row.author,row.latin,row.translation,row.excerpt].filter(Boolean).join(" · ");
+  const text=[row.title,row.author,row.originalText||row.latin,row.translation,row.excerpt].filter(Boolean).join(" · ");
   candidates.push({id,text,priority:(row.rating||0)+titleMatch(row,query)});
  }
  candidates.sort((a,b)=>b.priority-a.priority);
- if(!candidates.length)return null;
+ if(!candidates.length)throw Error("No eligible academic candidates for E5");
  const ranked=await model.rank(query,candidates.slice(0,budget),{limit:budget,candidates:budget});
- if(signal.aborted||ranked.mode!=="neural")return null;
+ if(signal.aborted)return null;
+ if(ranked.mode!=="neural")throw Error(ranked.warning||("E5 returned "+ranked.mode));
  return new Map(ranked.rows.map((r,i)=>[r.doc.id,Math.max(0,budget-i)*12]));
 }
 // Bibliographic catalogue records by an identified author are useful even when
@@ -1632,6 +1650,12 @@ function display(rows,query,phase){
  }
  const complementary=strictAcademic?ordered.filter(r=>academicEvidenceClass(r)==="context"):[];
  if(strictAcademic)ordered=ordered.filter(r=>academicEvidenceClass(r)!=="context");
+ // Display verified general identity separately from scholarly evidence.
+ const documentaryIntent=codexIntent||locusIntent||textualIntent||!!window.VitruviaLocalPriority?.plan(query,S.lexicon)?.focused;
+ const directContext=S.mode==="all"&&!documentaryIntent&&!S.facet?complementary.find(r=>r.type==="wikipedia"&&r.excerpt&&(
+  /^Q[0-9]+$/.test(authorityId||"")?r.wikidataId===authorityId:
+  (r.preferredWiki||norm(r.title)===norm(query)||norm(r.title)===norm(window.VitruviaEntityResolver?.subject(query))))):null;
+ if(directContext){const h=node("h3","vitruvia-result-group",S.lang==="en"?"Direct answer · encyclopedic context":S.lang==="fr"?"Réponse directe · contexte encyclopédique":"Respuesta directa · contexto enciclopédico");h.setAttribute("data-result-group","direct-context");list.append(h,cardFor(directContext));}
  const titles={...(RESULT_TEXT[S.lang]||RESULT_TEXT.es),context:S.lang==="en"?"Complementary context · not scholarly evidence":S.lang==="fr"?"Contexte complémentaire · hors preuve scientifique":"Contexto complementario · no es evidencia académica"};
  if(!document.getElementById("vitruvia-facet-style")){const st=document.createElement("style");st.id="vitruvia-facet-style";
   st.textContent=".result-facets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.result-facet{font:12px/1.3 system-ui,-apple-system,sans-serif;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;opacity:.72;padding:5px 11px;cursor:pointer}.result-facet:hover{opacity:1}.result-facet.active{opacity:1;background:#1B2A4A;color:#fff;border-color:#1B2A4A}html[data-theme=dark] .result-facet.active{background:#C9A84C;color:#14120e;border-color:#C9A84C}";
@@ -1662,8 +1686,8 @@ function display(rows,query,phase){
   if(method)note.append(method);
   list.append(note);
  }
- if(!shown.length)list.append(node("div","empty",strictAcademic?(S.lang==="en"?"No sufficiently documented academic records retrieved. Complementary references remain available below.":S.lang==="fr"?"Aucune notice académique suffisamment documentée. Le contexte complémentaire reste disponible ci-dessous.":"No se recuperaron registros académicos suficientemente documentados. Las referencias complementarias siguen disponibles abajo."):T().none));
- else {
+ if(!shown.length&&!directContext)list.append(node("div","empty",strictAcademic?(S.lang==="en"?"No sufficiently documented academic records retrieved. Complementary references remain available below.":S.lang==="fr"?"Aucune notice académique suffisamment documentée. Le contexte complémentaire reste disponible ci-dessous.":"No se recuperaron registros académicos suficientemente documentados. Las referencias complementarias siguen disponibles abajo."):T().none));
+ else if(shown.length){
   let lastGroup="",lastBlock="";
   for(const r of shown.slice(0,S.visibleResultCount)){
    // The source-first manuscript card has already been displayed above the
@@ -1696,20 +1720,26 @@ function display(rows,query,phase){
  // Viewer links and explicit user-click actions remain available in result cards.
  if(shown.length>S.visibleResultCount){
   const left=shown.length-S.visibleResultCount;
-  const label=S.lang==="en"?"View "+Math.min(left,50)+" more results":S.lang==="fr"?"Voir "+Math.min(left,50)+" résultats supplémentaires":"Ver "+Math.min(left,50)+" resultados más";
+  const label=S.lang==="en"?"View "+Math.min(left,15)+" more results":S.lang==="fr"?"Voir "+Math.min(left,15)+" résultats supplémentaires":"Ver "+Math.min(left,15)+" resultados más";
   const more=node("button","show-more-results",label);more.type="button";
-  more.addEventListener("click",()=>{S.visibleResultCount+=50;display(rows,query,phase)});
+  more.addEventListener("click",()=>{S.visibleResultCount+=15;display(rows,query,phase)});
   list.append(more);
  }
- if(strictAcademic&&complementary.length){
+ const remainingContext=complementary.filter(r=>r!==directContext);
+ if(strictAcademic&&remainingContext.length){
   const details=node("details","vitruvia-complementary-results");
   details.style.cssText="margin:22px 0;border:1px solid var(--line);padding:12px;border-radius:8px";
   details.open=!!liveList.querySelector(".vitruvia-complementary-results[open]");
-  details.append(node("summary",null,titles.context+" ("+complementary.length+")"));
+  details.append(node("summary",null,titles.context+" ("+remainingContext.length+")"));
   const note=node("p",null,S.lang==="en"?"Encyclopedias, general catalogues and unverified sources. Not used as academic evidence.":S.lang==="fr"?"Encyclopédies, catalogues généraux et sources non vérifiées. Ne constituent pas des preuves scientifiques.":"Enciclopedias, catálogos generales y fuentes sin acreditación suficiente. No se presentan como evidencia académica.");
   details.append(note);
-  for(const r of complementary.slice(0,30))details.append(cardFor(r));
-  if(complementary.length>30)details.append(node("p",null,S.lang==="en"?"First 30 complementary records shown.":S.lang==="fr"?"30 premières notices complémentaires.":"Se muestran los primeros 30 registros complementarios."));
+  const mountContext=()=>{
+   if(details.dataset.mounted)return;
+   details.dataset.mounted="1";
+   for(const r of remainingContext.slice(0,30))details.append(cardFor(r));
+  };
+  if(details.open)mountContext();else details.addEventListener("toggle",()=>{if(details.open)mountContext()});
+  if(remainingContext.length>30)details.append(node("p",null,S.lang==="en"?"First 30 complementary records shown.":S.lang==="fr"?"30 premières notices complémentaires.":"Se muestran los primeros 30 registros complementarios."));
   list.append(details);
  }
  if(window.VitruviaData)window.VitruviaData.reconcile(liveList,desired);else liveList.replaceChildren(...desired);
@@ -1718,7 +1748,7 @@ function display(rows,query,phase){
  if(deduped.length&&S.firstResultAt==null){S.firstResultAt=performance.now()-S.searchStarted;$("result-state").dataset.firstResultMs=String(Math.round(S.firstResultAt))}
  $("result-list").setAttribute("aria-busy",String(!S.searchComplete));
  if(S.searchComplete)$("result-state").dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
- $("result-state").textContent=ordered.length+" "+titles.matching+" · "+Math.min(S.visibleResultCount,shown.length)+" "+titles.visible+(strictAcademic&&complementary.length?" · "+complementary.length+" "+(S.lang==="en"?"complementary":S.lang==="fr"?"complémentaires":"complementarios"):"")+(phase?" · "+phase:"");
+ $("result-state").textContent=(directContext?(S.lang==="en"?"Direct answer found · ":S.lang==="fr"?"Réponse directe trouvée · ":"Respuesta directa encontrada · "):"")+ordered.length+" "+titles.matching+" · "+Math.min(S.visibleResultCount,shown.length)+" "+titles.visible+(strictAcademic&&complementary.length?" · "+complementary.length+" "+(S.lang==="en"?"complementary":S.lang==="fr"?"complémentaires":"complementarios"):"")+(phase?" · "+phase:"");
  const evidenceRows=S.questionTopics?.length?deduped.map(r=>({...r,evidenceClass:academicEvidenceClass(r)})):[];
  const snapshot={query,rows:deduped,academicRows:strictAcademic?ordered:deduped,phase,complete:!!S.searchComplete,searchId:S.searchId,evidenceGroups:window.VitruviaQuestionIntent?.evidenceGroups?.(evidenceRows,S.questionTopics,term=>window.VitruviaTorchRank?.variants(term)||[])||[]};
  window.VitruviaSearchSnapshot=snapshot;
@@ -1847,14 +1877,14 @@ function renderFastLexicon(entry,query,id){
 }
 let conversationState={subject:""};
 async function search(){
- let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
+ let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=15;S.facet="";if(!q)return;
  const originalQuery=q;
  const planner=window.VitruviaQuestionIntent;
  const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
  const follow=turn.followup,needsSubject=turn.requiresContext;
  conversationState={subject:turn.subject,topics:turn.topics||[]};q=turn.query;
  S.questionTopics=[];
- const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs"])delete engineTrace.dataset[key];
+ const engineTrace=$("result-state");for(const key of ["bm25","e5","torchRank","torchCandidates","e5CompleteMs","e5Error"])delete engineTrace.dataset[key];
  document.body.classList.remove("vr-fast-local");
  const fastEntry=["all","site","concept","ai"].includes(S.mode)&&S.expandedFor!==q&&window.VitruviaFastLexicon?.lookup(q);
  if(fastEntry){renderFastLexicon(fastEntry,q,id);return;}
@@ -1929,6 +1959,10 @@ async function search(){
   $("results-heading").textContent=S.lang==="en"?"Read the work":S.lang==="fr"?"Lire l’œuvre":"Leer la obra";
   $("result-state").textContent="";
   S.searchComplete=true;
+  $("result-state").dataset.searchId=String(id);
+  $("result-state").dataset.searchQuery=originalQuery;
+  $("result-state").dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
+  delete $("result-state").dataset.firstResultMs;
   window.VitruviaSearchSnapshot={query:q,rows:[],complete:true,searchId:id};
   history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q,mode:S.mode}));
   window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,originalQuery}}));
@@ -1939,9 +1973,9 @@ async function search(){
     flexion, escritura cruzada, onomastica y citas. Si el modulo no estuviera
     disponible, el buscador sigue funcionando como antes. */
  S.expansion=window.VitruviaPhilology?window.VitruviaPhilology.expand(q,{onomastica:onomastica()}):null;
- // Ordinary searches include books, primary texts and cultural works again.
- // Load their tools in parallel with the first identity; do not restart the query.
- const expanded=S.expandedFor===q||["all","external","ai","concept"].includes(S.mode);
+ // General search uses the local catalogue and fast authority resolution first.
+ // Full external and corpus expansion remains available through the existing button and dedicated modes.
+ const expanded=S.expandedFor===q||S.expandedFor===originalQuery||["external","ai","concept"].includes(S.mode);
  const broadQuestion=window.VitruviaQuestionIntent?.isBroadQuestion(q)===true;
  const aiCoreReady=["all","ai"].includes(S.mode)?window.VitruviaFeatures?.load("research-core").catch(()=>{}):null;
  const researchReady=expanded?window.VitruviaFeatures?.load(broadQuestion?"research-core":"research").catch(()=>{}):null;
@@ -1960,7 +1994,8 @@ async function search(){
  // Reset once at query start; early authority results must retain their timing.
  const timingState=$("result-state");
  timingState.dataset.searchId=String(id);
- timingState.dataset.searchQuery=q;
+ timingState.dataset.searchQuery=originalQuery;
+ timingState.dataset.resolvedQuery=q;
  delete timingState.dataset.firstResultMs;delete timingState.dataset.completeMs;
  timingState.dataset.bm25="pending";timingState.dataset.e5="not-requested";timingState.dataset.torchRank=window.VitruviaTorchRank?.version||"unavailable";
  $("result-state").textContent="Identificando el tema y preparando fuentes académicas…";
@@ -1971,9 +2006,10 @@ async function search(){
  history.replaceState(null,"",S.privateMode?"vitruvia.html":"vitruvia.html?"+new URLSearchParams({q:originalQuery,mode:S.mode,...(["all","ai"].includes(S.mode)&&$("ai-method").value==="neural"?{engine:"e5"}:{})}));
  // Start authority lookup immediately, in parallel with loading the large
  // static catalogue; the main results are still rendered in the usual place.
- const earlyIdentity=!questionPlan&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)&&
+ const identitySubject=questionPlan?.kind==="definition"?questionPlan.topic:q;
+ const earlyIdentity=(!questionPlan||questionPlan.kind==="definition")&&!/[\u0370-\u03ff\u1f00-\u1fff]/.test(identitySubject)&&
   ["all","wiki","external","ai"].includes(S.mode)&&window.VitruviaEntityResolver?
-  (expanded?window.VitruviaEntityResolver.resolve(q,S.lang):window.VitruviaEntityResolver.resolveFast(q,S.lang)).catch(()=>null):null;
+  (expanded?window.VitruviaEntityResolver.resolve(identitySubject,S.lang):window.VitruviaEntityResolver.resolveFast(identitySubject,S.lang)).catch(()=>null):null;
  // Give the academically documented historical subject priority over fuzzy matches.
  const academicPrimary=questionPlan?null:primaryAcademicSubject(q)||localConceptRows[0];
  if(academicPrimary)applyFeatured(academicPrimary,9500,q,q);
@@ -2127,8 +2163,8 @@ async function search(){
  }
  // Resolve the subject independently of matching catalog titles.
  // Wikipedia titles and redirects supply canonical names for external retrieval.
- if(!questionPlan&&window.VitruviaEntityResolver&&wikiEnabled){
-  pending.push((earlyIdentity||window.VitruviaEntityResolver.resolve(q,S.lang)).then(identity=>{
+ if((!questionPlan||questionPlan.kind==="definition")&&window.VitruviaEntityResolver&&wikiEnabled){
+  pending.push((earlyIdentity||window.VitruviaEntityResolver.resolve(identitySubject,S.lang)).then(identity=>{
    if(!identity||historicalIdentityConflict(q,identity))return {name:"Identidad externa no coincidente con el registro histórico",rows:[]};
    return {name:"Autoridad enciclopédica · "+identity.canonical,
     rows:[authorityResult(identity)],identity};
@@ -2279,7 +2315,7 @@ async function search(){
  }
  if(!pending.length){remoteFinished=true;S.searchComplete=!!S.ready;display(rows,q,"Índice interno");return}
  let completed=0,updateTimer=null;
- const sourceWarnings=[];
+ const sourceWarnings=[],enrichedWorkIds=new Set();
  await Promise.all(pending.map(p=>p.then(value=>{
   if(id!==S.searchId)return;
   const incoming=value.rows||[];
@@ -2294,7 +2330,9 @@ async function search(){
   // catalogued manuscripts automatically, even when the author/title was not typed.
   const workIds=[...new Set(incoming.filter(r=>r.type==="passage"&&r.exactTextMatch&&r.workId).map(r=>r.workId))].slice(0,3);
   for(const workId of workIds){
+   if(enrichedWorkIds.has(workId))continue;
    const identified=S.works.find(w=>w.id===workId);if(!identified)continue;
+   enrichedWorkIds.add(workId);
    rows.push(...liveManuscripts(identified.title));
    const work=liveBooks(identified.title,false).find(w=>norm(w.title)===norm(identified.title));
    if(work)rows.push(work);
@@ -2322,7 +2360,7 @@ async function search(){
   // in private mode or on data-saving connections. Exact fast lexical and
   // reading routes are handled above.
   const explicitE5=$("ai-method")?.value==="neural";
-  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion||originalQuery.trim().split(/\s+/).length>=3);
+  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion);
   if(["all","ai"].includes(mode)&&(explicitE5||autoE5)&&!(mode==="ai"&&explicitE5)&&!searchSignal.aborted){
    timingState.dataset.e5="pending";
    void (async()=>{
@@ -2332,7 +2370,7 @@ async function search(){
      timingState.dataset.e5=refined?.size?"ran":"fallback";
      timingState.dataset.e5CompleteMs=String(Math.round(performance.now()-S.searchStarted));
      if(refined?.size){const textCompleteMs=timingState.dataset.completeMs;S.semanticRanks=refined;display(rows,q,phase);if(textCompleteMs)timingState.dataset.completeMs=textCompleteMs;timingState.title=sourceWarnings.join("; ")}
-    }catch{if(id===S.searchId&&!searchSignal.aborted)timingState.dataset.e5="fallback"}
+    }catch(e){if(id===S.searchId&&!searchSignal.aborted){timingState.dataset.e5="fallback";timingState.dataset.e5Error=String(e?.message||e).slice(0,240);timingState.dataset.e5CompleteMs=String(Math.round(performance.now()-S.searchStarted));timingState.title=[sourceWarnings.join("; "),"E5: "+timingState.dataset.e5Error].filter(Boolean).join("; ");}}
    })();
   }
  }

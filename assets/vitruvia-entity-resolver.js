@@ -77,8 +77,8 @@ function nameSimilarity(query,name){
  const score=1-edits/Math.max(1,a.length);
  return score>=.78?score:0;
 }
-const get=async(url)=>{
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+const get=async(url,timeout=6500)=>{
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
  try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:"application/json"}});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}
  finally{clearTimeout(timer)}
 };
@@ -111,7 +111,7 @@ function entityMetadata(entity){
 }
 // Remove generic *intent* expressions but do not hard-code personalities.
 const clean=q=>{
- const full=String(q||"").trim();
+ const full=String(q||"").trim().replace(/^[¿¡]+|[?!]+$/g,"").trim();
  const concept=canonicalConcept(full);if(concept)return concept;
  // Search intent is separated from the referenced person or work, not erased
  // from the original query that drives vertical filters (books, music, plans).
@@ -133,7 +133,10 @@ const clean=q=>{
  // A royal qualifier disambiguates "Tut"; a bare nickname remains ambiguous.
  const original=norm(full);
  if(/^(?:(?:el|the) )?(?:rey|king|faraon|pharaoh) tut$/.test(original))return "Tutankhamun";
- if(/^(?:lecorbusier|le corbusier)$/.test(norm(subject)))return "Le Corbusier";
+ // Explicit conventional aliases; never infer identity from arbitrary surnames.
+ const compact=norm(subject).replace(/ /g,"");
+ if(compact==="leonardodavinci"||compact==="davinci")return "Leonardo da Vinci";
+ if(compact==="lecorbusier")return "Le Corbusier";
  return subject.length>=3?subject:full;
 };
 const invalid=p=>!p||p.missing!==undefined||p.pageprops?.disambiguation!==undefined||/(?:desambiguaci[oó]n|disambiguation|homonymie)/i.test(p.title||"");
@@ -511,14 +514,76 @@ async function completeIdentity(identity){
 }
 const cache=new Map();
 const fastCache=new Map();
+// Bound the fast identity resolver to three requests. Keep deep research opt-in.
+function fastSpellingMatch(input,title){
+ const a=norm(input).replace(/^(?:el|la|los|las|the|les) /,""),b=norm(String(title||"").replace(/\s*\([^)]*\)\s*$/,"")).replace(/^(?:el|la|los|las|the|les) /,"");
+ if(!a||!b)return false;
+ if(a===b)return true;
+ const numbers=s=>s.split(" ").filter(t=>/^\d+$|^[ivxlcdm]{1,5}$/.test(t)).join(" ");
+ if(numbers(a)!==numbers(b))return false;
+ const x=a.replace(/ /g,""),y=b.replace(/ /g,"");
+ if(x===y)return true;
+ if(a.split(" ").length!==b.split(" ").length)return false;
+ const n=Math.max(x.length,y.length),d=distance(x,y);
+ return n>=5&&d<=(n>=10?2:1)&&(1-d/n)>=.8;
+}
+async function fastTitles(titles,lang,ms){
+ const d=await get(mediaWiki(lang,{action:"query",titles:titles.join("|"),redirects:"1",prop:"extracts|info|pageprops",exintro:"1",explaintext:"1",exlimit:"max",inprop:"url"}),ms);
+ return Object.values(d.query?.pages||{}).filter(p=>!invalid(p)&&p.extract).map(page=>({
+  canonical:page.title,description:page.extract.slice(0,360),extract:page.extract,pageid:page.pageid,
+  wikidataId:/^Q\d+$/.test(page.pageprops?.wikibase_item||"")?page.pageprops.wikibase_item:null,
+  language:lang,url:page.fullurl||"https://"+lang+".wikipedia.org/wiki/"+encodeURIComponent(page.title.replace(/ /g,"_")),
+  aliases:(d.query?.redirects||[]).filter(x=>norm(x.to)===norm(page.title)).map(x=>x.from),type:"encyclopedia"
+ }));
+}
+async function fastResolve(query,q,lang){
+ const deadline=Date.now()+5400;
+ const ms=()=>Math.max(1,Math.min(1800,deadline-Date.now()));
+ const literary=canonicalLiteraryTitle(query),target=literary||q,language=literary?"es":lang;
+ const bare=target.replace(/^(?:el|la|los|las|the|les)\s+/i,"");
+ const variants=[...new Set([target,bare])];
+ const accepted=row=>academicCandidate(query,row)&&row.extract;
+ const exact=row=>[row.canonical,...row.aliases].some(name=>variants.some(v=>norm(name)===norm(v)));
+ try{
+  const rows=await fastTitles(variants,language,ms());
+  const hit=rows.find(r=>accepted(r)&&exact(r));
+  if(hit)return hit;
+ }catch{}
+ if(Date.now()>=deadline)return null;
+ let result;try{
+  result=await get(mediaWiki(language,{action:"query",list:"search",srsearch:target,srlimit:"8",srprop:"",srinfo:"suggestion|rewrittenquery"}),ms());
+ }catch{return null}
+ const suggestion=result.query?.searchinfo?.suggestion||result.query?.searchinfo?.rewrittenquery;
+ const names=[suggestion,...(result.query?.search||[]).map(x=>x.title)].filter(x=>typeof x==="string"&&fastSpellingMatch(target,x)&&academicCandidate(query,{title:x}));
+ const candidates=[...new Set(names)].sort((a,b)=>distance(norm(target),norm(a))-distance(norm(target),norm(b))).slice(0,4);
+ if(!candidates.length||Date.now()>=deadline)return null;
+ try{
+  const rows=await fastTitles(candidates,language,ms());
+  // Compare the matched candidate spelling, not the canonical redirect target.
+  // Distinct entities tied at the best edit distance remain ambiguous.
+  const matches=new Map();
+  for(const candidate of candidates){
+   const score=distance(norm(target),norm(candidate));
+   for(const row of rows){
+    if(!accepted(row)||![row.canonical,...row.aliases].some(n=>norm(n)===norm(candidate)))continue;
+    const id=row.pageid??row.url;
+    const previous=matches.get(id);
+    if(!previous||score<previous.score)matches.set(id,{row,score});
+   }
+  }
+  const unique=[...matches.values()].sort((a,b)=>a.score-b.score);
+  if(unique.length>1&&unique[0].score===unique[1].score)return null;
+  const hit=unique[0]?.row;
+  if(hit)return {...hit,spellingMatch:norm(target)===norm(hit.canonical)?null:target};
+ }catch{}
+ return null;
+}
 function resolveFast(query,preferredLang="es"){
  const q=clean(query),lang=["es","en","fr"].includes(preferredLang)?preferredLang:"es";
- const key=norm(q)+":"+lang;
+ const key=norm(query)+":"+lang;
  if(!q||q.length>130)return Promise.resolve(null);
  if(!fastCache.has(key)){
-  // Exact titles and documented redirects need one text-only request. The full
-  // authority/disambiguation pipeline remains in the explicit expanded search.
-  const literary=canonicalLiteraryTitle(query);const task=lookupTitle(literary||q,literary?'es':lang).catch(()=>null).then(x=>x&&academicCandidate(query,x)?x:searchTitle(literary||q,literary?'es':lang).catch(()=>null)).then(x=>x&&academicCandidate(query,x)?x:null);
+  const task=fastResolve(query,q,lang).catch(()=>null);
   task.then(x=>{if(!x&&fastCache.get(key)===task)fastCache.delete(key)});
   fastCache.set(key,task);if(fastCache.size>80)fastCache.delete(fastCache.keys().next().value);
  }
