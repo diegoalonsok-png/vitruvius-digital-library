@@ -1,0 +1,8040 @@
+{
+  "schema": "v297-pdf-concordance-v1",
+  "status": "staged-not-live",
+  "edition": "V297",
+  "date": "2026-12-02",
+  "source_docx": "V297-EN-Liber-IV-paginacion-corregida.docx",
+  "source_pdf": "V297-EN-Liber-IV-paginacion-corregida.pdf",
+  "source_docx_sha256": "c9d6925817378914011c2e31a8ad347581c85d5e48da5f89e16608b1ab6598e5",
+  "source_pdf_sha256": "fcd743826fa9710f664ac63b59894a62315bde0e5dd18e178bac9b59d6cf557e",
+  "base_index_blob": "171986ec4b2134384dbafbb84a4baf34a10bc386",
+  "physical_pages": 1053,
+  "printed_offset": 14,
+  "counts": {
+    "indexed_blocks": 728,
+    "canonical_loci_represented": 731,
+    "chapter_and_preface_groups": 105
+  },
+  "grouped_loci": {
+    "7.7.1": [
+      "7.7.1",
+      "7.7.2",
+      "7.7.3"
+    ],
+    "7.7.4": [
+      "7.7.4",
+      "7.7.5"
+    ]
+  },
+  "method": "DOCX paragraph anchors matched against the actual PDF within chapter boundaries, followed by manual selection of 24 revised translations and the missing Latin preface; first occurrence for repeated or alternative text. Locates starts, does not certify full passage transcription, and does not replace current public index. Activate only after binary PDF and DOCX uploaded and SHA-256 verified.",
+  "passages": [
+    {
+      "locus": "1.praef.1",
+      "pdf_physical_pages": {
+        "latin": 225,
+        "translation": 225
+      },
+      "printed_pages": {
+        "latin": 211,
+        "translation": 211
+      }
+    },
+    {
+      "locus": "1.praef.2",
+      "pdf_physical_pages": {
+        "latin": 227,
+        "translation": 228
+      },
+      "printed_pages": {
+        "latin": 213,
+        "translation": 214
+      }
+    },
+    {
+      "locus": "1.praef.3",
+      "pdf_physical_pages": {
+        "latin": 230,
+        "translation": 230
+      },
+      "printed_pages": {
+        "latin": 216,
+        "translation": 216
+      }
+    },
+    {
+      "locus": "1.1.1",
+      "pdf_physical_pages": {
+        "latin": 233,
+        "translation": 233
+      },
+      "printed_pages": {
+        "latin": 219,
+        "translation": 219
+      }
+    },
+    {
+      "locus": "1.1.2",
+      "pdf_physical_pages": {
+        "latin": 235,
+        "translation": 236
+      },
+      "printed_pages": {
+        "latin": 221,
+        "translation": 222
+      }
+    },
+    {
+      "locus": "1.1.3",
+      "pdf_physical_pages": {
+        "latin": 237,
+        "translation": 237
+      },
+      "printed_pages": {
+        "latin": 223,
+        "translation": 223
+      }
+    },
+    {
+      "locus": "1.1.4",
+      "pdf_physical_pages": {
+        "latin": 240,
+        "translation": 240
+      },
+      "printed_pages": {
+        "latin": 226,
+        "translation": 226
+      }
+    },
+    {
+      "locus": "1.1.5",
+      "pdf_physical_pages": {
+        "latin": 242,
+        "translation": 242
+      },
+      "printed_pages": {
+        "latin": 228,
+        "translation": 228
+      }
+    },
+    {
+      "locus": "1.1.6",
+      "pdf_physical_pages": {
+        "latin": 245,
+        "translation": 245
+      },
+      "printed_pages": {
+        "latin": 231,
+        "translation": 231
+      }
+    },
+    {
+      "locus": "1.1.7",
+      "pdf_physical_pages": {
+        "latin": 247,
+        "translation": 248
+      },
+      "printed_pages": {
+        "latin": 233,
+        "translation": 234
+      }
+    },
+    {
+      "locus": "1.1.8",
+      "pdf_physical_pages": {
+        "latin": 250,
+        "translation": 250
+      },
+      "printed_pages": {
+        "latin": 236,
+        "translation": 236
+      }
+    },
+    {
+      "locus": "1.1.9",
+      "pdf_physical_pages": {
+        "latin": 252,
+        "translation": 252
+      },
+      "printed_pages": {
+        "latin": 238,
+        "translation": 238
+      }
+    },
+    {
+      "locus": "1.1.10",
+      "pdf_physical_pages": {
+        "latin": 254,
+        "translation": 255
+      },
+      "printed_pages": {
+        "latin": 240,
+        "translation": 241
+      }
+    },
+    {
+      "locus": "1.1.11",
+      "pdf_physical_pages": {
+        "latin": 257,
+        "translation": 257
+      },
+      "printed_pages": {
+        "latin": 243,
+        "translation": 243
+      }
+    },
+    {
+      "locus": "1.1.12",
+      "pdf_physical_pages": {
+        "latin": 258,
+        "translation": 258
+      },
+      "printed_pages": {
+        "latin": 244,
+        "translation": 244
+      }
+    },
+    {
+      "locus": "1.1.13",
+      "pdf_physical_pages": {
+        "latin": 260,
+        "translation": 260
+      },
+      "printed_pages": {
+        "latin": 246,
+        "translation": 246
+      }
+    },
+    {
+      "locus": "1.1.14",
+      "pdf_physical_pages": {
+        "latin": 262,
+        "translation": 263
+      },
+      "printed_pages": {
+        "latin": 248,
+        "translation": 249
+      }
+    },
+    {
+      "locus": "1.1.15",
+      "pdf_physical_pages": {
+        "latin": 264,
+        "translation": 264
+      },
+      "printed_pages": {
+        "latin": 250,
+        "translation": 250
+      }
+    },
+    {
+      "locus": "1.1.16",
+      "pdf_physical_pages": {
+        "latin": 266,
+        "translation": 267
+      },
+      "printed_pages": {
+        "latin": 252,
+        "translation": 253
+      }
+    },
+    {
+      "locus": "1.1.17",
+      "pdf_physical_pages": {
+        "latin": 268,
+        "translation": 269
+      },
+      "printed_pages": {
+        "latin": 254,
+        "translation": 255
+      }
+    },
+    {
+      "locus": "1.1.18",
+      "pdf_physical_pages": {
+        "latin": 271,
+        "translation": 271
+      },
+      "printed_pages": {
+        "latin": 257,
+        "translation": 257
+      }
+    },
+    {
+      "locus": "1.2.1",
+      "pdf_physical_pages": {
+        "latin": 274,
+        "translation": 274
+      },
+      "printed_pages": {
+        "latin": 260,
+        "translation": 260
+      }
+    },
+    {
+      "locus": "1.2.2",
+      "pdf_physical_pages": {
+        "latin": 276,
+        "translation": 277
+      },
+      "printed_pages": {
+        "latin": 262,
+        "translation": 263
+      }
+    },
+    {
+      "locus": "1.2.3",
+      "pdf_physical_pages": {
+        "latin": 279,
+        "translation": 280
+      },
+      "printed_pages": {
+        "latin": 265,
+        "translation": 266
+      }
+    },
+    {
+      "locus": "1.2.4",
+      "pdf_physical_pages": {
+        "latin": 281,
+        "translation": 281
+      },
+      "printed_pages": {
+        "latin": 267,
+        "translation": 267
+      }
+    },
+    {
+      "locus": "1.2.5",
+      "pdf_physical_pages": {
+        "latin": 283,
+        "translation": 284
+      },
+      "printed_pages": {
+        "latin": 269,
+        "translation": 270
+      }
+    },
+    {
+      "locus": "1.2.6",
+      "pdf_physical_pages": {
+        "latin": 287,
+        "translation": 287
+      },
+      "printed_pages": {
+        "latin": 273,
+        "translation": 273
+      }
+    },
+    {
+      "locus": "1.2.7",
+      "pdf_physical_pages": {
+        "latin": 289,
+        "translation": 289
+      },
+      "printed_pages": {
+        "latin": 275,
+        "translation": 275
+      }
+    },
+    {
+      "locus": "1.2.8",
+      "pdf_physical_pages": {
+        "latin": 291,
+        "translation": 291
+      },
+      "printed_pages": {
+        "latin": 277,
+        "translation": 277
+      }
+    },
+    {
+      "locus": "1.2.9",
+      "pdf_physical_pages": {
+        "latin": 292,
+        "translation": 292
+      },
+      "printed_pages": {
+        "latin": 278,
+        "translation": 278
+      }
+    },
+    {
+      "locus": "1.3.1",
+      "pdf_physical_pages": {
+        "latin": 296,
+        "translation": 296
+      },
+      "printed_pages": {
+        "latin": 282,
+        "translation": 282
+      }
+    },
+    {
+      "locus": "1.3.2",
+      "pdf_physical_pages": {
+        "latin": 298,
+        "translation": 298
+      },
+      "printed_pages": {
+        "latin": 284,
+        "translation": 284
+      }
+    },
+    {
+      "locus": "1.4.1",
+      "pdf_physical_pages": {
+        "latin": 302,
+        "translation": 302
+      },
+      "printed_pages": {
+        "latin": 288,
+        "translation": 288
+      }
+    },
+    {
+      "locus": "1.4.2",
+      "pdf_physical_pages": {
+        "latin": 304,
+        "translation": 304
+      },
+      "printed_pages": {
+        "latin": 290,
+        "translation": 290
+      }
+    },
+    {
+      "locus": "1.4.3",
+      "pdf_physical_pages": {
+        "latin": 305,
+        "translation": 306
+      },
+      "printed_pages": {
+        "latin": 291,
+        "translation": 292
+      }
+    },
+    {
+      "locus": "1.4.4",
+      "pdf_physical_pages": {
+        "latin": 307,
+        "translation": 307
+      },
+      "printed_pages": {
+        "latin": 293,
+        "translation": 293
+      }
+    },
+    {
+      "locus": "1.4.5",
+      "pdf_physical_pages": {
+        "latin": 309,
+        "translation": 309
+      },
+      "printed_pages": {
+        "latin": 295,
+        "translation": 295
+      }
+    },
+    {
+      "locus": "1.4.6",
+      "pdf_physical_pages": {
+        "latin": 310,
+        "translation": 311
+      },
+      "printed_pages": {
+        "latin": 296,
+        "translation": 297
+      }
+    },
+    {
+      "locus": "1.4.7",
+      "pdf_physical_pages": {
+        "latin": 312,
+        "translation": 312
+      },
+      "printed_pages": {
+        "latin": 298,
+        "translation": 298
+      }
+    },
+    {
+      "locus": "1.4.8",
+      "pdf_physical_pages": {
+        "latin": 314,
+        "translation": 314
+      },
+      "printed_pages": {
+        "latin": 300,
+        "translation": 300
+      }
+    },
+    {
+      "locus": "1.4.9",
+      "pdf_physical_pages": {
+        "latin": 315,
+        "translation": 315
+      },
+      "printed_pages": {
+        "latin": 301,
+        "translation": 301
+      }
+    },
+    {
+      "locus": "1.4.10",
+      "pdf_physical_pages": {
+        "latin": 319,
+        "translation": 319
+      },
+      "printed_pages": {
+        "latin": 305,
+        "translation": 305
+      }
+    },
+    {
+      "locus": "1.4.11",
+      "pdf_physical_pages": {
+        "latin": 321,
+        "translation": 321
+      },
+      "printed_pages": {
+        "latin": 307,
+        "translation": 307
+      }
+    },
+    {
+      "locus": "1.4.12",
+      "pdf_physical_pages": {
+        "latin": 323,
+        "translation": 324
+      },
+      "printed_pages": {
+        "latin": 309,
+        "translation": 310
+      }
+    },
+    {
+      "locus": "1.5.1",
+      "pdf_physical_pages": {
+        "latin": 328,
+        "translation": 328
+      },
+      "printed_pages": {
+        "latin": 314,
+        "translation": 314
+      }
+    },
+    {
+      "locus": "1.5.2",
+      "pdf_physical_pages": {
+        "latin": 330,
+        "translation": 330
+      },
+      "printed_pages": {
+        "latin": 316,
+        "translation": 316
+      }
+    },
+    {
+      "locus": "1.5.3",
+      "pdf_physical_pages": {
+        "latin": 332,
+        "translation": 332
+      },
+      "printed_pages": {
+        "latin": 318,
+        "translation": 318
+      }
+    },
+    {
+      "locus": "1.5.4",
+      "pdf_physical_pages": {
+        "latin": 334,
+        "translation": 334
+      },
+      "printed_pages": {
+        "latin": 320,
+        "translation": 320
+      }
+    },
+    {
+      "locus": "1.5.5",
+      "pdf_physical_pages": {
+        "latin": 336,
+        "translation": 336
+      },
+      "printed_pages": {
+        "latin": 322,
+        "translation": 322
+      }
+    },
+    {
+      "locus": "1.5.6",
+      "pdf_physical_pages": {
+        "latin": 338,
+        "translation": 338
+      },
+      "printed_pages": {
+        "latin": 324,
+        "translation": 324
+      }
+    },
+    {
+      "locus": "1.5.7",
+      "pdf_physical_pages": {
+        "latin": 340,
+        "translation": 340
+      },
+      "printed_pages": {
+        "latin": 326,
+        "translation": 326
+      }
+    },
+    {
+      "locus": "1.5.8",
+      "pdf_physical_pages": {
+        "latin": 342,
+        "translation": 342
+      },
+      "printed_pages": {
+        "latin": 328,
+        "translation": 328
+      }
+    },
+    {
+      "locus": "1.6.1",
+      "pdf_physical_pages": {
+        "latin": 346,
+        "translation": 346
+      },
+      "printed_pages": {
+        "latin": 332,
+        "translation": 332
+      }
+    },
+    {
+      "locus": "1.6.2",
+      "pdf_physical_pages": {
+        "latin": 348,
+        "translation": 348
+      },
+      "printed_pages": {
+        "latin": 334,
+        "translation": 334
+      }
+    },
+    {
+      "locus": "1.6.3",
+      "pdf_physical_pages": {
+        "latin": 350,
+        "translation": 350
+      },
+      "printed_pages": {
+        "latin": 336,
+        "translation": 336
+      }
+    },
+    {
+      "locus": "1.6.4",
+      "pdf_physical_pages": {
+        "latin": 352,
+        "translation": 353
+      },
+      "printed_pages": {
+        "latin": 338,
+        "translation": 339
+      }
+    },
+    {
+      "locus": "1.6.5",
+      "pdf_physical_pages": {
+        "latin": 356,
+        "translation": 356
+      },
+      "printed_pages": {
+        "latin": 342,
+        "translation": 342
+      }
+    },
+    {
+      "locus": "1.6.6",
+      "pdf_physical_pages": {
+        "latin": 358,
+        "translation": 358
+      },
+      "printed_pages": {
+        "latin": 344,
+        "translation": 344
+      }
+    },
+    {
+      "locus": "1.6.7",
+      "pdf_physical_pages": {
+        "latin": 360,
+        "translation": 361
+      },
+      "printed_pages": {
+        "latin": 346,
+        "translation": 347
+      }
+    },
+    {
+      "locus": "1.6.8",
+      "pdf_physical_pages": {
+        "latin": 363,
+        "translation": 363
+      },
+      "printed_pages": {
+        "latin": 349,
+        "translation": 349
+      }
+    },
+    {
+      "locus": "1.6.9",
+      "pdf_physical_pages": {
+        "latin": 365,
+        "translation": 366
+      },
+      "printed_pages": {
+        "latin": 351,
+        "translation": 352
+      }
+    },
+    {
+      "locus": "1.6.10",
+      "pdf_physical_pages": {
+        "latin": 369,
+        "translation": 369
+      },
+      "printed_pages": {
+        "latin": 355,
+        "translation": 355
+      }
+    },
+    {
+      "locus": "1.6.11",
+      "pdf_physical_pages": {
+        "latin": 369,
+        "translation": 369
+      },
+      "printed_pages": {
+        "latin": 355,
+        "translation": 355
+      }
+    },
+    {
+      "locus": "1.6.12",
+      "pdf_physical_pages": {
+        "latin": 372,
+        "translation": 372
+      },
+      "printed_pages": {
+        "latin": 358,
+        "translation": 358
+      }
+    },
+    {
+      "locus": "1.6.13",
+      "pdf_physical_pages": {
+        "latin": 375,
+        "translation": 375
+      },
+      "printed_pages": {
+        "latin": 361,
+        "translation": 361
+      }
+    },
+    {
+      "locus": "1.7.1",
+      "pdf_physical_pages": {
+        "latin": 380,
+        "translation": 380
+      },
+      "printed_pages": {
+        "latin": 366,
+        "translation": 366
+      }
+    },
+    {
+      "locus": "1.7.2",
+      "pdf_physical_pages": {
+        "latin": 384,
+        "translation": 384
+      },
+      "printed_pages": {
+        "latin": 370,
+        "translation": 370
+      }
+    },
+    {
+      "locus": "2.praef.1",
+      "pdf_physical_pages": {
+        "latin": 387,
+        "translation": 388
+      },
+      "printed_pages": {
+        "latin": 373,
+        "translation": 374
+      }
+    },
+    {
+      "locus": "2.praef.2",
+      "pdf_physical_pages": {
+        "latin": 391,
+        "translation": 391
+      },
+      "printed_pages": {
+        "latin": 377,
+        "translation": 377
+      }
+    },
+    {
+      "locus": "2.praef.3",
+      "pdf_physical_pages": {
+        "latin": 394,
+        "translation": 394
+      },
+      "printed_pages": {
+        "latin": 380,
+        "translation": 380
+      }
+    },
+    {
+      "locus": "2.praef.4",
+      "pdf_physical_pages": {
+        "latin": 396,
+        "translation": 397
+      },
+      "printed_pages": {
+        "latin": 382,
+        "translation": 383
+      }
+    },
+    {
+      "locus": "2.praef.5",
+      "pdf_physical_pages": {
+        "latin": 399,
+        "translation": 400
+      },
+      "printed_pages": {
+        "latin": 385,
+        "translation": 386
+      }
+    },
+    {
+      "locus": "2.1.1",
+      "pdf_physical_pages": {
+        "latin": 402,
+        "translation": 402
+      },
+      "printed_pages": {
+        "latin": 388,
+        "translation": 388
+      }
+    },
+    {
+      "locus": "2.1.2",
+      "pdf_physical_pages": {
+        "latin": 404,
+        "translation": 405
+      },
+      "printed_pages": {
+        "latin": 390,
+        "translation": 391
+      }
+    },
+    {
+      "locus": "2.1.3",
+      "pdf_physical_pages": {
+        "latin": 408,
+        "translation": 408
+      },
+      "printed_pages": {
+        "latin": 394,
+        "translation": 394
+      }
+    },
+    {
+      "locus": "2.1.4",
+      "pdf_physical_pages": {
+        "latin": 409,
+        "translation": 410
+      },
+      "printed_pages": {
+        "latin": 395,
+        "translation": 396
+      }
+    },
+    {
+      "locus": "2.1.5",
+      "pdf_physical_pages": {
+        "latin": 411,
+        "translation": 412
+      },
+      "printed_pages": {
+        "latin": 397,
+        "translation": 398
+      }
+    },
+    {
+      "locus": "2.1.6",
+      "pdf_physical_pages": {
+        "latin": 413,
+        "translation": 413
+      },
+      "printed_pages": {
+        "latin": 399,
+        "translation": 399
+      }
+    },
+    {
+      "locus": "2.1.7",
+      "pdf_physical_pages": {
+        "latin": 415,
+        "translation": 415
+      },
+      "printed_pages": {
+        "latin": 401,
+        "translation": 401
+      }
+    },
+    {
+      "locus": "2.1.8",
+      "pdf_physical_pages": {
+        "latin": 417,
+        "translation": 417
+      },
+      "printed_pages": {
+        "latin": 403,
+        "translation": 403
+      }
+    },
+    {
+      "locus": "2.1.9",
+      "pdf_physical_pages": {
+        "latin": 419,
+        "translation": 419
+      },
+      "printed_pages": {
+        "latin": 405,
+        "translation": 405
+      }
+    },
+    {
+      "locus": "2.2.1",
+      "pdf_physical_pages": {
+        "latin": 422,
+        "translation": 422
+      },
+      "printed_pages": {
+        "latin": 408,
+        "translation": 408
+      }
+    },
+    {
+      "locus": "2.2.2",
+      "pdf_physical_pages": {
+        "latin": 423,
+        "translation": 424
+      },
+      "printed_pages": {
+        "latin": 409,
+        "translation": 410
+      }
+    },
+    {
+      "locus": "2.3.1",
+      "pdf_physical_pages": {
+        "latin": 426,
+        "translation": 426
+      },
+      "printed_pages": {
+        "latin": 412,
+        "translation": 412
+      }
+    },
+    {
+      "locus": "2.3.2",
+      "pdf_physical_pages": {
+        "latin": 427,
+        "translation": 427
+      },
+      "printed_pages": {
+        "latin": 413,
+        "translation": 413
+      }
+    },
+    {
+      "locus": "2.3.3",
+      "pdf_physical_pages": {
+        "latin": 429,
+        "translation": 429
+      },
+      "printed_pages": {
+        "latin": 415,
+        "translation": 415
+      }
+    },
+    {
+      "locus": "2.3.4",
+      "pdf_physical_pages": {
+        "latin": 429,
+        "translation": 430
+      },
+      "printed_pages": {
+        "latin": 415,
+        "translation": 416
+      }
+    },
+    {
+      "locus": "2.4.1",
+      "pdf_physical_pages": {
+        "latin": 431,
+        "translation": 431
+      },
+      "printed_pages": {
+        "latin": 417,
+        "translation": 417
+      }
+    },
+    {
+      "locus": "2.4.2",
+      "pdf_physical_pages": {
+        "latin": 432,
+        "translation": 432
+      },
+      "printed_pages": {
+        "latin": 418,
+        "translation": 418
+      }
+    },
+    {
+      "locus": "2.4.3",
+      "pdf_physical_pages": {
+        "latin": 433,
+        "translation": 433
+      },
+      "printed_pages": {
+        "latin": 419,
+        "translation": 419
+      }
+    },
+    {
+      "locus": "2.5.1",
+      "pdf_physical_pages": {
+        "latin": 435,
+        "translation": 435
+      },
+      "printed_pages": {
+        "latin": 421,
+        "translation": 421
+      }
+    },
+    {
+      "locus": "2.5.2",
+      "pdf_physical_pages": {
+        "latin": 436,
+        "translation": 436
+      },
+      "printed_pages": {
+        "latin": 422,
+        "translation": 422
+      }
+    },
+    {
+      "locus": "2.5.3",
+      "pdf_physical_pages": {
+        "latin": 437,
+        "translation": 437
+      },
+      "printed_pages": {
+        "latin": 423,
+        "translation": 423
+      }
+    },
+    {
+      "locus": "2.6.1",
+      "pdf_physical_pages": {
+        "latin": 439,
+        "translation": 439
+      },
+      "printed_pages": {
+        "latin": 425,
+        "translation": 425
+      }
+    },
+    {
+      "locus": "2.6.2",
+      "pdf_physical_pages": {
+        "latin": 440,
+        "translation": 440
+      },
+      "printed_pages": {
+        "latin": 426,
+        "translation": 426
+      }
+    },
+    {
+      "locus": "2.6.3",
+      "pdf_physical_pages": {
+        "latin": 440,
+        "translation": 441
+      },
+      "printed_pages": {
+        "latin": 426,
+        "translation": 427
+      }
+    },
+    {
+      "locus": "2.6.4",
+      "pdf_physical_pages": {
+        "latin": 441,
+        "translation": 441
+      },
+      "printed_pages": {
+        "latin": 427,
+        "translation": 427
+      }
+    },
+    {
+      "locus": "2.6.5",
+      "pdf_physical_pages": {
+        "latin": 442,
+        "translation": 442
+      },
+      "printed_pages": {
+        "latin": 428,
+        "translation": 428
+      }
+    },
+    {
+      "locus": "2.6.6",
+      "pdf_physical_pages": {
+        "latin": 442,
+        "translation": 443
+      },
+      "printed_pages": {
+        "latin": 428,
+        "translation": 429
+      }
+    },
+    {
+      "locus": "2.7.1",
+      "pdf_physical_pages": {
+        "latin": 445,
+        "translation": 445
+      },
+      "printed_pages": {
+        "latin": 431,
+        "translation": 431
+      }
+    },
+    {
+      "locus": "2.7.2",
+      "pdf_physical_pages": {
+        "latin": 445,
+        "translation": 446
+      },
+      "printed_pages": {
+        "latin": 431,
+        "translation": 432
+      }
+    },
+    {
+      "locus": "2.7.3",
+      "pdf_physical_pages": {
+        "latin": 446,
+        "translation": 446
+      },
+      "printed_pages": {
+        "latin": 432,
+        "translation": 432
+      }
+    },
+    {
+      "locus": "2.7.4",
+      "pdf_physical_pages": {
+        "latin": 447,
+        "translation": 447
+      },
+      "printed_pages": {
+        "latin": 433,
+        "translation": 433
+      }
+    },
+    {
+      "locus": "2.7.5",
+      "pdf_physical_pages": {
+        "latin": 447,
+        "translation": 448
+      },
+      "printed_pages": {
+        "latin": 433,
+        "translation": 434
+      }
+    },
+    {
+      "locus": "2.8.1",
+      "pdf_physical_pages": {
+        "latin": 450,
+        "translation": 450
+      },
+      "printed_pages": {
+        "latin": 436,
+        "translation": 436
+      }
+    },
+    {
+      "locus": "2.8.2",
+      "pdf_physical_pages": {
+        "latin": 450,
+        "translation": 451
+      },
+      "printed_pages": {
+        "latin": 436,
+        "translation": 437
+      }
+    },
+    {
+      "locus": "2.8.3",
+      "pdf_physical_pages": {
+        "latin": 451,
+        "translation": 451
+      },
+      "printed_pages": {
+        "latin": 437,
+        "translation": 437
+      }
+    },
+    {
+      "locus": "2.8.4",
+      "pdf_physical_pages": {
+        "latin": 451,
+        "translation": 452
+      },
+      "printed_pages": {
+        "latin": 437,
+        "translation": 438
+      }
+    },
+    {
+      "locus": "2.8.5",
+      "pdf_physical_pages": {
+        "latin": 452,
+        "translation": 452
+      },
+      "printed_pages": {
+        "latin": 438,
+        "translation": 438
+      }
+    },
+    {
+      "locus": "2.8.6",
+      "pdf_physical_pages": {
+        "latin": 453,
+        "translation": 453
+      },
+      "printed_pages": {
+        "latin": 439,
+        "translation": 439
+      }
+    },
+    {
+      "locus": "2.8.7",
+      "pdf_physical_pages": {
+        "latin": 453,
+        "translation": 454
+      },
+      "printed_pages": {
+        "latin": 439,
+        "translation": 440
+      }
+    },
+    {
+      "locus": "2.8.8",
+      "pdf_physical_pages": {
+        "latin": 454,
+        "translation": 454
+      },
+      "printed_pages": {
+        "latin": 440,
+        "translation": 440
+      }
+    },
+    {
+      "locus": "2.8.9",
+      "pdf_physical_pages": {
+        "latin": 455,
+        "translation": 455
+      },
+      "printed_pages": {
+        "latin": 441,
+        "translation": 441
+      }
+    },
+    {
+      "locus": "2.8.10",
+      "pdf_physical_pages": {
+        "latin": 456,
+        "translation": 456
+      },
+      "printed_pages": {
+        "latin": 442,
+        "translation": 442
+      }
+    },
+    {
+      "locus": "2.8.11",
+      "pdf_physical_pages": {
+        "latin": 456,
+        "translation": 457
+      },
+      "printed_pages": {
+        "latin": 442,
+        "translation": 443
+      }
+    },
+    {
+      "locus": "2.8.12",
+      "pdf_physical_pages": {
+        "latin": 458,
+        "translation": 458
+      },
+      "printed_pages": {
+        "latin": 444,
+        "translation": 444
+      }
+    },
+    {
+      "locus": "2.8.13",
+      "pdf_physical_pages": {
+        "latin": 459,
+        "translation": 459
+      },
+      "printed_pages": {
+        "latin": 445,
+        "translation": 445
+      }
+    },
+    {
+      "locus": "2.8.14",
+      "pdf_physical_pages": {
+        "latin": 459,
+        "translation": 459
+      },
+      "printed_pages": {
+        "latin": 445,
+        "translation": 445
+      }
+    },
+    {
+      "locus": "2.8.15",
+      "pdf_physical_pages": {
+        "latin": 460,
+        "translation": 460
+      },
+      "printed_pages": {
+        "latin": 446,
+        "translation": 446
+      }
+    },
+    {
+      "locus": "2.8.16",
+      "pdf_physical_pages": {
+        "latin": 461,
+        "translation": 461
+      },
+      "printed_pages": {
+        "latin": 447,
+        "translation": 447
+      }
+    },
+    {
+      "locus": "2.8.17",
+      "pdf_physical_pages": {
+        "latin": 461,
+        "translation": 462
+      },
+      "printed_pages": {
+        "latin": 447,
+        "translation": 448
+      }
+    },
+    {
+      "locus": "2.8.18",
+      "pdf_physical_pages": {
+        "latin": 462,
+        "translation": 463
+      },
+      "printed_pages": {
+        "latin": 448,
+        "translation": 449
+      }
+    },
+    {
+      "locus": "2.8.19",
+      "pdf_physical_pages": {
+        "latin": 463,
+        "translation": 463
+      },
+      "printed_pages": {
+        "latin": 449,
+        "translation": 449
+      }
+    },
+    {
+      "locus": "2.8.20",
+      "pdf_physical_pages": {
+        "latin": 464,
+        "translation": 464
+      },
+      "printed_pages": {
+        "latin": 450,
+        "translation": 450
+      }
+    },
+    {
+      "locus": "2.9.1",
+      "pdf_physical_pages": {
+        "latin": 467,
+        "translation": 467
+      },
+      "printed_pages": {
+        "latin": 453,
+        "translation": 453
+      }
+    },
+    {
+      "locus": "2.9.2",
+      "pdf_physical_pages": {
+        "latin": 468,
+        "translation": 468
+      },
+      "printed_pages": {
+        "latin": 454,
+        "translation": 454
+      }
+    },
+    {
+      "locus": "2.9.3",
+      "pdf_physical_pages": {
+        "latin": 468,
+        "translation": 468
+      },
+      "printed_pages": {
+        "latin": 454,
+        "translation": 454
+      }
+    },
+    {
+      "locus": "2.9.4",
+      "pdf_physical_pages": {
+        "latin": 468,
+        "translation": 469
+      },
+      "printed_pages": {
+        "latin": 454,
+        "translation": 455
+      }
+    },
+    {
+      "locus": "2.9.5",
+      "pdf_physical_pages": {
+        "latin": 469,
+        "translation": 469
+      },
+      "printed_pages": {
+        "latin": 455,
+        "translation": 455
+      }
+    },
+    {
+      "locus": "2.9.6",
+      "pdf_physical_pages": {
+        "latin": 470,
+        "translation": 470
+      },
+      "printed_pages": {
+        "latin": 456,
+        "translation": 456
+      }
+    },
+    {
+      "locus": "2.9.7",
+      "pdf_physical_pages": {
+        "latin": 470,
+        "translation": 470
+      },
+      "printed_pages": {
+        "latin": 456,
+        "translation": 456
+      }
+    },
+    {
+      "locus": "2.9.8",
+      "pdf_physical_pages": {
+        "latin": 471,
+        "translation": 471
+      },
+      "printed_pages": {
+        "latin": 457,
+        "translation": 457
+      }
+    },
+    {
+      "locus": "2.9.9",
+      "pdf_physical_pages": {
+        "latin": 471,
+        "translation": 471
+      },
+      "printed_pages": {
+        "latin": 457,
+        "translation": 457
+      }
+    },
+    {
+      "locus": "2.9.10",
+      "pdf_physical_pages": {
+        "latin": 472,
+        "translation": 472
+      },
+      "printed_pages": {
+        "latin": 458,
+        "translation": 458
+      }
+    },
+    {
+      "locus": "2.9.11",
+      "pdf_physical_pages": {
+        "latin": 472,
+        "translation": 473
+      },
+      "printed_pages": {
+        "latin": 458,
+        "translation": 459
+      }
+    },
+    {
+      "locus": "2.9.12",
+      "pdf_physical_pages": {
+        "latin": 473,
+        "translation": 473
+      },
+      "printed_pages": {
+        "latin": 459,
+        "translation": 459
+      }
+    },
+    {
+      "locus": "2.9.13",
+      "pdf_physical_pages": {
+        "latin": 474,
+        "translation": 474
+      },
+      "printed_pages": {
+        "latin": 460,
+        "translation": 460
+      }
+    },
+    {
+      "locus": "2.9.14",
+      "pdf_physical_pages": {
+        "latin": 474,
+        "translation": 475
+      },
+      "printed_pages": {
+        "latin": 460,
+        "translation": 461
+      }
+    },
+    {
+      "locus": "2.9.15",
+      "pdf_physical_pages": {
+        "latin": 475,
+        "translation": 475
+      },
+      "printed_pages": {
+        "latin": 461,
+        "translation": 461
+      }
+    },
+    {
+      "locus": "2.9.16",
+      "pdf_physical_pages": {
+        "latin": 476,
+        "translation": 476
+      },
+      "printed_pages": {
+        "latin": 462,
+        "translation": 462
+      }
+    },
+    {
+      "locus": "2.9.17",
+      "pdf_physical_pages": {
+        "latin": 477,
+        "translation": 477
+      },
+      "printed_pages": {
+        "latin": 463,
+        "translation": 463
+      }
+    },
+    {
+      "locus": "2.10.1",
+      "pdf_physical_pages": {
+        "latin": 479,
+        "translation": 479
+      },
+      "printed_pages": {
+        "latin": 465,
+        "translation": 465
+      }
+    },
+    {
+      "locus": "2.10.2",
+      "pdf_physical_pages": {
+        "latin": 480,
+        "translation": 480
+      },
+      "printed_pages": {
+        "latin": 466,
+        "translation": 466
+      }
+    },
+    {
+      "locus": "2.10.3",
+      "pdf_physical_pages": {
+        "latin": 480,
+        "translation": 480
+      },
+      "printed_pages": {
+        "latin": 466,
+        "translation": 466
+      }
+    },
+    {
+      "locus": "3.praef.1",
+      "pdf_physical_pages": {
+        "latin": 483,
+        "translation": 483
+      },
+      "printed_pages": {
+        "latin": 469,
+        "translation": 469
+      }
+    },
+    {
+      "locus": "3.praef.2",
+      "pdf_physical_pages": {
+        "latin": 484,
+        "translation": 484
+      },
+      "printed_pages": {
+        "latin": 470,
+        "translation": 470
+      }
+    },
+    {
+      "locus": "3.praef.3",
+      "pdf_physical_pages": {
+        "latin": 485,
+        "translation": 486
+      },
+      "printed_pages": {
+        "latin": 471,
+        "translation": 472
+      }
+    },
+    {
+      "locus": "3.praef.4",
+      "pdf_physical_pages": {
+        "latin": 486,
+        "translation": 486
+      },
+      "printed_pages": {
+        "latin": 472,
+        "translation": 472
+      }
+    },
+    {
+      "locus": "3.1.1",
+      "pdf_physical_pages": {
+        "latin": 488,
+        "translation": 488
+      },
+      "printed_pages": {
+        "latin": 474,
+        "translation": 474
+      }
+    },
+    {
+      "locus": "3.1.2",
+      "pdf_physical_pages": {
+        "latin": 488,
+        "translation": 488
+      },
+      "printed_pages": {
+        "latin": 474,
+        "translation": 474
+      }
+    },
+    {
+      "locus": "3.1.3",
+      "pdf_physical_pages": {
+        "latin": 489,
+        "translation": 489
+      },
+      "printed_pages": {
+        "latin": 475,
+        "translation": 475
+      }
+    },
+    {
+      "locus": "3.1.4",
+      "pdf_physical_pages": {
+        "latin": 492,
+        "translation": 492
+      },
+      "printed_pages": {
+        "latin": 478,
+        "translation": 478
+      }
+    },
+    {
+      "locus": "3.1.5",
+      "pdf_physical_pages": {
+        "latin": 493,
+        "translation": 493
+      },
+      "printed_pages": {
+        "latin": 479,
+        "translation": 479
+      }
+    },
+    {
+      "locus": "3.1.6",
+      "pdf_physical_pages": {
+        "latin": 493,
+        "translation": 494
+      },
+      "printed_pages": {
+        "latin": 479,
+        "translation": 480
+      }
+    },
+    {
+      "locus": "3.1.7",
+      "pdf_physical_pages": {
+        "latin": 494,
+        "translation": 495
+      },
+      "printed_pages": {
+        "latin": 480,
+        "translation": 481
+      }
+    },
+    {
+      "locus": "3.1.8",
+      "pdf_physical_pages": {
+        "latin": 495,
+        "translation": 495
+      },
+      "printed_pages": {
+        "latin": 481,
+        "translation": 481
+      }
+    },
+    {
+      "locus": "3.1.9",
+      "pdf_physical_pages": {
+        "latin": 496,
+        "translation": 496
+      },
+      "printed_pages": {
+        "latin": 482,
+        "translation": 482
+      }
+    },
+    {
+      "locus": "3.2.1",
+      "pdf_physical_pages": {
+        "latin": 498,
+        "translation": 498
+      },
+      "printed_pages": {
+        "latin": 484,
+        "translation": 484
+      }
+    },
+    {
+      "locus": "3.2.2",
+      "pdf_physical_pages": {
+        "latin": 498,
+        "translation": 498
+      },
+      "printed_pages": {
+        "latin": 484,
+        "translation": 484
+      }
+    },
+    {
+      "locus": "3.2.3",
+      "pdf_physical_pages": {
+        "latin": 499,
+        "translation": 499
+      },
+      "printed_pages": {
+        "latin": 485,
+        "translation": 485
+      }
+    },
+    {
+      "locus": "3.2.4",
+      "pdf_physical_pages": {
+        "latin": 499,
+        "translation": 499
+      },
+      "printed_pages": {
+        "latin": 485,
+        "translation": 485
+      }
+    },
+    {
+      "locus": "3.2.5",
+      "pdf_physical_pages": {
+        "latin": 499,
+        "translation": 500
+      },
+      "printed_pages": {
+        "latin": 485,
+        "translation": 486
+      }
+    },
+    {
+      "locus": "3.2.6",
+      "pdf_physical_pages": {
+        "latin": 500,
+        "translation": 500
+      },
+      "printed_pages": {
+        "latin": 486,
+        "translation": 486
+      }
+    },
+    {
+      "locus": "3.2.7",
+      "pdf_physical_pages": {
+        "latin": 500,
+        "translation": 500
+      },
+      "printed_pages": {
+        "latin": 486,
+        "translation": 486
+      }
+    },
+    {
+      "locus": "3.2.8",
+      "pdf_physical_pages": {
+        "latin": 501,
+        "translation": 501
+      },
+      "printed_pages": {
+        "latin": 487,
+        "translation": 487
+      }
+    },
+    {
+      "locus": "3.3.1",
+      "pdf_physical_pages": {
+        "latin": 503,
+        "translation": 503
+      },
+      "printed_pages": {
+        "latin": 489,
+        "translation": 489
+      }
+    },
+    {
+      "locus": "3.3.2",
+      "pdf_physical_pages": {
+        "latin": 503,
+        "translation": 504
+      },
+      "printed_pages": {
+        "latin": 489,
+        "translation": 490
+      }
+    },
+    {
+      "locus": "3.3.3",
+      "pdf_physical_pages": {
+        "latin": 504,
+        "translation": 504
+      },
+      "printed_pages": {
+        "latin": 490,
+        "translation": 490
+      }
+    },
+    {
+      "locus": "3.3.4",
+      "pdf_physical_pages": {
+        "latin": 504,
+        "translation": 504
+      },
+      "printed_pages": {
+        "latin": 490,
+        "translation": 490
+      }
+    },
+    {
+      "locus": "3.3.5",
+      "pdf_physical_pages": {
+        "latin": 504,
+        "translation": 504
+      },
+      "printed_pages": {
+        "latin": 490,
+        "translation": 490
+      }
+    },
+    {
+      "locus": "3.3.6",
+      "pdf_physical_pages": {
+        "latin": 505,
+        "translation": 505
+      },
+      "printed_pages": {
+        "latin": 491,
+        "translation": 491
+      }
+    },
+    {
+      "locus": "3.3.7",
+      "pdf_physical_pages": {
+        "latin": 505,
+        "translation": 506
+      },
+      "printed_pages": {
+        "latin": 491,
+        "translation": 492
+      }
+    },
+    {
+      "locus": "3.3.8",
+      "pdf_physical_pages": {
+        "latin": 506,
+        "translation": 506
+      },
+      "printed_pages": {
+        "latin": 492,
+        "translation": 492
+      }
+    },
+    {
+      "locus": "3.3.9",
+      "pdf_physical_pages": {
+        "latin": 507,
+        "translation": 507
+      },
+      "printed_pages": {
+        "latin": 493,
+        "translation": 493
+      }
+    },
+    {
+      "locus": "3.3.10",
+      "pdf_physical_pages": {
+        "latin": 507,
+        "translation": 508
+      },
+      "printed_pages": {
+        "latin": 493,
+        "translation": 494
+      }
+    },
+    {
+      "locus": "3.3.11",
+      "pdf_physical_pages": {
+        "latin": 508,
+        "translation": 508
+      },
+      "printed_pages": {
+        "latin": 494,
+        "translation": 494
+      }
+    },
+    {
+      "locus": "3.3.12",
+      "pdf_physical_pages": {
+        "latin": 509,
+        "translation": 509
+      },
+      "printed_pages": {
+        "latin": 495,
+        "translation": 495
+      }
+    },
+    {
+      "locus": "3.3.13",
+      "pdf_physical_pages": {
+        "latin": 510,
+        "translation": 511
+      },
+      "printed_pages": {
+        "latin": 496,
+        "translation": 497
+      }
+    },
+    {
+      "locus": "3.4.1",
+      "pdf_physical_pages": {
+        "latin": 513,
+        "translation": 513
+      },
+      "printed_pages": {
+        "latin": 499,
+        "translation": 499
+      }
+    },
+    {
+      "locus": "3.4.2",
+      "pdf_physical_pages": {
+        "latin": 514,
+        "translation": 514
+      },
+      "printed_pages": {
+        "latin": 500,
+        "translation": 500
+      }
+    },
+    {
+      "locus": "3.4.3",
+      "pdf_physical_pages": {
+        "latin": 514,
+        "translation": 515
+      },
+      "printed_pages": {
+        "latin": 500,
+        "translation": 501
+      }
+    },
+    {
+      "locus": "3.4.4",
+      "pdf_physical_pages": {
+        "latin": 515,
+        "translation": 516
+      },
+      "printed_pages": {
+        "latin": 501,
+        "translation": 502
+      }
+    },
+    {
+      "locus": "3.4.5",
+      "pdf_physical_pages": {
+        "latin": 517,
+        "translation": 517
+      },
+      "printed_pages": {
+        "latin": 503,
+        "translation": 503
+      }
+    },
+    {
+      "locus": "3.5.1",
+      "pdf_physical_pages": {
+        "latin": 519,
+        "translation": 519
+      },
+      "printed_pages": {
+        "latin": 505,
+        "translation": 505
+      }
+    },
+    {
+      "locus": "3.5.2",
+      "pdf_physical_pages": {
+        "latin": 519,
+        "translation": 519
+      },
+      "printed_pages": {
+        "latin": 505,
+        "translation": 505
+      }
+    },
+    {
+      "locus": "3.5.3",
+      "pdf_physical_pages": {
+        "latin": 520,
+        "translation": 520
+      },
+      "printed_pages": {
+        "latin": 506,
+        "translation": 506
+      }
+    },
+    {
+      "locus": "3.5.4",
+      "pdf_physical_pages": {
+        "latin": 521,
+        "translation": 521
+      },
+      "printed_pages": {
+        "latin": 507,
+        "translation": 507
+      }
+    },
+    {
+      "locus": "3.5.5",
+      "pdf_physical_pages": {
+        "latin": 521,
+        "translation": 522
+      },
+      "printed_pages": {
+        "latin": 507,
+        "translation": 508
+      }
+    },
+    {
+      "locus": "3.5.6",
+      "pdf_physical_pages": {
+        "latin": 523,
+        "translation": 523
+      },
+      "printed_pages": {
+        "latin": 509,
+        "translation": 509
+      }
+    },
+    {
+      "locus": "3.5.7",
+      "pdf_physical_pages": {
+        "latin": 524,
+        "translation": 524
+      },
+      "printed_pages": {
+        "latin": 510,
+        "translation": 510
+      }
+    },
+    {
+      "locus": "3.5.8",
+      "pdf_physical_pages": {
+        "latin": 525,
+        "translation": 525
+      },
+      "printed_pages": {
+        "latin": 511,
+        "translation": 511
+      }
+    },
+    {
+      "locus": "3.5.9",
+      "pdf_physical_pages": {
+        "latin": 525,
+        "translation": 526
+      },
+      "printed_pages": {
+        "latin": 511,
+        "translation": 512
+      }
+    },
+    {
+      "locus": "3.5.10",
+      "pdf_physical_pages": {
+        "latin": 526,
+        "translation": 526
+      },
+      "printed_pages": {
+        "latin": 512,
+        "translation": 512
+      }
+    },
+    {
+      "locus": "3.5.11",
+      "pdf_physical_pages": {
+        "latin": 526,
+        "translation": 526
+      },
+      "printed_pages": {
+        "latin": 512,
+        "translation": 512
+      }
+    },
+    {
+      "locus": "3.5.12",
+      "pdf_physical_pages": {
+        "latin": 527,
+        "translation": 527
+      },
+      "printed_pages": {
+        "latin": 513,
+        "translation": 513
+      }
+    },
+    {
+      "locus": "3.5.13",
+      "pdf_physical_pages": {
+        "latin": 527,
+        "translation": 527
+      },
+      "printed_pages": {
+        "latin": 513,
+        "translation": 513
+      }
+    },
+    {
+      "locus": "3.5.14",
+      "pdf_physical_pages": {
+        "latin": 528,
+        "translation": 528
+      },
+      "printed_pages": {
+        "latin": 514,
+        "translation": 514
+      }
+    },
+    {
+      "locus": "3.5.15",
+      "pdf_physical_pages": {
+        "latin": 528,
+        "translation": 529
+      },
+      "printed_pages": {
+        "latin": 514,
+        "translation": 515
+      }
+    },
+    {
+      "locus": "4.praef.1",
+      "pdf_physical_pages": {
+        "latin": 532,
+        "translation": 532
+      },
+      "printed_pages": {
+        "latin": 518,
+        "translation": 518
+      }
+    },
+    {
+      "locus": "4.praef.2",
+      "pdf_physical_pages": {
+        "latin": 533,
+        "translation": 533
+      },
+      "printed_pages": {
+        "latin": 519,
+        "translation": 519
+      }
+    },
+    {
+      "locus": "4.1.1",
+      "pdf_physical_pages": {
+        "latin": 534,
+        "translation": 534
+      },
+      "printed_pages": {
+        "latin": 520,
+        "translation": 520
+      }
+    },
+    {
+      "locus": "4.1.2",
+      "pdf_physical_pages": {
+        "latin": 534,
+        "translation": 534
+      },
+      "printed_pages": {
+        "latin": 520,
+        "translation": 520
+      }
+    },
+    {
+      "locus": "4.1.3",
+      "pdf_physical_pages": {
+        "latin": 534,
+        "translation": 534
+      },
+      "printed_pages": {
+        "latin": 520,
+        "translation": 520
+      }
+    },
+    {
+      "locus": "4.1.4",
+      "pdf_physical_pages": {
+        "latin": 535,
+        "translation": 535
+      },
+      "printed_pages": {
+        "latin": 521,
+        "translation": 521
+      }
+    },
+    {
+      "locus": "4.1.5",
+      "pdf_physical_pages": {
+        "latin": 535,
+        "translation": 536
+      },
+      "printed_pages": {
+        "latin": 521,
+        "translation": 522
+      }
+    },
+    {
+      "locus": "4.1.6",
+      "pdf_physical_pages": {
+        "latin": 536,
+        "translation": 536
+      },
+      "printed_pages": {
+        "latin": 522,
+        "translation": 522
+      }
+    },
+    {
+      "locus": "4.1.7",
+      "pdf_physical_pages": {
+        "latin": 536,
+        "translation": 536
+      },
+      "printed_pages": {
+        "latin": 522,
+        "translation": 522
+      }
+    },
+    {
+      "locus": "4.1.8",
+      "pdf_physical_pages": {
+        "latin": 537,
+        "translation": 537
+      },
+      "printed_pages": {
+        "latin": 523,
+        "translation": 523
+      }
+    },
+    {
+      "locus": "4.1.9",
+      "pdf_physical_pages": {
+        "latin": 537,
+        "translation": 538
+      },
+      "printed_pages": {
+        "latin": 523,
+        "translation": 524
+      }
+    },
+    {
+      "locus": "4.1.10",
+      "pdf_physical_pages": {
+        "latin": 538,
+        "translation": 538
+      },
+      "printed_pages": {
+        "latin": 524,
+        "translation": 524
+      }
+    },
+    {
+      "locus": "4.1.11",
+      "pdf_physical_pages": {
+        "latin": 538,
+        "translation": 539
+      },
+      "printed_pages": {
+        "latin": 524,
+        "translation": 525
+      }
+    },
+    {
+      "locus": "4.1.12",
+      "pdf_physical_pages": {
+        "latin": 539,
+        "translation": 539
+      },
+      "printed_pages": {
+        "latin": 525,
+        "translation": 525
+      }
+    },
+    {
+      "locus": "4.2.1",
+      "pdf_physical_pages": {
+        "latin": 541,
+        "translation": 541
+      },
+      "printed_pages": {
+        "latin": 527,
+        "translation": 527
+      }
+    },
+    {
+      "locus": "4.2.2",
+      "pdf_physical_pages": {
+        "latin": 541,
+        "translation": 542
+      },
+      "printed_pages": {
+        "latin": 527,
+        "translation": 528
+      }
+    },
+    {
+      "locus": "4.2.3",
+      "pdf_physical_pages": {
+        "latin": 542,
+        "translation": 542
+      },
+      "printed_pages": {
+        "latin": 528,
+        "translation": 528
+      }
+    },
+    {
+      "locus": "4.2.4",
+      "pdf_physical_pages": {
+        "latin": 542,
+        "translation": 543
+      },
+      "printed_pages": {
+        "latin": 528,
+        "translation": 529
+      }
+    },
+    {
+      "locus": "4.2.5",
+      "pdf_physical_pages": {
+        "latin": 544,
+        "translation": 544
+      },
+      "printed_pages": {
+        "latin": 530,
+        "translation": 530
+      }
+    },
+    {
+      "locus": "4.2.6",
+      "pdf_physical_pages": {
+        "latin": 544,
+        "translation": 544
+      },
+      "printed_pages": {
+        "latin": 530,
+        "translation": 530
+      }
+    },
+    {
+      "locus": "4.3.1",
+      "pdf_physical_pages": {
+        "latin": 546,
+        "translation": 546
+      },
+      "printed_pages": {
+        "latin": 532,
+        "translation": 532
+      }
+    },
+    {
+      "locus": "4.3.2",
+      "pdf_physical_pages": {
+        "latin": 546,
+        "translation": 547
+      },
+      "printed_pages": {
+        "latin": 532,
+        "translation": 533
+      }
+    },
+    {
+      "locus": "4.3.3",
+      "pdf_physical_pages": {
+        "latin": 548,
+        "translation": 548
+      },
+      "printed_pages": {
+        "latin": 534,
+        "translation": 534
+      }
+    },
+    {
+      "locus": "4.3.4",
+      "pdf_physical_pages": {
+        "latin": 548,
+        "translation": 548
+      },
+      "printed_pages": {
+        "latin": 534,
+        "translation": 534
+      }
+    },
+    {
+      "locus": "4.3.5",
+      "pdf_physical_pages": {
+        "latin": 549,
+        "translation": 549
+      },
+      "printed_pages": {
+        "latin": 535,
+        "translation": 535
+      }
+    },
+    {
+      "locus": "4.3.6",
+      "pdf_physical_pages": {
+        "latin": 549,
+        "translation": 550
+      },
+      "printed_pages": {
+        "latin": 535,
+        "translation": 536
+      }
+    },
+    {
+      "locus": "4.3.7",
+      "pdf_physical_pages": {
+        "latin": 550,
+        "translation": 550
+      },
+      "printed_pages": {
+        "latin": 536,
+        "translation": 536
+      }
+    },
+    {
+      "locus": "4.3.8",
+      "pdf_physical_pages": {
+        "latin": 550,
+        "translation": 550
+      },
+      "printed_pages": {
+        "latin": 536,
+        "translation": 536
+      }
+    },
+    {
+      "locus": "4.3.9",
+      "pdf_physical_pages": {
+        "latin": 551,
+        "translation": 551
+      },
+      "printed_pages": {
+        "latin": 537,
+        "translation": 537
+      }
+    },
+    {
+      "locus": "4.3.10",
+      "pdf_physical_pages": {
+        "latin": 551,
+        "translation": 551
+      },
+      "printed_pages": {
+        "latin": 537,
+        "translation": 537
+      }
+    },
+    {
+      "locus": "4.4.1",
+      "pdf_physical_pages": {
+        "latin": 553,
+        "translation": 553
+      },
+      "printed_pages": {
+        "latin": 539,
+        "translation": 539
+      }
+    },
+    {
+      "locus": "4.4.2",
+      "pdf_physical_pages": {
+        "latin": 553,
+        "translation": 553
+      },
+      "printed_pages": {
+        "latin": 539,
+        "translation": 539
+      }
+    },
+    {
+      "locus": "4.4.3",
+      "pdf_physical_pages": {
+        "latin": 554,
+        "translation": 554
+      },
+      "printed_pages": {
+        "latin": 540,
+        "translation": 540
+      }
+    },
+    {
+      "locus": "4.4.4",
+      "pdf_physical_pages": {
+        "latin": 554,
+        "translation": 554
+      },
+      "printed_pages": {
+        "latin": 540,
+        "translation": 540
+      }
+    },
+    {
+      "locus": "4.5.1",
+      "pdf_physical_pages": {
+        "latin": 556,
+        "translation": 556
+      },
+      "printed_pages": {
+        "latin": 542,
+        "translation": 542
+      }
+    },
+    {
+      "locus": "4.5.2",
+      "pdf_physical_pages": {
+        "latin": 556,
+        "translation": 556
+      },
+      "printed_pages": {
+        "latin": 542,
+        "translation": 542
+      }
+    },
+    {
+      "locus": "4.6.1",
+      "pdf_physical_pages": {
+        "latin": 558,
+        "translation": 558
+      },
+      "printed_pages": {
+        "latin": 544,
+        "translation": 544
+      }
+    },
+    {
+      "locus": "4.6.2",
+      "pdf_physical_pages": {
+        "latin": 559,
+        "translation": 559
+      },
+      "printed_pages": {
+        "latin": 545,
+        "translation": 545
+      }
+    },
+    {
+      "locus": "4.6.3",
+      "pdf_physical_pages": {
+        "latin": 559,
+        "translation": 559
+      },
+      "printed_pages": {
+        "latin": 545,
+        "translation": 545
+      }
+    },
+    {
+      "locus": "4.6.4",
+      "pdf_physical_pages": {
+        "latin": 560,
+        "translation": 560
+      },
+      "printed_pages": {
+        "latin": 546,
+        "translation": 546
+      }
+    },
+    {
+      "locus": "4.6.5",
+      "pdf_physical_pages": {
+        "latin": 560,
+        "translation": 560
+      },
+      "printed_pages": {
+        "latin": 546,
+        "translation": 546
+      }
+    },
+    {
+      "locus": "4.6.6",
+      "pdf_physical_pages": {
+        "latin": 561,
+        "translation": 561
+      },
+      "printed_pages": {
+        "latin": 547,
+        "translation": 547
+      }
+    },
+    {
+      "locus": "4.7.1",
+      "pdf_physical_pages": {
+        "latin": 562,
+        "translation": 562
+      },
+      "printed_pages": {
+        "latin": 548,
+        "translation": 548
+      }
+    },
+    {
+      "locus": "4.7.2",
+      "pdf_physical_pages": {
+        "latin": 562,
+        "translation": 562
+      },
+      "printed_pages": {
+        "latin": 548,
+        "translation": 548
+      }
+    },
+    {
+      "locus": "4.7.3",
+      "pdf_physical_pages": {
+        "latin": 562,
+        "translation": 563
+      },
+      "printed_pages": {
+        "latin": 548,
+        "translation": 549
+      }
+    },
+    {
+      "locus": "4.7.4",
+      "pdf_physical_pages": {
+        "latin": 563,
+        "translation": 563
+      },
+      "printed_pages": {
+        "latin": 549,
+        "translation": 549
+      }
+    },
+    {
+      "locus": "4.7.5",
+      "pdf_physical_pages": {
+        "latin": 563,
+        "translation": 563
+      },
+      "printed_pages": {
+        "latin": 549,
+        "translation": 549
+      }
+    },
+    {
+      "locus": "4.8.1",
+      "pdf_physical_pages": {
+        "latin": 565,
+        "translation": 565
+      },
+      "printed_pages": {
+        "latin": 551,
+        "translation": 551
+      }
+    },
+    {
+      "locus": "4.8.2",
+      "pdf_physical_pages": {
+        "latin": 565,
+        "translation": 565
+      },
+      "printed_pages": {
+        "latin": 551,
+        "translation": 551
+      }
+    },
+    {
+      "locus": "4.8.3",
+      "pdf_physical_pages": {
+        "latin": 566,
+        "translation": 566
+      },
+      "printed_pages": {
+        "latin": 552,
+        "translation": 552
+      }
+    },
+    {
+      "locus": "4.8.4",
+      "pdf_physical_pages": {
+        "latin": 566,
+        "translation": 566
+      },
+      "printed_pages": {
+        "latin": 552,
+        "translation": 552
+      }
+    },
+    {
+      "locus": "4.8.5",
+      "pdf_physical_pages": {
+        "latin": 566,
+        "translation": 566
+      },
+      "printed_pages": {
+        "latin": 552,
+        "translation": 552
+      }
+    },
+    {
+      "locus": "4.8.6",
+      "pdf_physical_pages": {
+        "latin": 567,
+        "translation": 567
+      },
+      "printed_pages": {
+        "latin": 553,
+        "translation": 553
+      }
+    },
+    {
+      "locus": "4.8.7",
+      "pdf_physical_pages": {
+        "latin": 567,
+        "translation": 567
+      },
+      "printed_pages": {
+        "latin": 553,
+        "translation": 553
+      }
+    },
+    {
+      "locus": "4.9.1",
+      "pdf_physical_pages": {
+        "latin": 568,
+        "translation": 568
+      },
+      "printed_pages": {
+        "latin": 554,
+        "translation": 554
+      }
+    },
+    {
+      "locus": "5.praef.1",
+      "pdf_physical_pages": {
+        "latin": 570,
+        "translation": 570
+      },
+      "printed_pages": {
+        "latin": 556,
+        "translation": 556
+      }
+    },
+    {
+      "locus": "5.praef.2",
+      "pdf_physical_pages": {
+        "latin": 571,
+        "translation": 571
+      },
+      "printed_pages": {
+        "latin": 557,
+        "translation": 557
+      }
+    },
+    {
+      "locus": "5.praef.3",
+      "pdf_physical_pages": {
+        "latin": 571,
+        "translation": 572
+      },
+      "printed_pages": {
+        "latin": 557,
+        "translation": 558
+      }
+    },
+    {
+      "locus": "5.praef.4",
+      "pdf_physical_pages": {
+        "latin": 572,
+        "translation": 572
+      },
+      "printed_pages": {
+        "latin": 558,
+        "translation": 558
+      }
+    },
+    {
+      "locus": "5.praef.5",
+      "pdf_physical_pages": {
+        "latin": 573,
+        "translation": 573
+      },
+      "printed_pages": {
+        "latin": 559,
+        "translation": 559
+      }
+    },
+    {
+      "locus": "5.1.1",
+      "pdf_physical_pages": {
+        "latin": 575,
+        "translation": 575
+      },
+      "printed_pages": {
+        "latin": 561,
+        "translation": 561
+      }
+    },
+    {
+      "locus": "5.1.2",
+      "pdf_physical_pages": {
+        "latin": 575,
+        "translation": 575
+      },
+      "printed_pages": {
+        "latin": 561,
+        "translation": 561
+      }
+    },
+    {
+      "locus": "5.1.3",
+      "pdf_physical_pages": {
+        "latin": 575,
+        "translation": 576
+      },
+      "printed_pages": {
+        "latin": 561,
+        "translation": 562
+      }
+    },
+    {
+      "locus": "5.1.4",
+      "pdf_physical_pages": {
+        "latin": 576,
+        "translation": 576
+      },
+      "printed_pages": {
+        "latin": 562,
+        "translation": 562
+      }
+    },
+    {
+      "locus": "5.1.5",
+      "pdf_physical_pages": {
+        "latin": 576,
+        "translation": 576
+      },
+      "printed_pages": {
+        "latin": 562,
+        "translation": 562
+      }
+    },
+    {
+      "locus": "5.1.6",
+      "pdf_physical_pages": {
+        "latin": 577,
+        "translation": 577
+      },
+      "printed_pages": {
+        "latin": 563,
+        "translation": 563
+      }
+    },
+    {
+      "locus": "5.1.7",
+      "pdf_physical_pages": {
+        "latin": 577,
+        "translation": 578
+      },
+      "printed_pages": {
+        "latin": 563,
+        "translation": 564
+      }
+    },
+    {
+      "locus": "5.1.8",
+      "pdf_physical_pages": {
+        "latin": 578,
+        "translation": 578
+      },
+      "printed_pages": {
+        "latin": 564,
+        "translation": 564
+      }
+    },
+    {
+      "locus": "5.1.9",
+      "pdf_physical_pages": {
+        "latin": 578,
+        "translation": 579
+      },
+      "printed_pages": {
+        "latin": 564,
+        "translation": 565
+      }
+    },
+    {
+      "locus": "5.1.10",
+      "pdf_physical_pages": {
+        "latin": 579,
+        "translation": 579
+      },
+      "printed_pages": {
+        "latin": 565,
+        "translation": 565
+      }
+    },
+    {
+      "locus": "5.2.1",
+      "pdf_physical_pages": {
+        "latin": 581,
+        "translation": 581
+      },
+      "printed_pages": {
+        "latin": 567,
+        "translation": 567
+      }
+    },
+    {
+      "locus": "5.2.2",
+      "pdf_physical_pages": {
+        "latin": 581,
+        "translation": 581
+      },
+      "printed_pages": {
+        "latin": 567,
+        "translation": 567
+      }
+    },
+    {
+      "locus": "5.3.1",
+      "pdf_physical_pages": {
+        "latin": 582,
+        "translation": 582
+      },
+      "printed_pages": {
+        "latin": 568,
+        "translation": 568
+      }
+    },
+    {
+      "locus": "5.3.2",
+      "pdf_physical_pages": {
+        "latin": 582,
+        "translation": 582
+      },
+      "printed_pages": {
+        "latin": 568,
+        "translation": 568
+      }
+    },
+    {
+      "locus": "5.3.3",
+      "pdf_physical_pages": {
+        "latin": 582,
+        "translation": 583
+      },
+      "printed_pages": {
+        "latin": 568,
+        "translation": 569
+      }
+    },
+    {
+      "locus": "5.3.4",
+      "pdf_physical_pages": {
+        "latin": 583,
+        "translation": 583
+      },
+      "printed_pages": {
+        "latin": 569,
+        "translation": 569
+      }
+    },
+    {
+      "locus": "5.3.5",
+      "pdf_physical_pages": {
+        "latin": 583,
+        "translation": 583
+      },
+      "printed_pages": {
+        "latin": 569,
+        "translation": 569
+      }
+    },
+    {
+      "locus": "5.3.6",
+      "pdf_physical_pages": {
+        "latin": 583,
+        "translation": 584
+      },
+      "printed_pages": {
+        "latin": 569,
+        "translation": 570
+      }
+    },
+    {
+      "locus": "5.3.7",
+      "pdf_physical_pages": {
+        "latin": 584,
+        "translation": 584
+      },
+      "printed_pages": {
+        "latin": 570,
+        "translation": 570
+      }
+    },
+    {
+      "locus": "5.3.8",
+      "pdf_physical_pages": {
+        "latin": 584,
+        "translation": 584
+      },
+      "printed_pages": {
+        "latin": 570,
+        "translation": 570
+      }
+    },
+    {
+      "locus": "5.4.1",
+      "pdf_physical_pages": {
+        "latin": 586,
+        "translation": 586
+      },
+      "printed_pages": {
+        "latin": 572,
+        "translation": 572
+      }
+    },
+    {
+      "locus": "5.4.2",
+      "pdf_physical_pages": {
+        "latin": 586,
+        "translation": 586
+      },
+      "printed_pages": {
+        "latin": 572,
+        "translation": 572
+      }
+    },
+    {
+      "locus": "5.4.3",
+      "pdf_physical_pages": {
+        "latin": 587,
+        "translation": 587
+      },
+      "printed_pages": {
+        "latin": 573,
+        "translation": 573
+      }
+    },
+    {
+      "locus": "5.4.4",
+      "pdf_physical_pages": {
+        "latin": 587,
+        "translation": 587
+      },
+      "printed_pages": {
+        "latin": 573,
+        "translation": 573
+      }
+    },
+    {
+      "locus": "5.4.5",
+      "pdf_physical_pages": {
+        "latin": 588,
+        "translation": 588
+      },
+      "printed_pages": {
+        "latin": 574,
+        "translation": 574
+      }
+    },
+    {
+      "locus": "5.4.6",
+      "pdf_physical_pages": {
+        "latin": 588,
+        "translation": 588
+      },
+      "printed_pages": {
+        "latin": 574,
+        "translation": 574
+      }
+    },
+    {
+      "locus": "5.4.7",
+      "pdf_physical_pages": {
+        "latin": 589,
+        "translation": 589
+      },
+      "printed_pages": {
+        "latin": 575,
+        "translation": 575
+      }
+    },
+    {
+      "locus": "5.4.8",
+      "pdf_physical_pages": {
+        "latin": 589,
+        "translation": 589
+      },
+      "printed_pages": {
+        "latin": 575,
+        "translation": 575
+      }
+    },
+    {
+      "locus": "5.4.9",
+      "pdf_physical_pages": {
+        "latin": 590,
+        "translation": 590
+      },
+      "printed_pages": {
+        "latin": 576,
+        "translation": 576
+      }
+    },
+    {
+      "locus": "5.5.1",
+      "pdf_physical_pages": {
+        "latin": 591,
+        "translation": 591
+      },
+      "printed_pages": {
+        "latin": 577,
+        "translation": 577
+      }
+    },
+    {
+      "locus": "5.5.2",
+      "pdf_physical_pages": {
+        "latin": 592,
+        "translation": 592
+      },
+      "printed_pages": {
+        "latin": 578,
+        "translation": 578
+      }
+    },
+    {
+      "locus": "5.5.3",
+      "pdf_physical_pages": {
+        "latin": 592,
+        "translation": 592
+      },
+      "printed_pages": {
+        "latin": 578,
+        "translation": 578
+      }
+    },
+    {
+      "locus": "5.5.4",
+      "pdf_physical_pages": {
+        "latin": 592,
+        "translation": 593
+      },
+      "printed_pages": {
+        "latin": 578,
+        "translation": 579
+      }
+    },
+    {
+      "locus": "5.5.5",
+      "pdf_physical_pages": {
+        "latin": 593,
+        "translation": 593
+      },
+      "printed_pages": {
+        "latin": 579,
+        "translation": 579
+      }
+    },
+    {
+      "locus": "5.5.6",
+      "pdf_physical_pages": {
+        "latin": 593,
+        "translation": 593
+      },
+      "printed_pages": {
+        "latin": 579,
+        "translation": 579
+      }
+    },
+    {
+      "locus": "5.5.7",
+      "pdf_physical_pages": {
+        "latin": 594,
+        "translation": 594
+      },
+      "printed_pages": {
+        "latin": 580,
+        "translation": 580
+      }
+    },
+    {
+      "locus": "5.5.8",
+      "pdf_physical_pages": {
+        "latin": 594,
+        "translation": 594
+      },
+      "printed_pages": {
+        "latin": 580,
+        "translation": 580
+      }
+    },
+    {
+      "locus": "5.6.1",
+      "pdf_physical_pages": {
+        "latin": 596,
+        "translation": 596
+      },
+      "printed_pages": {
+        "latin": 582,
+        "translation": 582
+      }
+    },
+    {
+      "locus": "5.6.2",
+      "pdf_physical_pages": {
+        "latin": 597,
+        "translation": 597
+      },
+      "printed_pages": {
+        "latin": 583,
+        "translation": 583
+      }
+    },
+    {
+      "locus": "5.6.3",
+      "pdf_physical_pages": {
+        "latin": 598,
+        "translation": 598
+      },
+      "printed_pages": {
+        "latin": 584,
+        "translation": 584
+      }
+    },
+    {
+      "locus": "5.6.4",
+      "pdf_physical_pages": {
+        "latin": 598,
+        "translation": 598
+      },
+      "printed_pages": {
+        "latin": 584,
+        "translation": 584
+      }
+    },
+    {
+      "locus": "5.6.5",
+      "pdf_physical_pages": {
+        "latin": 598,
+        "translation": 599
+      },
+      "printed_pages": {
+        "latin": 584,
+        "translation": 585
+      }
+    },
+    {
+      "locus": "5.6.6",
+      "pdf_physical_pages": {
+        "latin": 599,
+        "translation": 599
+      },
+      "printed_pages": {
+        "latin": 585,
+        "translation": 585
+      }
+    },
+    {
+      "locus": "5.6.7",
+      "pdf_physical_pages": {
+        "latin": 600,
+        "translation": 600
+      },
+      "printed_pages": {
+        "latin": 586,
+        "translation": 586
+      }
+    },
+    {
+      "locus": "5.6.8",
+      "pdf_physical_pages": {
+        "latin": 601,
+        "translation": 601
+      },
+      "printed_pages": {
+        "latin": 587,
+        "translation": 587
+      }
+    },
+    {
+      "locus": "5.6.9",
+      "pdf_physical_pages": {
+        "latin": 601,
+        "translation": 601
+      },
+      "printed_pages": {
+        "latin": 587,
+        "translation": 587
+      }
+    },
+    {
+      "locus": "5.7.1",
+      "pdf_physical_pages": {
+        "latin": 603,
+        "translation": 603
+      },
+      "printed_pages": {
+        "latin": 589,
+        "translation": 589
+      }
+    },
+    {
+      "locus": "5.7.2",
+      "pdf_physical_pages": {
+        "latin": 604,
+        "translation": 604
+      },
+      "printed_pages": {
+        "latin": 590,
+        "translation": 590
+      }
+    },
+    {
+      "locus": "5.8.1",
+      "pdf_physical_pages": {
+        "latin": 605,
+        "translation": 605
+      },
+      "printed_pages": {
+        "latin": 591,
+        "translation": 591
+      }
+    },
+    {
+      "locus": "5.8.2",
+      "pdf_physical_pages": {
+        "latin": 605,
+        "translation": 606
+      },
+      "printed_pages": {
+        "latin": 591,
+        "translation": 592
+      }
+    },
+    {
+      "locus": "5.9.1",
+      "pdf_physical_pages": {
+        "latin": 607,
+        "translation": 607
+      },
+      "printed_pages": {
+        "latin": 593,
+        "translation": 593
+      }
+    },
+    {
+      "locus": "5.9.2",
+      "pdf_physical_pages": {
+        "latin": 608,
+        "translation": 608
+      },
+      "printed_pages": {
+        "latin": 594,
+        "translation": 594
+      }
+    },
+    {
+      "locus": "5.9.3",
+      "pdf_physical_pages": {
+        "latin": 608,
+        "translation": 608
+      },
+      "printed_pages": {
+        "latin": 594,
+        "translation": 594
+      }
+    },
+    {
+      "locus": "5.9.4",
+      "pdf_physical_pages": {
+        "latin": 609,
+        "translation": 609
+      },
+      "printed_pages": {
+        "latin": 595,
+        "translation": 595
+      }
+    },
+    {
+      "locus": "5.9.5",
+      "pdf_physical_pages": {
+        "latin": 610,
+        "translation": 610
+      },
+      "printed_pages": {
+        "latin": 596,
+        "translation": 596
+      }
+    },
+    {
+      "locus": "5.9.6",
+      "pdf_physical_pages": {
+        "latin": 610,
+        "translation": 611
+      },
+      "printed_pages": {
+        "latin": 596,
+        "translation": 597
+      }
+    },
+    {
+      "locus": "5.9.7",
+      "pdf_physical_pages": {
+        "latin": 611,
+        "translation": 611
+      },
+      "printed_pages": {
+        "latin": 597,
+        "translation": 597
+      }
+    },
+    {
+      "locus": "5.9.8",
+      "pdf_physical_pages": {
+        "latin": 612,
+        "translation": 612
+      },
+      "printed_pages": {
+        "latin": 598,
+        "translation": 598
+      }
+    },
+    {
+      "locus": "5.9.9",
+      "pdf_physical_pages": {
+        "latin": 612,
+        "translation": 613
+      },
+      "printed_pages": {
+        "latin": 598,
+        "translation": 599
+      }
+    },
+    {
+      "locus": "5.10.1",
+      "pdf_physical_pages": {
+        "latin": 614,
+        "translation": 614
+      },
+      "printed_pages": {
+        "latin": 600,
+        "translation": 600
+      }
+    },
+    {
+      "locus": "5.10.2",
+      "pdf_physical_pages": {
+        "latin": 614,
+        "translation": 614
+      },
+      "printed_pages": {
+        "latin": 600,
+        "translation": 600
+      }
+    },
+    {
+      "locus": "5.10.3",
+      "pdf_physical_pages": {
+        "latin": 615,
+        "translation": 616
+      },
+      "printed_pages": {
+        "latin": 601,
+        "translation": 602
+      }
+    },
+    {
+      "locus": "5.10.4",
+      "pdf_physical_pages": {
+        "latin": 616,
+        "translation": 617
+      },
+      "printed_pages": {
+        "latin": 602,
+        "translation": 603
+      }
+    },
+    {
+      "locus": "5.10.5",
+      "pdf_physical_pages": {
+        "latin": 617,
+        "translation": 617
+      },
+      "printed_pages": {
+        "latin": 603,
+        "translation": 603
+      }
+    },
+    {
+      "locus": "5.11.1",
+      "pdf_physical_pages": {
+        "latin": 619,
+        "translation": 619
+      },
+      "printed_pages": {
+        "latin": 605,
+        "translation": 605
+      }
+    },
+    {
+      "locus": "5.11.2",
+      "pdf_physical_pages": {
+        "latin": 619,
+        "translation": 620
+      },
+      "printed_pages": {
+        "latin": 605,
+        "translation": 606
+      }
+    },
+    {
+      "locus": "5.11.3",
+      "pdf_physical_pages": {
+        "latin": 620,
+        "translation": 621
+      },
+      "printed_pages": {
+        "latin": 606,
+        "translation": 607
+      }
+    },
+    {
+      "locus": "5.11.4",
+      "pdf_physical_pages": {
+        "latin": 621,
+        "translation": 621
+      },
+      "printed_pages": {
+        "latin": 607,
+        "translation": 607
+      }
+    },
+    {
+      "locus": "5.12.1",
+      "pdf_physical_pages": {
+        "latin": 623,
+        "translation": 623
+      },
+      "printed_pages": {
+        "latin": 609,
+        "translation": 609
+      }
+    },
+    {
+      "locus": "5.12.2",
+      "pdf_physical_pages": {
+        "latin": 623,
+        "translation": 623
+      },
+      "printed_pages": {
+        "latin": 609,
+        "translation": 609
+      }
+    },
+    {
+      "locus": "5.12.3",
+      "pdf_physical_pages": {
+        "latin": 624,
+        "translation": 624
+      },
+      "printed_pages": {
+        "latin": 610,
+        "translation": 610
+      }
+    },
+    {
+      "locus": "5.12.4",
+      "pdf_physical_pages": {
+        "latin": 626,
+        "translation": 626
+      },
+      "printed_pages": {
+        "latin": 612,
+        "translation": 612
+      }
+    },
+    {
+      "locus": "5.12.5",
+      "pdf_physical_pages": {
+        "latin": 626,
+        "translation": 626
+      },
+      "printed_pages": {
+        "latin": 612,
+        "translation": 612
+      }
+    },
+    {
+      "locus": "5.12.6",
+      "pdf_physical_pages": {
+        "latin": 627,
+        "translation": 627
+      },
+      "printed_pages": {
+        "latin": 613,
+        "translation": 613
+      }
+    },
+    {
+      "locus": "5.12.7",
+      "pdf_physical_pages": {
+        "latin": 628,
+        "translation": 628
+      },
+      "printed_pages": {
+        "latin": 614,
+        "translation": 614
+      }
+    },
+    {
+      "locus": "6.praef.1",
+      "pdf_physical_pages": {
+        "latin": 630,
+        "translation": 630
+      },
+      "printed_pages": {
+        "latin": 616,
+        "translation": 616
+      }
+    },
+    {
+      "locus": "6.praef.2",
+      "pdf_physical_pages": {
+        "latin": 631,
+        "translation": 631
+      },
+      "printed_pages": {
+        "latin": 617,
+        "translation": 617
+      }
+    },
+    {
+      "locus": "6.praef.3",
+      "pdf_physical_pages": {
+        "latin": 631,
+        "translation": 632
+      },
+      "printed_pages": {
+        "latin": 617,
+        "translation": 618
+      }
+    },
+    {
+      "locus": "6.praef.4",
+      "pdf_physical_pages": {
+        "latin": 632,
+        "translation": 632
+      },
+      "printed_pages": {
+        "latin": 618,
+        "translation": 618
+      }
+    },
+    {
+      "locus": "6.praef.5",
+      "pdf_physical_pages": {
+        "latin": 633,
+        "translation": 633
+      },
+      "printed_pages": {
+        "latin": 619,
+        "translation": 619
+      }
+    },
+    {
+      "locus": "6.praef.6",
+      "pdf_physical_pages": {
+        "latin": 634,
+        "translation": 634
+      },
+      "printed_pages": {
+        "latin": 620,
+        "translation": 620
+      }
+    },
+    {
+      "locus": "6.praef.7",
+      "pdf_physical_pages": {
+        "latin": 635,
+        "translation": 635
+      },
+      "printed_pages": {
+        "latin": 621,
+        "translation": 621
+      }
+    },
+    {
+      "locus": "6.1.1",
+      "pdf_physical_pages": {
+        "latin": 637,
+        "translation": 637
+      },
+      "printed_pages": {
+        "latin": 623,
+        "translation": 623
+      }
+    },
+    {
+      "locus": "6.1.2",
+      "pdf_physical_pages": {
+        "latin": 637,
+        "translation": 638
+      },
+      "printed_pages": {
+        "latin": 623,
+        "translation": 624
+      }
+    },
+    {
+      "locus": "6.1.3",
+      "pdf_physical_pages": {
+        "latin": 638,
+        "translation": 638
+      },
+      "printed_pages": {
+        "latin": 624,
+        "translation": 624
+      }
+    },
+    {
+      "locus": "6.1.4",
+      "pdf_physical_pages": {
+        "latin": 639,
+        "translation": 639
+      },
+      "printed_pages": {
+        "latin": 625,
+        "translation": 625
+      }
+    },
+    {
+      "locus": "6.1.5",
+      "pdf_physical_pages": {
+        "latin": 639,
+        "translation": 640
+      },
+      "printed_pages": {
+        "latin": 625,
+        "translation": 626
+      }
+    },
+    {
+      "locus": "6.1.6",
+      "pdf_physical_pages": {
+        "latin": 640,
+        "translation": 640
+      },
+      "printed_pages": {
+        "latin": 626,
+        "translation": 626
+      }
+    },
+    {
+      "locus": "6.1.7",
+      "pdf_physical_pages": {
+        "latin": 641,
+        "translation": 641
+      },
+      "printed_pages": {
+        "latin": 627,
+        "translation": 627
+      }
+    },
+    {
+      "locus": "6.1.8",
+      "pdf_physical_pages": {
+        "latin": 642,
+        "translation": 642
+      },
+      "printed_pages": {
+        "latin": 628,
+        "translation": 628
+      }
+    },
+    {
+      "locus": "6.1.9",
+      "pdf_physical_pages": {
+        "latin": 642,
+        "translation": 643
+      },
+      "printed_pages": {
+        "latin": 628,
+        "translation": 629
+      }
+    },
+    {
+      "locus": "6.1.10",
+      "pdf_physical_pages": {
+        "latin": 643,
+        "translation": 643
+      },
+      "printed_pages": {
+        "latin": 629,
+        "translation": 629
+      }
+    },
+    {
+      "locus": "6.1.11",
+      "pdf_physical_pages": {
+        "latin": 644,
+        "translation": 644
+      },
+      "printed_pages": {
+        "latin": 630,
+        "translation": 630
+      }
+    },
+    {
+      "locus": "6.1.12",
+      "pdf_physical_pages": {
+        "latin": 645,
+        "translation": 646
+      },
+      "printed_pages": {
+        "latin": 631,
+        "translation": 632
+      }
+    },
+    {
+      "locus": "6.2.1",
+      "pdf_physical_pages": {
+        "latin": 648,
+        "translation": 648
+      },
+      "printed_pages": {
+        "latin": 634,
+        "translation": 634
+      }
+    },
+    {
+      "locus": "6.2.2",
+      "pdf_physical_pages": {
+        "latin": 648,
+        "translation": 649
+      },
+      "printed_pages": {
+        "latin": 634,
+        "translation": 635
+      }
+    },
+    {
+      "locus": "6.2.3",
+      "pdf_physical_pages": {
+        "latin": 649,
+        "translation": 649
+      },
+      "printed_pages": {
+        "latin": 635,
+        "translation": 635
+      }
+    },
+    {
+      "locus": "6.2.4",
+      "pdf_physical_pages": {
+        "latin": 650,
+        "translation": 650
+      },
+      "printed_pages": {
+        "latin": 636,
+        "translation": 636
+      }
+    },
+    {
+      "locus": "6.2.5",
+      "pdf_physical_pages": {
+        "latin": 650,
+        "translation": 650
+      },
+      "printed_pages": {
+        "latin": 636,
+        "translation": 636
+      }
+    },
+    {
+      "locus": "6.3.1",
+      "pdf_physical_pages": {
+        "latin": 652,
+        "translation": 652
+      },
+      "printed_pages": {
+        "latin": 638,
+        "translation": 638
+      }
+    },
+    {
+      "locus": "6.3.2",
+      "pdf_physical_pages": {
+        "latin": 653,
+        "translation": 653
+      },
+      "printed_pages": {
+        "latin": 639,
+        "translation": 639
+      }
+    },
+    {
+      "locus": "6.3.3",
+      "pdf_physical_pages": {
+        "latin": 654,
+        "translation": 654
+      },
+      "printed_pages": {
+        "latin": 640,
+        "translation": 640
+      }
+    },
+    {
+      "locus": "6.3.4",
+      "pdf_physical_pages": {
+        "latin": 654,
+        "translation": 654
+      },
+      "printed_pages": {
+        "latin": 640,
+        "translation": 640
+      }
+    },
+    {
+      "locus": "6.3.5",
+      "pdf_physical_pages": {
+        "latin": 655,
+        "translation": 655
+      },
+      "printed_pages": {
+        "latin": 641,
+        "translation": 641
+      }
+    },
+    {
+      "locus": "6.3.6",
+      "pdf_physical_pages": {
+        "latin": 656,
+        "translation": 656
+      },
+      "printed_pages": {
+        "latin": 642,
+        "translation": 642
+      }
+    },
+    {
+      "locus": "6.3.7",
+      "pdf_physical_pages": {
+        "latin": 656,
+        "translation": 657
+      },
+      "printed_pages": {
+        "latin": 642,
+        "translation": 643
+      }
+    },
+    {
+      "locus": "6.3.8",
+      "pdf_physical_pages": {
+        "latin": 657,
+        "translation": 657
+      },
+      "printed_pages": {
+        "latin": 643,
+        "translation": 643
+      }
+    },
+    {
+      "locus": "6.3.9",
+      "pdf_physical_pages": {
+        "latin": 658,
+        "translation": 658
+      },
+      "printed_pages": {
+        "latin": 644,
+        "translation": 644
+      }
+    },
+    {
+      "locus": "6.3.10",
+      "pdf_physical_pages": {
+        "latin": 658,
+        "translation": 659
+      },
+      "printed_pages": {
+        "latin": 644,
+        "translation": 645
+      }
+    },
+    {
+      "locus": "6.3.11",
+      "pdf_physical_pages": {
+        "latin": 659,
+        "translation": 659
+      },
+      "printed_pages": {
+        "latin": 645,
+        "translation": 645
+      }
+    },
+    {
+      "locus": "6.4.1",
+      "pdf_physical_pages": {
+        "latin": 661,
+        "translation": 661
+      },
+      "printed_pages": {
+        "latin": 647,
+        "translation": 647
+      }
+    },
+    {
+      "locus": "6.4.2",
+      "pdf_physical_pages": {
+        "latin": 661,
+        "translation": 662
+      },
+      "printed_pages": {
+        "latin": 647,
+        "translation": 648
+      }
+    },
+    {
+      "locus": "6.5.1",
+      "pdf_physical_pages": {
+        "latin": 663,
+        "translation": 663
+      },
+      "printed_pages": {
+        "latin": 649,
+        "translation": 649
+      }
+    },
+    {
+      "locus": "6.5.2",
+      "pdf_physical_pages": {
+        "latin": 664,
+        "translation": 664
+      },
+      "printed_pages": {
+        "latin": 650,
+        "translation": 650
+      }
+    },
+    {
+      "locus": "6.5.3",
+      "pdf_physical_pages": {
+        "latin": 665,
+        "translation": 665
+      },
+      "printed_pages": {
+        "latin": 651,
+        "translation": 651
+      }
+    },
+    {
+      "locus": "6.6.1",
+      "pdf_physical_pages": {
+        "latin": 667,
+        "translation": 667
+      },
+      "printed_pages": {
+        "latin": 653,
+        "translation": 653
+      }
+    },
+    {
+      "locus": "6.6.2",
+      "pdf_physical_pages": {
+        "latin": 667,
+        "translation": 668
+      },
+      "printed_pages": {
+        "latin": 653,
+        "translation": 654
+      }
+    },
+    {
+      "locus": "6.6.3",
+      "pdf_physical_pages": {
+        "latin": 668,
+        "translation": 668
+      },
+      "printed_pages": {
+        "latin": 654,
+        "translation": 654
+      }
+    },
+    {
+      "locus": "6.6.4",
+      "pdf_physical_pages": {
+        "latin": 669,
+        "translation": 669
+      },
+      "printed_pages": {
+        "latin": 655,
+        "translation": 655
+      }
+    },
+    {
+      "locus": "6.6.5",
+      "pdf_physical_pages": {
+        "latin": 669,
+        "translation": 669
+      },
+      "printed_pages": {
+        "latin": 655,
+        "translation": 655
+      }
+    },
+    {
+      "locus": "6.6.6",
+      "pdf_physical_pages": {
+        "latin": 670,
+        "translation": 670
+      },
+      "printed_pages": {
+        "latin": 656,
+        "translation": 656
+      }
+    },
+    {
+      "locus": "6.6.7",
+      "pdf_physical_pages": {
+        "latin": 671,
+        "translation": 671
+      },
+      "printed_pages": {
+        "latin": 657,
+        "translation": 657
+      }
+    },
+    {
+      "locus": "6.7.1",
+      "pdf_physical_pages": {
+        "latin": 673,
+        "translation": 673
+      },
+      "printed_pages": {
+        "latin": 659,
+        "translation": 659
+      }
+    },
+    {
+      "locus": "6.7.2",
+      "pdf_physical_pages": {
+        "latin": 673,
+        "translation": 674
+      },
+      "printed_pages": {
+        "latin": 659,
+        "translation": 660
+      }
+    },
+    {
+      "locus": "6.7.3",
+      "pdf_physical_pages": {
+        "latin": 674,
+        "translation": 674
+      },
+      "printed_pages": {
+        "latin": 660,
+        "translation": 660
+      }
+    },
+    {
+      "locus": "6.7.4",
+      "pdf_physical_pages": {
+        "latin": 676,
+        "translation": 676
+      },
+      "printed_pages": {
+        "latin": 662,
+        "translation": 662
+      }
+    },
+    {
+      "locus": "6.7.5",
+      "pdf_physical_pages": {
+        "latin": 676,
+        "translation": 677
+      },
+      "printed_pages": {
+        "latin": 662,
+        "translation": 663
+      }
+    },
+    {
+      "locus": "6.7.6",
+      "pdf_physical_pages": {
+        "latin": 677,
+        "translation": 677
+      },
+      "printed_pages": {
+        "latin": 663,
+        "translation": 663
+      }
+    },
+    {
+      "locus": "6.7.7",
+      "pdf_physical_pages": {
+        "latin": 678,
+        "translation": 678
+      },
+      "printed_pages": {
+        "latin": 664,
+        "translation": 664
+      }
+    },
+    {
+      "locus": "6.8.1",
+      "pdf_physical_pages": {
+        "latin": 679,
+        "translation": 679
+      },
+      "printed_pages": {
+        "latin": 665,
+        "translation": 665
+      }
+    },
+    {
+      "locus": "6.8.2",
+      "pdf_physical_pages": {
+        "latin": 679,
+        "translation": 679
+      },
+      "printed_pages": {
+        "latin": 665,
+        "translation": 665
+      }
+    },
+    {
+      "locus": "6.8.3",
+      "pdf_physical_pages": {
+        "latin": 679,
+        "translation": 679
+      },
+      "printed_pages": {
+        "latin": 665,
+        "translation": 665
+      }
+    },
+    {
+      "locus": "6.8.4",
+      "pdf_physical_pages": {
+        "latin": 680,
+        "translation": 680
+      },
+      "printed_pages": {
+        "latin": 666,
+        "translation": 666
+      }
+    },
+    {
+      "locus": "6.8.5",
+      "pdf_physical_pages": {
+        "latin": 680,
+        "translation": 681
+      },
+      "printed_pages": {
+        "latin": 666,
+        "translation": 667
+      }
+    },
+    {
+      "locus": "6.8.6",
+      "pdf_physical_pages": {
+        "latin": 681,
+        "translation": 681
+      },
+      "printed_pages": {
+        "latin": 667,
+        "translation": 667
+      }
+    },
+    {
+      "locus": "6.8.7",
+      "pdf_physical_pages": {
+        "latin": 682,
+        "translation": 682
+      },
+      "printed_pages": {
+        "latin": 668,
+        "translation": 668
+      }
+    },
+    {
+      "locus": "6.8.8",
+      "pdf_physical_pages": {
+        "latin": 683,
+        "translation": 683
+      },
+      "printed_pages": {
+        "latin": 669,
+        "translation": 669
+      }
+    },
+    {
+      "locus": "6.8.9",
+      "pdf_physical_pages": {
+        "latin": 683,
+        "translation": 684
+      },
+      "printed_pages": {
+        "latin": 669,
+        "translation": 670
+      }
+    },
+    {
+      "locus": "6.8.10",
+      "pdf_physical_pages": {
+        "latin": 684,
+        "translation": 684
+      },
+      "printed_pages": {
+        "latin": 670,
+        "translation": 670
+      }
+    },
+    {
+      "locus": "7.praef.1",
+      "pdf_physical_pages": {
+        "latin": 687,
+        "translation": 687
+      },
+      "printed_pages": {
+        "latin": 673,
+        "translation": 673
+      }
+    },
+    {
+      "locus": "7.praef.2",
+      "pdf_physical_pages": {
+        "latin": 687,
+        "translation": 687
+      },
+      "printed_pages": {
+        "latin": 673,
+        "translation": 673
+      }
+    },
+    {
+      "locus": "7.praef.3",
+      "pdf_physical_pages": {
+        "latin": 687,
+        "translation": 688
+      },
+      "printed_pages": {
+        "latin": 673,
+        "translation": 674
+      }
+    },
+    {
+      "locus": "7.praef.4",
+      "pdf_physical_pages": {
+        "latin": 688,
+        "translation": 688
+      },
+      "printed_pages": {
+        "latin": 674,
+        "translation": 674
+      }
+    },
+    {
+      "locus": "7.praef.5",
+      "pdf_physical_pages": {
+        "latin": 688,
+        "translation": 689
+      },
+      "printed_pages": {
+        "latin": 674,
+        "translation": 675
+      }
+    },
+    {
+      "locus": "7.praef.6",
+      "pdf_physical_pages": {
+        "latin": 689,
+        "translation": 689
+      },
+      "printed_pages": {
+        "latin": 675,
+        "translation": 675
+      }
+    },
+    {
+      "locus": "7.praef.7",
+      "pdf_physical_pages": {
+        "latin": 689,
+        "translation": 690
+      },
+      "printed_pages": {
+        "latin": 675,
+        "translation": 676
+      }
+    },
+    {
+      "locus": "7.praef.8",
+      "pdf_physical_pages": {
+        "latin": 690,
+        "translation": 690
+      },
+      "printed_pages": {
+        "latin": 676,
+        "translation": 676
+      }
+    },
+    {
+      "locus": "7.praef.9",
+      "pdf_physical_pages": {
+        "latin": 690,
+        "translation": 691
+      },
+      "printed_pages": {
+        "latin": 676,
+        "translation": 677
+      }
+    },
+    {
+      "locus": "7.praef.10",
+      "pdf_physical_pages": {
+        "latin": 691,
+        "translation": 691
+      },
+      "printed_pages": {
+        "latin": 677,
+        "translation": 677
+      }
+    },
+    {
+      "locus": "7.praef.11",
+      "pdf_physical_pages": {
+        "latin": 692,
+        "translation": 692
+      },
+      "printed_pages": {
+        "latin": 678,
+        "translation": 678
+      }
+    },
+    {
+      "locus": "7.praef.12",
+      "pdf_physical_pages": {
+        "latin": 692,
+        "translation": 693
+      },
+      "printed_pages": {
+        "latin": 678,
+        "translation": 679
+      }
+    },
+    {
+      "locus": "7.praef.13",
+      "pdf_physical_pages": {
+        "latin": 693,
+        "translation": 693
+      },
+      "printed_pages": {
+        "latin": 679,
+        "translation": 679
+      }
+    },
+    {
+      "locus": "7.praef.14",
+      "pdf_physical_pages": {
+        "latin": 693,
+        "translation": 694
+      },
+      "printed_pages": {
+        "latin": 679,
+        "translation": 680
+      }
+    },
+    {
+      "locus": "7.praef.15",
+      "pdf_physical_pages": {
+        "latin": 694,
+        "translation": 694
+      },
+      "printed_pages": {
+        "latin": 680,
+        "translation": 680
+      }
+    },
+    {
+      "locus": "7.praef.16",
+      "pdf_physical_pages": {
+        "latin": 695,
+        "translation": 695
+      },
+      "printed_pages": {
+        "latin": 681,
+        "translation": 681
+      }
+    },
+    {
+      "locus": "7.praef.17",
+      "pdf_physical_pages": {
+        "latin": 695,
+        "translation": 695
+      },
+      "printed_pages": {
+        "latin": 681,
+        "translation": 681
+      }
+    },
+    {
+      "locus": "7.praef.18",
+      "pdf_physical_pages": {
+        "latin": 696,
+        "translation": 696
+      },
+      "printed_pages": {
+        "latin": 682,
+        "translation": 682
+      }
+    },
+    {
+      "locus": "7.1.1",
+      "pdf_physical_pages": {
+        "latin": 697,
+        "translation": 697
+      },
+      "printed_pages": {
+        "latin": 683,
+        "translation": 683
+      }
+    },
+    {
+      "locus": "7.1.2",
+      "pdf_physical_pages": {
+        "latin": 698,
+        "translation": 698
+      },
+      "printed_pages": {
+        "latin": 684,
+        "translation": 684
+      }
+    },
+    {
+      "locus": "7.1.3",
+      "pdf_physical_pages": {
+        "latin": 698,
+        "translation": 698
+      },
+      "printed_pages": {
+        "latin": 684,
+        "translation": 684
+      }
+    },
+    {
+      "locus": "7.1.4",
+      "pdf_physical_pages": {
+        "latin": 699,
+        "translation": 699
+      },
+      "printed_pages": {
+        "latin": 685,
+        "translation": 685
+      }
+    },
+    {
+      "locus": "7.1.5",
+      "pdf_physical_pages": {
+        "latin": 699,
+        "translation": 699
+      },
+      "printed_pages": {
+        "latin": 685,
+        "translation": 685
+      }
+    },
+    {
+      "locus": "7.1.6",
+      "pdf_physical_pages": {
+        "latin": 700,
+        "translation": 700
+      },
+      "printed_pages": {
+        "latin": 686,
+        "translation": 686
+      }
+    },
+    {
+      "locus": "7.1.7",
+      "pdf_physical_pages": {
+        "latin": 700,
+        "translation": 700
+      },
+      "printed_pages": {
+        "latin": 686,
+        "translation": 686
+      }
+    },
+    {
+      "locus": "7.2.1",
+      "pdf_physical_pages": {
+        "latin": 702,
+        "translation": 702
+      },
+      "printed_pages": {
+        "latin": 688,
+        "translation": 688
+      }
+    },
+    {
+      "locus": "7.2.2",
+      "pdf_physical_pages": {
+        "latin": 702,
+        "translation": 702
+      },
+      "printed_pages": {
+        "latin": 688,
+        "translation": 688
+      }
+    },
+    {
+      "locus": "7.3.1",
+      "pdf_physical_pages": {
+        "latin": 704,
+        "translation": 704
+      },
+      "printed_pages": {
+        "latin": 690,
+        "translation": 690
+      }
+    },
+    {
+      "locus": "7.3.2",
+      "pdf_physical_pages": {
+        "latin": 704,
+        "translation": 704
+      },
+      "printed_pages": {
+        "latin": 690,
+        "translation": 690
+      }
+    },
+    {
+      "locus": "7.3.3",
+      "pdf_physical_pages": {
+        "latin": 705,
+        "translation": 705
+      },
+      "printed_pages": {
+        "latin": 691,
+        "translation": 691
+      }
+    },
+    {
+      "locus": "7.3.4",
+      "pdf_physical_pages": {
+        "latin": 705,
+        "translation": 705
+      },
+      "printed_pages": {
+        "latin": 691,
+        "translation": 691
+      }
+    },
+    {
+      "locus": "7.3.5",
+      "pdf_physical_pages": {
+        "latin": 705,
+        "translation": 706
+      },
+      "printed_pages": {
+        "latin": 691,
+        "translation": 692
+      }
+    },
+    {
+      "locus": "7.3.6",
+      "pdf_physical_pages": {
+        "latin": 706,
+        "translation": 706
+      },
+      "printed_pages": {
+        "latin": 692,
+        "translation": 692
+      }
+    },
+    {
+      "locus": "7.3.7",
+      "pdf_physical_pages": {
+        "latin": 706,
+        "translation": 707
+      },
+      "printed_pages": {
+        "latin": 692,
+        "translation": 693
+      }
+    },
+    {
+      "locus": "7.3.8",
+      "pdf_physical_pages": {
+        "latin": 707,
+        "translation": 707
+      },
+      "printed_pages": {
+        "latin": 693,
+        "translation": 693
+      }
+    },
+    {
+      "locus": "7.3.9",
+      "pdf_physical_pages": {
+        "latin": 707,
+        "translation": 707
+      },
+      "printed_pages": {
+        "latin": 693,
+        "translation": 693
+      }
+    },
+    {
+      "locus": "7.3.10",
+      "pdf_physical_pages": {
+        "latin": 708,
+        "translation": 708
+      },
+      "printed_pages": {
+        "latin": 694,
+        "translation": 694
+      }
+    },
+    {
+      "locus": "7.3.11",
+      "pdf_physical_pages": {
+        "latin": 708,
+        "translation": 708
+      },
+      "printed_pages": {
+        "latin": 694,
+        "translation": 694
+      }
+    },
+    {
+      "locus": "7.4.1",
+      "pdf_physical_pages": {
+        "latin": 710,
+        "translation": 710
+      },
+      "printed_pages": {
+        "latin": 696,
+        "translation": 696
+      }
+    },
+    {
+      "locus": "7.4.2",
+      "pdf_physical_pages": {
+        "latin": 710,
+        "translation": 711
+      },
+      "printed_pages": {
+        "latin": 696,
+        "translation": 697
+      }
+    },
+    {
+      "locus": "7.4.3",
+      "pdf_physical_pages": {
+        "latin": 711,
+        "translation": 711
+      },
+      "printed_pages": {
+        "latin": 697,
+        "translation": 697
+      }
+    },
+    {
+      "locus": "7.4.4",
+      "pdf_physical_pages": {
+        "latin": 711,
+        "translation": 711
+      },
+      "printed_pages": {
+        "latin": 697,
+        "translation": 697
+      }
+    },
+    {
+      "locus": "7.4.5",
+      "pdf_physical_pages": {
+        "latin": 712,
+        "translation": 712
+      },
+      "printed_pages": {
+        "latin": 698,
+        "translation": 698
+      }
+    },
+    {
+      "locus": "7.5.1",
+      "pdf_physical_pages": {
+        "latin": 713,
+        "translation": 713
+      },
+      "printed_pages": {
+        "latin": 699,
+        "translation": 699
+      }
+    },
+    {
+      "locus": "7.5.2",
+      "pdf_physical_pages": {
+        "latin": 713,
+        "translation": 713
+      },
+      "printed_pages": {
+        "latin": 699,
+        "translation": 699
+      }
+    },
+    {
+      "locus": "7.5.3",
+      "pdf_physical_pages": {
+        "latin": 714,
+        "translation": 714
+      },
+      "printed_pages": {
+        "latin": 700,
+        "translation": 700
+      }
+    },
+    {
+      "locus": "7.5.4",
+      "pdf_physical_pages": {
+        "latin": 714,
+        "translation": 714
+      },
+      "printed_pages": {
+        "latin": 700,
+        "translation": 700
+      }
+    },
+    {
+      "locus": "7.5.5",
+      "pdf_physical_pages": {
+        "latin": 716,
+        "translation": 716
+      },
+      "printed_pages": {
+        "latin": 702,
+        "translation": 702
+      }
+    },
+    {
+      "locus": "7.5.6",
+      "pdf_physical_pages": {
+        "latin": 716,
+        "translation": 716
+      },
+      "printed_pages": {
+        "latin": 702,
+        "translation": 702
+      }
+    },
+    {
+      "locus": "7.5.7",
+      "pdf_physical_pages": {
+        "latin": 717,
+        "translation": 717
+      },
+      "printed_pages": {
+        "latin": 703,
+        "translation": 703
+      }
+    },
+    {
+      "locus": "7.5.8",
+      "pdf_physical_pages": {
+        "latin": 717,
+        "translation": 717
+      },
+      "printed_pages": {
+        "latin": 703,
+        "translation": 703
+      }
+    },
+    {
+      "locus": "7.6.1",
+      "pdf_physical_pages": {
+        "latin": 719,
+        "translation": 719
+      },
+      "printed_pages": {
+        "latin": 705,
+        "translation": 705
+      }
+    },
+    {
+      "locus": "7.7.1",
+      "pdf_physical_pages": {
+        "latin": 720,
+        "translation": 720
+      },
+      "printed_pages": {
+        "latin": 706,
+        "translation": 706
+      }
+    },
+    {
+      "locus": "7.7.4",
+      "pdf_physical_pages": {
+        "latin": 720,
+        "translation": 721
+      },
+      "printed_pages": {
+        "latin": 706,
+        "translation": 707
+      }
+    },
+    {
+      "locus": "7.8.1",
+      "pdf_physical_pages": {
+        "latin": 722,
+        "translation": 722
+      },
+      "printed_pages": {
+        "latin": 708,
+        "translation": 708
+      }
+    },
+    {
+      "locus": "7.8.2",
+      "pdf_physical_pages": {
+        "latin": 722,
+        "translation": 722
+      },
+      "printed_pages": {
+        "latin": 708,
+        "translation": 708
+      }
+    },
+    {
+      "locus": "7.8.3",
+      "pdf_physical_pages": {
+        "latin": 722,
+        "translation": 723
+      },
+      "printed_pages": {
+        "latin": 708,
+        "translation": 709
+      }
+    },
+    {
+      "locus": "7.8.4",
+      "pdf_physical_pages": {
+        "latin": 723,
+        "translation": 723
+      },
+      "printed_pages": {
+        "latin": 709,
+        "translation": 709
+      }
+    },
+    {
+      "locus": "7.9.1",
+      "pdf_physical_pages": {
+        "latin": 724,
+        "translation": 724
+      },
+      "printed_pages": {
+        "latin": 710,
+        "translation": 710
+      }
+    },
+    {
+      "locus": "7.9.2",
+      "pdf_physical_pages": {
+        "latin": 724,
+        "translation": 724
+      },
+      "printed_pages": {
+        "latin": 710,
+        "translation": 710
+      }
+    },
+    {
+      "locus": "7.9.3",
+      "pdf_physical_pages": {
+        "latin": 724,
+        "translation": 724
+      },
+      "printed_pages": {
+        "latin": 710,
+        "translation": 710
+      }
+    },
+    {
+      "locus": "7.9.4",
+      "pdf_physical_pages": {
+        "latin": 725,
+        "translation": 726
+      },
+      "printed_pages": {
+        "latin": 711,
+        "translation": 712
+      }
+    },
+    {
+      "locus": "7.9.5",
+      "pdf_physical_pages": {
+        "latin": 726,
+        "translation": 726
+      },
+      "printed_pages": {
+        "latin": 712,
+        "translation": 712
+      }
+    },
+    {
+      "locus": "7.9.6",
+      "pdf_physical_pages": {
+        "latin": 726,
+        "translation": 726
+      },
+      "printed_pages": {
+        "latin": 712,
+        "translation": 712
+      }
+    },
+    {
+      "locus": "7.10.1",
+      "pdf_physical_pages": {
+        "latin": 727,
+        "translation": 727
+      },
+      "printed_pages": {
+        "latin": 713,
+        "translation": 713
+      }
+    },
+    {
+      "locus": "7.10.2",
+      "pdf_physical_pages": {
+        "latin": 727,
+        "translation": 727
+      },
+      "printed_pages": {
+        "latin": 713,
+        "translation": 713
+      }
+    },
+    {
+      "locus": "7.10.3",
+      "pdf_physical_pages": {
+        "latin": 727,
+        "translation": 727
+      },
+      "printed_pages": {
+        "latin": 713,
+        "translation": 713
+      }
+    },
+    {
+      "locus": "7.10.4",
+      "pdf_physical_pages": {
+        "latin": 728,
+        "translation": 728
+      },
+      "printed_pages": {
+        "latin": 714,
+        "translation": 714
+      }
+    },
+    {
+      "locus": "7.11.1",
+      "pdf_physical_pages": {
+        "latin": 729,
+        "translation": 729
+      },
+      "printed_pages": {
+        "latin": 715,
+        "translation": 715
+      }
+    },
+    {
+      "locus": "7.11.2",
+      "pdf_physical_pages": {
+        "latin": 730,
+        "translation": 730
+      },
+      "printed_pages": {
+        "latin": 716,
+        "translation": 716
+      }
+    },
+    {
+      "locus": "7.12.1",
+      "pdf_physical_pages": {
+        "latin": 731,
+        "translation": 731
+      },
+      "printed_pages": {
+        "latin": 717,
+        "translation": 717
+      }
+    },
+    {
+      "locus": "7.12.2",
+      "pdf_physical_pages": {
+        "latin": 731,
+        "translation": 731
+      },
+      "printed_pages": {
+        "latin": 717,
+        "translation": 717
+      }
+    },
+    {
+      "locus": "7.13.1",
+      "pdf_physical_pages": {
+        "latin": 732,
+        "translation": 732
+      },
+      "printed_pages": {
+        "latin": 718,
+        "translation": 718
+      }
+    },
+    {
+      "locus": "7.13.2",
+      "pdf_physical_pages": {
+        "latin": 732,
+        "translation": 732
+      },
+      "printed_pages": {
+        "latin": 718,
+        "translation": 718
+      }
+    },
+    {
+      "locus": "7.13.3",
+      "pdf_physical_pages": {
+        "latin": 732,
+        "translation": 733
+      },
+      "printed_pages": {
+        "latin": 718,
+        "translation": 719
+      }
+    },
+    {
+      "locus": "7.14.1",
+      "pdf_physical_pages": {
+        "latin": 734,
+        "translation": 734
+      },
+      "printed_pages": {
+        "latin": 720,
+        "translation": 720
+      }
+    },
+    {
+      "locus": "7.14.2",
+      "pdf_physical_pages": {
+        "latin": 734,
+        "translation": 734
+      },
+      "printed_pages": {
+        "latin": 720,
+        "translation": 720
+      }
+    },
+    {
+      "locus": "7.14.3",
+      "pdf_physical_pages": {
+        "latin": 734,
+        "translation": 735
+      },
+      "printed_pages": {
+        "latin": 720,
+        "translation": 721
+      }
+    },
+    {
+      "locus": "8.praef.1",
+      "pdf_physical_pages": {
+        "latin": 736,
+        "translation": 736
+      },
+      "printed_pages": {
+        "latin": 722,
+        "translation": 722
+      }
+    },
+    {
+      "locus": "8.praef.2",
+      "pdf_physical_pages": {
+        "latin": 736,
+        "translation": 737
+      },
+      "printed_pages": {
+        "latin": 722,
+        "translation": 723
+      }
+    },
+    {
+      "locus": "8.praef.3",
+      "pdf_physical_pages": {
+        "latin": 737,
+        "translation": 737
+      },
+      "printed_pages": {
+        "latin": 723,
+        "translation": 723
+      }
+    },
+    {
+      "locus": "8.praef.4",
+      "pdf_physical_pages": {
+        "latin": 737,
+        "translation": 737
+      },
+      "printed_pages": {
+        "latin": 723,
+        "translation": 723
+      }
+    },
+    {
+      "locus": "8.1.1",
+      "pdf_physical_pages": {
+        "latin": 739,
+        "translation": 739
+      },
+      "printed_pages": {
+        "latin": 725,
+        "translation": 725
+      }
+    },
+    {
+      "locus": "8.1.2",
+      "pdf_physical_pages": {
+        "latin": 739,
+        "translation": 740
+      },
+      "printed_pages": {
+        "latin": 725,
+        "translation": 726
+      }
+    },
+    {
+      "locus": "8.1.3",
+      "pdf_physical_pages": {
+        "latin": 740,
+        "translation": 740
+      },
+      "printed_pages": {
+        "latin": 726,
+        "translation": 726
+      }
+    },
+    {
+      "locus": "8.1.4",
+      "pdf_physical_pages": {
+        "latin": 740,
+        "translation": 741
+      },
+      "printed_pages": {
+        "latin": 726,
+        "translation": 727
+      }
+    },
+    {
+      "locus": "8.1.5",
+      "pdf_physical_pages": {
+        "latin": 741,
+        "translation": 741
+      },
+      "printed_pages": {
+        "latin": 727,
+        "translation": 727
+      }
+    },
+    {
+      "locus": "8.1.6",
+      "pdf_physical_pages": {
+        "latin": 741,
+        "translation": 741
+      },
+      "printed_pages": {
+        "latin": 727,
+        "translation": 727
+      }
+    },
+    {
+      "locus": "8.1.7",
+      "pdf_physical_pages": {
+        "latin": 742,
+        "translation": 742
+      },
+      "printed_pages": {
+        "latin": 728,
+        "translation": 728
+      }
+    },
+    {
+      "locus": "8.2.1",
+      "pdf_physical_pages": {
+        "latin": 743,
+        "translation": 743
+      },
+      "printed_pages": {
+        "latin": 729,
+        "translation": 729
+      }
+    },
+    {
+      "locus": "8.2.2",
+      "pdf_physical_pages": {
+        "latin": 743,
+        "translation": 743
+      },
+      "printed_pages": {
+        "latin": 729,
+        "translation": 729
+      }
+    },
+    {
+      "locus": "8.2.3",
+      "pdf_physical_pages": {
+        "latin": 743,
+        "translation": 744
+      },
+      "printed_pages": {
+        "latin": 729,
+        "translation": 730
+      }
+    },
+    {
+      "locus": "8.2.4",
+      "pdf_physical_pages": {
+        "latin": 744,
+        "translation": 744
+      },
+      "printed_pages": {
+        "latin": 730,
+        "translation": 730
+      }
+    },
+    {
+      "locus": "8.2.5",
+      "pdf_physical_pages": {
+        "latin": 744,
+        "translation": 744
+      },
+      "printed_pages": {
+        "latin": 730,
+        "translation": 730
+      }
+    },
+    {
+      "locus": "8.2.6",
+      "pdf_physical_pages": {
+        "latin": 745,
+        "translation": 745
+      },
+      "printed_pages": {
+        "latin": 731,
+        "translation": 731
+      }
+    },
+    {
+      "locus": "8.2.7",
+      "pdf_physical_pages": {
+        "latin": 745,
+        "translation": 746
+      },
+      "printed_pages": {
+        "latin": 731,
+        "translation": 732
+      }
+    },
+    {
+      "locus": "8.2.8",
+      "pdf_physical_pages": {
+        "latin": 746,
+        "translation": 746
+      },
+      "printed_pages": {
+        "latin": 732,
+        "translation": 732
+      }
+    },
+    {
+      "locus": "8.2.9",
+      "pdf_physical_pages": {
+        "latin": 746,
+        "translation": 746
+      },
+      "printed_pages": {
+        "latin": 732,
+        "translation": 732
+      }
+    },
+    {
+      "locus": "8.3.1",
+      "pdf_physical_pages": {
+        "latin": 748,
+        "translation": 748
+      },
+      "printed_pages": {
+        "latin": 734,
+        "translation": 734
+      }
+    },
+    {
+      "locus": "8.3.2",
+      "pdf_physical_pages": {
+        "latin": 748,
+        "translation": 748
+      },
+      "printed_pages": {
+        "latin": 734,
+        "translation": 734
+      }
+    },
+    {
+      "locus": "8.3.3",
+      "pdf_physical_pages": {
+        "latin": 749,
+        "translation": 749
+      },
+      "printed_pages": {
+        "latin": 735,
+        "translation": 735
+      }
+    },
+    {
+      "locus": "8.3.4",
+      "pdf_physical_pages": {
+        "latin": 749,
+        "translation": 750
+      },
+      "printed_pages": {
+        "latin": 735,
+        "translation": 736
+      }
+    },
+    {
+      "locus": "8.3.5",
+      "pdf_physical_pages": {
+        "latin": 750,
+        "translation": 750
+      },
+      "printed_pages": {
+        "latin": 736,
+        "translation": 736
+      }
+    },
+    {
+      "locus": "8.3.6",
+      "pdf_physical_pages": {
+        "latin": 750,
+        "translation": 751
+      },
+      "printed_pages": {
+        "latin": 736,
+        "translation": 737
+      }
+    },
+    {
+      "locus": "8.3.7",
+      "pdf_physical_pages": {
+        "latin": 751,
+        "translation": 751
+      },
+      "printed_pages": {
+        "latin": 737,
+        "translation": 737
+      }
+    },
+    {
+      "locus": "8.3.8",
+      "pdf_physical_pages": {
+        "latin": 751,
+        "translation": 752
+      },
+      "printed_pages": {
+        "latin": 737,
+        "translation": 738
+      }
+    },
+    {
+      "locus": "8.3.9",
+      "pdf_physical_pages": {
+        "latin": 752,
+        "translation": 752
+      },
+      "printed_pages": {
+        "latin": 738,
+        "translation": 738
+      }
+    },
+    {
+      "locus": "8.3.10",
+      "pdf_physical_pages": {
+        "latin": 753,
+        "translation": 753
+      },
+      "printed_pages": {
+        "latin": 739,
+        "translation": 739
+      }
+    },
+    {
+      "locus": "8.3.11",
+      "pdf_physical_pages": {
+        "latin": 753,
+        "translation": 753
+      },
+      "printed_pages": {
+        "latin": 739,
+        "translation": 739
+      }
+    },
+    {
+      "locus": "8.3.12",
+      "pdf_physical_pages": {
+        "latin": 753,
+        "translation": 754
+      },
+      "printed_pages": {
+        "latin": 739,
+        "translation": 740
+      }
+    },
+    {
+      "locus": "8.3.13",
+      "pdf_physical_pages": {
+        "latin": 754,
+        "translation": 754
+      },
+      "printed_pages": {
+        "latin": 740,
+        "translation": 740
+      }
+    },
+    {
+      "locus": "8.3.14",
+      "pdf_physical_pages": {
+        "latin": 755,
+        "translation": 755
+      },
+      "printed_pages": {
+        "latin": 741,
+        "translation": 741
+      }
+    },
+    {
+      "locus": "8.3.15",
+      "pdf_physical_pages": {
+        "latin": 755,
+        "translation": 755
+      },
+      "printed_pages": {
+        "latin": 741,
+        "translation": 741
+      }
+    },
+    {
+      "locus": "8.3.16",
+      "pdf_physical_pages": {
+        "latin": 755,
+        "translation": 756
+      },
+      "printed_pages": {
+        "latin": 741,
+        "translation": 742
+      }
+    },
+    {
+      "locus": "8.3.17",
+      "pdf_physical_pages": {
+        "latin": 756,
+        "translation": 756
+      },
+      "printed_pages": {
+        "latin": 742,
+        "translation": 742
+      }
+    },
+    {
+      "locus": "8.3.18",
+      "pdf_physical_pages": {
+        "latin": 757,
+        "translation": 757
+      },
+      "printed_pages": {
+        "latin": 743,
+        "translation": 743
+      }
+    },
+    {
+      "locus": "8.3.19",
+      "pdf_physical_pages": {
+        "latin": 757,
+        "translation": 757
+      },
+      "printed_pages": {
+        "latin": 743,
+        "translation": 743
+      }
+    },
+    {
+      "locus": "8.3.20",
+      "pdf_physical_pages": {
+        "latin": 757,
+        "translation": 758
+      },
+      "printed_pages": {
+        "latin": 743,
+        "translation": 744
+      }
+    },
+    {
+      "locus": "8.3.21",
+      "pdf_physical_pages": {
+        "latin": 758,
+        "translation": 758
+      },
+      "printed_pages": {
+        "latin": 744,
+        "translation": 744
+      }
+    },
+    {
+      "locus": "8.3.22",
+      "pdf_physical_pages": {
+        "latin": 759,
+        "translation": 759
+      },
+      "printed_pages": {
+        "latin": 745,
+        "translation": 745
+      }
+    },
+    {
+      "locus": "8.3.23",
+      "pdf_physical_pages": {
+        "latin": 759,
+        "translation": 759
+      },
+      "printed_pages": {
+        "latin": 745,
+        "translation": 745
+      }
+    },
+    {
+      "locus": "8.3.24",
+      "pdf_physical_pages": {
+        "latin": 760,
+        "translation": 760
+      },
+      "printed_pages": {
+        "latin": 746,
+        "translation": 746
+      }
+    },
+    {
+      "locus": "8.3.25",
+      "pdf_physical_pages": {
+        "latin": 760,
+        "translation": 760
+      },
+      "printed_pages": {
+        "latin": 746,
+        "translation": 746
+      }
+    },
+    {
+      "locus": "8.3.26",
+      "pdf_physical_pages": {
+        "latin": 761,
+        "translation": 761
+      },
+      "printed_pages": {
+        "latin": 747,
+        "translation": 747
+      }
+    },
+    {
+      "locus": "8.3.27",
+      "pdf_physical_pages": {
+        "latin": 761,
+        "translation": 761
+      },
+      "printed_pages": {
+        "latin": 747,
+        "translation": 747
+      }
+    },
+    {
+      "locus": "8.3.28",
+      "pdf_physical_pages": {
+        "latin": 762,
+        "translation": 762
+      },
+      "printed_pages": {
+        "latin": 748,
+        "translation": 748
+      }
+    },
+    {
+      "locus": "8.4.1",
+      "pdf_physical_pages": {
+        "latin": 763,
+        "translation": 763
+      },
+      "printed_pages": {
+        "latin": 749,
+        "translation": 749
+      }
+    },
+    {
+      "locus": "8.4.2",
+      "pdf_physical_pages": {
+        "latin": 763,
+        "translation": 763
+      },
+      "printed_pages": {
+        "latin": 749,
+        "translation": 749
+      }
+    },
+    {
+      "locus": "8.5.1",
+      "pdf_physical_pages": {
+        "latin": 765,
+        "translation": 765
+      },
+      "printed_pages": {
+        "latin": 751,
+        "translation": 751
+      }
+    },
+    {
+      "locus": "8.5.2",
+      "pdf_physical_pages": {
+        "latin": 765,
+        "translation": 765
+      },
+      "printed_pages": {
+        "latin": 751,
+        "translation": 751
+      }
+    },
+    {
+      "locus": "8.5.3",
+      "pdf_physical_pages": {
+        "latin": 766,
+        "translation": 766
+      },
+      "printed_pages": {
+        "latin": 752,
+        "translation": 752
+      }
+    },
+    {
+      "locus": "8.6.1",
+      "pdf_physical_pages": {
+        "latin": 768,
+        "translation": 768
+      },
+      "printed_pages": {
+        "latin": 754,
+        "translation": 754
+      }
+    },
+    {
+      "locus": "8.6.2",
+      "pdf_physical_pages": {
+        "latin": 769,
+        "translation": 769
+      },
+      "printed_pages": {
+        "latin": 755,
+        "translation": 755
+      }
+    },
+    {
+      "locus": "8.6.3",
+      "pdf_physical_pages": {
+        "latin": 769,
+        "translation": 769
+      },
+      "printed_pages": {
+        "latin": 755,
+        "translation": 755
+      }
+    },
+    {
+      "locus": "8.6.4",
+      "pdf_physical_pages": {
+        "latin": 769,
+        "translation": 770
+      },
+      "printed_pages": {
+        "latin": 755,
+        "translation": 756
+      }
+    },
+    {
+      "locus": "8.6.5",
+      "pdf_physical_pages": {
+        "latin": 770,
+        "translation": 770
+      },
+      "printed_pages": {
+        "latin": 756,
+        "translation": 756
+      }
+    },
+    {
+      "locus": "8.6.6",
+      "pdf_physical_pages": {
+        "latin": 771,
+        "translation": 771
+      },
+      "printed_pages": {
+        "latin": 757,
+        "translation": 757
+      }
+    },
+    {
+      "locus": "8.6.7",
+      "pdf_physical_pages": {
+        "latin": 771,
+        "translation": 771
+      },
+      "printed_pages": {
+        "latin": 757,
+        "translation": 757
+      }
+    },
+    {
+      "locus": "8.6.8",
+      "pdf_physical_pages": {
+        "latin": 771,
+        "translation": 772
+      },
+      "printed_pages": {
+        "latin": 757,
+        "translation": 758
+      }
+    },
+    {
+      "locus": "8.6.9",
+      "pdf_physical_pages": {
+        "latin": 772,
+        "translation": 772
+      },
+      "printed_pages": {
+        "latin": 758,
+        "translation": 758
+      }
+    },
+    {
+      "locus": "8.6.10",
+      "pdf_physical_pages": {
+        "latin": 772,
+        "translation": 772
+      },
+      "printed_pages": {
+        "latin": 758,
+        "translation": 758
+      }
+    },
+    {
+      "locus": "8.6.11",
+      "pdf_physical_pages": {
+        "latin": 773,
+        "translation": 773
+      },
+      "printed_pages": {
+        "latin": 759,
+        "translation": 759
+      }
+    },
+    {
+      "locus": "8.6.12",
+      "pdf_physical_pages": {
+        "latin": 774,
+        "translation": 774
+      },
+      "printed_pages": {
+        "latin": 760,
+        "translation": 760
+      }
+    },
+    {
+      "locus": "8.6.13",
+      "pdf_physical_pages": {
+        "latin": 774,
+        "translation": 775
+      },
+      "printed_pages": {
+        "latin": 760,
+        "translation": 761
+      }
+    },
+    {
+      "locus": "8.6.14",
+      "pdf_physical_pages": {
+        "latin": 775,
+        "translation": 775
+      },
+      "printed_pages": {
+        "latin": 761,
+        "translation": 761
+      }
+    },
+    {
+      "locus": "8.6.15",
+      "pdf_physical_pages": {
+        "latin": 775,
+        "translation": 775
+      },
+      "printed_pages": {
+        "latin": 761,
+        "translation": 761
+      }
+    },
+    {
+      "locus": "9.praef.1",
+      "pdf_physical_pages": {
+        "latin": 777,
+        "translation": 777
+      },
+      "printed_pages": {
+        "latin": 763,
+        "translation": 763
+      }
+    },
+    {
+      "locus": "9.praef.2",
+      "pdf_physical_pages": {
+        "latin": 778,
+        "translation": 778
+      },
+      "printed_pages": {
+        "latin": 764,
+        "translation": 764
+      }
+    },
+    {
+      "locus": "9.praef.3",
+      "pdf_physical_pages": {
+        "latin": 779,
+        "translation": 779
+      },
+      "printed_pages": {
+        "latin": 765,
+        "translation": 765
+      }
+    },
+    {
+      "locus": "9.praef.4",
+      "pdf_physical_pages": {
+        "latin": 779,
+        "translation": 780
+      },
+      "printed_pages": {
+        "latin": 765,
+        "translation": 766
+      }
+    },
+    {
+      "locus": "9.praef.5",
+      "pdf_physical_pages": {
+        "latin": 780,
+        "translation": 781
+      },
+      "printed_pages": {
+        "latin": 766,
+        "translation": 767
+      }
+    },
+    {
+      "locus": "9.praef.6",
+      "pdf_physical_pages": {
+        "latin": 781,
+        "translation": 781
+      },
+      "printed_pages": {
+        "latin": 767,
+        "translation": 767
+      }
+    },
+    {
+      "locus": "9.praef.7",
+      "pdf_physical_pages": {
+        "latin": 782,
+        "translation": 783
+      },
+      "printed_pages": {
+        "latin": 768,
+        "translation": 769
+      }
+    },
+    {
+      "locus": "9.praef.8",
+      "pdf_physical_pages": {
+        "latin": 783,
+        "translation": 783
+      },
+      "printed_pages": {
+        "latin": 769,
+        "translation": 769
+      }
+    },
+    {
+      "locus": "9.praef.9",
+      "pdf_physical_pages": {
+        "latin": 784,
+        "translation": 784
+      },
+      "printed_pages": {
+        "latin": 770,
+        "translation": 770
+      }
+    },
+    {
+      "locus": "9.praef.10",
+      "pdf_physical_pages": {
+        "latin": 785,
+        "translation": 785
+      },
+      "printed_pages": {
+        "latin": 771,
+        "translation": 771
+      }
+    },
+    {
+      "locus": "9.praef.11",
+      "pdf_physical_pages": {
+        "latin": 786,
+        "translation": 787
+      },
+      "printed_pages": {
+        "latin": 772,
+        "translation": 773
+      }
+    },
+    {
+      "locus": "9.praef.12",
+      "pdf_physical_pages": {
+        "latin": 787,
+        "translation": 787
+      },
+      "printed_pages": {
+        "latin": 773,
+        "translation": 773
+      }
+    },
+    {
+      "locus": "9.praef.13",
+      "pdf_physical_pages": {
+        "latin": 788,
+        "translation": 788
+      },
+      "printed_pages": {
+        "latin": 774,
+        "translation": 774
+      }
+    },
+    {
+      "locus": "9.praef.14",
+      "pdf_physical_pages": {
+        "latin": 788,
+        "translation": 789
+      },
+      "printed_pages": {
+        "latin": 774,
+        "translation": 775
+      }
+    },
+    {
+      "locus": "9.praef.15",
+      "pdf_physical_pages": {
+        "latin": 789,
+        "translation": 789
+      },
+      "printed_pages": {
+        "latin": 775,
+        "translation": 775
+      }
+    },
+    {
+      "locus": "9.praef.16",
+      "pdf_physical_pages": {
+        "latin": 789,
+        "translation": 790
+      },
+      "printed_pages": {
+        "latin": 775,
+        "translation": 776
+      }
+    },
+    {
+      "locus": "9.praef.17",
+      "pdf_physical_pages": {
+        "latin": 790,
+        "translation": 790
+      },
+      "printed_pages": {
+        "latin": 776,
+        "translation": 776
+      }
+    },
+    {
+      "locus": "9.praef.18",
+      "pdf_physical_pages": {
+        "latin": 791,
+        "translation": 791
+      },
+      "printed_pages": {
+        "latin": 777,
+        "translation": 777
+      }
+    },
+    {
+      "locus": "9.1.1",
+      "pdf_physical_pages": {
+        "latin": 792,
+        "translation": 792
+      },
+      "printed_pages": {
+        "latin": 778,
+        "translation": 778
+      }
+    },
+    {
+      "locus": "9.1.2",
+      "pdf_physical_pages": {
+        "latin": 793,
+        "translation": 793
+      },
+      "printed_pages": {
+        "latin": 779,
+        "translation": 779
+      }
+    },
+    {
+      "locus": "9.1.3",
+      "pdf_physical_pages": {
+        "latin": 793,
+        "translation": 794
+      },
+      "printed_pages": {
+        "latin": 779,
+        "translation": 780
+      }
+    },
+    {
+      "locus": "9.1.4",
+      "pdf_physical_pages": {
+        "latin": 794,
+        "translation": 794
+      },
+      "printed_pages": {
+        "latin": 780,
+        "translation": 780
+      }
+    },
+    {
+      "locus": "9.1.5",
+      "pdf_physical_pages": {
+        "latin": 795,
+        "translation": 795
+      },
+      "printed_pages": {
+        "latin": 781,
+        "translation": 781
+      }
+    },
+    {
+      "locus": "9.1.6",
+      "pdf_physical_pages": {
+        "latin": 796,
+        "translation": 796
+      },
+      "printed_pages": {
+        "latin": 782,
+        "translation": 782
+      }
+    },
+    {
+      "locus": "9.1.7",
+      "pdf_physical_pages": {
+        "latin": 796,
+        "translation": 797
+      },
+      "printed_pages": {
+        "latin": 782,
+        "translation": 783
+      }
+    },
+    {
+      "locus": "9.1.8",
+      "pdf_physical_pages": {
+        "latin": 797,
+        "translation": 797
+      },
+      "printed_pages": {
+        "latin": 783,
+        "translation": 783
+      }
+    },
+    {
+      "locus": "9.1.9",
+      "pdf_physical_pages": {
+        "latin": 798,
+        "translation": 798
+      },
+      "printed_pages": {
+        "latin": 784,
+        "translation": 784
+      }
+    },
+    {
+      "locus": "9.1.10",
+      "pdf_physical_pages": {
+        "latin": 798,
+        "translation": 798
+      },
+      "printed_pages": {
+        "latin": 784,
+        "translation": 784
+      }
+    },
+    {
+      "locus": "9.1.11",
+      "pdf_physical_pages": {
+        "latin": 799,
+        "translation": 799
+      },
+      "printed_pages": {
+        "latin": 785,
+        "translation": 785
+      }
+    },
+    {
+      "locus": "9.1.12",
+      "pdf_physical_pages": {
+        "latin": 800,
+        "translation": 800
+      },
+      "printed_pages": {
+        "latin": 786,
+        "translation": 786
+      }
+    },
+    {
+      "locus": "9.1.13",
+      "pdf_physical_pages": {
+        "latin": 801,
+        "translation": 801
+      },
+      "printed_pages": {
+        "latin": 787,
+        "translation": 787
+      }
+    },
+    {
+      "locus": "9.1.14",
+      "pdf_physical_pages": {
+        "latin": 802,
+        "translation": 802
+      },
+      "printed_pages": {
+        "latin": 788,
+        "translation": 788
+      }
+    },
+    {
+      "locus": "9.1.15",
+      "pdf_physical_pages": {
+        "latin": 802,
+        "translation": 803
+      },
+      "printed_pages": {
+        "latin": 788,
+        "translation": 789
+      }
+    },
+    {
+      "locus": "9.1.16",
+      "pdf_physical_pages": {
+        "latin": 803,
+        "translation": 803
+      },
+      "printed_pages": {
+        "latin": 789,
+        "translation": 789
+      }
+    },
+    {
+      "locus": "9.2.1",
+      "pdf_physical_pages": {
+        "latin": 805,
+        "translation": 805
+      },
+      "printed_pages": {
+        "latin": 791,
+        "translation": 791
+      }
+    },
+    {
+      "locus": "9.2.2",
+      "pdf_physical_pages": {
+        "latin": 805,
+        "translation": 805
+      },
+      "printed_pages": {
+        "latin": 791,
+        "translation": 791
+      }
+    },
+    {
+      "locus": "9.2.3",
+      "pdf_physical_pages": {
+        "latin": 806,
+        "translation": 807
+      },
+      "printed_pages": {
+        "latin": 792,
+        "translation": 793
+      }
+    },
+    {
+      "locus": "9.2.4",
+      "pdf_physical_pages": {
+        "latin": 807,
+        "translation": 808
+      },
+      "printed_pages": {
+        "latin": 793,
+        "translation": 794
+      }
+    },
+    {
+      "locus": "9.3.1",
+      "pdf_physical_pages": {
+        "latin": 809,
+        "translation": 809
+      },
+      "printed_pages": {
+        "latin": 795,
+        "translation": 795
+      }
+    },
+    {
+      "locus": "9.3.2",
+      "pdf_physical_pages": {
+        "latin": 809,
+        "translation": 810
+      },
+      "printed_pages": {
+        "latin": 795,
+        "translation": 796
+      }
+    },
+    {
+      "locus": "9.3.3",
+      "pdf_physical_pages": {
+        "latin": 810,
+        "translation": 810
+      },
+      "printed_pages": {
+        "latin": 796,
+        "translation": 796
+      }
+    },
+    {
+      "locus": "9.4.1",
+      "pdf_physical_pages": {
+        "latin": 812,
+        "translation": 812
+      },
+      "printed_pages": {
+        "latin": 798,
+        "translation": 798
+      }
+    },
+    {
+      "locus": "9.4.2",
+      "pdf_physical_pages": {
+        "latin": 812,
+        "translation": 812
+      },
+      "printed_pages": {
+        "latin": 798,
+        "translation": 798
+      }
+    },
+    {
+      "locus": "9.4.3",
+      "pdf_physical_pages": {
+        "latin": 813,
+        "translation": 813
+      },
+      "printed_pages": {
+        "latin": 799,
+        "translation": 799
+      }
+    },
+    {
+      "locus": "9.4.4",
+      "pdf_physical_pages": {
+        "latin": 814,
+        "translation": 814
+      },
+      "printed_pages": {
+        "latin": 800,
+        "translation": 800
+      }
+    },
+    {
+      "locus": "9.4.5",
+      "pdf_physical_pages": {
+        "latin": 814,
+        "translation": 814
+      },
+      "printed_pages": {
+        "latin": 800,
+        "translation": 800
+      }
+    },
+    {
+      "locus": "9.4.6",
+      "pdf_physical_pages": {
+        "latin": 815,
+        "translation": 815
+      },
+      "printed_pages": {
+        "latin": 801,
+        "translation": 801
+      }
+    },
+    {
+      "locus": "9.5.1",
+      "pdf_physical_pages": {
+        "latin": 817,
+        "translation": 817
+      },
+      "printed_pages": {
+        "latin": 803,
+        "translation": 803
+      }
+    },
+    {
+      "locus": "9.5.2",
+      "pdf_physical_pages": {
+        "latin": 817,
+        "translation": 817
+      },
+      "printed_pages": {
+        "latin": 803,
+        "translation": 803
+      }
+    },
+    {
+      "locus": "9.5.3",
+      "pdf_physical_pages": {
+        "latin": 818,
+        "translation": 818
+      },
+      "printed_pages": {
+        "latin": 804,
+        "translation": 804
+      }
+    },
+    {
+      "locus": "9.5.4",
+      "pdf_physical_pages": {
+        "latin": 818,
+        "translation": 819
+      },
+      "printed_pages": {
+        "latin": 804,
+        "translation": 805
+      }
+    },
+    {
+      "locus": "9.6.1",
+      "pdf_physical_pages": {
+        "latin": 820,
+        "translation": 820
+      },
+      "printed_pages": {
+        "latin": 806,
+        "translation": 806
+      }
+    },
+    {
+      "locus": "9.6.2",
+      "pdf_physical_pages": {
+        "latin": 820,
+        "translation": 820
+      },
+      "printed_pages": {
+        "latin": 806,
+        "translation": 806
+      }
+    },
+    {
+      "locus": "9.6.3",
+      "pdf_physical_pages": {
+        "latin": 821,
+        "translation": 821
+      },
+      "printed_pages": {
+        "latin": 807,
+        "translation": 807
+      }
+    },
+    {
+      "locus": "9.7.1",
+      "pdf_physical_pages": {
+        "latin": 823,
+        "translation": 823
+      },
+      "printed_pages": {
+        "latin": 809,
+        "translation": 809
+      }
+    },
+    {
+      "locus": "9.7.2",
+      "pdf_physical_pages": {
+        "latin": 823,
+        "translation": 823
+      },
+      "printed_pages": {
+        "latin": 809,
+        "translation": 809
+      }
+    },
+    {
+      "locus": "9.7.3",
+      "pdf_physical_pages": {
+        "latin": 824,
+        "translation": 824
+      },
+      "printed_pages": {
+        "latin": 810,
+        "translation": 810
+      }
+    },
+    {
+      "locus": "9.7.4",
+      "pdf_physical_pages": {
+        "latin": 824,
+        "translation": 824
+      },
+      "printed_pages": {
+        "latin": 810,
+        "translation": 810
+      }
+    },
+    {
+      "locus": "9.7.5",
+      "pdf_physical_pages": {
+        "latin": 825,
+        "translation": 825
+      },
+      "printed_pages": {
+        "latin": 811,
+        "translation": 811
+      }
+    },
+    {
+      "locus": "9.7.6",
+      "pdf_physical_pages": {
+        "latin": 825,
+        "translation": 825
+      },
+      "printed_pages": {
+        "latin": 811,
+        "translation": 811
+      }
+    },
+    {
+      "locus": "9.7.7",
+      "pdf_physical_pages": {
+        "latin": 826,
+        "translation": 826
+      },
+      "printed_pages": {
+        "latin": 812,
+        "translation": 812
+      }
+    },
+    {
+      "locus": "9.8.1",
+      "pdf_physical_pages": {
+        "latin": 828,
+        "translation": 828
+      },
+      "printed_pages": {
+        "latin": 814,
+        "translation": 814
+      }
+    },
+    {
+      "locus": "9.8.2",
+      "pdf_physical_pages": {
+        "latin": 829,
+        "translation": 830
+      },
+      "printed_pages": {
+        "latin": 815,
+        "translation": 816
+      }
+    },
+    {
+      "locus": "9.8.3",
+      "pdf_physical_pages": {
+        "latin": 830,
+        "translation": 830
+      },
+      "printed_pages": {
+        "latin": 816,
+        "translation": 816
+      }
+    },
+    {
+      "locus": "9.8.4",
+      "pdf_physical_pages": {
+        "latin": 831,
+        "translation": 831
+      },
+      "printed_pages": {
+        "latin": 817,
+        "translation": 817
+      }
+    },
+    {
+      "locus": "9.8.5",
+      "pdf_physical_pages": {
+        "latin": 831,
+        "translation": 831
+      },
+      "printed_pages": {
+        "latin": 817,
+        "translation": 817
+      }
+    },
+    {
+      "locus": "9.8.6",
+      "pdf_physical_pages": {
+        "latin": 832,
+        "translation": 832
+      },
+      "printed_pages": {
+        "latin": 818,
+        "translation": 818
+      }
+    },
+    {
+      "locus": "9.8.7",
+      "pdf_physical_pages": {
+        "latin": 832,
+        "translation": 833
+      },
+      "printed_pages": {
+        "latin": 818,
+        "translation": 819
+      }
+    },
+    {
+      "locus": "9.8.8",
+      "pdf_physical_pages": {
+        "latin": 833,
+        "translation": 833
+      },
+      "printed_pages": {
+        "latin": 819,
+        "translation": 819
+      }
+    },
+    {
+      "locus": "9.8.9",
+      "pdf_physical_pages": {
+        "latin": 834,
+        "translation": 834
+      },
+      "printed_pages": {
+        "latin": 820,
+        "translation": 820
+      }
+    },
+    {
+      "locus": "9.8.10",
+      "pdf_physical_pages": {
+        "latin": 835,
+        "translation": 835
+      },
+      "printed_pages": {
+        "latin": 821,
+        "translation": 821
+      }
+    },
+    {
+      "locus": "9.8.11",
+      "pdf_physical_pages": {
+        "latin": 835,
+        "translation": 835
+      },
+      "printed_pages": {
+        "latin": 821,
+        "translation": 821
+      }
+    },
+    {
+      "locus": "9.8.12",
+      "pdf_physical_pages": {
+        "latin": 836,
+        "translation": 836
+      },
+      "printed_pages": {
+        "latin": 822,
+        "translation": 822
+      }
+    },
+    {
+      "locus": "9.8.13",
+      "pdf_physical_pages": {
+        "latin": 836,
+        "translation": 837
+      },
+      "printed_pages": {
+        "latin": 822,
+        "translation": 823
+      }
+    },
+    {
+      "locus": "9.8.14",
+      "pdf_physical_pages": {
+        "latin": 837,
+        "translation": 837
+      },
+      "printed_pages": {
+        "latin": 823,
+        "translation": 823
+      }
+    },
+    {
+      "locus": "9.8.15",
+      "pdf_physical_pages": {
+        "latin": 838,
+        "translation": 838
+      },
+      "printed_pages": {
+        "latin": 824,
+        "translation": 824
+      }
+    },
+    {
+      "locus": "10.praef.1",
+      "pdf_physical_pages": {
+        "latin": 840,
+        "translation": 840
+      },
+      "printed_pages": {
+        "latin": 826,
+        "translation": 826
+      }
+    },
+    {
+      "locus": "10.praef.2",
+      "pdf_physical_pages": {
+        "latin": 841,
+        "translation": 841
+      },
+      "printed_pages": {
+        "latin": 827,
+        "translation": 827
+      }
+    },
+    {
+      "locus": "10.praef.3",
+      "pdf_physical_pages": {
+        "latin": 842,
+        "translation": 842
+      },
+      "printed_pages": {
+        "latin": 828,
+        "translation": 828
+      }
+    },
+    {
+      "locus": "10.praef.4",
+      "pdf_physical_pages": {
+        "latin": 842,
+        "translation": 842
+      },
+      "printed_pages": {
+        "latin": 828,
+        "translation": 828
+      }
+    },
+    {
+      "locus": "10.1.1",
+      "pdf_physical_pages": {
+        "latin": 844,
+        "translation": 844
+      },
+      "printed_pages": {
+        "latin": 830,
+        "translation": 830
+      }
+    },
+    {
+      "locus": "10.1.2",
+      "pdf_physical_pages": {
+        "latin": 845,
+        "translation": 845
+      },
+      "printed_pages": {
+        "latin": 831,
+        "translation": 831
+      }
+    },
+    {
+      "locus": "10.1.3",
+      "pdf_physical_pages": {
+        "latin": 846,
+        "translation": 846
+      },
+      "printed_pages": {
+        "latin": 832,
+        "translation": 832
+      }
+    },
+    {
+      "locus": "10.1.4",
+      "pdf_physical_pages": {
+        "latin": 846,
+        "translation": 846
+      },
+      "printed_pages": {
+        "latin": 832,
+        "translation": 832
+      }
+    },
+    {
+      "locus": "10.1.5",
+      "pdf_physical_pages": {
+        "latin": 847,
+        "translation": 847
+      },
+      "printed_pages": {
+        "latin": 833,
+        "translation": 833
+      }
+    },
+    {
+      "locus": "10.1.6",
+      "pdf_physical_pages": {
+        "latin": 847,
+        "translation": 847
+      },
+      "printed_pages": {
+        "latin": 833,
+        "translation": 833
+      }
+    },
+    {
+      "locus": "10.2.1",
+      "pdf_physical_pages": {
+        "latin": 849,
+        "translation": 849
+      },
+      "printed_pages": {
+        "latin": 835,
+        "translation": 835
+      }
+    },
+    {
+      "locus": "10.2.2",
+      "pdf_physical_pages": {
+        "latin": 849,
+        "translation": 849
+      },
+      "printed_pages": {
+        "latin": 835,
+        "translation": 835
+      }
+    },
+    {
+      "locus": "10.2.3",
+      "pdf_physical_pages": {
+        "latin": 850,
+        "translation": 850
+      },
+      "printed_pages": {
+        "latin": 836,
+        "translation": 836
+      }
+    },
+    {
+      "locus": "10.2.4",
+      "pdf_physical_pages": {
+        "latin": 850,
+        "translation": 850
+      },
+      "printed_pages": {
+        "latin": 836,
+        "translation": 836
+      }
+    },
+    {
+      "locus": "10.2.5",
+      "pdf_physical_pages": {
+        "latin": 851,
+        "translation": 851
+      },
+      "printed_pages": {
+        "latin": 837,
+        "translation": 837
+      }
+    },
+    {
+      "locus": "10.2.6",
+      "pdf_physical_pages": {
+        "latin": 851,
+        "translation": 851
+      },
+      "printed_pages": {
+        "latin": 837,
+        "translation": 837
+      }
+    },
+    {
+      "locus": "10.2.7",
+      "pdf_physical_pages": {
+        "latin": 851,
+        "translation": 852
+      },
+      "printed_pages": {
+        "latin": 837,
+        "translation": 838
+      }
+    },
+    {
+      "locus": "10.2.8",
+      "pdf_physical_pages": {
+        "latin": 852,
+        "translation": 852
+      },
+      "printed_pages": {
+        "latin": 838,
+        "translation": 838
+      }
+    },
+    {
+      "locus": "10.2.9",
+      "pdf_physical_pages": {
+        "latin": 852,
+        "translation": 853
+      },
+      "printed_pages": {
+        "latin": 838,
+        "translation": 839
+      }
+    },
+    {
+      "locus": "10.2.10",
+      "pdf_physical_pages": {
+        "latin": 853,
+        "translation": 853
+      },
+      "printed_pages": {
+        "latin": 839,
+        "translation": 839
+      }
+    },
+    {
+      "locus": "10.2.11",
+      "pdf_physical_pages": {
+        "latin": 853,
+        "translation": 854
+      },
+      "printed_pages": {
+        "latin": 839,
+        "translation": 840
+      }
+    },
+    {
+      "locus": "10.2.12",
+      "pdf_physical_pages": {
+        "latin": 854,
+        "translation": 854
+      },
+      "printed_pages": {
+        "latin": 840,
+        "translation": 840
+      }
+    },
+    {
+      "locus": "10.2.13",
+      "pdf_physical_pages": {
+        "latin": 855,
+        "translation": 855
+      },
+      "printed_pages": {
+        "latin": 841,
+        "translation": 841
+      }
+    },
+    {
+      "locus": "10.2.14",
+      "pdf_physical_pages": {
+        "latin": 855,
+        "translation": 855
+      },
+      "printed_pages": {
+        "latin": 841,
+        "translation": 841
+      }
+    },
+    {
+      "locus": "10.2.15",
+      "pdf_physical_pages": {
+        "latin": 856,
+        "translation": 856
+      },
+      "printed_pages": {
+        "latin": 842,
+        "translation": 842
+      }
+    },
+    {
+      "locus": "10.3.1",
+      "pdf_physical_pages": {
+        "latin": 857,
+        "translation": 857
+      },
+      "printed_pages": {
+        "latin": 843,
+        "translation": 843
+      }
+    },
+    {
+      "locus": "10.3.2",
+      "pdf_physical_pages": {
+        "latin": 857,
+        "translation": 857
+      },
+      "printed_pages": {
+        "latin": 843,
+        "translation": 843
+      }
+    },
+    {
+      "locus": "10.3.3",
+      "pdf_physical_pages": {
+        "latin": 858,
+        "translation": 858
+      },
+      "printed_pages": {
+        "latin": 844,
+        "translation": 844
+      }
+    },
+    {
+      "locus": "10.3.4",
+      "pdf_physical_pages": {
+        "latin": 858,
+        "translation": 858
+      },
+      "printed_pages": {
+        "latin": 844,
+        "translation": 844
+      }
+    },
+    {
+      "locus": "10.3.5",
+      "pdf_physical_pages": {
+        "latin": 859,
+        "translation": 859
+      },
+      "printed_pages": {
+        "latin": 845,
+        "translation": 845
+      }
+    },
+    {
+      "locus": "10.3.6",
+      "pdf_physical_pages": {
+        "latin": 859,
+        "translation": 859
+      },
+      "printed_pages": {
+        "latin": 845,
+        "translation": 845
+      }
+    },
+    {
+      "locus": "10.3.7",
+      "pdf_physical_pages": {
+        "latin": 860,
+        "translation": 860
+      },
+      "printed_pages": {
+        "latin": 846,
+        "translation": 846
+      }
+    },
+    {
+      "locus": "10.3.8",
+      "pdf_physical_pages": {
+        "latin": 860,
+        "translation": 860
+      },
+      "printed_pages": {
+        "latin": 846,
+        "translation": 846
+      }
+    },
+    {
+      "locus": "10.3.9",
+      "pdf_physical_pages": {
+        "latin": 861,
+        "translation": 861
+      },
+      "printed_pages": {
+        "latin": 847,
+        "translation": 847
+      }
+    },
+    {
+      "locus": "10.4.1",
+      "pdf_physical_pages": {
+        "latin": 862,
+        "translation": 862
+      },
+      "printed_pages": {
+        "latin": 848,
+        "translation": 848
+      }
+    },
+    {
+      "locus": "10.4.2",
+      "pdf_physical_pages": {
+        "latin": 862,
+        "translation": 862
+      },
+      "printed_pages": {
+        "latin": 848,
+        "translation": 848
+      }
+    },
+    {
+      "locus": "10.4.3",
+      "pdf_physical_pages": {
+        "latin": 863,
+        "translation": 863
+      },
+      "printed_pages": {
+        "latin": 849,
+        "translation": 849
+      }
+    },
+    {
+      "locus": "10.4.4",
+      "pdf_physical_pages": {
+        "latin": 863,
+        "translation": 863
+      },
+      "printed_pages": {
+        "latin": 849,
+        "translation": 849
+      }
+    },
+    {
+      "locus": "10.5.1",
+      "pdf_physical_pages": {
+        "latin": 864,
+        "translation": 864
+      },
+      "printed_pages": {
+        "latin": 850,
+        "translation": 850
+      }
+    },
+    {
+      "locus": "10.5.2",
+      "pdf_physical_pages": {
+        "latin": 864,
+        "translation": 864
+      },
+      "printed_pages": {
+        "latin": 850,
+        "translation": 850
+      }
+    },
+    {
+      "locus": "10.6.1",
+      "pdf_physical_pages": {
+        "latin": 866,
+        "translation": 866
+      },
+      "printed_pages": {
+        "latin": 852,
+        "translation": 852
+      }
+    },
+    {
+      "locus": "10.6.2",
+      "pdf_physical_pages": {
+        "latin": 866,
+        "translation": 866
+      },
+      "printed_pages": {
+        "latin": 852,
+        "translation": 852
+      }
+    },
+    {
+      "locus": "10.6.3",
+      "pdf_physical_pages": {
+        "latin": 867,
+        "translation": 867
+      },
+      "printed_pages": {
+        "latin": 853,
+        "translation": 853
+      }
+    },
+    {
+      "locus": "10.6.4",
+      "pdf_physical_pages": {
+        "latin": 867,
+        "translation": 867
+      },
+      "printed_pages": {
+        "latin": 853,
+        "translation": 853
+      }
+    },
+    {
+      "locus": "10.7.1",
+      "pdf_physical_pages": {
+        "latin": 869,
+        "translation": 869
+      },
+      "printed_pages": {
+        "latin": 855,
+        "translation": 855
+      }
+    },
+    {
+      "locus": "10.7.2",
+      "pdf_physical_pages": {
+        "latin": 869,
+        "translation": 869
+      },
+      "printed_pages": {
+        "latin": 855,
+        "translation": 855
+      }
+    },
+    {
+      "locus": "10.7.3",
+      "pdf_physical_pages": {
+        "latin": 870,
+        "translation": 870
+      },
+      "printed_pages": {
+        "latin": 856,
+        "translation": 856
+      }
+    },
+    {
+      "locus": "10.7.4",
+      "pdf_physical_pages": {
+        "latin": 870,
+        "translation": 870
+      },
+      "printed_pages": {
+        "latin": 856,
+        "translation": 856
+      }
+    },
+    {
+      "locus": "10.7.5",
+      "pdf_physical_pages": {
+        "latin": 870,
+        "translation": 870
+      },
+      "printed_pages": {
+        "latin": 856,
+        "translation": 856
+      }
+    },
+    {
+      "locus": "10.8.1",
+      "pdf_physical_pages": {
+        "latin": 872,
+        "translation": 872
+      },
+      "printed_pages": {
+        "latin": 858,
+        "translation": 858
+      }
+    },
+    {
+      "locus": "10.8.2",
+      "pdf_physical_pages": {
+        "latin": 872,
+        "translation": 872
+      },
+      "printed_pages": {
+        "latin": 858,
+        "translation": 858
+      }
+    },
+    {
+      "locus": "10.8.3",
+      "pdf_physical_pages": {
+        "latin": 872,
+        "translation": 873
+      },
+      "printed_pages": {
+        "latin": 858,
+        "translation": 859
+      }
+    },
+    {
+      "locus": "10.8.4",
+      "pdf_physical_pages": {
+        "latin": 873,
+        "translation": 873
+      },
+      "printed_pages": {
+        "latin": 859,
+        "translation": 859
+      }
+    },
+    {
+      "locus": "10.8.5",
+      "pdf_physical_pages": {
+        "latin": 873,
+        "translation": 874
+      },
+      "printed_pages": {
+        "latin": 859,
+        "translation": 860
+      }
+    },
+    {
+      "locus": "10.8.6",
+      "pdf_physical_pages": {
+        "latin": 874,
+        "translation": 874
+      },
+      "printed_pages": {
+        "latin": 860,
+        "translation": 860
+      }
+    },
+    {
+      "locus": "10.9.1",
+      "pdf_physical_pages": {
+        "latin": 876,
+        "translation": 876
+      },
+      "printed_pages": {
+        "latin": 862,
+        "translation": 862
+      }
+    },
+    {
+      "locus": "10.9.2",
+      "pdf_physical_pages": {
+        "latin": 876,
+        "translation": 876
+      },
+      "printed_pages": {
+        "latin": 862,
+        "translation": 862
+      }
+    },
+    {
+      "locus": "10.9.3",
+      "pdf_physical_pages": {
+        "latin": 876,
+        "translation": 877
+      },
+      "printed_pages": {
+        "latin": 862,
+        "translation": 863
+      }
+    },
+    {
+      "locus": "10.9.4",
+      "pdf_physical_pages": {
+        "latin": 877,
+        "translation": 878
+      },
+      "printed_pages": {
+        "latin": 863,
+        "translation": 864
+      }
+    },
+    {
+      "locus": "10.9.5",
+      "pdf_physical_pages": {
+        "latin": 878,
+        "translation": 879
+      },
+      "printed_pages": {
+        "latin": 864,
+        "translation": 865
+      }
+    },
+    {
+      "locus": "10.9.6",
+      "pdf_physical_pages": {
+        "latin": 879,
+        "translation": 879
+      },
+      "printed_pages": {
+        "latin": 865,
+        "translation": 865
+      }
+    },
+    {
+      "locus": "10.9.7",
+      "pdf_physical_pages": {
+        "latin": 879,
+        "translation": 880
+      },
+      "printed_pages": {
+        "latin": 865,
+        "translation": 866
+      }
+    },
+    {
+      "locus": "10.10.1",
+      "pdf_physical_pages": {
+        "latin": 881,
+        "translation": 881
+      },
+      "printed_pages": {
+        "latin": 867,
+        "translation": 867
+      }
+    },
+    {
+      "locus": "10.10.2",
+      "pdf_physical_pages": {
+        "latin": 882,
+        "translation": 882
+      },
+      "printed_pages": {
+        "latin": 868,
+        "translation": 868
+      }
+    },
+    {
+      "locus": "10.10.3",
+      "pdf_physical_pages": {
+        "latin": 882,
+        "translation": 882
+      },
+      "printed_pages": {
+        "latin": 868,
+        "translation": 868
+      }
+    },
+    {
+      "locus": "10.10.4",
+      "pdf_physical_pages": {
+        "latin": 883,
+        "translation": 883
+      },
+      "printed_pages": {
+        "latin": 869,
+        "translation": 869
+      }
+    },
+    {
+      "locus": "10.10.5",
+      "pdf_physical_pages": {
+        "latin": 883,
+        "translation": 884
+      },
+      "printed_pages": {
+        "latin": 869,
+        "translation": 870
+      }
+    },
+    {
+      "locus": "10.10.6",
+      "pdf_physical_pages": {
+        "latin": 884,
+        "translation": 884
+      },
+      "printed_pages": {
+        "latin": 870,
+        "translation": 870
+      }
+    },
+    {
+      "locus": "10.11.1",
+      "pdf_physical_pages": {
+        "latin": 885,
+        "translation": 885
+      },
+      "printed_pages": {
+        "latin": 871,
+        "translation": 871
+      }
+    },
+    {
+      "locus": "10.11.2",
+      "pdf_physical_pages": {
+        "latin": 885,
+        "translation": 885
+      },
+      "printed_pages": {
+        "latin": 871,
+        "translation": 871
+      }
+    },
+    {
+      "locus": "10.11.3",
+      "pdf_physical_pages": {
+        "latin": 886,
+        "translation": 886
+      },
+      "printed_pages": {
+        "latin": 872,
+        "translation": 872
+      }
+    },
+    {
+      "locus": "10.11.4",
+      "pdf_physical_pages": {
+        "latin": 886,
+        "translation": 887
+      },
+      "printed_pages": {
+        "latin": 872,
+        "translation": 873
+      }
+    },
+    {
+      "locus": "10.11.5",
+      "pdf_physical_pages": {
+        "latin": 887,
+        "translation": 887
+      },
+      "printed_pages": {
+        "latin": 873,
+        "translation": 873
+      }
+    },
+    {
+      "locus": "10.11.6",
+      "pdf_physical_pages": {
+        "latin": 887,
+        "translation": 887
+      },
+      "printed_pages": {
+        "latin": 873,
+        "translation": 873
+      }
+    },
+    {
+      "locus": "10.11.7",
+      "pdf_physical_pages": {
+        "latin": 888,
+        "translation": 888
+      },
+      "printed_pages": {
+        "latin": 874,
+        "translation": 874
+      }
+    },
+    {
+      "locus": "10.11.8",
+      "pdf_physical_pages": {
+        "latin": 888,
+        "translation": 888
+      },
+      "printed_pages": {
+        "latin": 874,
+        "translation": 874
+      }
+    },
+    {
+      "locus": "10.11.9",
+      "pdf_physical_pages": {
+        "latin": 888,
+        "translation": 889
+      },
+      "printed_pages": {
+        "latin": 874,
+        "translation": 875
+      }
+    },
+    {
+      "locus": "10.12.1",
+      "pdf_physical_pages": {
+        "latin": 890,
+        "translation": 890
+      },
+      "printed_pages": {
+        "latin": 876,
+        "translation": 876
+      }
+    },
+    {
+      "locus": "10.12.2",
+      "pdf_physical_pages": {
+        "latin": 890,
+        "translation": 890
+      },
+      "printed_pages": {
+        "latin": 876,
+        "translation": 876
+      }
+    },
+    {
+      "locus": "10.13.1",
+      "pdf_physical_pages": {
+        "latin": 891,
+        "translation": 891
+      },
+      "printed_pages": {
+        "latin": 877,
+        "translation": 877
+      }
+    },
+    {
+      "locus": "10.13.2",
+      "pdf_physical_pages": {
+        "latin": 891,
+        "translation": 891
+      },
+      "printed_pages": {
+        "latin": 877,
+        "translation": 877
+      }
+    },
+    {
+      "locus": "10.13.3",
+      "pdf_physical_pages": {
+        "latin": 891,
+        "translation": 891
+      },
+      "printed_pages": {
+        "latin": 877,
+        "translation": 877
+      }
+    },
+    {
+      "locus": "10.13.4",
+      "pdf_physical_pages": {
+        "latin": 892,
+        "translation": 892
+      },
+      "printed_pages": {
+        "latin": 878,
+        "translation": 878
+      }
+    },
+    {
+      "locus": "10.13.5",
+      "pdf_physical_pages": {
+        "latin": 892,
+        "translation": 892
+      },
+      "printed_pages": {
+        "latin": 878,
+        "translation": 878
+      }
+    },
+    {
+      "locus": "10.13.6",
+      "pdf_physical_pages": {
+        "latin": 892,
+        "translation": 893
+      },
+      "printed_pages": {
+        "latin": 878,
+        "translation": 879
+      }
+    },
+    {
+      "locus": "10.13.7",
+      "pdf_physical_pages": {
+        "latin": 893,
+        "translation": 893
+      },
+      "printed_pages": {
+        "latin": 879,
+        "translation": 879
+      }
+    },
+    {
+      "locus": "10.13.8",
+      "pdf_physical_pages": {
+        "latin": 893,
+        "translation": 894
+      },
+      "printed_pages": {
+        "latin": 879,
+        "translation": 880
+      }
+    },
+    {
+      "locus": "10.14.1",
+      "pdf_physical_pages": {
+        "latin": 895,
+        "translation": 895
+      },
+      "printed_pages": {
+        "latin": 881,
+        "translation": 881
+      }
+    },
+    {
+      "locus": "10.14.2",
+      "pdf_physical_pages": {
+        "latin": 895,
+        "translation": 896
+      },
+      "printed_pages": {
+        "latin": 881,
+        "translation": 882
+      }
+    },
+    {
+      "locus": "10.14.3",
+      "pdf_physical_pages": {
+        "latin": 896,
+        "translation": 896
+      },
+      "printed_pages": {
+        "latin": 882,
+        "translation": 882
+      }
+    },
+    {
+      "locus": "10.15.1",
+      "pdf_physical_pages": {
+        "latin": 897,
+        "translation": 897
+      },
+      "printed_pages": {
+        "latin": 883,
+        "translation": 883
+      }
+    },
+    {
+      "locus": "10.15.2",
+      "pdf_physical_pages": {
+        "latin": 897,
+        "translation": 897
+      },
+      "printed_pages": {
+        "latin": 883,
+        "translation": 883
+      }
+    },
+    {
+      "locus": "10.15.3",
+      "pdf_physical_pages": {
+        "latin": 898,
+        "translation": 898
+      },
+      "printed_pages": {
+        "latin": 884,
+        "translation": 884
+      }
+    },
+    {
+      "locus": "10.15.4",
+      "pdf_physical_pages": {
+        "latin": 898,
+        "translation": 898
+      },
+      "printed_pages": {
+        "latin": 884,
+        "translation": 884
+      }
+    },
+    {
+      "locus": "10.15.5",
+      "pdf_physical_pages": {
+        "latin": 898,
+        "translation": 899
+      },
+      "printed_pages": {
+        "latin": 884,
+        "translation": 885
+      }
+    },
+    {
+      "locus": "10.15.6",
+      "pdf_physical_pages": {
+        "latin": 899,
+        "translation": 899
+      },
+      "printed_pages": {
+        "latin": 885,
+        "translation": 885
+      }
+    },
+    {
+      "locus": "10.15.7",
+      "pdf_physical_pages": {
+        "latin": 899,
+        "translation": 900
+      },
+      "printed_pages": {
+        "latin": 885,
+        "translation": 886
+      }
+    },
+    {
+      "locus": "10.16.1",
+      "pdf_physical_pages": {
+        "latin": 901,
+        "translation": 901
+      },
+      "printed_pages": {
+        "latin": 887,
+        "translation": 887
+      }
+    },
+    {
+      "locus": "10.16.2",
+      "pdf_physical_pages": {
+        "latin": 901,
+        "translation": 901
+      },
+      "printed_pages": {
+        "latin": 887,
+        "translation": 887
+      }
+    },
+    {
+      "locus": "10.16.3",
+      "pdf_physical_pages": {
+        "latin": 901,
+        "translation": 902
+      },
+      "printed_pages": {
+        "latin": 887,
+        "translation": 888
+      }
+    },
+    {
+      "locus": "10.16.4",
+      "pdf_physical_pages": {
+        "latin": 902,
+        "translation": 902
+      },
+      "printed_pages": {
+        "latin": 888,
+        "translation": 888
+      }
+    },
+    {
+      "locus": "10.16.5",
+      "pdf_physical_pages": {
+        "latin": 902,
+        "translation": 903
+      },
+      "printed_pages": {
+        "latin": 888,
+        "translation": 889
+      }
+    },
+    {
+      "locus": "10.16.6",
+      "pdf_physical_pages": {
+        "latin": 903,
+        "translation": 903
+      },
+      "printed_pages": {
+        "latin": 889,
+        "translation": 889
+      }
+    },
+    {
+      "locus": "10.16.7",
+      "pdf_physical_pages": {
+        "latin": 903,
+        "translation": 903
+      },
+      "printed_pages": {
+        "latin": 889,
+        "translation": 889
+      }
+    },
+    {
+      "locus": "10.16.8",
+      "pdf_physical_pages": {
+        "latin": 904,
+        "translation": 904
+      },
+      "printed_pages": {
+        "latin": 890,
+        "translation": 890
+      }
+    },
+    {
+      "locus": "10.16.9",
+      "pdf_physical_pages": {
+        "latin": 904,
+        "translation": 904
+      },
+      "printed_pages": {
+        "latin": 890,
+        "translation": 890
+      }
+    },
+    {
+      "locus": "10.16.10",
+      "pdf_physical_pages": {
+        "latin": 905,
+        "translation": 905
+      },
+      "printed_pages": {
+        "latin": 891,
+        "translation": 891
+      }
+    },
+    {
+      "locus": "10.16.11",
+      "pdf_physical_pages": {
+        "latin": 905,
+        "translation": 905
+      },
+      "printed_pages": {
+        "latin": 891,
+        "translation": 891
+      }
+    },
+    {
+      "locus": "10.16.12",
+      "pdf_physical_pages": {
+        "latin": 906,
+        "translation": 906
+      },
+      "printed_pages": {
+        "latin": 892,
+        "translation": 892
+      }
+    }
+  ]
+}
