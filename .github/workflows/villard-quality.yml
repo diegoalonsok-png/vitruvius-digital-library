@@ -1,0 +1,61 @@
+name: Villard — evaluate higher-resolution facsimiles
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/villard-quality-20261202]
+    paths: ['.github/workflows/villard-quality.yml']
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pymupdf pillow
+      - name: Measure actual image resolution of two source PDFs
+        run: |
+          python - <<'PY'
+          import urllib.request, pathlib, json, statistics, hashlib
+          import fitz
+          out=pathlib.Path('quality-report');out.mkdir(exist_ok=True)
+          sources={
+              'gallica-mirror':'https://www.computer-timeline.com/wp-content/uploads/2023/05/Villard_de_Honnecourt_Album_compressed.pdf',
+              'getty-1895':'https://archive.org/download/gri_33125015342203/gri_33125015342203.pdf'
+          }
+          report={}
+          for key,url in sources.items():
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Vitruvius Digital Library academic facsimile quality assessment'})
+                  with urllib.request.urlopen(req,timeout=100) as response:
+                      raw=response.read(100_000_001)
+                  assert raw.startswith(b'%PDF') and len(raw)<=100_000_000
+                  doc=fitz.open(stream=raw,filetype='pdf')
+                  rows=[]
+                  for n,p in enumerate(doc,1):
+                      images=[i for i in p.get_image_info() if i['width']>=200 and i['height']>=300]
+                      best=max(images,key=lambda i:i['width']*i['height'],default=None)
+                      rows.append({'pdf_page':n,'native_width':best['width'] if best else 0,'native_height':best['height'] if best else 0})
+                  widths=[r['native_width'] for r in rows if r['native_width']]
+                  heights=[r['native_height'] for r in rows if r['native_height']]
+                  report[key]={'source':url,'pages':len(doc),'sha256':hashlib.sha256(raw).hexdigest(),'median_native_width':statistics.median(widths) if widths else None,'median_native_height':statistics.median(heights) if heights else None,'pages_detail':rows}
+                  samples=sorted(set([0,min(2,len(doc)-1),len(doc)//2,len(doc)-1]))
+                  for i in samples:
+                      page=doc[i]
+                      scale=min(2,1600/max(page.rect.width,page.rect.height))
+                      page.get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False).save(str(out/f'{key}-page-{i+1}.png'))
+                  print(key, 'pages',len(doc),'median native dimensions',report[key]['median_native_width'],report[key]['median_native_height'])
+              except Exception as exc:
+                  report[key]={'source':url,'error':str(exc)}
+                  print(key,'unavailable',str(exc))
+          (out/'resolution.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          assert any('pages' in r for r in report.values()),'Neither independent source was accessible'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: villard-quality-report
+          path: quality-report/
+          retention-days: 1
