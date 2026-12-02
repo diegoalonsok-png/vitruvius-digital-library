@@ -1,0 +1,79 @@
+name: Villard de Honnecourt — importación académica IIIF a R2
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/villard-iiif-r2-20261202]
+    paths: ['.github/workflows/import-villard-r2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: villard-iiif-r2
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/feat/villard-iiif-r2-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet 'boto3>=1.36' pillow
+      - name: Preflight BnF source and IIIF image
+        run: |
+          python - <<'PY'
+          import json, urllib.request, io
+          from PIL import Image
+          from pathlib import Path
+          w=json.loads(Path('data/r2/folios-fuentes.json').read_text())['obras']['villard-honnecourt-fr19093']
+          headers={'User-Agent':'VitruviusDigitalLibrary/1.0 (academic; https://vitruvius-digital-library.org)'}
+          def get(u): 
+              with urllib.request.urlopen(urllib.request.Request(u,headers=headers),timeout=60) as r: return r.read()
+          m=json.loads(get(w['manifiesto']))
+          pages=m.get('sequences',[{}])[0].get('canvases',[])
+          assert 66<=len(pages)<=90, f'Unexpected sequence size: {len(pages)}'
+          assert all(c.get('images') and c['images'][0]['resource'].get('service',{}).get('@id') for c in pages)
+          for c in [pages[0],pages[-1]]:
+              s=c['images'][0]['resource']['service']['@id'].rstrip('/')
+              assert s.startswith('https://gallica.bnf.fr/') or s.startswith('http://gallica.bnf.fr/')
+              with Image.open(io.BytesIO(get(s+'/full/1800,/0/default.jpg'))) as im: im.verify()
+          print('Source sequence verified:',len(pages),'digital images. Attribution:',w['derechos'])
+          PY
+      - name: Download original sequence and upload images and thumbnails to R2
+        run: python scripts/r2-folios-obra.py --obra villard-honnecourt-fr19093 --ancho 1800 --miniatura 260
+      - name: Verify complete R2 index and every image and thumbnail
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,io
+          import boto3
+          from botocore.config import Config
+          from PIL import Image
+          from pathlib import Path
+          key='villard-honnecourt-fr19093'
+          b='vitruvius-bibliotheca'
+          s=boto3.client('s3',endpoint_url='https://4e936bf2c4f185a87075ca506de93e69.r2.cloudflarestorage.com',region_name='auto',aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],config=Config(request_checksum_calculation='when_required',response_checksum_validation='when_required'))
+          d=json.loads(Path('data/r2/folios/'+key+'.json').read_text())
+          assert 66<=d['imagenes']==d['imagenesEnLaFuente']==len(d['folios'])<=90
+          for i,f in enumerate(d['folios'],1):
+              assert f['imagenDigital']==i and f['miniatura'] and f['sha256']
+              for prefix in ('f','t'):
+                  name=f'folios/{key}/{prefix}{i:04d}.jpg'
+                  raw=s.get_object(Bucket=b,Key=name)['Body'].read()
+                  with Image.open(io.BytesIO(raw)) as im: im.verify()
+                  if prefix=='f': assert hashlib.sha256(raw).hexdigest()==f['sha256']
+          assert json.loads(s.get_object(Bucket=b,Key=f'folios/{key}/indice-folios.json')['Body'].read())==d
+          print('Verified',len(d['folios']),'images and thumbnails, no missing files')
+          PY
+      - name: Save only verified index in feature branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/r2/folios/villard-honnecourt-fr19093.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Verified Villard facsimile index in R2'
+            git push origin HEAD:feat/villard-iiif-r2-20261202
+          fi
