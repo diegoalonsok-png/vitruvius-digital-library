@@ -42,7 +42,8 @@ jobs:
           m=meta['metadata']
           rights=' '.join(str(m.get(k,'')) for k in ('rights','licenseurl','possible-copyright-status','copyright'))
           print('Title:',m.get('title'),'Date:',m.get('date'),'Rights:',rights)
-          assert any(t in rights.lower() for t in ('public domain','publicdomain','not in copyright','no known copyright','no known restrictions')), 'Explicit reuse status not confirmed; halt without upload'
+          normalized_rights=' '.join(rights.lower().replace('_',' ').replace('-',' ').split())
+          assert any(t in normalized_rights for t in ('public domain','publicdomain','not in copyright','no known copyright','no known restrictions')), 'Explicit reuse status not confirmed; halt without upload'
           assert 'villard' in str(m.get('title','')).lower()
           pdf=get('https://archive.org/download/'+item+'/'+item+'.pdf',100000000)
           assert pdf.startswith(b'%PDF')
