@@ -634,6 +634,15 @@ html[data-theme="dark"].front-color-light .research-nav-controls>.research-print
  .historic-top-inner .historic-top-links>a{flex:1 1 175px;width:auto;min-width:0}
 }
 @media(max-width:480px){.historic-top-inner{width:calc(100% - 28px)}.historic-top-inner .historic-top-links>a{flex:1 1 100%;min-height:53px}}
+/* Notable works only: native, discreet horizontal overflow; preserve card dimensions. */
+.historic-top-collection>.notable-works-scroll{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;min-width:0;max-width:100%;padding:3px 3px 7px;scrollbar-width:thin;scrollbar-color:rgba(185,160,118,.45) transparent;scroll-snap-type:x proximity}
+.historic-top-inner .notable-works-scroll>a{flex:0 0 195px;width:195px;min-width:195px;max-width:none;scroll-snap-align:start}
+.notable-works-scroll::-webkit-scrollbar{height:5px}
+.notable-works-scroll::-webkit-scrollbar-track{background:transparent}
+.notable-works-scroll::-webkit-scrollbar-thumb{background:rgba(185,160,118,.45);border-radius:10px}
+.notable-works-scroll::-webkit-scrollbar-thumb:hover{background:rgba(185,160,118,.72)}
+.notable-works-scroll:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){.historic-top-inner .notable-works-scroll>a{flex:0 0 175px;width:175px;min-width:175px}}
 </style>
   <section class="historic-top-access" aria-labelledby="historic-top-heading">
     <div class="historic-top-inner">
@@ -650,7 +659,7 @@ html[data-theme="dark"].front-color-light .research-nav-controls>.research-print
 <div class="historic-top-collections">
   <div class="historic-top-collection">
     <div class="historic-top-heading historic-top-heading-obras" id="obras-notables-heading"><strong>OBRAS NOTABLES</strong><span>Tratados mayores de la arquitectura, folio por folio</span></div>
-    <nav class="historic-top-links" aria-labelledby="obras-notables-heading">
+    <nav class="historic-top-links notable-works-scroll" aria-labelledby="obras-notables-heading" tabindex="0">
       <a href="obras-notables.html?obra=palladio-quattro-libri" title="Andrea Palladio, I quattro libri dell'architettura, Venecia 1570: leer folio por folio con zoom, inversión de colores, subrayado y búsqueda"><b class="codex-siglum" translate="no" lang="it" style="font-size:.95em;letter-spacing:0;font-style:italic">Pall.</b><span>Palladio <small>1570</small></span></a>
       <a href="obras-notables.html?obra=alberti-diez-libros-1582" title="Leon Battista Alberti, Los diez libros de Architectura, Madrid 1582: leer folio por folio con zoom, inversión de colores, subrayado y búsqueda"><b class="codex-siglum" translate="no" lang="es" style="font-size:.95em;letter-spacing:0;font-style:italic">Alb.</b><span>Alberti <small>1582</small></span></a>
       <a href="vignola-1607.html" title="Giacomo Barozzi da Vignola · Regola delli cinque ordini d’architettura · Roma 1607 · folios, miniaturas, zoom y lupa"><b class="codex-siglum" translate="no" lang="it" style="font-size:.95em;letter-spacing:0;font-style:italic">Vign.</b><span>Vignola <small>1607</small></span></a>
