@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-01T18:09:58.173597+00:00",
+ "generated": "2026-12-02T15:50:17.449522+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -2956,6 +2956,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg005-en-c7cce84c2b66ca83.json",
    "indexSha256": "c7cce84c2b66ca8304cdc63343fc528273caafd45a8f7e45ac97dccd0151ce02"
+  },
+  {
+   "workId": "cts-tlg0032-tlg008",
+   "author": "Jenofonte",
+   "title": "Hiero",
+   "language": "en",
+   "filename": "cts-tlg0032-tlg008-en-99d88f4e21e34070.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-en-99d88f4e21e34070.json",
+   "sha256": "99d88f4e21e340702591389eeef35bb72f9bc032827c4216b1e9032101d7bff2",
+   "passages": 153,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg008/tlg0032.tlg008.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg008.perseus-eng2",
+   "sourceSha256": "f4fc71c62ccf9080e6afb3894c3695a8ee6145b0f23c9bd71b0b11def5b7ceec",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f4fc71c62ccf9080e6afb3894c3695a8ee6145b0f23c9bd71b0b11def5b7ceec.xml",
+   "translators": [
+    "Edgar Carew Marchant"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg008-en-e931b564546e8d55.json",
+   "indexSha256": "e931b564546e8d556a3345dd2f261ba94b215c5169826d7ad518ca71eebb6794"
+  },
+  {
+   "workId": "cts-tlg0032-tlg009",
+   "author": "Jenofonte",
+   "title": "Agesilaus",
+   "language": "en",
+   "filename": "cts-tlg0032-tlg009-en-aa6a6aa07fd5e274.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-en-aa6a6aa07fd5e274.json",
+   "sha256": "aa6a6aa07fd5e274903937bc9baedb2ec7fcf0ae4c8b857d50c108ce6403bcc6",
+   "passages": 137,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg009/tlg0032.tlg009.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg009.perseus-eng2",
+   "sourceSha256": "35af8ab638d14fcaecbaa9b2fd880a966e62fb18a20810edbc7760328fdc99e1",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/35af8ab638d14fcaecbaa9b2fd880a966e62fb18a20810edbc7760328fdc99e1.xml",
+   "translators": [
+    "Edgar Carew Marchant"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg009-en-459c47202ddedea3.json",
+   "indexSha256": "459c47202ddedea307721511af4d4641721a28f04e363d98c2f2b88357c2e8d8"
+  },
+  {
+   "workId": "cts-tlg0032-tlg010",
+   "author": "Jenofonte",
+   "title": "Constitution of the Lacedaimonians",
+   "language": "en",
+   "filename": "cts-tlg0032-tlg010-en-125479a1a6088aea.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-en-125479a1a6088aea.json",
+   "sha256": "125479a1a6088aeaa6c96960220aa5bf6d190ca2d451234a6ddaceb742ed1124",
+   "passages": 128,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg010/tlg0032.tlg010.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg010.perseus-eng2",
+   "sourceSha256": "c0f6e73bc4a06ca813e24912eedae8a0516d39256d770e263f193d61a9cf5fac",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c0f6e73bc4a06ca813e24912eedae8a0516d39256d770e263f193d61a9cf5fac.xml",
+   "translators": [
+    "Edgar Carew Marchant"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg010-en-10d969410bed5f92.json",
+   "indexSha256": "10d969410bed5f92d4b8b33d479b552077911a1a4bf091b1059bb0b65ab4b226"
+  },
+  {
+   "workId": "cts-tlg0032-tlg011",
+   "author": "Jenofonte",
+   "title": "Ways and Means",
+   "language": "en",
+   "filename": "cts-tlg0032-tlg011-en-8ca01fce9fa0b057.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-en-8ca01fce9fa0b057.json",
+   "sha256": "8ca01fce9fa0b0573ba014d5e991b9f3075818e76a275394699a5e5d46cfad7c",
+   "passages": 102,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg011/tlg0032.tlg011.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg011.perseus-eng2",
+   "sourceSha256": "f0b6f72e31aef6e33794db963f65d8059c20d50a869e8c3dd98bcafbd8a18657",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f0b6f72e31aef6e33794db963f65d8059c20d50a869e8c3dd98bcafbd8a18657.xml",
+   "translators": [
+    "Edgar Carew Marchant"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg011-en-3845932ce40f600f.json",
+   "indexSha256": "3845932ce40f600f4c6e7461123d5aa5ea287317ab32c1c14332adb69f88be67"
   }
  ],
  "lastDeferred": [

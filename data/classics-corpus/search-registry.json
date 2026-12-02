@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1344,
+ "count": 1348,
  "works": 999,
  "entries": [
   {
@@ -5719,6 +5719,19 @@
    "workId": "cts-tlg0032-tlg008",
    "author": "Jenofonte",
    "title": "Hiero",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-en-99d88f4e21e34070.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg008&lang=en&edition=99d88f4e21e34070",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg008.perseus-eng2",
+   "sha256": "99d88f4e21e340702591389eeef35bb72f9bc032827c4216b1e9032101d7bff2",
+   "passages": 153
+  },
+  {
+   "workId": "cts-tlg0032-tlg008",
+   "author": "Jenofonte",
+   "title": "Hiero",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-grc-320774bb7237ea9a.json",
@@ -5727,6 +5740,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0032.tlg008.perseus-grc2",
    "sha256": "320774bb7237ea9a32631d88ba222d4374214113755c9bdf9692da3525ed9323",
    "passages": 153
+  },
+  {
+   "workId": "cts-tlg0032-tlg009",
+   "author": "Jenofonte",
+   "title": "Agesilaus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-en-aa6a6aa07fd5e274.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg009&lang=en&edition=aa6a6aa07fd5e274",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg009.perseus-eng2",
+   "sha256": "aa6a6aa07fd5e274903937bc9baedb2ec7fcf0ae4c8b857d50c108ce6403bcc6",
+   "passages": 137
   },
   {
    "workId": "cts-tlg0032-tlg009",
@@ -5745,6 +5771,19 @@
    "workId": "cts-tlg0032-tlg010",
    "author": "Jenofonte",
    "title": "Constitution of the Lacedaimonians",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-en-125479a1a6088aea.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg010&lang=en&edition=125479a1a6088aea",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg010.perseus-eng2",
+   "sha256": "125479a1a6088aeaa6c96960220aa5bf6d190ca2d451234a6ddaceb742ed1124",
+   "passages": 128
+  },
+  {
+   "workId": "cts-tlg0032-tlg010",
+   "author": "Jenofonte",
+   "title": "Constitution of the Lacedaimonians",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-grc-624e23291a55df69.json",
@@ -5753,6 +5792,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0032.tlg010.perseus-grc2",
    "sha256": "624e23291a55df6983ee32168a973abf4abc0e8ed9020c49c4733f3b48ca4f74",
    "passages": 120
+  },
+  {
+   "workId": "cts-tlg0032-tlg011",
+   "author": "Jenofonte",
+   "title": "Ways and Means",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-en-8ca01fce9fa0b057.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg011&lang=en&edition=8ca01fce9fa0b057",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg011.perseus-eng2",
+   "sha256": "8ca01fce9fa0b0573ba014d5e991b9f3075818e76a275394699a5e5d46cfad7c",
+   "passages": 102
   },
   {
    "workId": "cts-tlg0032-tlg011",

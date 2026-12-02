@@ -1,6 +1,6 @@
 {
   "schema": "vitruvia-classics-coverage-audit-v1",
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "scope": "Se auditan exclusivamente 271 fichas de obras del catálogo local; no es un censo universal de literatura grecolatina.",
   "method": "Cruce de fichas bibliográficas, vínculos locales, corpus legible, registro de búsqueda y testimonios manuscritos; sin OCR ni verificación externa de los enlaces.",
   "counts": {
@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 836,
-    "indexedTextVersions": 1183,
+    "indexedTextVersions": 1187,
     "indexedDistinctWorks": 871,
     "manuscriptWitnesses": 107
   },
@@ -8239,9 +8239,11 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-en-99d88f4e21e34070.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-grc-320774bb7237ea9a.json"
       ],
       "manuscriptRecords": 0,
@@ -8254,9 +8256,11 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-en-125479a1a6088aea.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-grc-624e23291a55df69.json"
       ],
       "manuscriptRecords": 0,
@@ -8269,9 +8273,11 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-en-8ca01fce9fa0b057.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-grc-9d2d9dd2714c5c89.json"
       ],
       "manuscriptRecords": 0,
@@ -8284,9 +8290,11 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-en-aa6a6aa07fd5e274.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-grc-48f223eb0e39c3a6.json"
       ],
       "manuscriptRecords": 0,

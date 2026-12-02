@@ -50524,7 +50524,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-grc-320774bb7237ea9a.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-grc-320774bb7237ea9a.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-en-99d88f4e21e34070.json"
    },
    "localVersions": [
     {
@@ -50536,6 +50537,14 @@
       "urn:cts:greekLit:tlg0032.tlg008.perseus-grc2"
      ],
      "sha256": "320774bb7237ea9a32631d88ba222d4374214113755c9bdf9692da3525ed9323"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-en-99d88f4e21e34070.json",
+     "label": "Traducción humana: Edgar Carew Marchant",
+     "reader": "classics-text-reader.html?work=cts-tlg0032-tlg008&lang=en&edition=99d88f4e21e34070",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg008.perseus-eng2",
+     "sha256": "99d88f4e21e340702591389eeef35bb72f9bc032827c4216b1e9032101d7bff2"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50572,7 +50581,22 @@
     "characters": 36856,
     "bytes": 98407,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-grc-320774bb7237ea9a.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edgar Carew Marchant"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg008.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg008-en-99d88f4e21e34070.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg008-en-e931b564546e8d55.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0032-tlg010",
@@ -50604,7 +50628,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-grc-624e23291a55df69.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-grc-624e23291a55df69.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-en-125479a1a6088aea.json"
    },
    "localVersions": [
     {
@@ -50616,6 +50641,14 @@
       "urn:cts:greekLit:tlg0032.tlg010.perseus-grc2"
      ],
      "sha256": "624e23291a55df6983ee32168a973abf4abc0e8ed9020c49c4733f3b48ca4f74"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-en-125479a1a6088aea.json",
+     "label": "Traducción humana: Edgar Carew Marchant",
+     "reader": "classics-text-reader.html?work=cts-tlg0032-tlg010&lang=en&edition=125479a1a6088aea",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg010.perseus-eng2",
+     "sha256": "125479a1a6088aeaa6c96960220aa5bf6d190ca2d451234a6ddaceb742ed1124"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50652,7 +50685,22 @@
     "characters": 31116,
     "bytes": 82133,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-grc-624e23291a55df69.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edgar Carew Marchant"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg010.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg010-en-125479a1a6088aea.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg010-en-10d969410bed5f92.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0032-tlg011",
@@ -50684,7 +50732,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-grc-9d2d9dd2714c5c89.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-grc-9d2d9dd2714c5c89.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-en-8ca01fce9fa0b057.json"
    },
    "localVersions": [
     {
@@ -50696,6 +50745,14 @@
       "urn:cts:greekLit:tlg0032.tlg011.perseus-grc2"
      ],
      "sha256": "9d2d9dd2714c5c89e2b3af2014c00aae83cf17c7bd4dbe934b7c41261d53098d"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-en-8ca01fce9fa0b057.json",
+     "label": "Traducción humana: Edgar Carew Marchant",
+     "reader": "classics-text-reader.html?work=cts-tlg0032-tlg011&lang=en&edition=8ca01fce9fa0b057",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg011.perseus-eng2",
+     "sha256": "8ca01fce9fa0b0573ba014d5e991b9f3075818e76a275394699a5e5d46cfad7c"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50732,7 +50789,22 @@
     "characters": 23955,
     "bytes": 64303,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-grc-9d2d9dd2714c5c89.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edgar Carew Marchant"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg011.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg011-en-8ca01fce9fa0b057.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg011-en-3845932ce40f600f.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0032-tlg009",
@@ -50764,7 +50836,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-grc-48f223eb0e39c3a6.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-grc-48f223eb0e39c3a6.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-en-aa6a6aa07fd5e274.json"
    },
    "localVersions": [
     {
@@ -50776,6 +50849,14 @@
       "urn:cts:greekLit:tlg0032.tlg009.perseus-grc2"
      ],
      "sha256": "48f223eb0e39c3a6253dfb7b83182b29e632a7c82cfb69a2ec2a4eb63fb0d797"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-en-aa6a6aa07fd5e274.json",
+     "label": "Traducción humana: Edgar Carew Marchant",
+     "reader": "classics-text-reader.html?work=cts-tlg0032-tlg009&lang=en&edition=aa6a6aa07fd5e274",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg009.perseus-eng2",
+     "sha256": "aa6a6aa07fd5e274903937bc9baedb2ec7fcf0ae4c8b857d50c108ce6403bcc6"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50812,7 +50893,22 @@
     "characters": 46853,
     "bytes": 115708,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-grc-48f223eb0e39c3a6.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edgar Carew Marchant"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg009.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg009-en-aa6a6aa07fd5e274.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0032-tlg009-en-459c47202ddedea3.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0032-tlg013",
