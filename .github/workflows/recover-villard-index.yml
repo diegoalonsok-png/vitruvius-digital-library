@@ -1,0 +1,66 @@
+name: Recover verified Villard index without downloading folios again
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/villard-iiif-r2-20261202]
+    paths: ['.github/workflows/recover-villard-index.yml']
+permissions:
+  contents: write
+concurrency:
+  group: recover-villard-index
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/feat/villard-iiif-r2-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet 'boto3>=1.36'
+      - name: Recover the existing verified index and check object metadata
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          import boto3
+          from botocore.config import Config
+          key='villard-honnecourt-fr19093-commons'
+          bucket='vitruvius-bibliotheca'
+          s=boto3.client('s3',endpoint_url='https://4e936bf2c4f185a87075ca506de93e69.r2.cloudflarestorage.com',region_name='auto',aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],config=Config(request_checksum_calculation='when_required',response_checksum_validation='when_required'))
+          raw=s.get_object(Bucket=bucket,Key=f'folios/{key}/indice-folios.json')['Body'].read()
+          d=json.loads(raw)
+          base='https://libros.vitruvius-digital-library.org/folios/'+key+'/'
+          assert d['obra']==key and d['schema']=='vdl-folios-obra-1'
+          assert d['imagenes']==d['imagenesEnLaFuente']==len(d['folios'])==66
+          for n,f in enumerate(d['folios'],1):
+              assert f['imagenDigital']==n and f['imagen']==base+f'f{n:04d}.jpg' and f['miniatura']==base+f't{n:04d}.jpg'
+              for prefix in ('f','t'):
+                  h=s.head_object(Bucket=bucket,Key=f'folios/{key}/{prefix}{n:04d}.jpg')
+                  assert h['ContentLength']>0 and h['ContentType']=='image/jpeg'
+                  if prefix=='f': assert h['Metadata']['sha256']==f['sha256'] and h['ContentLength']==f['bytes']
+          assert s.head_object(Bucket=bucket,Key=f'folios/{key}/original.djvu')['ContentLength']>0
+          out=pathlib.Path('data/r2/folios')/f'{key}.json'
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_bytes(raw)
+          print('Recovered 66 verified folio references without redownloading images')
+          PY
+      - name: Save index without overwriting concurrent changes
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/r2/folios/villard-honnecourt-fr19093-commons.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Recover existing verified Villard R2 index'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin feat/villard-iiif-r2-20261202
+            git rebase FETCH_HEAD
+            if git push origin HEAD:feat/villard-iiif-r2-20261202; then exit 0; fi
+            sleep 5
+          done
+          exit 1
