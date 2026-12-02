@@ -3,6 +3,9 @@ on:
   push:
     branches: [feat/renaissance-iiif-readers-20261202]
     paths: ['.github/workflows/renaissance-folios-r2.yml']
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/renaissance-folios-r2.yml', 'data/r2/folios-fuentes.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   import:
-    if: github.ref == 'refs/heads/feat/renaissance-iiif-readers-20261202'
+    if: (github.ref == 'refs/heads/feat/renaissance-iiif-readers-20261202') || (github.event_name == 'pull_request' && github.head_ref == 'feat/renaissance-iiif-readers-20261202' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
@@ -21,6 +24,8 @@ jobs:
         obra: [serlio-1584, vignola-1607, scamozzi-1615]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: feat/renaissance-iiif-readers-20261202
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,7 +36,8 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           OBRA: ${{ matrix.obra }}
-        run: python scripts/r2-folios-obra.py --obra "$OBRA" --ancho 1800 --miniatura 260
+        run: |
+          if test -s "data/r2/folios/$OBRA.json"; then echo "Existing index; verify below"; else python scripts/r2-folios-obra.py --obra "$OBRA" --ancho 1800 --miniatura 260; fi
       - name: Verify complete R2 index and every image and thumbnail
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -76,5 +82,5 @@ jobs:
           git add "data/r2/folios/$OBRA.json"
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Verify and index R2 folios: $OBRA"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          git pull --rebase origin feat/renaissance-iiif-readers-20261202
+          git push origin HEAD:feat/renaissance-iiif-readers-20261202
