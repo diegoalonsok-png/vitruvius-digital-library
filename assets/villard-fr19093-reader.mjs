@@ -14,11 +14,12 @@ function fromCanvas(c,i){
  return {n:i+1,label:str(c.label),image:root?root+"/full/1800,/0/default.jpg":url,thumb:root?root+"/full/260,/0/default.jpg":url,original:root?root+"/full/full/0/default.jpg":url};
 }
 async function get(url){const r=await fetch(url,{headers:{Accept:"application/json,application/ld+json"},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
-function r2Pages(d){
- if(d.schema!=="vdl-folios-obra-1"||d.obra!==key||!Array.isArray(d.folios)||d.imagenes!==d.imagenesEnLaFuente||d.imagenes!==d.folios.length||d.imagenes<66||d.imagenes>90)throw Error("Índice no completo");
+function r2Pages(d,k){
+ const prefix="https://libros.vitruvius-digital-library.org/folios/"+k+"/";
+ if(d.schema!=="vdl-folios-obra-1"||d.obra!==k||!Array.isArray(d.folios)||d.imagenes!==d.imagenesEnLaFuente||d.imagenes!==d.folios.length||d.imagenes<66||d.imagenes>90||(k.endsWith("-commons")&&d.imagenes!==66))throw Error("Índice no completo");
  return d.folios.map((f,i)=>{
   const n=i+1,num=String(n).padStart(4,"0");
-  if(f.imagenDigital!==n||f.imagen!==base+"f"+num+".jpg"||f.miniatura!==base+"t"+num+".jpg"||!f.sha256)throw Error("Secuencia inválida");
+  if(f.imagenDigital!==n||f.imagen!==prefix+"f"+num+".jpg"||f.miniatura!==prefix+"t"+num+".jpg"||!f.sha256)throw Error("Secuencia inválida");
   return {n,label:f.etiquetaFuente||"Imagen "+n,image:f.imagen,thumb:f.miniatura,original:f.imagen};
  });
 }
@@ -28,8 +29,18 @@ async function start(){
  $("description").textContent="Cuaderno de dibujos de arquitectura, geometría y mecanismos.";
  $("credit").textContent="Source gallica.bnf.fr / Bibliothèque nationale de France, Français 19093. Consultar las condiciones de reutilización de la institución.";
  $("source").href=source;$("manifest").href=manifest;$("original").href=source;
- try{pages=r2Pages(await get("data/r2/folios/"+key+".json"));origin="copia facsimilar verificada en R2";}
- catch(e){$("status").textContent="El índice completo todavía no está disponible. Consulta el ejemplar original en Gallica.";return;}
+ for(const k of [key,key+"-commons"]){
+  try{pages=r2Pages(await get("data/r2/folios/"+k+".json"),k);
+    const study=k.endsWith("-commons");
+    origin=study?"copia de estudio Commons verificada en R2":"copia facsimilar verificada en R2";
+    if(study){$("description").textContent+=" Copia de estudio de resolución limitada (66 caras), no digitalización de alta resolución. Se conserva el orden de la copia.";
+      $("credit").textContent="Bibliothèque nationale de France, Français 19093. Reproducción de estudio vía Wikimedia Commons (2009), identificada como dominio público por Commons.";
+      $("source").href="https://commons.wikimedia.org/wiki/File:Villard_de_Honnecourt.djvu";
+      $("original").href="https://libros.vitruvius-digital-library.org/folios/"+k+"/original.djvu";}
+    break;
+  }catch(e){}
+ }
+ if(!pages.length){$("status").textContent="El índice completo todavía no está disponible. Consulta el ejemplar original en Gallica.";return;}
  $("page").max=pages.length;filter();open(Number(q.get("imagen"))||1,false);
 }
 function filter(){let t=norm($("search").value);filtered=pages.filter(p=>!t||String(p.n)===t||norm("imagen "+p.n)===t||norm(p.label).includes(t));shown=0;$("gallery").replaceChildren();more()}
