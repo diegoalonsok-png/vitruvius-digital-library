@@ -636,13 +636,17 @@ html[data-theme="dark"].front-color-light .research-nav-controls>.research-print
 @media(max-width:480px){.historic-top-inner{width:calc(100% - 28px)}.historic-top-inner .historic-top-links>a{flex:1 1 100%;min-height:53px}}
 /* Notable works only: native, discreet horizontal overflow; preserve card dimensions. */
 .historic-top-collection>.notable-works-scroll{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;min-width:0;max-width:100%;padding:3px 3px 7px;scrollbar-width:thin;scrollbar-color:rgba(185,160,118,.45) transparent;scroll-snap-type:x proximity}
-.historic-top-inner .notable-works-scroll>a{flex:0 0 195px;width:195px;min-width:195px;max-width:none;scroll-snap-align:start}
+.historic-top-inner .notable-works-scroll>a{flex:0 0 auto;width:max-content;min-width:195px;max-width:none;min-height:60px;padding:7px 12px;gap:9px;white-space:nowrap;scroll-snap-align:start}
+.historic-top-inner .notable-works-scroll>a>b{flex:0 0 auto;white-space:nowrap;padding-right:9px}
+.historic-top-inner .notable-works-scroll>a>span{flex:0 0 auto;white-space:nowrap;min-width:max-content}
+.historic-top-inner .notable-works-scroll>a>span>small{white-space:nowrap}
+
 .notable-works-scroll::-webkit-scrollbar{height:5px}
 .notable-works-scroll::-webkit-scrollbar-track{background:transparent}
 .notable-works-scroll::-webkit-scrollbar-thumb{background:rgba(185,160,118,.45);border-radius:10px}
 .notable-works-scroll::-webkit-scrollbar-thumb:hover{background:rgba(185,160,118,.72)}
 .notable-works-scroll:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
-@media(max-width:480px){.historic-top-inner .notable-works-scroll>a{flex:0 0 175px;width:175px;min-width:175px}}
+@media(max-width:480px){.historic-top-inner .notable-works-scroll>a{flex:0 0 auto;width:max-content;min-width:195px;min-height:60px}}
 </style>
   <section class="historic-top-access" aria-labelledby="historic-top-heading">
     <div class="historic-top-inner">
