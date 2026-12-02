@@ -61,6 +61,19 @@
       "rehospedar": false,
       "visorInstitucional": "https://www.deutsche-digitale-bibliothek.de/item/QVD63T4GPDGPXMJ6NEGRRJP2HHJOLVVC",
       "pendiente": "Buscar un ejemplar latino con derechos que permitan alojar las imágenes (1485, 1512 París o 1541 Estrasburgo)."
+    },
+    "villard-honnecourt-fr19093": {
+      "tipo": "iiif",
+      "manifiesto": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b10509412z/manifest.json",
+      "enlaceFuente": "https://gallica.bnf.fr/ark:/12148/btv1b10509412z",
+      "titulo": "Album de dessins et croquis",
+      "autor": "Villard de Honnecourt",
+      "edicion": "Manuscrito, siglo XIII",
+      "lengua": "fr",
+      "institucion": "Bibliothèque nationale de France",
+      "signatura": "Français 19093",
+      "derechos": "Source gallica.bnf.fr / Bibliothèque nationale de France. Réutilisation non commerciale ou dans le cadre d’une publication académique ou scientifique; https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica",
+      "rehospedar": true
     }
   }
 }
