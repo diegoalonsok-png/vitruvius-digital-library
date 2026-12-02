@@ -1,0 +1,91 @@
+name: Villard — copia de estudio de Wikimedia Commons a R2
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/villard-iiif-r2-20261202]
+    paths: ['.github/workflows/import-villard-commons-r2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: villard-commons-r2
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/feat/villard-iiif-r2-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends djvulibre-bin
+          pip install --quiet 'boto3>=1.36' pillow
+      - name: Download and validate all 66 manuscript faces from independent public source
+        run: |
+          python - <<'PY'
+          import pathlib,urllib.request,subprocess,hashlib,json,io,os
+          import boto3
+          from botocore.config import Config
+          from PIL import Image
+          key='villard-honnecourt-fr19093-commons'
+          source='https://commons.wikimedia.org/wiki/File:Villard_de_Honnecourt.djvu'
+          original='https://upload.wikimedia.org/wikipedia/commons/0/00/Villard_de_Honnecourt.djvu'
+          base='https://libros.vitruvius-digital-library.org/folios/'+key+'/'
+          folder=pathlib.Path('/tmp/villard-study');folder.mkdir(exist_ok=True)
+          doc=folder/'original.djvu'
+          with urllib.request.urlopen(urllib.request.Request(original,headers={'User-Agent':'VitruviusDigitalLibrary/1.0 (https://vitruvius-digital-library.org; academic facsimile research)'}),timeout=90) as response:
+              raw=response.read()
+          assert raw.startswith(b'AT&TFORM') and len(raw)>1000000
+          doc.write_bytes(raw)
+          count=int(subprocess.check_output(['djvused',str(doc),'-e','n'],text=True).strip())
+          assert count==66, count
+          rows=[]
+          for n in range(1,count+1):
+              ppm=folder/'page.ppm'
+              subprocess.run(['ddjvu','-format=ppm',f'-page={n}',str(doc),str(ppm)],check=True)
+              with Image.open(ppm) as im:
+                  im=im.convert('RGB')
+                  width,height=im.size
+                  assert width>200 and height>300
+                  image=folder/f'f{n:04d}.jpg';thumb=folder/f't{n:04d}.jpg'
+                  im.save(image,quality=94)
+                  im.thumbnail((260,1000));im.save(thumb,quality=88)
+              data=image.read_bytes()
+              rows.append({'imagenDigital':n,'folio':'','paginaImpresa':'','libro':'','etiquetaFuente':f'Imagen {n} de la copia Commons','imagen':base+image.name,'miniatura':base+thumb.name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'anchoOriginal':width,'altoOriginal':height})
+          bucket='vitruvius-bibliotheca'
+          s=boto3.client('s3',endpoint_url='https://4e936bf2c4f185a87075ca506de93e69.r2.cloudflarestorage.com',region_name='auto',aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],config=Config(request_checksum_calculation='when_required',response_checksum_validation='when_required'))
+          for row in rows:
+              n=row['imagenDigital']
+              for prefix in ['f','t']:
+                  path=folder/f'{prefix}{n:04d}.jpg'
+                  data=path.read_bytes()
+                  object_key=f'folios/{key}/{path.name}'
+                  s.put_object(Bucket=bucket,Key=object_key,Body=data,ContentType='image/jpeg',Metadata={'sha256':hashlib.sha256(data).hexdigest()})
+                  actual=s.get_object(Bucket=bucket,Key=object_key)['Body'].read()
+                  assert actual==data
+                  with Image.open(io.BytesIO(actual)) as im: im.verify()
+          s.put_object(Bucket=bucket,Key=f'folios/{key}/original.djvu',Body=raw,ContentType='image/vnd.djvu')
+          assert s.get_object(Bucket=bucket,Key=f'folios/{key}/original.djvu')['Body'].read()==raw
+          index={'schema':'vdl-folios-obra-1','obra':key,'titulo':'Carnet de Villard de Honnecourt','autor':'Villard de Honnecourt','edicion':'Siglo XIII; copia de estudio digital Commons, 2009','institucion':'Bibliothèque nationale de France','signatura':'Français 19093','fuente':source,'fuenteOriginal':'https://gallica.bnf.fr/ark:/12148/btv1b10509412z','derechos':'Public Domain Mark according to Wikimedia Commons; source BnF.','nota':'Copia de estudio de resolución limitada; no equivale a una nueva digitalización de alta resolución ni reproduce guardas fuera de las 66 vistas.','imagenes':count,'imagenesEnLaFuente':count,'base':base,'folios':rows}
+          body=json.dumps(index,ensure_ascii=False,indent=2).encode()
+          s.put_object(Bucket=bucket,Key=f'folios/{key}/indice-folios.json',Body=body,ContentType='application/json')
+          assert s.get_object(Bucket=bucket,Key=f'folios/{key}/indice-folios.json')['Body'].read()==body
+          out=pathlib.Path('data/r2/folios')/f'{key}.json'
+          out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(body)
+          print('Verified 66 images + 66 thumbnails and source DjVu')
+          PY
+      - name: Preserve verified index only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/r2/folios/villard-honnecourt-fr19093-commons.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Verified 66 Villard study images in R2; retain source provenance'
+            git push origin HEAD:feat/villard-iiif-r2-20261202
+          fi
