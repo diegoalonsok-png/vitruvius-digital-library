@@ -1,0 +1,3376 @@
+{
+  "status": "candidate_anchors_only_not_certified",
+  "pdf": "V297-EN-working-2026-12-02.pdf",
+  "sha256": "6f4f2a462c17bd05ca44c7c5a4f087b73372f77535c1df5094633d9fee2164ea",
+  "pages": 1054,
+  "source_page_ranges": 774,
+  "method": "Unique normalized first 70 alphanumeric characters within approximate book boundaries; partial cross-page anchor allowed. Opening anchors only, not full passage equivalence. Unmatched and ambiguous entries retained.",
+  "counts": {
+    "loci": 731,
+    "both_unique": 477,
+    "unique_fields": 1134,
+    "ambiguous_fields": 8,
+    "unmatched_fields": 320
+  },
+  "loci": [
+    {
+      "locus": "1.praef.1",
+      "latin": 225,
+      "translation": 225
+    },
+    {
+      "locus": "1.praef.2",
+      "latin": 227,
+      "translation": 228
+    },
+    {
+      "locus": "1.praef.3",
+      "translation": 230
+    },
+    {
+      "locus": "1.1.1",
+      "latin": 233,
+      "translation": 233
+    },
+    {
+      "locus": "1.1.2",
+      "latin": 235,
+      "translation": 236
+    },
+    {
+      "locus": "1.1.3",
+      "latin": 237,
+      "translation": 237
+    },
+    {
+      "locus": "1.1.4",
+      "latin": 240,
+      "translation": 240
+    },
+    {
+      "locus": "1.1.5",
+      "latin": 242,
+      "translation": 242
+    },
+    {
+      "locus": "1.1.6",
+      "translation": 245
+    },
+    {
+      "locus": "1.1.7",
+      "translation": 248
+    },
+    {
+      "locus": "1.1.8",
+      "latin": 250,
+      "translation": 250
+    },
+    {
+      "locus": "1.1.9",
+      "latin": 252,
+      "translation": 252
+    },
+    {
+      "locus": "1.1.10",
+      "latin": 254,
+      "translation": 255
+    },
+    {
+      "locus": "1.1.11",
+      "latin": 257
+    },
+    {
+      "locus": "1.1.12",
+      "latin": 258
+    },
+    {
+      "locus": "1.1.13",
+      "latin": 260,
+      "translation": 260
+    },
+    {
+      "locus": "1.1.14",
+      "latin": 262,
+      "translation": 263
+    },
+    {
+      "locus": "1.1.15",
+      "latin": 264,
+      "translation": 264
+    },
+    {
+      "locus": "1.1.16",
+      "latin": 266,
+      "translation": 267
+    },
+    {
+      "locus": "1.1.17",
+      "latin": 268,
+      "translation": 269
+    },
+    {
+      "locus": "1.1.18",
+      "latin": 271,
+      "translation": 271
+    },
+    {
+      "locus": "1.2.1",
+      "latin": 274,
+      "translation": 274
+    },
+    {
+      "locus": "1.2.2",
+      "latin": 276,
+      "translation": 277
+    },
+    {
+      "locus": "1.2.3",
+      "latin": 279,
+      "translation": 280
+    },
+    {
+      "locus": "1.2.4",
+      "latin": 281
+    },
+    {
+      "locus": "1.2.5",
+      "latin": 283,
+      "translation": 284
+    },
+    {
+      "locus": "1.2.6"
+    },
+    {
+      "locus": "1.2.7",
+      "latin": 289
+    },
+    {
+      "locus": "1.2.8",
+      "latin_candidates": [
+        291,
+        292
+      ],
+      "translation_candidates": [
+        291,
+        292
+      ]
+    },
+    {
+      "locus": "1.2.9",
+      "latin": 292,
+      "translation": 292
+    },
+    {
+      "locus": "1.3.1",
+      "translation": 296
+    },
+    {
+      "locus": "1.3.2"
+    },
+    {
+      "locus": "1.4.1",
+      "latin": 302,
+      "translation": 302
+    },
+    {
+      "locus": "1.4.2",
+      "latin": 304,
+      "translation": 304
+    },
+    {
+      "locus": "1.4.3"
+    },
+    {
+      "locus": "1.4.4",
+      "latin": 307,
+      "translation": 307
+    },
+    {
+      "locus": "1.4.5",
+      "latin": 309,
+      "translation": 309
+    },
+    {
+      "locus": "1.4.6",
+      "latin": 310,
+      "translation": 311
+    },
+    {
+      "locus": "1.4.7",
+      "latin": 312,
+      "translation": 312
+    },
+    {
+      "locus": "1.4.8",
+      "latin": 314,
+      "translation": 314
+    },
+    {
+      "locus": "1.4.9",
+      "latin": 315,
+      "translation": 315
+    },
+    {
+      "locus": "1.4.10",
+      "translation": 319
+    },
+    {
+      "locus": "1.4.11",
+      "latin": 321,
+      "translation": 321
+    },
+    {
+      "locus": "1.4.12",
+      "translation": 324
+    },
+    {
+      "locus": "1.5.1",
+      "latin": 328,
+      "translation": 328
+    },
+    {
+      "locus": "1.5.2",
+      "latin": 330,
+      "translation": 330
+    },
+    {
+      "locus": "1.5.3",
+      "latin": 332,
+      "translation": 332
+    },
+    {
+      "locus": "1.5.4",
+      "latin": 334,
+      "translation": 334
+    },
+    {
+      "locus": "1.5.5",
+      "latin": 336,
+      "translation": 336
+    },
+    {
+      "locus": "1.5.6",
+      "latin": 338,
+      "translation": 338
+    },
+    {
+      "locus": "1.5.7",
+      "latin": 340,
+      "translation": 340
+    },
+    {
+      "locus": "1.5.8"
+    },
+    {
+      "locus": "1.6.1",
+      "latin": 346,
+      "translation": 346
+    },
+    {
+      "locus": "1.6.2"
+    },
+    {
+      "locus": "1.6.3",
+      "translation": 351
+    },
+    {
+      "locus": "1.6.4",
+      "latin": 353,
+      "translation": 353
+    },
+    {
+      "locus": "1.6.5",
+      "latin": 356,
+      "translation": 356
+    },
+    {
+      "locus": "1.6.6",
+      "latin": 358,
+      "translation": 358
+    },
+    {
+      "locus": "1.6.7",
+      "latin": 361,
+      "translation": 361
+    },
+    {
+      "locus": "1.6.8",
+      "latin": 363,
+      "translation": 364
+    },
+    {
+      "locus": "1.6.9",
+      "latin": 366,
+      "translation": 366
+    },
+    {
+      "locus": "1.6.10",
+      "translation": 369
+    },
+    {
+      "locus": "1.6.11",
+      "latin": 369,
+      "translation": 369
+    },
+    {
+      "locus": "1.6.12",
+      "latin": 372
+    },
+    {
+      "locus": "1.6.13",
+      "latin": 375,
+      "translation": 376
+    },
+    {
+      "locus": "1.7.1",
+      "latin": 380,
+      "translation": 380
+    },
+    {
+      "locus": "1.7.2"
+    },
+    {
+      "locus": "2.praef.1",
+      "latin": 387
+    },
+    {
+      "locus": "2.praef.2",
+      "latin": 391,
+      "translation": 391
+    },
+    {
+      "locus": "2.praef.3",
+      "latin": 394,
+      "translation": 394
+    },
+    {
+      "locus": "2.praef.4",
+      "latin": 396,
+      "translation": 397
+    },
+    {
+      "locus": "2.praef.5"
+    },
+    {
+      "locus": "2.1.1",
+      "latin": 402,
+      "translation": 402
+    },
+    {
+      "locus": "2.1.2",
+      "latin": 404
+    },
+    {
+      "locus": "2.1.3",
+      "latin": 408,
+      "translation": 408
+    },
+    {
+      "locus": "2.1.4",
+      "latin": 409,
+      "translation": 410
+    },
+    {
+      "locus": "2.1.5",
+      "latin": 411,
+      "translation": 412
+    },
+    {
+      "locus": "2.1.6",
+      "translation": 413
+    },
+    {
+      "locus": "2.1.7",
+      "latin": 415,
+      "translation": 415
+    },
+    {
+      "locus": "2.1.8",
+      "latin": 417,
+      "translation": 417
+    },
+    {
+      "locus": "2.1.9",
+      "latin": 419,
+      "translation": 419
+    },
+    {
+      "locus": "2.2.1",
+      "latin": 422
+    },
+    {
+      "locus": "2.2.2",
+      "latin": 423,
+      "translation": 424
+    },
+    {
+      "locus": "2.3.1",
+      "latin": 426
+    },
+    {
+      "locus": "2.3.2",
+      "latin": 427,
+      "translation": 427
+    },
+    {
+      "locus": "2.3.3",
+      "translation": 429
+    },
+    {
+      "locus": "2.3.4",
+      "translation": 430
+    },
+    {
+      "locus": "2.4.1",
+      "latin": 431
+    },
+    {
+      "locus": "2.4.2",
+      "translation": 432
+    },
+    {
+      "locus": "2.4.3",
+      "latin": 433,
+      "translation_candidates": [
+        433,
+        434
+      ]
+    },
+    {
+      "locus": "2.5.1",
+      "latin": 435,
+      "translation_candidates": [
+        435,
+        436
+      ]
+    },
+    {
+      "locus": "2.5.2",
+      "translation": 436
+    },
+    {
+      "locus": "2.5.3",
+      "latin": 437,
+      "translation": 437
+    },
+    {
+      "locus": "2.6.1"
+    },
+    {
+      "locus": "2.6.2",
+      "latin": 440,
+      "translation": 440
+    },
+    {
+      "locus": "2.6.3",
+      "latin": 440,
+      "translation": 441
+    },
+    {
+      "locus": "2.6.4",
+      "latin": 441,
+      "translation": 441
+    },
+    {
+      "locus": "2.6.5",
+      "latin": 442,
+      "translation": 442
+    },
+    {
+      "locus": "2.6.6",
+      "latin": 442
+    },
+    {
+      "locus": "2.7.1",
+      "latin": 445,
+      "translation": 445
+    },
+    {
+      "locus": "2.7.2",
+      "latin": 445,
+      "translation": 446
+    },
+    {
+      "locus": "2.7.3",
+      "translation": 446
+    },
+    {
+      "locus": "2.7.4",
+      "latin": 447,
+      "translation": 447
+    },
+    {
+      "locus": "2.7.5",
+      "latin": 447,
+      "translation": 448
+    },
+    {
+      "locus": "2.8.1",
+      "latin": 450,
+      "translation": 450
+    },
+    {
+      "locus": "2.8.2",
+      "latin": 450,
+      "translation": 451
+    },
+    {
+      "locus": "2.8.3",
+      "latin": 451,
+      "translation": 451
+    },
+    {
+      "locus": "2.8.4",
+      "latin": 451,
+      "translation": 452
+    },
+    {
+      "locus": "2.8.5",
+      "latin": 452,
+      "translation": 452
+    },
+    {
+      "locus": "2.8.6",
+      "latin": 453,
+      "translation": 453
+    },
+    {
+      "locus": "2.8.7",
+      "latin": 453,
+      "translation": 454
+    },
+    {
+      "locus": "2.8.8",
+      "latin": 454,
+      "translation": 454
+    },
+    {
+      "locus": "2.8.9",
+      "latin": 455,
+      "translation": 455
+    },
+    {
+      "locus": "2.8.10",
+      "latin": 456,
+      "translation": 456
+    },
+    {
+      "locus": "2.8.11",
+      "translation": 457
+    },
+    {
+      "locus": "2.8.12",
+      "latin": 458
+    },
+    {
+      "locus": "2.8.13",
+      "latin": 459,
+      "translation": 459
+    },
+    {
+      "locus": "2.8.14",
+      "latin": 459,
+      "translation_candidates": [
+        459,
+        460
+      ]
+    },
+    {
+      "locus": "2.8.15",
+      "latin": 460,
+      "translation_candidates": [
+        460,
+        461
+      ]
+    },
+    {
+      "locus": "2.8.16",
+      "latin": 461,
+      "translation": 461
+    },
+    {
+      "locus": "2.8.17",
+      "latin": 461,
+      "translation": 462
+    },
+    {
+      "locus": "2.8.18",
+      "latin": 462,
+      "translation": 463
+    },
+    {
+      "locus": "2.8.19",
+      "latin": 463
+    },
+    {
+      "locus": "2.8.20",
+      "latin": 464,
+      "translation": 464
+    },
+    {
+      "locus": "2.9.1",
+      "translation": 467
+    },
+    {
+      "locus": "2.9.2",
+      "translation": 468
+    },
+    {
+      "locus": "2.9.3",
+      "latin": 468
+    },
+    {
+      "locus": "2.9.4",
+      "latin": 468,
+      "translation": 469
+    },
+    {
+      "locus": "2.9.5",
+      "latin": 469
+    },
+    {
+      "locus": "2.9.6",
+      "latin": 470
+    },
+    {
+      "locus": "2.9.7",
+      "latin": 470,
+      "translation": 470
+    },
+    {
+      "locus": "2.9.8",
+      "latin": 471
+    },
+    {
+      "locus": "2.9.9",
+      "translation_candidates": [
+        471,
+        472
+      ]
+    },
+    {
+      "locus": "2.9.10",
+      "translation": 472
+    },
+    {
+      "locus": "2.9.11",
+      "latin": 472,
+      "translation": 473
+    },
+    {
+      "locus": "2.9.12",
+      "latin": 473
+    },
+    {
+      "locus": "2.9.13",
+      "latin": 474,
+      "translation": 474
+    },
+    {
+      "locus": "2.9.14",
+      "translation": 475
+    },
+    {
+      "locus": "2.9.15",
+      "latin": 475
+    },
+    {
+      "locus": "2.9.16"
+    },
+    {
+      "locus": "2.9.17",
+      "latin": 477,
+      "translation": 477
+    },
+    {
+      "locus": "2.10.1"
+    },
+    {
+      "locus": "2.10.2"
+    },
+    {
+      "locus": "2.10.3"
+    },
+    {
+      "locus": "3.praef.1",
+      "latin": 483
+    },
+    {
+      "locus": "3.praef.2",
+      "latin": 484,
+      "translation": 484
+    },
+    {
+      "locus": "3.praef.3",
+      "latin": 485,
+      "translation": 486
+    },
+    {
+      "locus": "3.praef.4",
+      "latin": 486
+    },
+    {
+      "locus": "3.1.1",
+      "latin": 488,
+      "translation": 488
+    },
+    {
+      "locus": "3.1.2",
+      "latin": 488,
+      "translation": 488
+    },
+    {
+      "locus": "3.1.3",
+      "latin": 489
+    },
+    {
+      "locus": "3.1.4",
+      "latin": 492,
+      "translation": 492
+    },
+    {
+      "locus": "3.1.5",
+      "latin": 493,
+      "translation": 493
+    },
+    {
+      "locus": "3.1.6",
+      "latin": 493,
+      "translation": 494
+    },
+    {
+      "locus": "3.1.7",
+      "latin": 494,
+      "translation": 495
+    },
+    {
+      "locus": "3.1.8",
+      "latin": 495
+    },
+    {
+      "locus": "3.1.9",
+      "latin": 496,
+      "translation": 496
+    },
+    {
+      "locus": "3.2.1",
+      "translation": 498
+    },
+    {
+      "locus": "3.2.2",
+      "latin": 498,
+      "translation": 498
+    },
+    {
+      "locus": "3.2.3",
+      "latin": 499,
+      "translation": 499
+    },
+    {
+      "locus": "3.2.4",
+      "latin": 499,
+      "translation": 499
+    },
+    {
+      "locus": "3.2.5",
+      "latin": 499,
+      "translation": 500
+    },
+    {
+      "locus": "3.2.6",
+      "latin": 500,
+      "translation": 500
+    },
+    {
+      "locus": "3.2.7",
+      "latin": 500,
+      "translation": 500
+    },
+    {
+      "locus": "3.2.8",
+      "latin": 501,
+      "translation": 501
+    },
+    {
+      "locus": "3.3.1",
+      "latin": 503
+    },
+    {
+      "locus": "3.3.2",
+      "latin": 503,
+      "translation": 504
+    },
+    {
+      "locus": "3.3.3",
+      "latin": 504,
+      "translation": 504
+    },
+    {
+      "locus": "3.3.4",
+      "latin": 504,
+      "translation": 504
+    },
+    {
+      "locus": "3.3.5",
+      "latin": 504,
+      "translation": 504
+    },
+    {
+      "locus": "3.3.6",
+      "latin": 505,
+      "translation": 505
+    },
+    {
+      "locus": "3.3.7",
+      "latin": 505,
+      "translation": 506
+    },
+    {
+      "locus": "3.3.8",
+      "latin": 506,
+      "translation": 506
+    },
+    {
+      "locus": "3.3.9",
+      "latin": 507,
+      "translation": 507
+    },
+    {
+      "locus": "3.3.10",
+      "latin": 507,
+      "translation": 508
+    },
+    {
+      "locus": "3.3.11",
+      "latin": 508,
+      "translation": 508
+    },
+    {
+      "locus": "3.3.12",
+      "latin": 509,
+      "translation": 509
+    },
+    {
+      "locus": "3.3.13",
+      "latin": 510,
+      "translation": 511
+    },
+    {
+      "locus": "3.4.1",
+      "latin": 513,
+      "translation": 513
+    },
+    {
+      "locus": "3.4.2",
+      "latin": 514
+    },
+    {
+      "locus": "3.4.3",
+      "latin": 514,
+      "translation": 515
+    },
+    {
+      "locus": "3.4.4",
+      "latin": 515
+    },
+    {
+      "locus": "3.4.5",
+      "latin": 517,
+      "translation": 517
+    },
+    {
+      "locus": "3.5.1",
+      "latin": 519,
+      "translation": 519
+    },
+    {
+      "locus": "3.5.2",
+      "latin": 519,
+      "translation": 519
+    },
+    {
+      "locus": "3.5.3",
+      "latin": 520,
+      "translation": 520
+    },
+    {
+      "locus": "3.5.4",
+      "latin": 521,
+      "translation": 521
+    },
+    {
+      "locus": "3.5.5",
+      "latin": 521,
+      "translation": 522
+    },
+    {
+      "locus": "3.5.6",
+      "latin": 523,
+      "translation": 523
+    },
+    {
+      "locus": "3.5.7",
+      "latin": 524,
+      "translation": 524
+    },
+    {
+      "locus": "3.5.8",
+      "latin": 525,
+      "translation": 525
+    },
+    {
+      "locus": "3.5.9",
+      "latin": 525,
+      "translation": 526
+    },
+    {
+      "locus": "3.5.10",
+      "latin": 526,
+      "translation": 526
+    },
+    {
+      "locus": "3.5.11",
+      "latin": 526,
+      "translation": 526
+    },
+    {
+      "locus": "3.5.12",
+      "latin": 527,
+      "translation": 527
+    },
+    {
+      "locus": "3.5.13",
+      "latin": 527,
+      "translation": 527
+    },
+    {
+      "locus": "3.5.14",
+      "latin": 528
+    },
+    {
+      "locus": "3.5.15",
+      "latin": 528
+    },
+    {
+      "locus": "4.praef.1",
+      "latin": 532,
+      "translation": 532
+    },
+    {
+      "locus": "4.praef.2",
+      "latin": 533,
+      "translation": 533
+    },
+    {
+      "locus": "4.1.1",
+      "latin": 534,
+      "translation": 534
+    },
+    {
+      "locus": "4.1.2",
+      "latin": 534,
+      "translation": 534
+    },
+    {
+      "locus": "4.1.3",
+      "latin": 534,
+      "translation": 534
+    },
+    {
+      "locus": "4.1.4",
+      "latin": 535
+    },
+    {
+      "locus": "4.1.5",
+      "latin": 535,
+      "translation": 536
+    },
+    {
+      "locus": "4.1.6",
+      "latin": 536,
+      "translation": 536
+    },
+    {
+      "locus": "4.1.7",
+      "latin": 536,
+      "translation": 536
+    },
+    {
+      "locus": "4.1.8",
+      "latin": 537,
+      "translation": 537
+    },
+    {
+      "locus": "4.1.9",
+      "latin": 537
+    },
+    {
+      "locus": "4.1.10",
+      "latin": 538,
+      "translation": 538
+    },
+    {
+      "locus": "4.1.11",
+      "latin": 538,
+      "translation": 539
+    },
+    {
+      "locus": "4.1.12",
+      "latin": 539,
+      "translation": 539
+    },
+    {
+      "locus": "4.2.1",
+      "latin": 541,
+      "translation": 541
+    },
+    {
+      "locus": "4.2.2",
+      "latin": 541,
+      "translation": 542
+    },
+    {
+      "locus": "4.2.3",
+      "latin": 542,
+      "translation": 542
+    },
+    {
+      "locus": "4.2.4",
+      "latin": 542,
+      "translation": 543
+    },
+    {
+      "locus": "4.2.5",
+      "latin": 544,
+      "translation": 544
+    },
+    {
+      "locus": "4.2.6",
+      "latin": 544,
+      "translation": 544
+    },
+    {
+      "locus": "4.3.1",
+      "latin": 546,
+      "translation": 546
+    },
+    {
+      "locus": "4.3.2",
+      "latin_candidates": [
+        546,
+        547
+      ],
+      "translation": 547
+    },
+    {
+      "locus": "4.3.3",
+      "latin": 548,
+      "translation": 548
+    },
+    {
+      "locus": "4.3.4",
+      "latin": 548,
+      "translation": 548
+    },
+    {
+      "locus": "4.3.5",
+      "latin": 549
+    },
+    {
+      "locus": "4.3.6",
+      "latin": 549,
+      "translation": 550
+    },
+    {
+      "locus": "4.3.7",
+      "latin": 550,
+      "translation": 550
+    },
+    {
+      "locus": "4.3.8",
+      "latin": 550,
+      "translation": 550
+    },
+    {
+      "locus": "4.3.9",
+      "latin": 551
+    },
+    {
+      "locus": "4.3.10",
+      "latin": 551
+    },
+    {
+      "locus": "4.4.1",
+      "latin": 553,
+      "translation": 553
+    },
+    {
+      "locus": "4.4.2",
+      "latin": 553,
+      "translation": 553
+    },
+    {
+      "locus": "4.4.3",
+      "translation": 554
+    },
+    {
+      "locus": "4.4.4",
+      "latin": 554,
+      "translation": 554
+    },
+    {
+      "locus": "4.5.1",
+      "latin": 556,
+      "translation": 556
+    },
+    {
+      "locus": "4.5.2",
+      "latin": 556,
+      "translation": 556
+    },
+    {
+      "locus": "4.6.1",
+      "latin": 558
+    },
+    {
+      "locus": "4.6.2",
+      "latin": 559,
+      "translation": 559
+    },
+    {
+      "locus": "4.6.3",
+      "latin": 559,
+      "translation": 559
+    },
+    {
+      "locus": "4.6.4",
+      "latin": 560,
+      "translation": 560
+    },
+    {
+      "locus": "4.6.5"
+    },
+    {
+      "locus": "4.6.6",
+      "translation": 561
+    },
+    {
+      "locus": "4.7.1",
+      "latin": 562,
+      "translation": 562
+    },
+    {
+      "locus": "4.7.2",
+      "latin": 562,
+      "translation": 562
+    },
+    {
+      "locus": "4.7.3",
+      "translation": 563
+    },
+    {
+      "locus": "4.7.4",
+      "latin": 563,
+      "translation": 563
+    },
+    {
+      "locus": "4.7.5",
+      "latin": 563,
+      "translation": 563
+    },
+    {
+      "locus": "4.8.1",
+      "latin": 566,
+      "translation": 566
+    },
+    {
+      "locus": "4.8.2",
+      "latin": 566,
+      "translation": 566
+    },
+    {
+      "locus": "4.8.3",
+      "latin": 567,
+      "translation": 567
+    },
+    {
+      "locus": "4.8.4",
+      "latin": 567
+    },
+    {
+      "locus": "4.8.5",
+      "latin": 567,
+      "translation": 567
+    },
+    {
+      "locus": "4.8.6",
+      "latin": 568,
+      "translation": 568
+    },
+    {
+      "locus": "4.8.7",
+      "latin": 568,
+      "translation": 568
+    },
+    {
+      "locus": "4.9.1"
+    },
+    {
+      "locus": "5.praef.1",
+      "latin": 571,
+      "translation": 571
+    },
+    {
+      "locus": "5.praef.2"
+    },
+    {
+      "locus": "5.praef.3",
+      "latin": 572
+    },
+    {
+      "locus": "5.praef.4",
+      "latin": 573,
+      "translation": 573
+    },
+    {
+      "locus": "5.praef.5",
+      "latin": 574,
+      "translation": 574
+    },
+    {
+      "locus": "5.1.1",
+      "latin": 576,
+      "translation": 576
+    },
+    {
+      "locus": "5.1.2",
+      "latin": 576,
+      "translation": 576
+    },
+    {
+      "locus": "5.1.3",
+      "latin": 576,
+      "translation": 577
+    },
+    {
+      "locus": "5.1.4",
+      "latin": 577,
+      "translation": 577
+    },
+    {
+      "locus": "5.1.5",
+      "latin": 577,
+      "translation": 577
+    },
+    {
+      "locus": "5.1.6",
+      "latin": 578,
+      "translation": 578
+    },
+    {
+      "locus": "5.1.7",
+      "latin": 578,
+      "translation": 579
+    },
+    {
+      "locus": "5.1.8",
+      "latin": 579,
+      "translation": 579
+    },
+    {
+      "locus": "5.1.9",
+      "latin": 579,
+      "translation": 580
+    },
+    {
+      "locus": "5.1.10",
+      "latin": 580,
+      "translation": 580
+    },
+    {
+      "locus": "5.2.1",
+      "latin": 582,
+      "translation": 582
+    },
+    {
+      "locus": "5.2.2",
+      "latin": 582,
+      "translation": 582
+    },
+    {
+      "locus": "5.3.1",
+      "latin": 583,
+      "translation": 583
+    },
+    {
+      "locus": "5.3.2",
+      "latin": 583,
+      "translation": 583
+    },
+    {
+      "locus": "5.3.3",
+      "latin": 583,
+      "translation": 584
+    },
+    {
+      "locus": "5.3.4",
+      "latin": 584,
+      "translation": 584
+    },
+    {
+      "locus": "5.3.5",
+      "latin": 584,
+      "translation": 584
+    },
+    {
+      "locus": "5.3.6"
+    },
+    {
+      "locus": "5.3.7",
+      "translation": 585
+    },
+    {
+      "locus": "5.3.8",
+      "latin": 585,
+      "translation": 585
+    },
+    {
+      "locus": "5.4.1"
+    },
+    {
+      "locus": "5.4.2"
+    },
+    {
+      "locus": "5.4.3",
+      "latin": 588
+    },
+    {
+      "locus": "5.4.4",
+      "latin": 588,
+      "translation": 588
+    },
+    {
+      "locus": "5.4.5",
+      "latin": 589,
+      "translation": 589
+    },
+    {
+      "locus": "5.4.6",
+      "latin": 589
+    },
+    {
+      "locus": "5.4.7",
+      "latin": 590
+    },
+    {
+      "locus": "5.4.8",
+      "latin": 590,
+      "translation": 590
+    },
+    {
+      "locus": "5.4.9",
+      "latin": 591,
+      "translation": 591
+    },
+    {
+      "locus": "5.5.1",
+      "translation": 592
+    },
+    {
+      "locus": "5.5.2",
+      "latin": 593,
+      "translation": 593
+    },
+    {
+      "locus": "5.5.3",
+      "latin": 593,
+      "translation": 593
+    },
+    {
+      "locus": "5.5.4",
+      "latin": 593,
+      "translation": 594
+    },
+    {
+      "locus": "5.5.5",
+      "latin": 594,
+      "translation": 594
+    },
+    {
+      "locus": "5.5.6",
+      "latin": 594,
+      "translation": 594
+    },
+    {
+      "locus": "5.5.7",
+      "latin": 595,
+      "translation": 595
+    },
+    {
+      "locus": "5.5.8",
+      "latin": 595,
+      "translation": 595
+    },
+    {
+      "locus": "5.6.1",
+      "latin": 597
+    },
+    {
+      "locus": "5.6.2",
+      "translation": 598
+    },
+    {
+      "locus": "5.6.3",
+      "latin": 599
+    },
+    {
+      "locus": "5.6.4",
+      "latin": 599,
+      "translation": 599
+    },
+    {
+      "locus": "5.6.5",
+      "latin": 599,
+      "translation": 600
+    },
+    {
+      "locus": "5.6.6",
+      "translation": 600
+    },
+    {
+      "locus": "5.6.7"
+    },
+    {
+      "locus": "5.6.8",
+      "latin": 602
+    },
+    {
+      "locus": "5.6.9",
+      "latin": 602,
+      "translation": 602
+    },
+    {
+      "locus": "5.7.1",
+      "latin": 604,
+      "translation": 604
+    },
+    {
+      "locus": "5.7.2",
+      "latin": 605,
+      "translation": 605
+    },
+    {
+      "locus": "5.8.1",
+      "latin": 606,
+      "translation": 606
+    },
+    {
+      "locus": "5.8.2",
+      "latin": 606,
+      "translation": 607
+    },
+    {
+      "locus": "5.9.1",
+      "latin": 608,
+      "translation": 608
+    },
+    {
+      "locus": "5.9.2",
+      "latin": 609,
+      "translation": 609
+    },
+    {
+      "locus": "5.9.3",
+      "latin": 609,
+      "translation": 609
+    },
+    {
+      "locus": "5.9.4",
+      "translation": 610
+    },
+    {
+      "locus": "5.9.5",
+      "latin": 611,
+      "translation": 611
+    },
+    {
+      "locus": "5.9.6",
+      "latin": 611,
+      "translation": 612
+    },
+    {
+      "locus": "5.9.7",
+      "latin": 612,
+      "translation": 612
+    },
+    {
+      "locus": "5.9.8",
+      "latin": 613,
+      "translation": 613
+    },
+    {
+      "locus": "5.9.9",
+      "latin": 613,
+      "translation": 614
+    },
+    {
+      "locus": "5.10.1",
+      "latin": 615
+    },
+    {
+      "locus": "5.10.2",
+      "latin": 615
+    },
+    {
+      "locus": "5.10.3",
+      "latin": 616,
+      "translation": 617
+    },
+    {
+      "locus": "5.10.4",
+      "translation": 618
+    },
+    {
+      "locus": "5.10.5",
+      "latin": 618,
+      "translation": 618
+    },
+    {
+      "locus": "5.11.1",
+      "latin": 620,
+      "translation": 620
+    },
+    {
+      "locus": "5.11.2",
+      "latin": 620,
+      "translation": 621
+    },
+    {
+      "locus": "5.11.3",
+      "latin": 621,
+      "translation": 622
+    },
+    {
+      "locus": "5.11.4",
+      "latin": 622,
+      "translation": 622
+    },
+    {
+      "locus": "5.12.1",
+      "latin": 624,
+      "translation": 624
+    },
+    {
+      "locus": "5.12.2",
+      "latin": 624,
+      "translation": 624
+    },
+    {
+      "locus": "5.12.3",
+      "translation": 625
+    },
+    {
+      "locus": "5.12.4",
+      "latin": 627,
+      "translation": 627
+    },
+    {
+      "locus": "5.12.5",
+      "latin": 627,
+      "translation": 627
+    },
+    {
+      "locus": "5.12.6",
+      "translation": 628
+    },
+    {
+      "locus": "5.12.7",
+      "latin": 629,
+      "translation": 629
+    },
+    {
+      "locus": "6.praef.1",
+      "latin": 631,
+      "translation": 631
+    },
+    {
+      "locus": "6.praef.2",
+      "latin": 632,
+      "translation": 632
+    },
+    {
+      "locus": "6.praef.3",
+      "latin": 632,
+      "translation": 633
+    },
+    {
+      "locus": "6.praef.4",
+      "translation": 633
+    },
+    {
+      "locus": "6.praef.5",
+      "latin": 634,
+      "translation": 634
+    },
+    {
+      "locus": "6.praef.6",
+      "latin": 635
+    },
+    {
+      "locus": "6.praef.7",
+      "latin": 636,
+      "translation": 636
+    },
+    {
+      "locus": "6.1.1",
+      "latin": 638
+    },
+    {
+      "locus": "6.1.2",
+      "translation": 639
+    },
+    {
+      "locus": "6.1.3",
+      "latin": 639,
+      "translation": 639
+    },
+    {
+      "locus": "6.1.4",
+      "latin": 640,
+      "translation": 640
+    },
+    {
+      "locus": "6.1.5",
+      "latin": 640,
+      "translation": 641
+    },
+    {
+      "locus": "6.1.6",
+      "latin": 641,
+      "translation": 641
+    },
+    {
+      "locus": "6.1.7",
+      "latin": 642,
+      "translation": 642
+    },
+    {
+      "locus": "6.1.8",
+      "translation": 643
+    },
+    {
+      "locus": "6.1.9",
+      "latin": 643,
+      "translation": 644
+    },
+    {
+      "locus": "6.1.10",
+      "translation": 644
+    },
+    {
+      "locus": "6.1.11",
+      "latin": 645,
+      "translation": 645
+    },
+    {
+      "locus": "6.1.12",
+      "latin": 646,
+      "translation": 647
+    },
+    {
+      "locus": "6.2.1",
+      "latin": 649,
+      "translation": 649
+    },
+    {
+      "locus": "6.2.2",
+      "latin": 649,
+      "translation": 650
+    },
+    {
+      "locus": "6.2.3"
+    },
+    {
+      "locus": "6.2.4",
+      "latin": 651,
+      "translation": 651
+    },
+    {
+      "locus": "6.2.5",
+      "latin": 651
+    },
+    {
+      "locus": "6.3.1"
+    },
+    {
+      "locus": "6.3.2",
+      "latin": 654,
+      "translation": 654
+    },
+    {
+      "locus": "6.3.3",
+      "latin": 655
+    },
+    {
+      "locus": "6.3.4",
+      "latin": 655,
+      "translation": 655
+    },
+    {
+      "locus": "6.3.5",
+      "latin": 656,
+      "translation": 656
+    },
+    {
+      "locus": "6.3.6",
+      "latin": 657,
+      "translation": 657
+    },
+    {
+      "locus": "6.3.7",
+      "latin": 657,
+      "translation": 658
+    },
+    {
+      "locus": "6.3.8",
+      "translation": 658
+    },
+    {
+      "locus": "6.3.9",
+      "latin": 659,
+      "translation": 659
+    },
+    {
+      "locus": "6.3.10",
+      "translation": 660
+    },
+    {
+      "locus": "6.3.11",
+      "translation": 660
+    },
+    {
+      "locus": "6.4.1",
+      "translation": 662
+    },
+    {
+      "locus": "6.4.2",
+      "latin": 662,
+      "translation": 663
+    },
+    {
+      "locus": "6.5.1",
+      "latin": 664,
+      "translation": 664
+    },
+    {
+      "locus": "6.5.2",
+      "latin": 665,
+      "translation": 665
+    },
+    {
+      "locus": "6.5.3",
+      "latin": 666,
+      "translation": 666
+    },
+    {
+      "locus": "6.6.1",
+      "latin": 668
+    },
+    {
+      "locus": "6.6.2",
+      "latin": 668,
+      "translation": 669
+    },
+    {
+      "locus": "6.6.3",
+      "latin": 669,
+      "translation": 669
+    },
+    {
+      "locus": "6.6.4",
+      "latin": 670,
+      "translation": 670
+    },
+    {
+      "locus": "6.6.5",
+      "latin": 670,
+      "translation": 670
+    },
+    {
+      "locus": "6.6.6",
+      "translation": 671
+    },
+    {
+      "locus": "6.6.7"
+    },
+    {
+      "locus": "6.7.1",
+      "translation": 674
+    },
+    {
+      "locus": "6.7.2",
+      "latin": 674,
+      "translation": 675
+    },
+    {
+      "locus": "6.7.3",
+      "latin": 675,
+      "translation": 675
+    },
+    {
+      "locus": "6.7.4"
+    },
+    {
+      "locus": "6.7.5",
+      "latin": 677,
+      "translation": 678
+    },
+    {
+      "locus": "6.7.6"
+    },
+    {
+      "locus": "6.7.7",
+      "latin": 679,
+      "translation": 679
+    },
+    {
+      "locus": "6.8.1"
+    },
+    {
+      "locus": "6.8.2",
+      "latin": 680
+    },
+    {
+      "locus": "6.8.3",
+      "latin": 680,
+      "translation": 680
+    },
+    {
+      "locus": "6.8.4",
+      "translation": 681
+    },
+    {
+      "locus": "6.8.5",
+      "latin": 681,
+      "translation": 682
+    },
+    {
+      "locus": "6.8.6",
+      "latin": 682
+    },
+    {
+      "locus": "6.8.7",
+      "latin": 683,
+      "translation": 683
+    },
+    {
+      "locus": "6.8.8",
+      "latin": 684,
+      "translation": 684
+    },
+    {
+      "locus": "6.8.9",
+      "latin": 684,
+      "translation": 685
+    },
+    {
+      "locus": "6.8.10",
+      "latin": 685,
+      "translation": 685
+    },
+    {
+      "locus": "7.praef.1"
+    },
+    {
+      "locus": "7.praef.2"
+    },
+    {
+      "locus": "7.praef.3",
+      "translation": 689
+    },
+    {
+      "locus": "7.praef.4",
+      "latin": 689,
+      "translation": 689
+    },
+    {
+      "locus": "7.praef.5",
+      "latin": 689,
+      "translation": 690
+    },
+    {
+      "locus": "7.praef.6",
+      "latin": 690
+    },
+    {
+      "locus": "7.praef.7",
+      "latin": 690,
+      "translation": 691
+    },
+    {
+      "locus": "7.praef.8",
+      "latin": 691,
+      "translation": 691
+    },
+    {
+      "locus": "7.praef.9",
+      "latin": 691,
+      "translation": 692
+    },
+    {
+      "locus": "7.praef.10",
+      "latin": 692,
+      "translation": 692
+    },
+    {
+      "locus": "7.praef.11",
+      "latin": 693,
+      "translation": 693
+    },
+    {
+      "locus": "7.praef.12",
+      "latin": 693,
+      "translation": 694
+    },
+    {
+      "locus": "7.praef.13",
+      "translation": 694
+    },
+    {
+      "locus": "7.praef.14",
+      "latin": 694,
+      "translation": 695
+    },
+    {
+      "locus": "7.praef.15",
+      "latin": 695,
+      "translation": 695
+    },
+    {
+      "locus": "7.praef.16",
+      "latin": 696,
+      "translation": 696
+    },
+    {
+      "locus": "7.praef.17",
+      "latin": 696,
+      "translation": 696
+    },
+    {
+      "locus": "7.praef.18",
+      "latin": 697,
+      "translation": 697
+    },
+    {
+      "locus": "7.1.1",
+      "latin": 698
+    },
+    {
+      "locus": "7.1.2",
+      "latin": 699,
+      "translation": 699
+    },
+    {
+      "locus": "7.1.3",
+      "latin": 699,
+      "translation": 699
+    },
+    {
+      "locus": "7.1.4",
+      "latin": 700,
+      "translation": 700
+    },
+    {
+      "locus": "7.1.5",
+      "latin": 700
+    },
+    {
+      "locus": "7.1.6",
+      "latin": 701
+    },
+    {
+      "locus": "7.1.7",
+      "translation": 701
+    },
+    {
+      "locus": "7.2.1",
+      "latin": 703
+    },
+    {
+      "locus": "7.2.2",
+      "latin": 703,
+      "translation": 703
+    },
+    {
+      "locus": "7.3.1",
+      "latin": 705,
+      "translation": 705
+    },
+    {
+      "locus": "7.3.2",
+      "latin": 705,
+      "translation": 705
+    },
+    {
+      "locus": "7.3.3",
+      "latin": 706,
+      "translation": 706
+    },
+    {
+      "locus": "7.3.4"
+    },
+    {
+      "locus": "7.3.5",
+      "latin": 706,
+      "translation": 707
+    },
+    {
+      "locus": "7.3.6",
+      "latin": 707,
+      "translation": 707
+    },
+    {
+      "locus": "7.3.7",
+      "latin": 707
+    },
+    {
+      "locus": "7.3.8",
+      "translation": 708
+    },
+    {
+      "locus": "7.3.9",
+      "latin": 708
+    },
+    {
+      "locus": "7.3.10",
+      "latin": 709,
+      "translation": 709
+    },
+    {
+      "locus": "7.3.11",
+      "latin": 709,
+      "translation": 709
+    },
+    {
+      "locus": "7.4.1"
+    },
+    {
+      "locus": "7.4.2",
+      "translation": 712
+    },
+    {
+      "locus": "7.4.3",
+      "latin": 712
+    },
+    {
+      "locus": "7.4.4",
+      "latin": 712,
+      "translation": 712
+    },
+    {
+      "locus": "7.4.5",
+      "latin": 713,
+      "translation": 713
+    },
+    {
+      "locus": "7.5.1",
+      "latin": 714,
+      "translation": 714
+    },
+    {
+      "locus": "7.5.2",
+      "translation": 714
+    },
+    {
+      "locus": "7.5.3",
+      "latin": 715,
+      "translation": 715
+    },
+    {
+      "locus": "7.5.4",
+      "translation": 715
+    },
+    {
+      "locus": "7.5.5",
+      "translation": 717
+    },
+    {
+      "locus": "7.5.6",
+      "latin": 717,
+      "translation": 717
+    },
+    {
+      "locus": "7.5.7",
+      "latin": 718,
+      "translation": 718
+    },
+    {
+      "locus": "7.5.8",
+      "latin": 718,
+      "translation": 718
+    },
+    {
+      "locus": "7.6.1",
+      "latin": 720,
+      "translation": 720
+    },
+    {
+      "locus": "7.7.1",
+      "latin": 721,
+      "translation": 721
+    },
+    {
+      "locus": "7.7.2",
+      "latin": 721
+    },
+    {
+      "locus": "7.7.3",
+      "latin": 721,
+      "translation": 721
+    },
+    {
+      "locus": "7.7.4",
+      "latin": 721,
+      "translation": 722
+    },
+    {
+      "locus": "7.7.5",
+      "translation": 722
+    },
+    {
+      "locus": "7.8.1",
+      "latin": 723
+    },
+    {
+      "locus": "7.8.2",
+      "translation": 723
+    },
+    {
+      "locus": "7.8.3",
+      "latin": 723,
+      "translation": 724
+    },
+    {
+      "locus": "7.8.4",
+      "latin": 724,
+      "translation": 724
+    },
+    {
+      "locus": "7.9.1",
+      "latin": 725,
+      "translation": 725
+    },
+    {
+      "locus": "7.9.2",
+      "latin": 725
+    },
+    {
+      "locus": "7.9.3",
+      "latin": 725
+    },
+    {
+      "locus": "7.9.4",
+      "latin": 726
+    },
+    {
+      "locus": "7.9.5",
+      "latin": 727,
+      "translation": 727
+    },
+    {
+      "locus": "7.9.6",
+      "latin": 727,
+      "translation": 727
+    },
+    {
+      "locus": "7.10.1",
+      "latin": 728,
+      "translation": 728
+    },
+    {
+      "locus": "7.10.2"
+    },
+    {
+      "locus": "7.10.3",
+      "latin": 728,
+      "translation": 728
+    },
+    {
+      "locus": "7.10.4",
+      "latin": 729,
+      "translation": 729
+    },
+    {
+      "locus": "7.11.1",
+      "latin": 730
+    },
+    {
+      "locus": "7.11.2",
+      "latin": 731
+    },
+    {
+      "locus": "7.12.1",
+      "latin": 732,
+      "translation": 732
+    },
+    {
+      "locus": "7.12.2"
+    },
+    {
+      "locus": "7.13.1",
+      "latin": 733,
+      "translation": 733
+    },
+    {
+      "locus": "7.13.2",
+      "latin": 733,
+      "translation": 733
+    },
+    {
+      "locus": "7.13.3",
+      "latin": 733,
+      "translation": 734
+    },
+    {
+      "locus": "7.14.1",
+      "latin": 735,
+      "translation": 735
+    },
+    {
+      "locus": "7.14.2",
+      "latin": 735,
+      "translation": 735
+    },
+    {
+      "locus": "7.14.3"
+    },
+    {
+      "locus": "8.praef.1"
+    },
+    {
+      "locus": "8.praef.2"
+    },
+    {
+      "locus": "8.praef.3"
+    },
+    {
+      "locus": "8.praef.4"
+    },
+    {
+      "locus": "8.1.1",
+      "latin": 740,
+      "translation": 740
+    },
+    {
+      "locus": "8.1.2",
+      "latin": 740,
+      "translation": 741
+    },
+    {
+      "locus": "8.1.3",
+      "latin": 741,
+      "translation": 741
+    },
+    {
+      "locus": "8.1.4",
+      "translation": 742
+    },
+    {
+      "locus": "8.1.5",
+      "latin": 742
+    },
+    {
+      "locus": "8.1.6",
+      "latin": 742,
+      "translation": 742
+    },
+    {
+      "locus": "8.1.7",
+      "latin": 743,
+      "translation": 743
+    },
+    {
+      "locus": "8.2.1",
+      "latin": 744,
+      "translation": 744
+    },
+    {
+      "locus": "8.2.2",
+      "latin": 744,
+      "translation": 744
+    },
+    {
+      "locus": "8.2.3",
+      "translation": 745
+    },
+    {
+      "locus": "8.2.4",
+      "latin": 745,
+      "translation": 745
+    },
+    {
+      "locus": "8.2.5",
+      "latin": 745,
+      "translation": 745
+    },
+    {
+      "locus": "8.2.6",
+      "translation": 746
+    },
+    {
+      "locus": "8.2.7"
+    },
+    {
+      "locus": "8.2.8"
+    },
+    {
+      "locus": "8.2.9",
+      "latin": 747
+    },
+    {
+      "locus": "8.3.1"
+    },
+    {
+      "locus": "8.3.2",
+      "latin": 749,
+      "translation": 749
+    },
+    {
+      "locus": "8.3.3",
+      "latin": 750,
+      "translation": 750
+    },
+    {
+      "locus": "8.3.4",
+      "latin": 750,
+      "translation": 751
+    },
+    {
+      "locus": "8.3.5",
+      "latin": 751,
+      "translation": 751
+    },
+    {
+      "locus": "8.3.6",
+      "latin": 751
+    },
+    {
+      "locus": "8.3.7",
+      "latin": 752,
+      "translation": 752
+    },
+    {
+      "locus": "8.3.8"
+    },
+    {
+      "locus": "8.3.9",
+      "latin": 753,
+      "translation": 753
+    },
+    {
+      "locus": "8.3.10",
+      "translation": 754
+    },
+    {
+      "locus": "8.3.11",
+      "latin": 754,
+      "translation": 754
+    },
+    {
+      "locus": "8.3.12"
+    },
+    {
+      "locus": "8.3.13",
+      "latin": 755,
+      "translation": 755
+    },
+    {
+      "locus": "8.3.14",
+      "translation": 756
+    },
+    {
+      "locus": "8.3.15"
+    },
+    {
+      "locus": "8.3.16",
+      "latin": 756,
+      "translation": 757
+    },
+    {
+      "locus": "8.3.17",
+      "latin": 757
+    },
+    {
+      "locus": "8.3.18",
+      "latin": 758,
+      "translation": 758
+    },
+    {
+      "locus": "8.3.19",
+      "latin": 758,
+      "translation": 758
+    },
+    {
+      "locus": "8.3.20",
+      "latin": 758,
+      "translation": 759
+    },
+    {
+      "locus": "8.3.21",
+      "latin": 759,
+      "translation": 759
+    },
+    {
+      "locus": "8.3.22",
+      "translation": 760
+    },
+    {
+      "locus": "8.3.23",
+      "latin": 760,
+      "translation": 760
+    },
+    {
+      "locus": "8.3.24",
+      "latin": 761,
+      "translation": 761
+    },
+    {
+      "locus": "8.3.25",
+      "translation": 761
+    },
+    {
+      "locus": "8.3.26",
+      "latin": 762,
+      "translation": 762
+    },
+    {
+      "locus": "8.3.27",
+      "latin": 762,
+      "translation": 762
+    },
+    {
+      "locus": "8.3.28",
+      "latin": 763,
+      "translation": 763
+    },
+    {
+      "locus": "8.4.1",
+      "latin": 764
+    },
+    {
+      "locus": "8.4.2",
+      "latin": 764,
+      "translation": 764
+    },
+    {
+      "locus": "8.5.1"
+    },
+    {
+      "locus": "8.5.2",
+      "latin": 766
+    },
+    {
+      "locus": "8.5.3"
+    },
+    {
+      "locus": "8.6.1",
+      "translation": 769
+    },
+    {
+      "locus": "8.6.2"
+    },
+    {
+      "locus": "8.6.3",
+      "latin": 770
+    },
+    {
+      "locus": "8.6.4"
+    },
+    {
+      "locus": "8.6.5",
+      "translation": 771
+    },
+    {
+      "locus": "8.6.6",
+      "latin": 772,
+      "translation": 772
+    },
+    {
+      "locus": "8.6.7",
+      "latin": 772,
+      "translation": 772
+    },
+    {
+      "locus": "8.6.8",
+      "latin": 772,
+      "translation": 773
+    },
+    {
+      "locus": "8.6.9",
+      "latin": 773,
+      "translation": 773
+    },
+    {
+      "locus": "8.6.10",
+      "latin": 773,
+      "translation": 773
+    },
+    {
+      "locus": "8.6.11",
+      "translation": 774
+    },
+    {
+      "locus": "8.6.12",
+      "latin": 775,
+      "translation": 775
+    },
+    {
+      "locus": "8.6.13",
+      "latin": 775,
+      "translation": 776
+    },
+    {
+      "locus": "8.6.14",
+      "latin": 776,
+      "translation": 776
+    },
+    {
+      "locus": "8.6.15",
+      "latin": 776,
+      "translation": 776
+    },
+    {
+      "locus": "9.praef.1"
+    },
+    {
+      "locus": "9.praef.2"
+    },
+    {
+      "locus": "9.praef.3"
+    },
+    {
+      "locus": "9.praef.4"
+    },
+    {
+      "locus": "9.praef.5",
+      "translation": 782
+    },
+    {
+      "locus": "9.praef.6",
+      "translation": 782
+    },
+    {
+      "locus": "9.praef.7",
+      "latin": 783,
+      "translation": 784
+    },
+    {
+      "locus": "9.praef.8",
+      "latin": 784
+    },
+    {
+      "locus": "9.praef.9",
+      "latin": 785,
+      "translation": 785
+    },
+    {
+      "locus": "9.praef.10",
+      "latin": 786,
+      "translation": 786
+    },
+    {
+      "locus": "9.praef.11",
+      "latin": 787,
+      "translation": 788
+    },
+    {
+      "locus": "9.praef.12",
+      "latin": 788,
+      "translation": 788
+    },
+    {
+      "locus": "9.praef.13",
+      "latin": 789,
+      "translation": 789
+    },
+    {
+      "locus": "9.praef.14",
+      "latin": 789,
+      "translation": 790
+    },
+    {
+      "locus": "9.praef.15",
+      "latin": 790,
+      "translation": 790
+    },
+    {
+      "locus": "9.praef.16",
+      "latin": 790,
+      "translation": 791
+    },
+    {
+      "locus": "9.praef.17",
+      "latin": 791,
+      "translation": 791
+    },
+    {
+      "locus": "9.praef.18",
+      "latin": 792,
+      "translation": 792
+    },
+    {
+      "locus": "9.1.1",
+      "latin": 793,
+      "translation": 793
+    },
+    {
+      "locus": "9.1.2",
+      "latin": 794,
+      "translation": 794
+    },
+    {
+      "locus": "9.1.3",
+      "latin": 794,
+      "translation": 795
+    },
+    {
+      "locus": "9.1.4",
+      "latin": 795,
+      "translation": 795
+    },
+    {
+      "locus": "9.1.5",
+      "latin": 796,
+      "translation": 796
+    },
+    {
+      "locus": "9.1.6",
+      "latin": 797,
+      "translation": 797
+    },
+    {
+      "locus": "9.1.7",
+      "latin": 797,
+      "translation": 798
+    },
+    {
+      "locus": "9.1.8",
+      "latin": 798,
+      "translation": 798
+    },
+    {
+      "locus": "9.1.9",
+      "latin": 799,
+      "translation": 799
+    },
+    {
+      "locus": "9.1.10",
+      "latin": 799,
+      "translation": 799
+    },
+    {
+      "locus": "9.1.11",
+      "latin": 800,
+      "translation": 800
+    },
+    {
+      "locus": "9.1.12",
+      "latin": 801,
+      "translation": 801
+    },
+    {
+      "locus": "9.1.13",
+      "latin": 802
+    },
+    {
+      "locus": "9.1.14",
+      "latin": 803,
+      "translation": 803
+    },
+    {
+      "locus": "9.1.15",
+      "translation": 804
+    },
+    {
+      "locus": "9.1.16",
+      "latin": 804
+    },
+    {
+      "locus": "9.2.1",
+      "latin": 806
+    },
+    {
+      "locus": "9.2.2",
+      "latin": 806,
+      "translation": 806
+    },
+    {
+      "locus": "9.2.3",
+      "latin": 807,
+      "translation": 808
+    },
+    {
+      "locus": "9.2.4",
+      "latin": 808,
+      "translation": 809
+    },
+    {
+      "locus": "9.3.1",
+      "translation": 810
+    },
+    {
+      "locus": "9.3.2",
+      "translation": 811
+    },
+    {
+      "locus": "9.3.3",
+      "latin": 811,
+      "translation": 811
+    },
+    {
+      "locus": "9.4.1",
+      "latin": 813,
+      "translation": 813
+    },
+    {
+      "locus": "9.4.2",
+      "latin": 813,
+      "translation": 813
+    },
+    {
+      "locus": "9.4.3",
+      "latin": 814
+    },
+    {
+      "locus": "9.4.4",
+      "latin": 815,
+      "translation": 815
+    },
+    {
+      "locus": "9.4.5",
+      "latin": 815,
+      "translation": 815
+    },
+    {
+      "locus": "9.4.6",
+      "latin": 816,
+      "translation": 816
+    },
+    {
+      "locus": "9.5.1",
+      "latin": 818
+    },
+    {
+      "locus": "9.5.2",
+      "latin": 818,
+      "translation": 818
+    },
+    {
+      "locus": "9.5.3",
+      "latin": 819,
+      "translation": 819
+    },
+    {
+      "locus": "9.5.4"
+    },
+    {
+      "locus": "9.6.1",
+      "latin": 821,
+      "translation": 821
+    },
+    {
+      "locus": "9.6.2"
+    },
+    {
+      "locus": "9.6.3",
+      "latin": 822,
+      "translation": 822
+    },
+    {
+      "locus": "9.7.1",
+      "latin": 824,
+      "translation": 824
+    },
+    {
+      "locus": "9.7.2",
+      "latin": 824,
+      "translation": 824
+    },
+    {
+      "locus": "9.7.3",
+      "latin": 825,
+      "translation": 825
+    },
+    {
+      "locus": "9.7.4",
+      "latin": 825
+    },
+    {
+      "locus": "9.7.5",
+      "latin": 826,
+      "translation": 826
+    },
+    {
+      "locus": "9.7.6",
+      "latin": 826,
+      "translation": 826
+    },
+    {
+      "locus": "9.7.7",
+      "latin": 827,
+      "translation": 827
+    },
+    {
+      "locus": "9.8.1",
+      "latin": 829,
+      "translation": 829
+    },
+    {
+      "locus": "9.8.2",
+      "latin": 830,
+      "translation": 831
+    },
+    {
+      "locus": "9.8.3"
+    },
+    {
+      "locus": "9.8.4",
+      "latin": 832
+    },
+    {
+      "locus": "9.8.5",
+      "translation": 832
+    },
+    {
+      "locus": "9.8.6",
+      "latin": 833
+    },
+    {
+      "locus": "9.8.7",
+      "latin": 833,
+      "translation": 834
+    },
+    {
+      "locus": "9.8.8",
+      "latin": 834,
+      "translation": 834
+    },
+    {
+      "locus": "9.8.9",
+      "latin": 835,
+      "translation": 835
+    },
+    {
+      "locus": "9.8.10",
+      "latin": 836,
+      "translation": 836
+    },
+    {
+      "locus": "9.8.11",
+      "latin": 836,
+      "translation": 836
+    },
+    {
+      "locus": "9.8.12",
+      "latin": 837,
+      "translation": 837
+    },
+    {
+      "locus": "9.8.13",
+      "latin": 837,
+      "translation": 838
+    },
+    {
+      "locus": "9.8.14",
+      "latin": 838,
+      "translation": 838
+    },
+    {
+      "locus": "9.8.15",
+      "latin": 839
+    },
+    {
+      "locus": "10.praef.1"
+    },
+    {
+      "locus": "10.praef.2"
+    },
+    {
+      "locus": "10.praef.3"
+    },
+    {
+      "locus": "10.praef.4"
+    },
+    {
+      "locus": "10.1.1"
+    },
+    {
+      "locus": "10.1.2"
+    },
+    {
+      "locus": "10.1.3"
+    },
+    {
+      "locus": "10.1.4"
+    },
+    {
+      "locus": "10.1.5"
+    },
+    {
+      "locus": "10.1.6"
+    },
+    {
+      "locus": "10.2.1",
+      "latin": 850,
+      "translation": 850
+    },
+    {
+      "locus": "10.2.2",
+      "translation": 850
+    },
+    {
+      "locus": "10.2.3",
+      "latin": 851,
+      "translation": 851
+    },
+    {
+      "locus": "10.2.4",
+      "latin": 851,
+      "translation": 851
+    },
+    {
+      "locus": "10.2.5",
+      "latin": 852,
+      "translation": 852
+    },
+    {
+      "locus": "10.2.6",
+      "latin": 852,
+      "translation": 852
+    },
+    {
+      "locus": "10.2.7",
+      "latin": 852,
+      "translation": 853
+    },
+    {
+      "locus": "10.2.8",
+      "translation": 853
+    },
+    {
+      "locus": "10.2.9",
+      "latin": 853,
+      "translation": 854
+    },
+    {
+      "locus": "10.2.10",
+      "latin": 854,
+      "translation": 854
+    },
+    {
+      "locus": "10.2.11",
+      "latin": 854,
+      "translation": 855
+    },
+    {
+      "locus": "10.2.12",
+      "latin": 855,
+      "translation": 855
+    },
+    {
+      "locus": "10.2.13",
+      "latin": 856,
+      "translation": 856
+    },
+    {
+      "locus": "10.2.14",
+      "latin": 856
+    },
+    {
+      "locus": "10.2.15",
+      "latin": 857,
+      "translation": 857
+    },
+    {
+      "locus": "10.3.1",
+      "latin": 858
+    },
+    {
+      "locus": "10.3.2",
+      "latin": 858,
+      "translation": 858
+    },
+    {
+      "locus": "10.3.3",
+      "translation": 859
+    },
+    {
+      "locus": "10.3.4",
+      "latin": 859,
+      "translation": 859
+    },
+    {
+      "locus": "10.3.5",
+      "latin": 860,
+      "translation": 860
+    },
+    {
+      "locus": "10.3.6",
+      "latin": 860
+    },
+    {
+      "locus": "10.3.7",
+      "latin": 861,
+      "translation": 861
+    },
+    {
+      "locus": "10.3.8",
+      "latin": 861,
+      "translation": 861
+    },
+    {
+      "locus": "10.3.9"
+    },
+    {
+      "locus": "10.4.1",
+      "latin": 863,
+      "translation": 863
+    },
+    {
+      "locus": "10.4.2"
+    },
+    {
+      "locus": "10.4.3",
+      "translation": 864
+    },
+    {
+      "locus": "10.4.4",
+      "latin": 864
+    },
+    {
+      "locus": "10.5.1",
+      "translation": 865
+    },
+    {
+      "locus": "10.5.2",
+      "latin": 865,
+      "translation": 865
+    },
+    {
+      "locus": "10.6.1",
+      "latin": 867,
+      "translation": 867
+    },
+    {
+      "locus": "10.6.2",
+      "latin": 867,
+      "translation": 867
+    },
+    {
+      "locus": "10.6.3"
+    },
+    {
+      "locus": "10.6.4",
+      "latin": 868,
+      "translation": 868
+    },
+    {
+      "locus": "10.7.1",
+      "latin": 870,
+      "translation": 870
+    },
+    {
+      "locus": "10.7.2",
+      "latin": 870
+    },
+    {
+      "locus": "10.7.3",
+      "latin": 871,
+      "translation": 871
+    },
+    {
+      "locus": "10.7.4",
+      "latin": 871,
+      "translation": 871
+    },
+    {
+      "locus": "10.7.5",
+      "latin": 871,
+      "translation": 871
+    },
+    {
+      "locus": "10.8.1",
+      "latin": 873
+    },
+    {
+      "locus": "10.8.2",
+      "latin": 873,
+      "translation": 873
+    },
+    {
+      "locus": "10.8.3",
+      "latin": 873
+    },
+    {
+      "locus": "10.8.4"
+    },
+    {
+      "locus": "10.8.5",
+      "latin": 874,
+      "translation": 875
+    },
+    {
+      "locus": "10.8.6",
+      "latin": 875,
+      "translation": 875
+    },
+    {
+      "locus": "10.9.1",
+      "latin": 877,
+      "translation": 877
+    },
+    {
+      "locus": "10.9.2",
+      "latin": 877
+    },
+    {
+      "locus": "10.9.3",
+      "latin": 877,
+      "translation": 878
+    },
+    {
+      "locus": "10.9.4",
+      "latin": 878,
+      "translation": 879
+    },
+    {
+      "locus": "10.9.5",
+      "latin": 879,
+      "translation": 880
+    },
+    {
+      "locus": "10.9.6"
+    },
+    {
+      "locus": "10.9.7"
+    },
+    {
+      "locus": "10.10.1",
+      "latin": 882,
+      "translation": 882
+    },
+    {
+      "locus": "10.10.2",
+      "latin": 883,
+      "translation": 883
+    },
+    {
+      "locus": "10.10.3",
+      "latin": 883,
+      "translation": 883
+    },
+    {
+      "locus": "10.10.4",
+      "latin": 884,
+      "translation": 884
+    },
+    {
+      "locus": "10.10.5",
+      "latin": 884,
+      "translation": 885
+    },
+    {
+      "locus": "10.10.6",
+      "latin": 885,
+      "translation": 885
+    },
+    {
+      "locus": "10.11.1",
+      "latin": 886,
+      "translation": 886
+    },
+    {
+      "locus": "10.11.2",
+      "translation": 886
+    },
+    {
+      "locus": "10.11.3",
+      "latin": 887
+    },
+    {
+      "locus": "10.11.4",
+      "latin": 887,
+      "translation": 888
+    },
+    {
+      "locus": "10.11.5",
+      "latin": 888,
+      "translation": 888
+    },
+    {
+      "locus": "10.11.6",
+      "latin": 888,
+      "translation": 888
+    },
+    {
+      "locus": "10.11.7",
+      "latin": 889,
+      "translation": 889
+    },
+    {
+      "locus": "10.11.8",
+      "latin": 889,
+      "translation": 889
+    },
+    {
+      "locus": "10.11.9",
+      "latin": 889,
+      "translation": 890
+    },
+    {
+      "locus": "10.12.1"
+    },
+    {
+      "locus": "10.12.2",
+      "latin": 891,
+      "translation": 891
+    },
+    {
+      "locus": "10.13.1",
+      "latin": 892
+    },
+    {
+      "locus": "10.13.2",
+      "latin": 892,
+      "translation": 892
+    },
+    {
+      "locus": "10.13.3",
+      "latin": 892
+    },
+    {
+      "locus": "10.13.4",
+      "latin": 893,
+      "translation": 893
+    },
+    {
+      "locus": "10.13.5",
+      "latin": 893,
+      "translation": 893
+    },
+    {
+      "locus": "10.13.6",
+      "translation": 894
+    },
+    {
+      "locus": "10.13.7",
+      "latin": 894,
+      "translation": 894
+    },
+    {
+      "locus": "10.13.8",
+      "latin": 894,
+      "translation": 895
+    },
+    {
+      "locus": "10.14.1",
+      "latin": 896
+    },
+    {
+      "locus": "10.14.2",
+      "latin": 896,
+      "translation": 897
+    },
+    {
+      "locus": "10.14.3"
+    },
+    {
+      "locus": "10.15.1",
+      "latin": 898,
+      "translation": 898
+    },
+    {
+      "locus": "10.15.2",
+      "latin": 898,
+      "translation": 898
+    },
+    {
+      "locus": "10.15.3",
+      "latin": 899,
+      "translation": 899
+    },
+    {
+      "locus": "10.15.4",
+      "latin": 899,
+      "translation": 899
+    },
+    {
+      "locus": "10.15.5",
+      "latin": 899,
+      "translation": 900
+    },
+    {
+      "locus": "10.15.6",
+      "latin": 900
+    },
+    {
+      "locus": "10.15.7"
+    },
+    {
+      "locus": "10.16.1",
+      "latin": 902,
+      "translation": 902
+    },
+    {
+      "locus": "10.16.2",
+      "latin": 902,
+      "translation": 902
+    },
+    {
+      "locus": "10.16.3",
+      "latin": 902
+    },
+    {
+      "locus": "10.16.4",
+      "latin": 903,
+      "translation": 903
+    },
+    {
+      "locus": "10.16.5",
+      "latin": 903,
+      "translation": 904
+    },
+    {
+      "locus": "10.16.6",
+      "translation": 904
+    },
+    {
+      "locus": "10.16.7",
+      "latin": 904
+    },
+    {
+      "locus": "10.16.8",
+      "latin": 905,
+      "translation": 905
+    },
+    {
+      "locus": "10.16.9",
+      "latin": 905
+    },
+    {
+      "locus": "10.16.10",
+      "latin": 906,
+      "translation": 906
+    },
+    {
+      "locus": "10.16.11",
+      "latin": 906,
+      "translation": 906
+    },
+    {
+      "locus": "10.16.12",
+      "latin": 907,
+      "translation": 907
+    }
+  ]
+}
