@@ -1,0 +1,67 @@
+name: Public facsimile viewer smoke test
+on:
+  push:
+    branches: ['audit/notable-viewers-20261202']
+    paths: ['.github/workflows/public-facsimile-viewer-test.yml']
+permissions:
+  contents: read
+jobs:
+  public-reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install playwright --no-save && npx playwright install --with-deps chromium
+      - name: Test published site, full-resolution image, controls and navigation
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser=await chromium.launch({headless:true});
+          const origin='https://vitruvius-digital-library.org/';
+          const editions=[
+            ['martini-saluzzo-1841-v1',366],
+            ['martini-saluzzo-1841-v2',366],
+            ['escurialensis-egger-1905-plates',150],
+            ['filarete-oettingen-1890',774]
+          ];
+          const page=await browser.newPage({viewport:{width:1440,height:1000}});
+          const errors=[];let active='home';
+          page.on('pageerror',e=>errors.push(active+': '+e.message));
+          const home=await page.goto(origin,{waitUntil:'domcontentloaded',timeout:60000});
+          if(!home?.ok()) throw Error('Home '+home?.status());
+          for(const [key] of editions){
+            const links=await page.locator('a[href="facsimiles-arquitectura.html?obra='+key+'"]').count();
+            if(links!==1) errors.push('Home link '+key+': '+links);
+          }
+          async function check(path,count,key,hd){
+            active=key;
+            try{
+              const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:60000});
+              if(!res?.ok())throw Error('HTTP '+res?.status());
+              await page.waitForFunction(()=>{const i=document.querySelector('#image');return i&&!i.hidden&&i.complete&&i.naturalWidth>0},{},{timeout:45000});
+              const state=await page.locator('#image').evaluate(i=>({src:i.src,w:i.naturalWidth,h:i.naturalHeight}));
+              if(!state.src.includes('/folios/'+key+'/f0001.jpg')||state.h<hd)throw Error('Unexpected first image '+JSON.stringify(state));
+              if(Number(await page.locator('#page').getAttribute('max'))!==count)throw Error('Page count');
+              await page.locator('.thumb img').first().evaluate(i=>{i.loading='eager';});
+              await page.waitForFunction(()=>{const i=document.querySelector('.thumb img');return i?.complete&&i.naturalWidth>0},{},{timeout:20000});
+              await page.locator('#next').click();
+              await page.waitForFunction(()=>{const i=document.querySelector('#image');return !i.hidden&&i.complete&&i.naturalWidth>0&&i.src.endsWith('/f0002.jpg')},{},{timeout:30000});
+              await page.locator('#plus').click();
+              if(Number(await page.locator('#zoom').inputValue())<=100)throw Error('Zoom');
+              await page.locator('#negative').check();
+              if(!(await page.locator('#image').evaluate(i=>i.style.filter)).includes('invert(1)'))throw Error('Invert');
+              await page.locator('#reset').click();
+              await page.locator('#page').fill(String(count));
+              await page.locator('#open').click();
+              await page.waitForFunction(n=>{const i=document.querySelector('#image');return !i.hidden&&i.complete&&i.naturalWidth>0&&i.src.endsWith('/f'+String(n).padStart(4,'0')+'.jpg')},count,{timeout:45000});
+              const last=await page.locator('#image').evaluate(i=>[i.naturalWidth,i.naturalHeight]);
+              console.log('PASS',key,'first',state.w,state.h,'last',last,'pages',count,'thumbnail, zoom, invert, navigation');
+            }catch(e){errors.push(key+': '+e.message);}
+          }
+          for(const [key,count] of editions)await check('facsimiles-arquitectura.html?obra='+key,count,key,1800);
+          await check('villard-honnecourt-fr19093.html?edicion=villard-honnecourt-getty-1895',96,'villard-honnecourt-getty-1895',1800);
+          await browser.close();
+          if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
+          JS
