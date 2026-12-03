@@ -29,11 +29,6 @@ jobs:
             pages: 366
             title_match: architettura
             edition: 'Saluzzo / Promis, 1841; volume I, historical printed edition'
-          - key: martini-saluzzo-1841-v2
-            item: gri_33125011099690
-            pages: 366
-            title_match: architettura
-            edition: 'Saluzzo / Promis, 1841; volume II, historical printed commentary'
           - key: filarete-oettingen-1890
             item: antonioaverlinof00fila
             pages: 774
@@ -60,6 +55,7 @@ jobs:
           import fitz, boto3
           from PIL import Image
           from botocore.config import Config
+          from botocore.exceptions import ClientError
           key,item=os.environ['KEY'],os.environ['ITEM']
           expected=int(os.environ['PAGES'])
           source='https://archive.org/details/'+item
@@ -77,7 +73,18 @@ jobs:
           meta=json.loads(get('https://archive.org/metadata/'+item,5000000))['metadata']
           rights=' '.join(str(meta.get(k,'')) for k in ('rights','licenseurl','possible-copyright-status','copyright'))
           norm=' '.join(rights.lower().replace('_',' ').replace('-',' ').split())
-          assert any(t in norm for t in ('public domain','publicdomain','not in copyright','no known copyright','no known restrictions')), 'Source rights require manual confirmation'
+          allowed=any(t in norm for t in ('public domain','publicdomain','not in copyright','no known copyright','no known restrictions'))
+          # For these two exact historical scans, Commons independently documents US public-domain status.
+          evidence={
+              'codexescurialensegge':'https://commons.wikimedia.org/wiki/File:Codex_escurialensis_-_ein_Skizzenbuch_aus_der_Werkstatt_Domenico_Ghirlandaios_(IA_codexescurialensegge).pdf',
+              'antonioaverlinof00fila':'https://commons.wikimedia.org/wiki/File:Antonio_Averlino_Filarete%27s_Tractat_%C3%BCber_die_Baukunst,_nebst_seinen_B%C3%BCchern_von_der_Zeichenkunst_und_den_Bauten_der_Medici_(IA_antonioaverlinof00fila).pdf'
+          }
+          dates={'codexescurialensegge':'1905','antonioaverlinof00fila':'1890'}
+          if not allowed and item in evidence:
+              assert dates[item] in str(meta.get('date','')), 'Edition date mismatch'
+              rights='Public-domain historical edition (US); Commons source record: '+evidence[item]+'; original metadata: '+rights
+              allowed=True
+          assert allowed, 'Source rights require manual confirmation'
           assert os.environ['TITLE_MATCH'] in str(meta.get('title','')).lower()
           pdf=get('https://archive.org/download/'+item+'/'+item+'.pdf')
           assert pdf.startswith(b'%PDF')
@@ -108,16 +115,31 @@ jobs:
               details.append(best)
           native=statistics.median([v['height'] for v in details if v] or [0])
           print('PDF median native height:',native,'IIIF full scan sequence:',bool(manifest),'Pages:',expected)
+          if native>=1800: manifest=None  # Native PDF avoids intermittent IIIF transfers; preserve actual scan resolution.
           assert manifest or native>=1800, 'Source resolution below threshold; do not publish a blurry facsimile'
           root=pathlib.Path('/tmp/facsimile');root.mkdir(exist_ok=True)
           s=boto3.client('s3',endpoint_url='https://4e936bf2c4f185a87075ca506de93e69.r2.cloudflarestorage.com',region_name='auto',aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],config=Config(request_checksum_calculation='when_required',response_checksum_validation='when_required'))
           bucket='vitruvius-bibliotheca'
           def put_verify(name,raw,mime):
               sha=hashlib.sha256(raw).hexdigest()
-              s.put_object(Bucket=bucket,Key='folios/'+key+'/'+name,Body=raw,ContentType=mime,Metadata={'sha256':sha})
-              actual=s.get_object(Bucket=bucket,Key='folios/'+key+'/'+name)['Body'].read()
-              assert hashlib.sha256(actual).hexdigest()==sha
-              return sha
+              object_key='folios/'+key+'/'+name
+              for attempt in range(5):
+                  try:
+                      try:
+                          head=s.head_object(Bucket=bucket,Key=object_key)
+                          same=head.get('Metadata',{}).get('sha256')==sha and head['ContentLength']==len(raw)
+                      except ClientError as exc:
+                          if exc.response.get('Error',{}).get('Code') not in ('404','NoSuchKey','NotFound'): raise
+                          same=False
+                      if not same:
+                          s.put_object(Bucket=bucket,Key=object_key,Body=raw,ContentType=mime,Metadata={'sha256':sha})
+                      actual=s.get_object(Bucket=bucket,Key=object_key)['Body'].read()
+                      assert hashlib.sha256(actual).hexdigest()==sha
+                      return sha
+                  except Exception as exc:
+                      if attempt==4: raise
+                      print('Retry',name,attempt+1,type(exc).__name__,flush=True)
+                      time.sleep(3*(attempt+1))
           rows=[]
           for n,page in enumerate(doc,1):
               if manifest:
