@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-03",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1356,
+ "count": 1360,
  "works": 1007,
  "entries": [
   {
@@ -5823,6 +5823,19 @@
    "workId": "cts-tlg0032-tlg012",
    "author": "Jenofonte",
    "title": "On the Cavalry Commander",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg012-en-b40ad5a93ae7d8a1.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg012&lang=en&edition=b40ad5a93ae7d8a1",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg012.perseus-eng2",
+   "sha256": "b40ad5a93ae7d8a111a1e7d37a4560a9e6bfb89c5bb01b46c790bf7be1e127ca",
+   "passages": 148
+  },
+  {
+   "workId": "cts-tlg0032-tlg012",
+   "author": "Jenofonte",
+   "title": "On the Cavalry Commander",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg012-grc-4ffa87d3939da430.json",
@@ -5836,6 +5849,19 @@
    "workId": "cts-tlg0032-tlg013",
    "author": "Jenofonte",
    "title": "On the Art of Horsemanship",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg013-en-567baac8a59b5bfb.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg013&lang=en&edition=567baac8a59b5bfb",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg013.perseus-eng2",
+   "sha256": "567baac8a59b5bfbfd46e177f18b482c4a1c1825fcbb9adb0fc1cec190eca4c7",
+   "passages": 173
+  },
+  {
+   "workId": "cts-tlg0032-tlg013",
+   "author": "Jenofonte",
+   "title": "On the Art of Horsemanship",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg013-grc-d44ed1bfa9a8f7e6.json",
@@ -5844,6 +5870,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0032.tlg013.perseus-grc2",
    "sha256": "d44ed1bfa9a8f7e604197d2e6ee36dfd27fc4e693581dd3483e8828d91142119",
    "passages": 155
+  },
+  {
+   "workId": "cts-tlg0032-tlg014",
+   "author": "Jenofonte",
+   "title": "On Hunting",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0032-tlg014-en-77d8212c8930a538.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0032-tlg014&lang=en&edition=77d8212c8930a538",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg014.perseus-eng2",
+   "sha256": "77d8212c8930a538442f6c7a8d3f2ae6c67ac80be84386e278c7ec092849945b",
+   "passages": 225
   },
   {
    "workId": "cts-tlg0032-tlg014",
@@ -7183,6 +7222,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0057.tlg114.1st1K-grc1",
    "sha256": "490dfa38b19cb73999c3305c4c29030833ceb73f837953c461c63026372e3500",
    "passages": 2
+  },
+  {
+   "workId": "cts-tlg0059-tlg001",
+   "author": "Platón",
+   "title": "Euthyphro",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg001-en-5dd5b71c2a88647f.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg001&lang=en&edition=5dd5b71c2a88647f",
+   "sourceDescription": "Traducción humana acreditada: Harold North Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg001.perseus-eng2",
+   "sha256": "5dd5b71c2a88647fedfb44f271e56806733bb62e8ed862335f215f4454cedae8",
+   "passages": 233
   },
   {
    "workId": "cts-tlg0059-tlg001",
