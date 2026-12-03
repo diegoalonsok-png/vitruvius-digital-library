@@ -92369,6 +92369,649 @@
     "bytes": 11351,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0046-tlg001-grc-38020e18e4c65a74.json"
    }
+  },
+  {
+   "id": "cts-tlg0627-tlg051",
+   "author": "Corpus hipocrático",
+   "title": "Praeceptiones",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg051&lang=grc&edition=c46ab15a9a0792d1",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg051.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg051.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-grc-c46ab15a9a0792d1.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-grc-c46ab15a9a0792d1.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg051.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg051&lang=grc&edition=c46ab15a9a0792d1",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg051.perseus-grc2"
+     ],
+     "sha256": "c46ab15a9a0792d1026ebf1aff5ca354e2017ecbb912436d6feafbd2960a6c9c"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Παραγγελίαι",
+      "titleLanguage": "grc",
+      "author": "Hippocrates",
+      "editors": [
+       "William Henry Samuel Jones"
+      ],
+      "bibliography": "Hippocrates Hippocrates William Henry Samuel Jones London William Heinemann Ltd. Cambridge, MA Harvard University Press 1923 1 Loeb Classical Library Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg051.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg051/tlg0627.tlg051.perseus-grc2.xml",
+      "sourceSha256": "3f4a119b638ed922cf2b71a8fcd8666f75b3e87c11277a9f045ab39459f34e95",
+      "sourceReferences": [
+       "https://archive.org/details/hippocrates01hippuoft/hippocrates01hippuoft/page/312/mode/2up"
+      ],
+      "publicationYear": "1923",
+      "publisher": "William Heinemann Ltd.",
+      "publicationPlace": "London",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/3f4a119b638ed922cf2b71a8fcd8666f75b3e87c11277a9f045ab39459f34e95.xml"
+     }
+    ],
+    "sha256": "c46ab15a9a0792d1026ebf1aff5ca354e2017ecbb912436d6feafbd2960a6c9c",
+    "passages": 14,
+    "characters": 9204,
+    "bytes": 22167,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-grc-c46ab15a9a0792d1.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg053",
+   "author": "Corpus hipocrático",
+   "title": "De diebus criticis",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg053&lang=grc&edition=8ce578e717feaae1",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg053.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg053.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg053-grc-8ce578e717feaae1.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg053-grc-8ce578e717feaae1.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg053.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg053&lang=grc&edition=8ce578e717feaae1",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg053.1st1K-grc1"
+     ],
+     "sha256": "8ce578e717feaae1a59b5b39f51ad66b73d6fd668f3d6f0136427c2949118d37"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De diebus criticis",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 9 298-306 1861 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg053.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg053/tlg0627.tlg053.1st1K-grc1.xml",
+      "sourceSha256": "c7d55db6db30b7d9e0f8c98a2ec0a563fd2edca7ce8b98dfcbc401f4c4067564",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/pst.000022913487?urlappend=%3Bseq=308"
+      ],
+      "publicationYear": "1861",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c7d55db6db30b7d9e0f8c98a2ec0a563fd2edca7ce8b98dfcbc401f4c4067564.xml"
+     }
+    ],
+    "sha256": "8ce578e717feaae1a59b5b39f51ad66b73d6fd668f3d6f0136427c2949118d37",
+    "passages": 12,
+    "characters": 7830,
+    "bytes": 19433,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg053-grc-8ce578e717feaae1.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg052",
+   "author": "Corpus hipocrático",
+   "title": "De crisibus",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg052&lang=grc&edition=7bfb4523f0b0b8ee",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg052.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg052.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg052-grc-7bfb4523f0b0b8ee.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg052-grc-7bfb4523f0b0b8ee.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg052.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg052&lang=grc&edition=7bfb4523f0b0b8ee",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg052.1st1K-grc1"
+     ],
+     "sha256": "7bfb4523f0b0b8ee3cca0868aedc4455b2bd902fa492419d5eb59a7e687b65d1"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De crisibus",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 9 276-294 1861 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg052.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg052/tlg0627.tlg052.1st1K-grc1.xml",
+      "sourceSha256": "c50ae8b2cdbaef6905506df4a11bfd23dc65a31787d160b355872b565de53f98",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/pst.000022913487?urlappend=%3Bseq=286"
+      ],
+      "publicationYear": "1861",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c50ae8b2cdbaef6905506df4a11bfd23dc65a31787d160b355872b565de53f98.xml"
+     }
+    ],
+    "sha256": "7bfb4523f0b0b8ee3cca0868aedc4455b2bd902fa492419d5eb59a7e687b65d1",
+    "passages": 65,
+    "characters": 12957,
+    "bytes": 37861,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg052-grc-7bfb4523f0b0b8ee.json"
+   }
+  },
+  {
+   "id": "cts-tlg0627-tlg055",
+   "author": "Corpus hipocrático",
+   "title": "Epistulae, Decretum, Orationes",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "composición y atribuciones debatidas",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0627-tlg055&lang=grc&edition=d580f7cc69744f9d",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0627.tlg055.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0627.tlg055.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg055-grc-d580f7cc69744f9d.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg055-grc-d580f7cc69744f9d.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0627.tlg055.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg055&lang=grc&edition=d580f7cc69744f9d",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0627.tlg055.1st1K-grc1"
+     ],
+     "sha256": "d580f7cc69744f9d03e18529cc533053044eca0c74caaac4b63fe469d4a813f2"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Epistulae, Decretum, Orationes",
+      "titleLanguage": "lat",
+      "author": "Hippocrates",
+      "editors": [
+       "Émile Littré"
+      ],
+      "bibliography": "Oeuvres complètes d'Hippocrate Hippocrates Émile Littré Baillière Paris 9 312-428 1861 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0627.tlg055.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0627/tlg055/tlg0627.tlg055.1st1K-grc1.xml",
+      "sourceSha256": "a2168294c66af7e6a0cc0e47a2ad7dd8e2d134376fb0cafa14c41b1e6c0659ab",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/pst.000022913487?urlappend=%3Bseq=322"
+      ],
+      "publicationYear": "1861",
+      "publisher": "Baillière",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a2168294c66af7e6a0cc0e47a2ad7dd8e2d134376fb0cafa14c41b1e6c0659ab.xml"
+     }
+    ],
+    "sha256": "d580f7cc69744f9d03e18529cc533053044eca0c74caaac4b63fe469d4a813f2",
+    "passages": 55,
+    "characters": 76794,
+    "bytes": 165033,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg055-grc-d580f7cc69744f9d.json"
+   }
+  },
+  {
+   "id": "cts-tlg2049-tlg001",
+   "author": "Salustio el Filósofo",
+   "title": "De Deis et Mundo",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo IV d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg2049-tlg001&lang=grc&edition=db590ca20c89fe1a",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg2049.tlg001.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg2049.tlg001.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg2049-tlg001-grc-db590ca20c89fe1a.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg2049-tlg001-grc-db590ca20c89fe1a.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg2049.tlg001.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg2049-tlg001&lang=grc&edition=db590ca20c89fe1a",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg2049.tlg001.1st1K-grc1"
+     ],
+     "sha256": "db590ca20c89fe1a2b91e92a70a133d7f9584c9cf7307687e911b07e73c0d27b"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "De Deis et Mundo",
+      "titleLanguage": "lat",
+      "author": "Sallustius",
+      "editors": [
+       "Friedrich Wilhelm August Mullach"
+      ],
+      "bibliography": "Sallustius Fragmenta Philosophorum Graecorum Friedrich Wilhelm August Mullach Paris Firmin-Didot 1881 3 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg2049.tlg001.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2049/tlg001/tlg2049.tlg001.1st1K-grc1.xml",
+      "sourceSha256": "57af6f9b173d328cf07ca21f4c8b0eaaba85f6d0634f3c0c47e92d74f96c7e20",
+      "sourceReferences": [
+       "https://archive.org/details/fragmentaphiloso03mulluoft/page/30/mode/1up"
+      ],
+      "publicationYear": "1881",
+      "publisher": "Firmin-Didot",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/57af6f9b173d328cf07ca21f4c8b0eaaba85f6d0634f3c0c47e92d74f96c7e20.xml"
+     }
+    ],
+    "sha256": "db590ca20c89fe1a2b91e92a70a133d7f9584c9cf7307687e911b07e73c0d27b",
+    "passages": 42,
+    "characters": 30877,
+    "bytes": 68665,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg2049-tlg001-grc-db590ca20c89fe1a.json"
+   }
+  },
+  {
+   "id": "cts-tlg0068-tlg001",
+   "author": "Pseudo-Scymnus",
+   "title": "Ad Nicomedem regem, vv. 1-980",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "Datación no consignada en la fuente de catálogo",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0068-tlg001&lang=grc&edition=c46fb0b01ff66edd",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0068.tlg001.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0068.tlg001.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0068-tlg001-grc-c46fb0b01ff66edd.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0068-tlg001-grc-c46fb0b01ff66edd.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0068.tlg001.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0068-tlg001&lang=grc&edition=c46fb0b01ff66edd",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0068.tlg001.1st1K-grc1"
+     ],
+     "sha256": "c46fb0b01ff66edd8ccb39387829f276a824e5f15db1e975688b5f1f5868bd27"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Scymni Chii, ut fertur, Periegesis",
+      "titleLanguage": "lat",
+      "author": "Pseudo-Scymnus",
+      "editors": [
+       "Carolus Müllerus Karl Müller",
+       "Carolus Müllerus"
+      ],
+      "bibliography": "Geographi Graeci Minores Carolus Müllerus Karl Müller Pseudo-Scymnus Ambroise-Firmin Didot Paris 1855 1 The Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0068.tlg001.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0068/tlg001/tlg0068.tlg001.1st1K-grc1.xml",
+      "sourceSha256": "255a412505a5d0a0f5ee8f44e03408fbefae721039ea2d76e262e7b69151b221",
+      "sourceReferences": [
+       "https://archive.org/details/geographigraeci00philgoog"
+      ],
+      "publicationYear": "1855",
+      "publisher": "Ambroise-Firmin Didot",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/255a412505a5d0a0f5ee8f44e03408fbefae721039ea2d76e262e7b69151b221.xml"
+     }
+    ],
+    "sha256": "c46fb0b01ff66edd8ccb39387829f276a824e5f15db1e975688b5f1f5868bd27",
+    "passages": 201,
+    "characters": 36760,
+    "bytes": 100249,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0068-tlg001-grc-c46fb0b01ff66edd.json"
+   }
+  },
+  {
+   "id": "cts-tlg0069-tlg001",
+   "author": "Dionysius, Calliphontis",
+   "title": "Descriptio Graeciae",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "Datación no consignada en la fuente de catálogo",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0069-tlg001&lang=grc&edition=8ca8bd3935e6ac4b",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0069.tlg001.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0069.tlg001.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0069-tlg001-grc-8ca8bd3935e6ac4b.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0069-tlg001-grc-8ca8bd3935e6ac4b.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0069.tlg001.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0069-tlg001&lang=grc&edition=8ca8bd3935e6ac4b",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0069.tlg001.1st1K-grc1"
+     ],
+     "sha256": "8ca8bd3935e6ac4b7b07352117d4bea7d8818ed6d2a19b6d7c5af4eb9c6baa55"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Dionysii Calliphontis filii Descriptio Graeciae",
+      "titleLanguage": "lat",
+      "author": "Dionysius Calliphontis",
+      "editors": [
+       "Carolus Müllerus Karl Müller",
+       "Carolus Müllerus"
+      ],
+      "bibliography": "Geographi Graeci Minores Carolus Müllerus Karl Müller Dionysius Calliphontis Ambroise-Firmin Didot Paris 1855 1 The Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0069.tlg001.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0069/tlg001/tlg0069.tlg001.1st1K-grc1.xml",
+      "sourceSha256": "ceae5f4752baac1caf2841a6c68a3c63b4342ec783689a473f01fa2becd96430",
+      "sourceReferences": [
+       "https://archive.org/details/geographigraeci00philgoog"
+      ],
+      "publicationYear": "1855",
+      "publisher": "Ambroise-Firmin Didot",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ceae5f4752baac1caf2841a6c68a3c63b4342ec783689a473f01fa2becd96430.xml"
+     }
+    ],
+    "sha256": "8ca8bd3935e6ac4b7b07352117d4bea7d8818ed6d2a19b6d7c5af4eb9c6baa55",
+    "passages": 33,
+    "characters": 5933,
+    "bytes": 18665,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0069-tlg001-grc-8ca8bd3935e6ac4b.json"
+   }
+  },
+  {
+   "id": "cts-tlg0067-tlg001",
+   "author": "Agatárquides",
+   "title": "De Rubro Mari",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II a. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0067-tlg001&lang=grc&edition=fe34d38845d9c18d",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0067.tlg001.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0067.tlg001.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0067-tlg001-grc-fe34d38845d9c18d.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0067-tlg001-grc-fe34d38845d9c18d.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0067.tlg001.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0067-tlg001&lang=grc&edition=fe34d38845d9c18d",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0067.tlg001.1st1K-grc1"
+     ],
+     "sha256": "fe34d38845d9c18dfc262cba7c163dd557954be030f14fe3bd38e4eb8f071db2"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Ex Agatharchidis De Maris Erythraeo Libri Excerpta",
+      "titleLanguage": "lat",
+      "author": "Agatharchides",
+      "editors": [
+       "Carolus Müllerus Karl Müller",
+       "Carolus Müllerus"
+      ],
+      "bibliography": "Geographi Graeci Minores Carolus Müllerus Karl Müller Agatharchides Ambroise-Firmin Didot Paris 1855 1 The Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0067.tlg001.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0067/tlg001/tlg0067.tlg001.1st1K-grc1.xml",
+      "sourceSha256": "3b9ec70c4d4390cb0211255b2bdfee6df8bb92241be9a43825ae14dd2c6160f1",
+      "sourceReferences": [
+       "https://archive.org/details/geographigraeci00philgoog"
+      ],
+      "publicationYear": "1855",
+      "publisher": "Ambroise-Firmin Didot",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/3b9ec70c4d4390cb0211255b2bdfee6df8bb92241be9a43825ae14dd2c6160f1.xml"
+     }
+    ],
+    "sha256": "fe34d38845d9c18dfc262cba7c163dd557954be030f14fe3bd38e4eb8f071db2",
+    "passages": 184,
+    "characters": 157853,
+    "bytes": 336630,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0067-tlg001-grc-fe34d38845d9c18d.json"
+   }
   }
  ],
  "pdfPolicy": {
