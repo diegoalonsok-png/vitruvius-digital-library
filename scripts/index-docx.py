@@ -13,6 +13,15 @@ NS = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
 ROMANS = dict(zip('I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI'.split(), range(1, 17)))
 ORDINALS = dict(zip(['Primum','Secundum','Tertium','Quartum','Quintum','Sextum','Septimum','Octavum','Nonum','Decimum','Undecimum','Duodecimum','Tertium decimum','Quartum decimum','Quintum decimum','Sextum decimum'], range(1,17)))
 CHAPTER_COUNTS = [7,10,5,9,12,8,14,6,8,16]
+# DOCX SHA-256 -> {locus: ([Latin paragraph ids], [translation paragraph ids])}
+EN_REPAIRS = {
+    '58471cfc5586c95e72d129d741d067f645a71fc17356edb19e24457d3ce38dbc': {
+        '2.9.12': ([3051,3052],[3053]),
+        '3.1.3': ([3112,3113],[3114]),
+        '9.2.1': ([4373,4374],[4375,4376,4377]),
+        '10.1.1': ([4518],[4520]),
+    },
+}
 
 def fold(text):
     text = ''.join(c for c in unicodedata.normalize('NFD', text.lower()) if not unicodedata.combining(c))
@@ -108,6 +117,21 @@ def main():
             unit['section_end']=matches[-1]['section']
             unit['scope_note']='El DOCX reúne estas secciones en un solo bloque; se conserva íntegro.'
         units.append(unit)
+    if args.english_only:
+        # Documentary repairs for the Cambridge-revised V297 DOCX: in these four
+        # loci the adjacency rule would take Latin continuation or apparatus as
+        # translation. Paragraph ids are explicit and bound to the DOCX hash.
+        digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest in EN_REPAIRS:
+            by_locus={}
+            for u in units: by_locus.setdefault(u['locus'],u)  # the first unit is the one retained below
+            for locus,(latin_ids,translation_ids) in EN_REPAIRS[digest].items():
+                u=by_locus.get(locus)
+                if u is None: warnings.append({'locus':locus,'reason':'Repair target not indexed'});continue
+                u['latin']=' '.join(unnumber(ps[i]['text']) for i in latin_ids)
+                u['translation']=' '.join(unnumber(ps[i]['text']) for i in translation_ids)
+                u['source_paragraphs']=latin_ids+translation_ids
+                u['index_revision']={'date':'2026-12-03','kind':'documentary-index-repair','source':'V297 DOCX revisado (Cambridge, 2026-12-03)','note':'Reconstrucción de pasaje indexado: se excluyeron continuaciones latinas y notas críticas del campo inglés; texto procedente de los párrafos originales.'}
     unique={}
     for u in units:
         if u['locus'] in unique:warnings.append({'locus':u['locus'],'reason':'Repeated Latin passage; first adjacent translation retained'});continue
@@ -133,6 +157,7 @@ def main():
                 needle=fold(p[field])[:100]
                 matches=[n for n,t in pdf_folded if len(needle)>=40 and needle in t]
                 if len(matches)==1:p['pdf_pages'][field]=matches[0]
+            if 'index_revision' in p:p['index_revision']=p.pop('index_revision')  # keep the published key order
         chapters={str(b):sorted({p['chapter'] for p in data['passages'] if p['book']==b and isinstance(p['chapter'],int)}) for b in range(1,11)}
         for b,n in enumerate(CHAPTER_COUNTS,1):
             if ed!='theory-en':assert chapters[str(b)]==list(range(1,n+1)),(ed,b,chapters[str(b)])
