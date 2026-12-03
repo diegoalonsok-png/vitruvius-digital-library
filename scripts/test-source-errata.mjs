@@ -29,8 +29,8 @@ const at=l=>en.passages.find(p=>p.locus===l);
 for(const [loc,first,requiredLatin,docxIds] of [
  ["2.9.12","Hornbeam","vocitantur",[3051,3052,3053]],
  ["3.1.3","Similarly","umbilicus",[3112,3113,3114]],
- ["9.2.1","Berosus","Pilam esse",[4463,4464,4465,4466]],
- ["10.1.1","A machine","Machina est",[4627,4629]]
+ ["9.2.1","Berosus","Pilam esse",[4373,4374,4375,4376,4377]],
+ ["10.1.1","A machine","Machina est",[4518,4520]]
 ]){
  const p=at(loc);
  assert.ok(p?.translation?.startsWith(first),loc+": texto latino o aparato crítico contaminaba la interpretación");
@@ -45,7 +45,7 @@ for(const loc of ["7.7.2","7.7.3","7.7.5"]){
 const j=read("assets/dossier-ecdotico.js");
 assert.match(j,/groupedV297/);assert.match(j,/"7\.7\.5"/);new vm.Script(j);
 const counts=errata.editions.map(ed=>({id:ed.id,count:ed.entries.length}));
-assert.deepEqual(counts,[{id:"V514",count:1},{id:"V554",count:0},{id:"V297",count:5}]);
+assert.deepEqual(counts,[{id:"V514",count:1},{id:"V554",count:0},{id:"V297",count:6}]);
 for(const ed of errata.editions)for(const item of ed.entries){
  assert.ok(item.evidence&&item.reading_printed&&item.reading_corrected&&item.date);
  assert.ok(item.severity&&item.status==="errata_publicada_sin_modificar_pdf");
@@ -58,4 +58,4 @@ assert.ok(errata.review_queue.some(x=>x.id==="V554-8.1.6-comprobacion"));
 assert.match(read("errata-editionum.html"),/errata-review/);
 new vm.Script(read("assets/errata-editionum.js"));
 console.log("PASS · Índice V297 reparado desde DOCX, 4 loci; 3 bloques agrupados conservados; huella SHA-256 coherente");
-console.log("PASS · 6 erratas con fuente, 3 casos pendientes de cotejo; ningún PDF modificado");
+console.log("PASS · 7 erratas con fuente, "+errata.review_queue.length+" casos pendientes de cotejo; ningún PDF modificado");
