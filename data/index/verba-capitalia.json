@@ -212,12 +212,6 @@
       "cobertura": 0.33
      }
     ],
-    "en": [
-     {
-      "raiz": "arrang",
-      "cobertura": 0.75
-     }
-    ],
     "fr": [
      {
       "raiz": "dispos",
@@ -546,11 +540,11 @@
     "en": [
      {
       "raiz": "symmet",
-      "cobertura": 0.65
+      "cobertura": 0.55
      },
      {
       "raiz": "propor",
-      "cobertura": 0.56
+      "cobertura": 0.65
      }
     ],
     "fr": [
@@ -699,7 +693,7 @@
     "en": [
      {
       "raiz": "distri",
-      "cobertura": 0.76
+      "cobertura": 0.67
      }
     ],
     "fr": [
@@ -812,15 +806,11 @@
     "en": [
      {
       "raiz": "decor",
-      "cobertura": 0.31
+      "cobertura": 0.46
      },
      {
       "raiz": "propri",
       "cobertura": 0.31
-     },
-     {
-      "raiz": "decoru",
-      "cobertura": 0.23
      }
     ],
     "fr": [
@@ -2878,7 +2868,7 @@
     "en": [
      {
       "raiz": "column",
-      "cobertura": 0.96
+      "cobertura": 0.95
      }
     ],
     "fr": [
@@ -3489,8 +3479,12 @@
     ],
     "en": [
      {
+      "raiz": "timber",
+      "cobertura": 0.53
+     },
+     {
       "raiz": "materi",
-      "cobertura": 0.36
+      "cobertura": 0.27
      }
     ],
     "fr": [
@@ -3717,12 +3711,6 @@
      {
       "raiz": "aspect",
       "cobertura": 0.55
-     }
-    ],
-    "en": [
-     {
-      "raiz": "appear",
-      "cobertura": 0.52
      }
     ],
     "fr": [
@@ -4515,7 +4503,7 @@
     "en": [
      {
       "raiz": "cella",
-      "cobertura": 0.47
+      "cobertura": 0.53
      }
     ],
     "fr": [
@@ -4675,7 +4663,7 @@
     "en": [
      {
       "raiz": "discip",
-      "cobertura": 0.76
+      "cobertura": 0.68
      }
     ],
     "fr": [
@@ -4784,12 +4772,6 @@
      {
       "raiz": "almoha",
       "cobertura": 0.31
-     }
-    ],
-    "en": [
-     {
-      "raiz": "cushio",
-      "cobertura": 0.46
      }
     ],
     "fr": [
@@ -5052,12 +5034,16 @@
     ],
     "en": [
      {
-      "raiz": "floors",
-      "cobertura": 0.59
+      "raiz": "floor",
+      "cobertura": 0.71
      },
      {
-      "raiz": "floor",
-      "cobertura": 0.65
+      "raiz": "floors",
+      "cobertura": 0.47
+     },
+     {
+      "raiz": "upper",
+      "cobertura": 0.53
      }
     ],
     "fr": [
@@ -5262,16 +5248,6 @@
      {
       "raiz": "interi",
       "cobertura": 0.5
-     }
-    ],
-    "en": [
-     {
-      "raiz": "outer",
-      "cobertura": 0.58
-     },
-     {
-      "raiz": "exteri",
-      "cobertura": 0.25
      }
     ],
     "fr": [
@@ -5487,12 +5463,6 @@
      {
       "raiz": "instru",
       "cobertura": 0.94
-     }
-    ],
-    "en": [
-     {
-      "raiz": "mechan",
-      "cobertura": 0.25
      }
     ],
     "fr": [
@@ -5886,7 +5856,7 @@
     "en": [
      {
       "raiz": "plaste",
-      "cobertura": 0.68
+      "cobertura": 0.77
      }
     ],
     "fr": [
@@ -5989,7 +5959,7 @@
     "en": [
      {
       "raiz": "health",
-      "cobertura": 0.85
+      "cobertura": 0.77
      }
     ],
     "fr": [
@@ -6322,7 +6292,7 @@
       "cobertura": 0.5
      },
      {
-      "raiz": "predec",
+      "raiz": "penalt",
       "cobertura": 0.25
      }
     ],
@@ -6677,8 +6647,8 @@
       "cobertura": 0.62
      },
      {
-      "raiz": "cathet",
-      "cobertura": 0.25
+      "raiz": "outer",
+      "cobertura": 0.5
      }
     ],
     "fr": [
@@ -6763,12 +6733,6 @@
      {
       "raiz": "tuberi",
       "cobertura": 0.57
-     }
-    ],
-    "en": [
-     {
-      "raiz": "tubes",
-      "cobertura": 0.29
      }
     ],
     "fr": [
@@ -6934,7 +6898,7 @@
     "en": [
      {
       "raiz": "painti",
-      "cobertura": 0.67
+      "cobertura": 0.78
      }
     ],
     "fr": [
@@ -7059,7 +7023,7 @@
     "en": [
      {
       "raiz": "palaes",
-      "cobertura": 0.75
+      "cobertura": 0.5
      }
     ],
     "fr": [

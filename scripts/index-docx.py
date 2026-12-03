@@ -55,10 +55,14 @@ def extract_romance(path,edition,lang):
     return output,warnings,ps
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('source_directory');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('source_directory')
+    parser.add_argument('--english-only',action='store_true',help='Reindex only the V297 English DOCX, using the published data/structured/recensio-es.json as Latin reference (ES/FR outputs are left untouched).')
+    args=parser.parse_args()
     source=Path(args.source_directory);root=Path(__file__).resolve().parents[1];out=root/'data/structured';out.mkdir(exist_ok=True)
     entries={};report={}
-    for lang,version,edition,pattern in [('es','V514','recensio-es','*V514*docx'),('fr','V554','recensio-fr','*V554*docx')]:
+    if args.english_only:
+        entries['recensio-es']=json.loads((out/'recensio-es.json').read_text(encoding='utf-8'))
+    for lang,version,edition,pattern in ([] if args.english_only else [('es','V514','recensio-es','*V514*docx'),('fr','V554','recensio-fr','*V554*docx')]):
         path=next(source.glob(pattern));units,warnings,ps=extract_romance(path,edition,lang)
         entries[edition]={'schema':1,'edition':edition,'version':version,'language':lang,'source':{'filename':path.name,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'method':'book_chapter_numbered_docx_paragraphs'},'passages':units}
         report[edition]={'passages':len(units),'ambiguous':warnings}
@@ -111,7 +115,14 @@ def main():
     entries['theory-en']={'schema':1,'edition':'theory-en','version':'V297','language':'en','source':{'filename':path.name,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'method':'explicit_docx_book_chapter_with_verbatim_latin_sequences_and_adjacent_translation'},'passages':list(unique.values())}
     covered={(p['book'],p['chapter'],s) for p in unique.values() for s in range(p['section'],p.get('section_end',p['section'])+1)}
     report['theory-en']={'passages':len(unique),'covered_loci':len(covered),'missing_loci':[r['locus'] for r in entries['recensio-es']['passages'] if (r['book'],r['chapter'],r['section']) not in covered],'ambiguous':warnings}
-    manifest={'schema':1,'editions':[]}
+    if args.english_only:
+        entries={'theory-en':entries['theory-en']}
+        manifest=json.loads((out/'manifest.json').read_text(encoding='utf-8'))
+        manifest['editions']=[e for e in manifest['editions'] if e['id']!='theory-en']
+        previous=json.loads((out/'index-report.json').read_text(encoding='utf-8'))
+        report={**{k:v for k,v in previous.items() if k!='theory-en'},'theory-en':report['theory-en']}
+    else:
+        manifest={'schema':1,'editions':[]}
     for ed,data in entries.items():
         pdf_path=root/'data/text'/f'{ed}.json'
         pdf=json.loads(pdf_path.read_text()) if pdf_path.exists() else []

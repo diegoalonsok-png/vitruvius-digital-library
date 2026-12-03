@@ -41,7 +41,7 @@
           "rationale": "Regularización morfológica verificada por comparación con otras ediciones; no transforma una variante manuscrita.",
           "evidence": "DOCX maestro The_Architect_of_Theory_V297_EN_156x234(1).docx (párrafo 4188); índice estructurado V297 ya tiene quae.",
           "date": "2026-11-14",
-          "amended_in_version": "índice digital corregido; DOCX/PDF fuente conservados",
+          "amended_in_version": "índice digital corregido; DOCX/PDF fuente conservados; corregido en la emisión revisada V297 (revisión de Cambridge) publicada el 2026-12-03, comprobado contra su DOCX",
           "status": "errata_publicada_sin_modificar_pdf",
           "severity": "menor"
         },
@@ -55,7 +55,7 @@
           "rationale": "El latín de V514, Rose y Krohn presenta VIII y la traducción inglesa del mismo pasaje dice eighth. La cifra impresa VII altera el valor, pero se limita a un locus claramente identificable.",
           "evidence": "DOCX maestro The_Architect_of_Theory_V297_EN_156x234(1).docx (párrafo 4605); comparación con 9.8.15 de V514 y V297 digital y erratas-ediciones.html.",
           "date": "2026-11-14",
-          "amended_in_version": "índice digital corregido; original se conserva para futura emisión revisada",
+          "amended_in_version": "índice digital corregido; original se conserva para futura emisión revisada; corregido en la emisión revisada V297 (revisión de Cambridge) publicada el 2026-12-03, comprobado contra su DOCX",
           "status": "errata_publicada_sin_modificar_pdf",
           "severity": "moderado"
         },
@@ -69,7 +69,7 @@
           "rationale": "La traducción omite Pythia, presente expresamente en el latín de la propia edición y en las traducciones española y francesa.",
           "evidence": "DOCX maestro The_Architect_of_Theory_V297_EN_156x234(1).docx (párrafos 4344–4345); PDF V297 p. 780; latín y traducciones V514/V554.",
           "date": "2026-11-14",
-          "amended_in_version": "solo fe de erratas; no se altera el texto publicado",
+          "amended_in_version": "solo fe de erratas; no se altera el texto publicado; corregido en la emisión revisada V297 (revisión de Cambridge) publicada el 2026-12-03, comprobado contra su DOCX",
           "status": "errata_publicada_sin_modificar_pdf",
           "severity": "menor"
         },
@@ -83,7 +83,7 @@
           "rationale": "El latín de V297, párr. 2100, dice exsugendo. La nota introduce exsurgendo y explica otro verbo. Se corrige el comentario; no se atribuye una variante inexistente al manuscrito.",
           "evidence": "DOCX V297 SHA-256 5812cbc7c9c246db46a2e66d9e9291307afc03d6a7d3349eeb7ab80260b11c99, párrs. 2100 y 2107; PDF V297 p. 299. Rose 1899, p. 15 (PDF 51), y Krohn 1912, p. 14 (PDF 32): texto exsugendo, comprobado en ambas imágenes impresas el 2026-11-15.",
           "date": "2026-11-15",
-          "amended_in_version": "corrección publicada en la fe de erratas; DOCX/PDF originales conservados",
+          "amended_in_version": "corrección publicada en la fe de erratas; DOCX/PDF originales conservados; corregido en la emisión revisada V297 (revisión de Cambridge) publicada el 2026-12-03, comprobado contra su DOCX",
           "status": "errata_publicada_sin_modificar_pdf",
           "severity": "moderado"
         },
@@ -97,9 +97,23 @@
           "rationale": "Ambas traducciones inglesas omiten la acción expresada por solidantur y conectan la explicación causal con la oración siguiente. La nota 2119 fusiona dos construcciones distintas. El latín de V297 sí conserva ideo quod a refrigerationibus solidantur. Se restituye esa cláusula y se distingue el comentario gramatical de una variante textual.",
           "evidence": "DOCX V297 SHA-256 5812cbc7c9c246db46a2e66d9e9291307afc03d6a7d3349eeb7ab80260b11c99, párrs. 2112–2119. Cotejo visual del latín: Rose 1899, p. 15, ll. 17–20 (PDF 51); Krohn 1912, p. 14, ll. 14–17 (PDF 32), el 2026-11-15. La redacción inglesa se comprobó directamente en OOXML, no mediante OCR.",
           "date": "2026-11-15",
-          "amended_in_version": "corrección publicada en la fe de erratas; fuente histórica conservada para una emisión revisada identificada",
+          "amended_in_version": "corrección publicada en la fe de erratas; fuente histórica conservada para una emisión revisada identificada; corregido en la emisión revisada V297 (revisión de Cambridge) publicada el 2026-12-03, comprobado contra su DOCX",
           "status": "errata_publicada_sin_modificar_pdf",
           "severity": "moderado"
+        },
+        {
+          "id": "V297-9.praef.4-196",
+          "version": "V297",
+          "locus_or_page": "9.praef.4 · segunda versión inglesa del pasaje; DOCX, párr. 4270 (índice desde cero); PDF físico p. 600, impresa 589",
+          "kind": "lapsus_numerico",
+          "reading_printed": "Because if 14 are placed, it will be multiplied by 195 feet, if there are 15, 225 feet.",
+          "reading_corrected": "For if fourteen is taken, the product is 196 square feet; if fifteen, 225 square feet.",
+          "rationale": "El latín de la propia edición, Krohn 1912 y Rose 1899 dan CXCVI (14 × 14 = 196). La primera traducción inglesa del mismo locus ya dice one hundred and ninety-six; el error está solo en la segunda versión, que además traduce locus por «square room».",
+          "evidence": "DOCX kurilo-theory-en.docx (SHA-256 58471cfc…38dbc), párr. 4270; PDF documents/kurilo-theory-en.pdf p. 600; Krohn 1912 (Perseus phi1056.phi001.perseus-lat2) 9.pr.4.",
+          "date": "2026-12-03",
+          "amended_in_version": "solo fe de erratas; no se altera el texto publicado",
+          "status": "errata_publicada_sin_modificar_pdf",
+          "severity": "menor"
         }
       ]
     }
@@ -151,6 +165,26 @@
       "evidence": "Griego First1KGreek tlg1271.tlg002, 1.2; observación de la salida del proveedor en la auditoría del 15 de noviembre.",
       "next_action": "Priorizar traducción publicada cuando exista y revisar la salida antes de uso académico; no presentar la traducción automática como cotejada.",
       "pdf_modified": false
+    },
+    {
+      "id": "V297-traducciones-dobles-125-loci",
+      "version": "V297",
+      "locus": "125 loci de los libros II–V y VIII–X",
+      "severity": "importante",
+      "category": "duplicacion_de_traduccion",
+      "finding": "Cotejo completo de los 731 loci de la emisión revisada (2026-12-03) contra Krohn 1912 y Morgan 1914: el latín está íntegro en los 731 loci, pero en 125 se imprimen dos traducciones inglesas sucesivas. En 33 loci la segunda repite palabra por palabra la primera (2.6.1, 2.6.2, 2.6.6, 2.7.1, 2.7.2, 2.7.4, 2.8.4, 2.8.5, 2.8.6, 2.8.7, 2.8.9, 2.8.10, 2.8.11, 2.8.12, 2.8.13, 2.8.14, 2.8.15, 2.8.17, 2.8.18, 2.8.19, 2.8.20, 2.9.1, 2.9.3, 2.9.4, 2.9.7, 2.9.9, 2.9.10, 2.9.13, 2.9.14, 2.9.15, 2.9.16, 2.10.1, 2.10.2). En 92 loci la segunda es una versión anterior, más literal, a veces con errores (p. ej. 9.praef.4, «195 feet»): 2.3.3, 2.3.4, 2.4.3, 2.5.2, 2.6.3, 2.6.4, 2.6.5, 2.7.3, 2.7.5, 2.8.2, 2.8.3, 2.8.8, 2.8.16, 2.9.2, 2.9.5, 2.9.6, 2.9.11, 2.9.12, 2.9.17, 2.10.3, 3.praef.4, 3.1.3, 3.2.2, 3.2.3, 3.2.4, 3.3.1, 3.3.5, 3.3.10, 3.3.12, 3.3.13, 3.4.1, 3.4.2, 3.4.3, 3.4.4, 3.5.1, 3.5.2, 3.5.3, 3.5.4, 3.5.5, 3.5.6, 3.5.14, 3.5.15, 4.3.10, 4.6.1, 5.praef.1, 5.6.5, 5.6.6, 5.7.1, 5.11.1, 8.6.15, 9.praef.2, 9.praef.3, 9.praef.4, 9.praef.5, 9.praef.7, 9.praef.8, 9.praef.9, 9.praef.10, 9.praef.11, 9.praef.12, 9.praef.13, 9.praef.14, 9.praef.15, 9.praef.16, 9.praef.17, 9.praef.18, 9.1.1, 9.1.2, 9.1.3, 9.1.4, 9.1.6, 9.1.7, 9.1.8, 9.1.9, 9.1.11, 9.1.12, 9.1.13, 9.1.14, 9.1.15, 9.2.2, 9.2.3, 9.2.4, 9.3.3, 9.4.6, 9.8.5, 9.8.6, 9.8.7, 10.praef.2, 10.2.10, 10.9.7, 10.10.1, 10.11.9.",
+      "evidence": "Cotejo automático por trigramas del latín contra Krohn y de la traducción contra Morgan, con revisión manual de los casos dudosos; DOCX kurilo-theory-en.docx (SHA-256 58471cfc…38dbc).",
+      "next_action": "Decisión del autor: conservar una sola traducción por locus en una nueva emisión, o rotular la segunda como traducción literal. En algunos loci de los libros II–III el párrafo no sangrado es comentario y la única traducción es la sangrada: revisar caso por caso antes de suprimir nada."
+    },
+    {
+      "id": "V297-tabla4-contractura",
+      "version": "V297",
+      "locus": "Tabla 4 (Proportions of the orders), fila «Shaft contraction»; PDF físico p. 744, impresa 733",
+      "severity": "moderado",
+      "category": "cuadro_tecnico",
+      "finding": "La tabla asigna la contractura del fuste por orden (dórico ⅙, jónico ⅙–⅛, corintio ⅛). En De architectura 3.3.12 la contractura depende de la altura de la columna y no del orden: ⅙ del diámetro inferior hasta 15 pies; 1/6½ de 15 a 20; 1/7 de 20 a 30; 1/7½ de 30 a 40; ⅛ de 40 a 50.",
+      "evidence": "Krohn 1912 y Rose 1899, 3.3.12; traducción de la propia edición del mismo locus.",
+      "next_action": "Sustituir la fila por la escala según la altura en la próxima emisión, o anotarla como simplificación."
     }
   ],
   "digital_corrections": [
