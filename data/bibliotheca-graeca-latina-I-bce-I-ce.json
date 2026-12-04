@@ -51838,7 +51838,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-grc-4831ff8292d4b9c3.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-grc-4831ff8292d4b9c3.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-en-524d78bd713b26ae.json"
    },
    "localVersions": [
     {
@@ -51850,6 +51851,14 @@
       "urn:cts:greekLit:tlg0059.tlg005.perseus-grc2"
      ],
      "sha256": "4831ff8292d4b9c3419c152cecf608faeb1cd55869ad36beaf32c2ad3bbacc0a"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-en-524d78bd713b26ae.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg005&lang=en&edition=524d78bd713b26ae",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg005.perseus-eng2",
+     "sha256": "524d78bd713b26ae1d43b442e2300fb6007c2e3be07d85e774cfefb514143dc6"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -51886,7 +51895,22 @@
     "characters": 107764,
     "bytes": 334143,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-grc-4831ff8292d4b9c3.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1926,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg005.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-en-524d78bd713b26ae.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg005-en-19d92b5e02e2dd58.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg2018-tlg003",
@@ -70370,7 +70394,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-grc-9d6b00aabc4597fe.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-grc-9d6b00aabc4597fe.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-en-af5f1ab30cc6b806.json"
    },
    "localVersions": [
     {
@@ -70382,6 +70407,14 @@
       "urn:cts:greekLit:tlg0059.tlg006.perseus-grc2"
      ],
      "sha256": "9d6b00aabc4597fe9c923503b7603d4175b5dbdb616c70e5876b4048d1e59531"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-en-af5f1ab30cc6b806.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg006&lang=en&edition=af5f1ab30cc6b806",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg006.perseus-eng2",
+     "sha256": "af5f1ab30cc6b806bb495af9a89091a549551f3324e27a2622e39cc1de099cf6"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -70418,7 +70451,22 @@
     "characters": 137245,
     "bytes": 431504,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-grc-9d6b00aabc4597fe.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1921,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg006.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-en-af5f1ab30cc6b806.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg006-en-104507d5d2a65f6f.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg007",
@@ -70450,7 +70498,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-grc-68cf899110a92264.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-grc-68cf899110a92264.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-en-e92e5f996e42a4ef.json"
    },
    "localVersions": [
     {
@@ -70462,6 +70511,14 @@
       "urn:cts:greekLit:tlg0059.tlg007.perseus-grc2"
      ],
      "sha256": "68cf899110a9226426d762fa2f4fe2f0d462848688b181179f2e74da26b511b2"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-en-e92e5f996e42a4ef.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg007&lang=en&edition=e92e5f996e42a4ef",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg007.perseus-eng2",
+     "sha256": "e92e5f996e42a4efde4f79f4847a7d824963d8669f9d615ae6935810134ed671"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -70498,7 +70555,22 @@
     "characters": 99910,
     "bytes": 381719,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-grc-68cf899110a92264.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1921,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg007.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-en-e92e5f996e42a4ef.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg007-en-5859fcefec7a9c2d.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg009",
@@ -70610,7 +70682,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-grc-1b180a66a467af89.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-grc-1b180a66a467af89.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-en-b109c4084f12935d.json"
    },
    "localVersions": [
     {
@@ -70622,6 +70695,14 @@
       "urn:cts:greekLit:tlg0059.tlg008.perseus-grc2"
      ],
      "sha256": "1b180a66a467af89f64d38ed92374628ea4fff40947bbacb5328887d35229dbc"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-en-b109c4084f12935d.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg008&lang=en&edition=b109c4084f12935d",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg008.perseus-eng2",
+     "sha256": "b109c4084f12935dfd075b8d2ef27dabade1073aa7376e84491e1b30bc80b91f"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -70658,7 +70739,22 @@
     "characters": 110314,
     "bytes": 357568,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-grc-1b180a66a467af89.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg008.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-en-b109c4084f12935d.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg008-en-9c49a0d18ba6e5a2.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg010",

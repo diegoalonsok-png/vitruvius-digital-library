@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-03T18:33:19.286032+00:00",
+ "generated": "2026-12-04T10:02:29.896039+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3140,6 +3140,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg001-en-3969caa80f0173e4.json",
    "indexSha256": "3969caa80f0173e4e5cf92f08eb2ccaac539665df3dcdb39d3df85b98147434f"
+  },
+  {
+   "workId": "cts-tlg0059-tlg005",
+   "author": "Platón",
+   "title": "Cratylus",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg005-en-524d78bd713b26ae.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-en-524d78bd713b26ae.json",
+   "sha256": "524d78bd713b26ae1d43b442e2300fb6007c2e3be07d85e774cfefb514143dc6",
+   "passages": 771,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg005/tlg0059.tlg005.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg005.perseus-eng2",
+   "sourceSha256": "545fbde1f98a374ffd8dd3aa321ef3957aba9b33ae829eca9b0e86ec19486fc9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/545fbde1f98a374ffd8dd3aa321ef3957aba9b33ae829eca9b0e86ec19486fc9.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1926,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg005-en-19d92b5e02e2dd58.json",
+   "indexSha256": "19d92b5e02e2dd5813187c36aad8ba8f2bc09c4c34600c6a7593d13ec639feb9"
+  },
+  {
+   "workId": "cts-tlg0059-tlg006",
+   "author": "Platón",
+   "title": "Theaetetus",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg006-en-af5f1ab30cc6b806.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-en-af5f1ab30cc6b806.json",
+   "sha256": "af5f1ab30cc6b806bb495af9a89091a549551f3324e27a2622e39cc1de099cf6",
+   "passages": 1028,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg006/tlg0059.tlg006.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg006.perseus-eng2",
+   "sourceSha256": "235ba402c2d9b68183a4841cfe25b5ba0ae0d6459ff86f14f09b9e0ae6e77b2a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/235ba402c2d9b68183a4841cfe25b5ba0ae0d6459ff86f14f09b9e0ae6e77b2a.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg006-en-104507d5d2a65f6f.json",
+   "indexSha256": "104507d5d2a65f6f9444a32b91ffb36ff2e7e7bba6556934006310dd4d08b987"
+  },
+  {
+   "workId": "cts-tlg0059-tlg007",
+   "author": "Platón",
+   "title": "Sophist",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg007-en-e92e5f996e42a4ef.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-en-e92e5f996e42a4ef.json",
+   "sha256": "e92e5f996e42a4efde4f79f4847a7d824963d8669f9d615ae6935810134ed671",
+   "passages": 1180,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg007/tlg0059.tlg007.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg007.perseus-eng2",
+   "sourceSha256": "28b39e541974910a252eca7c9dc1d32107378f7a693f99aeb72e8b5835807d2f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/28b39e541974910a252eca7c9dc1d32107378f7a693f99aeb72e8b5835807d2f.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg007-en-5859fcefec7a9c2d.json",
+   "indexSha256": "5859fcefec7a9c2dea4a9ef9564722673b39a0611cd9e30a14ce68dd88a7299e"
+  },
+  {
+   "workId": "cts-tlg0059-tlg008",
+   "author": "Platón",
+   "title": "Statesman",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg008-en-b109c4084f12935d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-en-b109c4084f12935d.json",
+   "sha256": "b109c4084f12935dfd075b8d2ef27dabade1073aa7376e84491e1b30bc80b91f",
+   "passages": 898,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg008/tlg0059.tlg008.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg008.perseus-eng2",
+   "sourceSha256": "00eaede28d19e1eb9a3d4e11b007f1c914a9f5c77f2362fa2589dc64d9228438",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/00eaede28d19e1eb9a3d4e11b007f1c914a9f5c77f2362fa2589dc64d9228438.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg008-en-9c49a0d18ba6e5a2.json",
+   "indexSha256": "9c49a0d18ba6e5a2fd48c924fbcfdb3087f60d1596d26fe75c362c377cab90ce"
   }
  ],
  "lastDeferred": [

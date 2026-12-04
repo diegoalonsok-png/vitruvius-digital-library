@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1360,
+ "count": 1364,
  "works": 1007,
  "entries": [
   {
@@ -7253,6 +7253,19 @@
    "workId": "cts-tlg0059-tlg005",
    "author": "Platón",
    "title": "Cratylus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-en-524d78bd713b26ae.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg005&lang=en&edition=524d78bd713b26ae",
+   "sourceDescription": "Traducción humana acreditada: Harold North Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg005.perseus-eng2",
+   "sha256": "524d78bd713b26ae1d43b442e2300fb6007c2e3be07d85e774cfefb514143dc6",
+   "passages": 771
+  },
+  {
+   "workId": "cts-tlg0059-tlg005",
+   "author": "Platón",
+   "title": "Cratylus",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg005-grc-4831ff8292d4b9c3.json",
@@ -7261,6 +7274,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0059.tlg005.perseus-grc2",
    "sha256": "4831ff8292d4b9c3419c152cecf608faeb1cd55869ad36beaf32c2ad3bbacc0a",
    "passages": 774
+  },
+  {
+   "workId": "cts-tlg0059-tlg006",
+   "author": "Platón",
+   "title": "Theaetetus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg006-en-af5f1ab30cc6b806.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg006&lang=en&edition=af5f1ab30cc6b806",
+   "sourceDescription": "Traducción humana acreditada: Harold North Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg006.perseus-eng2",
+   "sha256": "af5f1ab30cc6b806bb495af9a89091a549551f3324e27a2622e39cc1de099cf6",
+   "passages": 1028
   },
   {
    "workId": "cts-tlg0059-tlg006",
@@ -7279,6 +7305,19 @@
    "workId": "cts-tlg0059-tlg007",
    "author": "Platón",
    "title": "Sophist",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-en-e92e5f996e42a4ef.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg007&lang=en&edition=e92e5f996e42a4ef",
+   "sourceDescription": "Traducción humana acreditada: Harold North Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg007.perseus-eng2",
+   "sha256": "e92e5f996e42a4efde4f79f4847a7d824963d8669f9d615ae6935810134ed671",
+   "passages": 1180
+  },
+  {
+   "workId": "cts-tlg0059-tlg007",
+   "author": "Platón",
+   "title": "Sophist",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg007-grc-68cf899110a92264.json",
@@ -7287,6 +7326,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0059.tlg007.perseus-grc2",
    "sha256": "68cf899110a9226426d762fa2f4fe2f0d462848688b181179f2e74da26b511b2",
    "passages": 1178
+  },
+  {
+   "workId": "cts-tlg0059-tlg008",
+   "author": "Platón",
+   "title": "Statesman",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg008-en-b109c4084f12935d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg008&lang=en&edition=b109c4084f12935d",
+   "sourceDescription": "Traducción humana acreditada: Harold North Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg008.perseus-eng2",
+   "sha256": "b109c4084f12935dfd075b8d2ef27dabade1073aa7376e84491e1b30bc80b91f",
+   "passages": 898
   },
   {
    "workId": "cts-tlg0059-tlg008",
