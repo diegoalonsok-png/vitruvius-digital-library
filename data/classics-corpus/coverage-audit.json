@@ -4,17 +4,17 @@
   "scope": "Se auditan exclusivamente 271 fichas de obras del catálogo local; no es un censo universal de literatura grecolatina.",
   "method": "Cruce de fichas bibliográficas, vínculos locales, corpus legible, registro de búsqueda y testimonios manuscritos; sin OCR ni verificación externa de los enlaces.",
   "counts": {
-    "cataloguedWorks": 908,
+    "cataloguedWorks": 916,
     "catalogueStatuses": {
       "lectura-local-completa": 22,
-      "lectura-local-parcial": 822,
+      "lectura-local-parcial": 830,
       "repertoriado-busqueda-externa": 12,
       "pendiente-de-incorporar": 2,
       "fuente-externa-identificada": 50
     },
-    "locallyReadableClaims": 844,
-    "indexedTextVersions": 1203,
-    "indexedDistinctWorks": 879,
+    "locallyReadableClaims": 852,
+    "indexedTextVersions": 1211,
+    "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
   "works": [
@@ -16034,6 +16034,126 @@
       ],
       "indexedTextFiles": [
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0067-tlg001-grc-fe34d38845d9c18d.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg5022-tlg003",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis optica (scholia vetera)",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg5022-tlg005",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis catoptrica (scholia vetera)",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg5022-tlg004",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in opticorum recensionem Theonis (scholia vetera)",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg5022-tlg002",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis Data",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg5022-tlg006",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis phaenomena",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg006-grc-4cd22749d727877c.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0074-tlg008",
+      "author": "Arriano",
+      "title": "Epistula ad Lucium Gellium",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0075-tlg001",
+      "author": "Pseudo-Arrianus",
+      "title": "Anonymi (Arriani, ut fertur) periplus ponti Euxini",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json"
+      ],
+      "manuscriptRecords": 0,
+      "hasManuscriptRecord": false
+    },
+    {
+      "id": "cts-tlg0074-tlg006",
+      "author": "Arriano",
+      "title": "Acies Contra Alanos",
+      "originalLanguage": "grc",
+      "catalogueStatus": "lectura-local-parcial",
+      "indexedTextLanguages": [
+        "grc"
+      ],
+      "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg006-grc-0c95486dac14a93b.json"
       ],
       "manuscriptRecords": 0,
       "hasManuscriptRecord": false

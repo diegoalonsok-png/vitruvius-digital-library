@@ -1,10 +1,10 @@
 {
  "schema": "vdl-classics-expansion-manifest-v1",
- "generated": "2026-12-03T02:27:28.293983+00:00",
+ "generated": "2026-12-04T14:56:37.573862+00:00",
  "discovery": {
-  "sourceRecords": 1237,
-  "alreadyIndexedCatalogueWorks": 821,
-  "pendingGroups": 1179,
+  "sourceRecords": 1229,
+  "alreadyIndexedCatalogueWorks": 829,
+  "pendingGroups": 1171,
   "policy": "Una obra bibliográfica, múltiples ediciones identificadas por URN y hash; sin sustituir ni duplicar archivos",
   "githubTextFiles": 450,
   "githubUnregisteredFiles": 14,
@@ -15,7 +15,7 @@
    "2": 10,
    "3": 3
   },
-  "unchangedGithubPreservationReused": 450
+  "unchangedGithubPreservationReused": 449
  },
  "editions": [
   {
@@ -35899,6 +35899,347 @@
    "characters": 157853,
    "bytes": 336630,
    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0067-tlg001-grc-fe34d38845d9c18d.json"
+  },
+  {
+   "workId": "cts-tlg5022-tlg003",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis optica (scholia vetera)",
+   "language": "grc",
+   "dating": "antigüedad tardía y Bizancio",
+   "sources": [
+    {
+     "title": "Scholia in Euclidis optica (scholia vetera)",
+     "titleLanguage": "lat",
+     "author": "Scholia in Euclidem",
+     "editors": [
+      "I. L. Heiberg H. Menge",
+      "Johan Ludvig Heiberg",
+      "H. Menge"
+     ],
+     "bibliography": "Euclidis Opera Omnia I. L. Heiberg H. Menge Scholia in Euclidem Teubner Leipzig 1895 7 Hathi Trust Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg5022.tlg003.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg003/tlg5022.tlg003.1st1K-grc1.xml",
+     "sourceSha256": "635f024e5493ac49df3487dcaf17a6b84e0d186a3664220b824dc6b5f5cf6956",
+     "sourceReferences": [],
+     "publicationYear": "1895",
+     "publisher": "Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/635f024e5493ac49df3487dcaf17a6b84e0d186a3664220b824dc6b5f5cf6956.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json",
+   "sha256": "c2e6d73cfb2650ecc0cac9cecb5637010c6d03b754cf0b79b5be303d6b8b73cc",
+   "passages": 90,
+   "characters": 18666,
+   "bytes": 51220,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json"
+  },
+  {
+   "workId": "cts-tlg5022-tlg005",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis catoptrica (scholia vetera)",
+   "language": "grc",
+   "dating": "antigüedad tardía y Bizancio",
+   "sources": [
+    {
+     "title": "Scholia in Euclidis catoptrica (scholia vetera)",
+     "titleLanguage": "lat",
+     "author": "Scholia in Euclidem",
+     "editors": [
+      "I. L. Heiberg H. Menge",
+      "Johan Ludvig Heiberg",
+      "H. Menge"
+     ],
+     "bibliography": "Euclidis Opera Omnia I. L. Heiberg H. Menge Scholia in Euclidem Teubner Leipzig 1895 7 Hathi Trust Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg5022.tlg005.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg005/tlg5022.tlg005.1st1K-grc1.xml",
+     "sourceSha256": "bba20ec08aa5e8fc90b1584136a68269b1babec3e9979590d9085076f111ffdd",
+     "sourceReferences": [],
+     "publicationYear": "1895",
+     "publisher": "Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/bba20ec08aa5e8fc90b1584136a68269b1babec3e9979590d9085076f111ffdd.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json",
+   "sha256": "a7dcd05d66c0c76f43f34e896b732351a184905a9829ed85e52440967a4e6541",
+   "passages": 60,
+   "characters": 15175,
+   "bytes": 40454,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json"
+  },
+  {
+   "workId": "cts-tlg5022-tlg004",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in opticorum recensionem Theonis (scholia vetera)",
+   "language": "grc",
+   "dating": "antigüedad tardía y Bizancio",
+   "sources": [
+    {
+     "title": "Scholia in opticorum recensionem Theonis (scholia vetera)",
+     "titleLanguage": "lat",
+     "author": "Scholia in Euclidem",
+     "editors": [
+      "I. L. Heiberg H. Menge",
+      "Johan Ludvig Heiberg",
+      "H. Menge"
+     ],
+     "bibliography": "Euclidis Opera Omnia I. L. Heiberg H. Menge Scholia in Euclidem Teubner Leipzig 1895 7 Hathi Trust Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg5022.tlg004.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg004/tlg5022.tlg004.1st1K-grc1.xml",
+     "sourceSha256": "87b791751d27ee3a896ebec3e5c80ec239de20fdaf03b0a5228023720b3d9619",
+     "sourceReferences": [],
+     "publicationYear": "1895",
+     "publisher": "Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/87b791751d27ee3a896ebec3e5c80ec239de20fdaf03b0a5228023720b3d9619.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json",
+   "sha256": "5b805ea7c2c7b1152d6e4fb073365c5a4ce7db7e58c5c521c3210fe859e1aa4b",
+   "passages": 142,
+   "characters": 32930,
+   "bytes": 86934,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json"
+  },
+  {
+   "workId": "cts-tlg5022-tlg002",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis Data",
+   "language": "grc",
+   "dating": "antigüedad tardía y Bizancio",
+   "sources": [
+    {
+     "title": "Scholia in Euclidis Data",
+     "titleLanguage": "lat",
+     "author": "Scholia in Euclidem",
+     "editors": [
+      "Henricus Menge",
+      "Heinrich Menge"
+     ],
+     "bibliography": "Euclidis Data cum Commentario Marini et Scholiis Antiquis Henricus Menge Scholia in Euclidem Teubner Leipzig 1896 Euclidis Opera Omnia 6 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg5022.tlg002.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg002/tlg5022.tlg002.1st1K-grc1.xml",
+     "sourceSha256": "2ef6dbb803574baefa6eb705f13276a4396b8b77c0d42331a355322e2f339b1e",
+     "sourceReferences": [
+      "https://hdl.handle.net/2027/coo.31924102028986"
+     ],
+     "publicationYear": "1896",
+     "publisher": "Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2ef6dbb803574baefa6eb705f13276a4396b8b77c0d42331a355322e2f339b1e.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json",
+   "sha256": "4fc398a1d65b648e44dbce3661eb4423cf2a2a32795a6744fb5731da3762efe2",
+   "passages": 358,
+   "characters": 62803,
+   "bytes": 177814,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json"
+  },
+  {
+   "workId": "cts-tlg5022-tlg006",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis phaenomena",
+   "language": "grc",
+   "dating": "antigüedad tardía y Bizancio",
+   "sources": [
+    {
+     "title": "Scholia in Euclidis phaenomena (scholia vetera)",
+     "titleLanguage": "lat",
+     "author": "Scholia in Euclidem",
+     "editors": [
+      "Henricus Menge",
+      "Heinrich Menge"
+     ],
+     "bibliography": "Euclidis Opera Omnia Henricus Menge Scholia in Euclidem Leipzig Teubner 1916 8 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg5022.tlg006.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg006/tlg5022.tlg006.1st1K-grc1.xml",
+     "sourceSha256": "b640bde9f7b34df4d99daca3bfe7bf4b500d54d40098db5611bbbecc73c88ba1",
+     "sourceReferences": [
+      "https://archive.org/stream/euclidisoperaomn08eucluoft#page/134/mode/2up"
+     ],
+     "publicationYear": "1916",
+     "publisher": "Leipzig",
+     "publicationPlace": "Teubner",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b640bde9f7b34df4d99daca3bfe7bf4b500d54d40098db5611bbbecc73c88ba1.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg5022-tlg006-grc-4cd22749d727877c.json",
+   "sha256": "4cd22749d727877cbbc27d3579f258c2e01dc71526c5e2cb127b68f142efe45c",
+   "passages": 156,
+   "characters": 23933,
+   "bytes": 72037,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg006-grc-4cd22749d727877c.json"
+  },
+  {
+   "workId": "cts-tlg0074-tlg008",
+   "author": "Arriano",
+   "title": "Epistula ad Lucium Gellium",
+   "language": "grc",
+   "dating": "siglo II d. C.",
+   "sources": [
+    {
+     "title": "Epistula ad Lucium Gellium",
+     "titleLanguage": "lat",
+     "author": "Arrian",
+     "editors": [
+      "A. G. Roos",
+      "A.G. Roos"
+     ],
+     "bibliography": "Flavii Arriani Quae Exstant Omnia. Scripta Minora et Fragmenta. A. G. Roos Leipzig Teubner 1910 2 HathiTrust",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0074.tlg008.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0074/tlg008/tlg0074.tlg008.1st1K-grc1.xml",
+     "sourceSha256": "e2a50f01745e05e861a57fa12bc038f4034f57c337aa8455caad2ef33a478219",
+     "sourceReferences": [
+      "https://babel.hathitrust.org/cgi/pt?id=uiug.30112024054923&view=2up&seq=250"
+     ],
+     "publicationYear": "1910",
+     "publisher": "Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e2a50f01745e05e861a57fa12bc038f4034f57c337aa8455caad2ef33a478219.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json",
+   "sha256": "5845cb95dcaa1f35f9f30b223d473d2e68350a50e622ccf4377e962289128d76",
+   "passages": 8,
+   "characters": 1195,
+   "bytes": 5519,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json"
+  },
+  {
+   "workId": "cts-tlg0075-tlg001",
+   "author": "Pseudo-Arrianus",
+   "title": "Anonymi (Arriani, ut fertur) periplus ponti Euxini",
+   "language": "grc",
+   "dating": "",
+   "sources": [
+    {
+     "title": "Anonymi (Arriani, ut fertur) periplus ponti Euxini",
+     "titleLanguage": "lat",
+     "author": "Pseudo-Arrianus",
+     "editors": [
+      "Carolus Müllerus Karl Müller",
+      "Karl Müller"
+     ],
+     "bibliography": "Geographi Graeci Minores Carolus Müllerus Karl Müller Pseudo-Arrian Ambroise-Firmin Didot Paris 1855 1 The Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0075.tlg001.1st1K-grc1",
+     "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0075/tlg001/tlg0075.tlg001.1st1K-grc1.xml",
+     "sourceSha256": "b9bf31e6c1b04fc73ca0f1de8e784b58e7e23e105174d9a34615dcb339407d62",
+     "sourceReferences": [
+      "https://archive.org/details/geographigraeci00philgoog"
+     ],
+     "publicationYear": "1855",
+     "publisher": "Ambroise-Firmin Didot",
+     "publicationPlace": "Paris",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b9bf31e6c1b04fc73ca0f1de8e784b58e7e23e105174d9a34615dcb339407d62.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json",
+   "sha256": "dcb1dfb24f8cd9b03b0eddf612e8041368cc34606759a0b84ade700ac8af0192",
+   "passages": 94,
+   "characters": 34248,
+   "bytes": 83001,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json"
+  },
+  {
+   "workId": "cts-tlg0074-tlg006",
+   "author": "Arriano",
+   "title": "Acies Contra Alanos",
+   "language": "grc",
+   "dating": "c. 86–c. 160 d. C.",
+   "sources": [
+    {
+     "title": "Acies Contra Alanos",
+     "titleLanguage": "lat",
+     "author": "Arrian",
+     "editors": [
+      "Rudolf Hercher",
+      "Alfred Eberhard"
+     ],
+     "bibliography": "Arriani Nicomediensis Scripta Minora Arrian Rudolf Hercher Alfred Eberhard Teubner Leipzig 1885 Internet Archive",
+     "licences": [
+      {
+       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+       "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+      }
+     ],
+     "editionUrn": "urn:cts:greekLit:tlg0074.tlg006.perseus-grc2",
+     "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0074/tlg006/tlg0074.tlg006.perseus-grc2.xml",
+     "sourceSha256": "069d8e1dee750c1bc49f9a491561917616af364e1a20ed4fbc091683f54ef6ee",
+     "sourceReferences": [
+      "https://archive.org/details/bub_gb_mhctl-KXwr8C/page/n181/mode/2up"
+     ],
+     "publicationYear": "1885",
+     "publisher": "Teubner",
+     "publicationPlace": "Leipzig",
+     "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/069d8e1dee750c1bc49f9a491561917616af364e1a20ed4fbc091683f54ef6ee.xml"
+    }
+   ],
+   "existing": false,
+   "relatedWorkIds": [],
+   "filename": "cts-tlg0074-tlg006-grc-0c95486dac14a93b.json",
+   "sha256": "0c95486dac14a93b07ce68d482684401ee6c0b544fab5dcd032efa169de51b2c",
+   "passages": 31,
+   "characters": 7974,
+   "bytes": 22436,
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg006-grc-0c95486dac14a93b.json"
   }
  ],
  "githubPreserved": [
@@ -39107,13 +39448,97 @@
    "bytes": 313553,
    "registered": true,
    "r2Key": "preserved/github/ae45141edf1b605747b893c58d39953ba2af1421b4b64e4c07a27e865340d63b.html"
+  },
+  {
+   "path": "documents/kurilo-theory-en.pdf",
+   "sha256": "e4c8642cd3fa349dc620a1b36f1f672b57a90cef71fd0373560bd4d4580f12e9",
+   "bytes": 12226121,
+   "registered": false,
+   "r2Key": "preserved/github/e4c8642cd3fa349dc620a1b36f1f672b57a90cef71fd0373560bd4d4580f12e9.pdf"
   }
  ],
  "deferred": [
   {
+   "workId": "cts-phi0959-phi010",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi010/phi0959.phi010.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi0959-phi001",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi001/phi0959.phi001.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi0959-phi003",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi003/phi0959.phi003.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1014-phi001",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi001/phi1014.phi001.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1014-phi002",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi002/phi1014.phi002.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1014-phi004",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi004/phi1014.phi004.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1014-phi003",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi003/phi1014.phi003.perseus-lat1.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1017-phi011",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi011/phi1017.phi011.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
    "workId": "horace-ars-poetica",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi006/phi0893.phi006.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-phi1017-phi013",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi013/phi1017.phi013.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "cts-tlg1805-tlg010",
+   "sources": [
+    "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg1805/tlg010/tlg1805.tlg010.1st1K-grc1.xml"
+   ],
+   "reason": "Lengua TEI discrepante o sin acreditar: la"
+  },
+  {
+   "workId": "horace-epistulae",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi005/phi0893.phi005.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -39125,23 +39550,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "horace-epistulae",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi005/phi0893.phi005.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
    "workId": "horace-odes",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi001/phi0893.phi001.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "ovid",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -39160,9 +39571,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "livy",
+   "workId": "ovid",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat5.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -39170,6 +39581,13 @@
    "workId": "ovid-ars-amatoria",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi004/phi0959.phi004.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
+   "workId": "livy",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat5.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -39195,6 +39613,22 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
+   "workId": "seneca-tragoediae",
+   "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi001/phi1017.phi001.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi002/phi1017.phi002.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi003/phi1017.phi003.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi004/phi1017.phi004.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi005/phi1017.phi005.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi006/phi1017.phi006.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi007/phi1017.phi007.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi008/phi1017.phi008.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi009/phi1017.phi009.perseus-lat2.xml",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi010/phi1017.phi010.perseus-lat2.xml"
+   ],
+   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
+  },
+  {
    "workId": "ovid-remedia-amoris",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi005/phi0959.phi005.perseus-lat2.xml"
@@ -39216,81 +39650,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "seneca-tragoediae",
+   "workId": "sallust-catiline",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi001/phi1017.phi001.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi002/phi1017.phi002.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi003/phi1017.phi003.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi004/phi1017.phi004.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi005/phi1017.phi005.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi006/phi1017.phi006.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi007/phi1017.phi007.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi008/phi1017.phi008.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi009/phi1017.phi009.perseus-lat2.xml",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi010/phi1017.phi010.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "virgil-aeneid",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "virgil-georgica",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0893-phi002",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi002/phi0893.phi002.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0690-phi001",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi001/phi0690.phi001.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0478-phi003",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0478/phi003/phi0478.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0959-phi001",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi001/phi0959.phi001.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0959-phi003",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi003/phi0959.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi0959-phi010",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi010/phi0959.phi010.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi1014-phi001",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi001/phi1014.phi001.perseus-lat1.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0631/phi001/phi0631.phi001.perseus-lat4.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -39302,16 +39664,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "sallust-catiline",
+   "workId": "quintilian",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0631/phi001/phi0631.phi001.perseus-lat4.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "cts-phi1014-phi002",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi002/phi1014.phi002.perseus-lat1.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1002/phi001/phi1002.phi001.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -39319,13 +39674,6 @@
    "workId": "cts-phi0631-phi003",
    "sources": [
     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0631/phi003/phi0631.phi003.perseus-lat2.xml"
-   ],
-   "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
-  },
-  {
-   "workId": "quintilian",
-   "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1002/phi001/phi1002.phi001.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
@@ -39348,9 +39696,9 @@
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   },
   {
-   "workId": "cts-phi1014-phi003",
+   "workId": "virgil-aeneid",
    "sources": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1014/phi003/phi1014.phi003.perseus-lat1.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml"
    ],
    "reason": "Sin licencia abierta explícita admisible en la cabecera TEI"
   }

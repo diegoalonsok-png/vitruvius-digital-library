@@ -1,12 +1,12 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-04T10:02:30.080107+00:00",
+  "generated": "2026-12-04T14:58:45.808126+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
-    "cataloguedWorks": 908,
+    "cataloguedWorks": 916,
     "supplementaryWorks": 127,
     "additionalWorks": 10,
-    "totalDeclaredWorks": 1045,
+    "totalDeclaredWorks": 1053,
     "r2EditionRecords": 117,
     "r2LinkedEditionRecords": 107,
     "r2WorkEditionRelations": 115,
@@ -14,7 +14,7 @@
     "r2UnlinkedEditionRecords": 0,
     "worksWithR2Edition": 114,
     "worksWithLocalIndexedText": 329,
-    "worksWithDeclaredRemoteIndex": 775
+    "worksWithDeclaredRemoteIndex": 783
   },
   "unlinkedR2EditionIds": [],
   "additionalWorks": [
@@ -17343,6 +17343,118 @@
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0067-tlg001-grc-fe34d38845d9c18d.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg5022-tlg003",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis optica (scholia vetera)",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg5022-tlg005",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis catoptrica (scholia vetera)",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg5022-tlg004",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in opticorum recensionem Theonis (scholia vetera)",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg5022-tlg002",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis Data",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg5022-tlg006",
+      "author": "Escolios a Euclides",
+      "title": "Scholia in Euclidis phaenomena",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg006-grc-4cd22749d727877c.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg0074-tlg008",
+      "author": "Arriano",
+      "title": "Epistula ad Lucium Gellium",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg0075-tlg001",
+      "author": "Pseudo-Arrianus",
+      "title": "Anonymi (Arriani, ut fertur) periplus ponti Euxini",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json"
+        }
+      ],
+      "r2FacsimileEditions": []
+    },
+    {
+      "id": "cts-tlg0074-tlg006",
+      "author": "Arriano",
+      "title": "Acies Contra Alanos",
+      "catalogue": "github",
+      "locallyIndexedText": [],
+      "declaredRemoteIndexedText": [
+        {
+          "language": "grc",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg006-grc-0c95486dac14a93b.json"
         }
       ],
       "r2FacsimileEditions": []

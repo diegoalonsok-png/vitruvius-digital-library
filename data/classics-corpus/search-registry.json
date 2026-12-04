@@ -2,8 +2,8 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-04",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1364,
- "works": 1007,
+ "count": 1372,
+ "works": 1015,
  "entries": [
   {
    "workId": "aeneas-tacticus-poliorketika",
@@ -8893,6 +8893,45 @@
    "passages": 33
   },
   {
+   "workId": "cts-tlg0074-tlg006",
+   "author": "Arriano",
+   "title": "Acies Contra Alanos",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg006-grc-0c95486dac14a93b.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0074-tlg006&lang=grc&edition=0c95486dac14a93b",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0074.tlg006.perseus-grc2",
+   "sha256": "0c95486dac14a93b07ce68d482684401ee6c0b544fab5dcd032efa169de51b2c",
+   "passages": 31
+  },
+  {
+   "workId": "cts-tlg0074-tlg008",
+   "author": "Arriano",
+   "title": "Epistula ad Lucium Gellium",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0074-tlg008&lang=grc&edition=5845cb95dcaa1f35",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0074.tlg008.1st1K-grc1",
+   "sha256": "5845cb95dcaa1f35f9f30b223d473d2e68350a50e622ccf4377e962289128d76",
+   "passages": 8
+  },
+  {
+   "workId": "cts-tlg0075-tlg001",
+   "author": "Pseudo-Arrianus",
+   "title": "Anonymi (Arriani, ut fertur) periplus ponti Euxini",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0075-tlg001&lang=grc&edition=dcb1dfb24f8cd9b0",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg0075.tlg001.1st1K-grc1",
+   "sha256": "dcb1dfb24f8cd9b03b0eddf612e8041368cc34606759a0b84ade700ac8af0192",
+   "passages": 94
+  },
+  {
    "workId": "cts-tlg0082-tlg001",
    "author": "Apolonio Díscolo",
    "title": "De pronominibus",
@@ -11441,6 +11480,71 @@
    "sourceUrn": "urn:cts:greekLit:tlg4193.tlg012.1st1K-grc1",
    "sha256": "2335bbbfd73a3ca76d3b9e86439e934bb62dc4c5091ccdc947c31ba0ff3afb20",
    "passages": 107
+  },
+  {
+   "workId": "cts-tlg5022-tlg002",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis Data",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg5022-tlg002&lang=grc&edition=4fc398a1d65b648e",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg5022.tlg002.1st1K-grc1",
+   "sha256": "4fc398a1d65b648e44dbce3661eb4423cf2a2a32795a6744fb5731da3762efe2",
+   "passages": 358
+  },
+  {
+   "workId": "cts-tlg5022-tlg003",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis optica (scholia vetera)",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json",
+   "reader": "classics-text-reader.html?work=cts-tlg5022-tlg003&lang=grc&edition=c2e6d73cfb2650ec",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg5022.tlg003.1st1K-grc1",
+   "sha256": "c2e6d73cfb2650ecc0cac9cecb5637010c6d03b754cf0b79b5be303d6b8b73cc",
+   "passages": 90
+  },
+  {
+   "workId": "cts-tlg5022-tlg004",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in opticorum recensionem Theonis (scholia vetera)",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json",
+   "reader": "classics-text-reader.html?work=cts-tlg5022-tlg004&lang=grc&edition=5b805ea7c2c7b115",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg5022.tlg004.1st1K-grc1",
+   "sha256": "5b805ea7c2c7b1152d6e4fb073365c5a4ce7db7e58c5c521c3210fe859e1aa4b",
+   "passages": 142
+  },
+  {
+   "workId": "cts-tlg5022-tlg005",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis catoptrica (scholia vetera)",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json",
+   "reader": "classics-text-reader.html?work=cts-tlg5022-tlg005&lang=grc&edition=a7dcd05d66c0c76f",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg5022.tlg005.1st1K-grc1",
+   "sha256": "a7dcd05d66c0c76f43f34e896b732351a184905a9829ed85e52440967a4e6541",
+   "passages": 60
+  },
+  {
+   "workId": "cts-tlg5022-tlg006",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis phaenomena",
+   "language": "grc",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg006-grc-4cd22749d727877c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg5022-tlg006&lang=grc&edition=4cd22749d727877c",
+   "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
+   "sourceUrn": "urn:cts:greekLit:tlg5022.tlg006.1st1K-grc1",
+   "sha256": "4cd22749d727877cbbc27d3579f258c2e01dc71526c5e2cb127b68f142efe45c",
+   "passages": 156
   },
   {
    "workId": "cts-tlg5022-tlg007",

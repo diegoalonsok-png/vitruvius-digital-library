@@ -93204,6 +93204,651 @@
     "bytes": 336630,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0067-tlg001-grc-fe34d38845d9c18d.json"
    }
+  },
+  {
+   "id": "cts-tlg5022-tlg003",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis optica (scholia vetera)",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "antigüedad tardía y Bizancio",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg5022-tlg003&lang=grc&edition=c2e6d73cfb2650ec",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg5022.tlg003.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg5022.tlg003.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg5022.tlg003.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg5022-tlg003&lang=grc&edition=c2e6d73cfb2650ec",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg5022.tlg003.1st1K-grc1"
+     ],
+     "sha256": "c2e6d73cfb2650ecc0cac9cecb5637010c6d03b754cf0b79b5be303d6b8b73cc"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Scholia in Euclidis optica (scholia vetera)",
+      "titleLanguage": "lat",
+      "author": "Scholia in Euclidem",
+      "editors": [
+       "I. L. Heiberg H. Menge",
+       "Johan Ludvig Heiberg",
+       "H. Menge"
+      ],
+      "bibliography": "Euclidis Opera Omnia I. L. Heiberg H. Menge Scholia in Euclidem Teubner Leipzig 1895 7 Hathi Trust Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg5022.tlg003.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg003/tlg5022.tlg003.1st1K-grc1.xml",
+      "sourceSha256": "635f024e5493ac49df3487dcaf17a6b84e0d186a3664220b824dc6b5f5cf6956",
+      "sourceReferences": [],
+      "publicationYear": "1895",
+      "publisher": "Teubner",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/635f024e5493ac49df3487dcaf17a6b84e0d186a3664220b824dc6b5f5cf6956.xml"
+     }
+    ],
+    "sha256": "c2e6d73cfb2650ecc0cac9cecb5637010c6d03b754cf0b79b5be303d6b8b73cc",
+    "passages": 90,
+    "characters": 18666,
+    "bytes": 51220,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg003-grc-c2e6d73cfb2650ec.json"
+   }
+  },
+  {
+   "id": "cts-tlg5022-tlg005",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis catoptrica (scholia vetera)",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "antigüedad tardía y Bizancio",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg5022-tlg005&lang=grc&edition=a7dcd05d66c0c76f",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg5022.tlg005.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg5022.tlg005.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg5022.tlg005.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg5022-tlg005&lang=grc&edition=a7dcd05d66c0c76f",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg5022.tlg005.1st1K-grc1"
+     ],
+     "sha256": "a7dcd05d66c0c76f43f34e896b732351a184905a9829ed85e52440967a4e6541"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Scholia in Euclidis catoptrica (scholia vetera)",
+      "titleLanguage": "lat",
+      "author": "Scholia in Euclidem",
+      "editors": [
+       "I. L. Heiberg H. Menge",
+       "Johan Ludvig Heiberg",
+       "H. Menge"
+      ],
+      "bibliography": "Euclidis Opera Omnia I. L. Heiberg H. Menge Scholia in Euclidem Teubner Leipzig 1895 7 Hathi Trust Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg5022.tlg005.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg005/tlg5022.tlg005.1st1K-grc1.xml",
+      "sourceSha256": "bba20ec08aa5e8fc90b1584136a68269b1babec3e9979590d9085076f111ffdd",
+      "sourceReferences": [],
+      "publicationYear": "1895",
+      "publisher": "Teubner",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/bba20ec08aa5e8fc90b1584136a68269b1babec3e9979590d9085076f111ffdd.xml"
+     }
+    ],
+    "sha256": "a7dcd05d66c0c76f43f34e896b732351a184905a9829ed85e52440967a4e6541",
+    "passages": 60,
+    "characters": 15175,
+    "bytes": 40454,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg005-grc-a7dcd05d66c0c76f.json"
+   }
+  },
+  {
+   "id": "cts-tlg5022-tlg004",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in opticorum recensionem Theonis (scholia vetera)",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "antigüedad tardía y Bizancio",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg5022-tlg004&lang=grc&edition=5b805ea7c2c7b115",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg5022.tlg004.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg5022.tlg004.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg5022.tlg004.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg5022-tlg004&lang=grc&edition=5b805ea7c2c7b115",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg5022.tlg004.1st1K-grc1"
+     ],
+     "sha256": "5b805ea7c2c7b1152d6e4fb073365c5a4ce7db7e58c5c521c3210fe859e1aa4b"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Scholia in opticorum recensionem Theonis (scholia vetera)",
+      "titleLanguage": "lat",
+      "author": "Scholia in Euclidem",
+      "editors": [
+       "I. L. Heiberg H. Menge",
+       "Johan Ludvig Heiberg",
+       "H. Menge"
+      ],
+      "bibliography": "Euclidis Opera Omnia I. L. Heiberg H. Menge Scholia in Euclidem Teubner Leipzig 1895 7 Hathi Trust Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg5022.tlg004.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg004/tlg5022.tlg004.1st1K-grc1.xml",
+      "sourceSha256": "87b791751d27ee3a896ebec3e5c80ec239de20fdaf03b0a5228023720b3d9619",
+      "sourceReferences": [],
+      "publicationYear": "1895",
+      "publisher": "Teubner",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/87b791751d27ee3a896ebec3e5c80ec239de20fdaf03b0a5228023720b3d9619.xml"
+     }
+    ],
+    "sha256": "5b805ea7c2c7b1152d6e4fb073365c5a4ce7db7e58c5c521c3210fe859e1aa4b",
+    "passages": 142,
+    "characters": 32930,
+    "bytes": 86934,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg004-grc-5b805ea7c2c7b115.json"
+   }
+  },
+  {
+   "id": "cts-tlg5022-tlg002",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis Data",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "antigüedad tardía y Bizancio",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg5022-tlg002&lang=grc&edition=4fc398a1d65b648e",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg5022.tlg002.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg5022.tlg002.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg5022.tlg002.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg5022-tlg002&lang=grc&edition=4fc398a1d65b648e",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg5022.tlg002.1st1K-grc1"
+     ],
+     "sha256": "4fc398a1d65b648e44dbce3661eb4423cf2a2a32795a6744fb5731da3762efe2"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Scholia in Euclidis Data",
+      "titleLanguage": "lat",
+      "author": "Scholia in Euclidem",
+      "editors": [
+       "Henricus Menge",
+       "Heinrich Menge"
+      ],
+      "bibliography": "Euclidis Data cum Commentario Marini et Scholiis Antiquis Henricus Menge Scholia in Euclidem Teubner Leipzig 1896 Euclidis Opera Omnia 6 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg5022.tlg002.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg002/tlg5022.tlg002.1st1K-grc1.xml",
+      "sourceSha256": "2ef6dbb803574baefa6eb705f13276a4396b8b77c0d42331a355322e2f339b1e",
+      "sourceReferences": [
+       "https://hdl.handle.net/2027/coo.31924102028986"
+      ],
+      "publicationYear": "1896",
+      "publisher": "Teubner",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2ef6dbb803574baefa6eb705f13276a4396b8b77c0d42331a355322e2f339b1e.xml"
+     }
+    ],
+    "sha256": "4fc398a1d65b648e44dbce3661eb4423cf2a2a32795a6744fb5731da3762efe2",
+    "passages": 358,
+    "characters": 62803,
+    "bytes": 177814,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg002-grc-4fc398a1d65b648e.json"
+   }
+  },
+  {
+   "id": "cts-tlg5022-tlg006",
+   "author": "Escolios a Euclides",
+   "title": "Scholia in Euclidis phaenomena",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "antigüedad tardía y Bizancio",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg5022-tlg006&lang=grc&edition=4cd22749d727877c",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg5022.tlg006.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg5022.tlg006.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg006-grc-4cd22749d727877c.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg006-grc-4cd22749d727877c.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg5022.tlg006.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg5022-tlg006&lang=grc&edition=4cd22749d727877c",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg5022.tlg006.1st1K-grc1"
+     ],
+     "sha256": "4cd22749d727877cbbc27d3579f258c2e01dc71526c5e2cb127b68f142efe45c"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Scholia in Euclidis phaenomena (scholia vetera)",
+      "titleLanguage": "lat",
+      "author": "Scholia in Euclidem",
+      "editors": [
+       "Henricus Menge",
+       "Heinrich Menge"
+      ],
+      "bibliography": "Euclidis Opera Omnia Henricus Menge Scholia in Euclidem Leipzig Teubner 1916 8 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg5022.tlg006.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg5022/tlg006/tlg5022.tlg006.1st1K-grc1.xml",
+      "sourceSha256": "b640bde9f7b34df4d99daca3bfe7bf4b500d54d40098db5611bbbecc73c88ba1",
+      "sourceReferences": [
+       "https://archive.org/stream/euclidisoperaomn08eucluoft#page/134/mode/2up"
+      ],
+      "publicationYear": "1916",
+      "publisher": "Leipzig",
+      "publicationPlace": "Teubner",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b640bde9f7b34df4d99daca3bfe7bf4b500d54d40098db5611bbbecc73c88ba1.xml"
+     }
+    ],
+    "sha256": "4cd22749d727877cbbc27d3579f258c2e01dc71526c5e2cb127b68f142efe45c",
+    "passages": 156,
+    "characters": 23933,
+    "bytes": 72037,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg5022-tlg006-grc-4cd22749d727877c.json"
+   }
+  },
+  {
+   "id": "cts-tlg0074-tlg008",
+   "author": "Arriano",
+   "title": "Epistula ad Lucium Gellium",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "siglo II d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0074-tlg008&lang=grc&edition=5845cb95dcaa1f35",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0074.tlg008.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0074.tlg008.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0074.tlg008.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0074-tlg008&lang=grc&edition=5845cb95dcaa1f35",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0074.tlg008.1st1K-grc1"
+     ],
+     "sha256": "5845cb95dcaa1f35f9f30b223d473d2e68350a50e622ccf4377e962289128d76"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Epistula ad Lucium Gellium",
+      "titleLanguage": "lat",
+      "author": "Arrian",
+      "editors": [
+       "A. G. Roos",
+       "A.G. Roos"
+      ],
+      "bibliography": "Flavii Arriani Quae Exstant Omnia. Scripta Minora et Fragmenta. A. G. Roos Leipzig Teubner 1910 2 HathiTrust",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0074.tlg008.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0074/tlg008/tlg0074.tlg008.1st1K-grc1.xml",
+      "sourceSha256": "e2a50f01745e05e861a57fa12bc038f4034f57c337aa8455caad2ef33a478219",
+      "sourceReferences": [
+       "https://babel.hathitrust.org/cgi/pt?id=uiug.30112024054923&view=2up&seq=250"
+      ],
+      "publicationYear": "1910",
+      "publisher": "Teubner",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e2a50f01745e05e861a57fa12bc038f4034f57c337aa8455caad2ef33a478219.xml"
+     }
+    ],
+    "sha256": "5845cb95dcaa1f35f9f30b223d473d2e68350a50e622ccf4377e962289128d76",
+    "passages": 8,
+    "characters": 1195,
+    "bytes": 5519,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg008-grc-5845cb95dcaa1f35.json"
+   }
+  },
+  {
+   "id": "cts-tlg0075-tlg001",
+   "author": "Pseudo-Arrianus",
+   "title": "Anonymi (Arriani, ut fertur) periplus ponti Euxini",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "Datación no consignada en la fuente de catálogo",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0075-tlg001&lang=grc&edition=dcb1dfb24f8cd9b0",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0075.tlg001.1st1K-grc1/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0075.tlg001.1st1K-grc1"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0075.tlg001.1st1K-grc1",
+     "reader": "classics-text-reader.html?work=cts-tlg0075-tlg001&lang=grc&edition=dcb1dfb24f8cd9b0",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0075.tlg001.1st1K-grc1"
+     ],
+     "sha256": "dcb1dfb24f8cd9b03b0eddf612e8041368cc34606759a0b84ade700ac8af0192"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Anonymi (Arriani, ut fertur) periplus ponti Euxini",
+      "titleLanguage": "lat",
+      "author": "Pseudo-Arrianus",
+      "editors": [
+       "Carolus Müllerus Karl Müller",
+       "Karl Müller"
+      ],
+      "bibliography": "Geographi Graeci Minores Carolus Müllerus Karl Müller Pseudo-Arrian Ambroise-Firmin Didot Paris 1855 1 The Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike 4.0 International License"
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0075.tlg001.1st1K-grc1",
+      "sourceUrl": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0075/tlg001/tlg0075.tlg001.1st1K-grc1.xml",
+      "sourceSha256": "b9bf31e6c1b04fc73ca0f1de8e784b58e7e23e105174d9a34615dcb339407d62",
+      "sourceReferences": [
+       "https://archive.org/details/geographigraeci00philgoog"
+      ],
+      "publicationYear": "1855",
+      "publisher": "Ambroise-Firmin Didot",
+      "publicationPlace": "Paris",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b9bf31e6c1b04fc73ca0f1de8e784b58e7e23e105174d9a34615dcb339407d62.xml"
+     }
+    ],
+    "sha256": "dcb1dfb24f8cd9b03b0eddf612e8041368cc34606759a0b84ade700ac8af0192",
+    "passages": 94,
+    "characters": 34248,
+    "bytes": 83001,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0075-tlg001-grc-dcb1dfb24f8cd9b0.json"
+   }
+  },
+  {
+   "id": "cts-tlg0074-tlg006",
+   "author": "Arriano",
+   "title": "Acies Contra Alanos",
+   "language": "grc",
+   "genre": "Corpus clásico ampliado",
+   "dating": "c. 86–c. 160 d. C.",
+   "reading": {
+    "url": "classics-text-reader.html?work=cts-tlg0074-tlg006&lang=grc&edition=0c95486dac14a93b",
+    "status": "Edición TEI alojada en R2 con búsqueda y traducción automática por pasaje"
+   },
+   "manuscript": {
+    "status": "Sin testimonio manuscrito individual asignado; la edición TEI se identifica por separado"
+   },
+   "pdf": {
+    "url": null,
+    "status": "No consta PDF ni facsímil individual verificado para esta edición"
+   },
+   "translation": {
+    "status": "Traducción automática de consulta por pasaje; no se atribuye a un traductor académico"
+   },
+   "links": {
+    "scaife": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0074.tlg006.perseus-grc2/"
+   },
+   "aliases": [
+    "urn:cts:greekLit:tlg0074.tlg006.perseus-grc2"
+   ],
+   "relatedWorkIds": [],
+   "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
+   "corpusFiles": {
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg006-grc-0c95486dac14a93b.json"
+   },
+   "localVersions": [
+    {
+     "language": "grc",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg006-grc-0c95486dac14a93b.json",
+     "label": "Edición original grc · urn:cts:greekLit:tlg0074.tlg006.perseus-grc2",
+     "reader": "classics-text-reader.html?work=cts-tlg0074-tlg006&lang=grc&edition=0c95486dac14a93b",
+     "sourceUrns": [
+      "urn:cts:greekLit:tlg0074.tlg006.perseus-grc2"
+     ],
+     "sha256": "0c95486dac14a93b07ce68d482684401ee6c0b544fab5dcd032efa169de51b2c"
+    }
+   ],
+   "publicStatus": "lectura-local-parcial",
+   "indexedEdition": {
+    "sources": [
+     {
+      "title": "Acies Contra Alanos",
+      "titleLanguage": "lat",
+      "author": "Arrian",
+      "editors": [
+       "Rudolf Hercher",
+       "Alfred Eberhard"
+      ],
+      "bibliography": "Arriani Nicomediensis Scripta Minora Arrian Rudolf Hercher Alfred Eberhard Teubner Leipzig 1885 Internet Archive",
+      "licences": [
+       {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "statement": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license."
+       }
+      ],
+      "editionUrn": "urn:cts:greekLit:tlg0074.tlg006.perseus-grc2",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0074/tlg006/tlg0074.tlg006.perseus-grc2.xml",
+      "sourceSha256": "069d8e1dee750c1bc49f9a491561917616af364e1a20ed4fbc091683f54ef6ee",
+      "sourceReferences": [
+       "https://archive.org/details/bub_gb_mhctl-KXwr8C/page/n181/mode/2up"
+      ],
+      "publicationYear": "1885",
+      "publisher": "Teubner",
+      "publicationPlace": "Leipzig",
+      "archivedSource": "https://libros.vitruvius-digital-library.org/corpus/fuentes/069d8e1dee750c1bc49f9a491561917616af364e1a20ed4fbc091683f54ef6ee.xml"
+     }
+    ],
+    "sha256": "0c95486dac14a93b07ce68d482684401ee6c0b544fab5dcd032efa169de51b2c",
+    "passages": 31,
+    "characters": 7974,
+    "bytes": 22436,
+    "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0074-tlg006-grc-0c95486dac14a93b.json"
+   }
   }
  ],
  "pdfPolicy": {
