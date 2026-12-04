@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-04T10:02:29.896039+00:00",
+ "generated": "2026-12-04T19:29:56.309297+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3232,6 +3232,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg008-en-9c49a0d18ba6e5a2.json",
    "indexSha256": "9c49a0d18ba6e5a2fd48c924fbcfdb3087f60d1596d26fe75c362c377cab90ce"
+  },
+  {
+   "workId": "cts-tlg0059-tlg009",
+   "author": "Platón",
+   "title": "Parmenides",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg009-en-6e0b6e4bc22c6e45.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg009-en-6e0b6e4bc22c6e45.json",
+   "sha256": "6e0b6e4bc22c6e45f32afeaa86ff0954ebbc11c84f157781b73993b98eabd2cb",
+   "passages": 41,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg009.perseus-eng2",
+   "sourceSha256": "859bd2b4927f8bf4eeb58aca98f4cae47a5d66f482aac45d51b9433557ada3ef",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/859bd2b4927f8bf4eeb58aca98f4cae47a5d66f482aac45d51b9433557ada3ef.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1926,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg009-en-6b9338947827cb84.json",
+   "indexSha256": "6b9338947827cb84c9c59015385c7ca3c554ee1abbf95ccfc1f8ba9e139ca643"
+  },
+  {
+   "workId": "cts-tlg0059-tlg010",
+   "author": "Platón",
+   "title": "Philebus",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg010-en-68b55221629267d6.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg010-en-68b55221629267d6.json",
+   "sha256": "68b55221629267d63d773a488cdf2f2a6b68069d2edc7d9dd09903080156a076",
+   "passages": 1145,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg010/tlg0059.tlg010.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg010.perseus-eng2",
+   "sourceSha256": "8259c786aa30d82ab58ddeb4584537e64c92b34948176fbaab36935946fe1c34",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8259c786aa30d82ab58ddeb4584537e64c92b34948176fbaab36935946fe1c34.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg010-en-b33824fd40226d7a.json",
+   "indexSha256": "b33824fd40226d7a5687c84b1ca6e3e1454c345fdb34043c4fe734a975f39b5f"
+  },
+  {
+   "workId": "cts-tlg0059-tlg013",
+   "author": "Platón",
+   "title": "Alcibiades 1",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg013-en-2b24b6311fc10e5f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg013-en-2b24b6311fc10e5f.json",
+   "sha256": "2b24b6311fc10e5f36d0cc148caf651c26a09255af450c647cd5f7d9216c35ef",
+   "passages": 902,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg013/tlg0059.tlg013.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg013.perseus-eng2",
+   "sourceSha256": "0f79a82870dd3fa84fb9cabebd614b4f67bd8460a560dfccaa5015ae2d244015",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0f79a82870dd3fa84fb9cabebd614b4f67bd8460a560dfccaa5015ae2d244015.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg013-en-dcaaf5657f7da316.json",
+   "indexSha256": "dcaaf5657f7da3160c9214c6d41050c9f72de107c83f95c336aa1173554f8b8b"
+  },
+  {
+   "workId": "cts-tlg0059-tlg014",
+   "author": "Platón",
+   "title": "Alcibiades 2",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg014-en-8b68081e7e38fd4d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg014-en-8b68081e7e38fd4d.json",
+   "sha256": "8b68081e7e38fd4ded6e896b8dbcd449ac0de0279fe1f459301ce346dc979c05",
+   "passages": 185,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg014/tlg0059.tlg014.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg014.perseus-eng2",
+   "sourceSha256": "167ae24a639cac3361abe422f7df02784534c93b00230a2ec6d4bd1bac543022",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/167ae24a639cac3361abe422f7df02784534c93b00230a2ec6d4bd1bac543022.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg014-en-99cb5aaf5b6ef3cf.json",
+   "indexSha256": "99cb5aaf5b6ef3cf3ff62200a9f8ee4ce1526c1ba3fe0d5ad146b874dff36a94"
   }
  ],
  "lastDeferred": [
