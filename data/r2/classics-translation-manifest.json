@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-05T13:53:26.283787+00:00",
+ "generated": "2026-12-05T22:54:01.345215+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3508,6 +3508,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg022-en-b4dba2fde5a207f5.json",
    "indexSha256": "b4dba2fde5a207f58a4dac5f76a5e9d5599074239692b1166b55b29657413176"
+  },
+  {
+   "workId": "cts-tlg0059-tlg025",
+   "author": "Platón",
+   "title": "Greater Hippias",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg025-en-c97abd158c0470b3.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg025-en-c97abd158c0470b3.json",
+   "sha256": "c97abd158c0470b35bb0d7c0bc5746f81d5cd3c41f8e9bdfbdf23c721c927989",
+   "passages": 356,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg025/tlg0059.tlg025.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg025.perseus-eng2",
+   "sourceSha256": "b4ff13619e44e4c4ea11513ba11244246e2b0b3802ffba10fe39fa8f3def2003",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b4ff13619e44e4c4ea11513ba11244246e2b0b3802ffba10fe39fa8f3def2003.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1926,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg025-en-a4bb73d83574efe3.json",
+   "indexSha256": "a4bb73d83574efe347efa7f8fecfb674ecfbdd500ec7d4e98db06594c859bebf"
+  },
+  {
+   "workId": "cts-tlg0059-tlg026",
+   "author": "Platón",
+   "title": "Lesser Hippias",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg026-en-7e73a24f6cbd007b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg026-en-7e73a24f6cbd007b.json",
+   "sha256": "7e73a24f6cbd007b0999bb661b7c56db7c7f55ab74bc24f1ab588e58f85dd3c3",
+   "passages": 231,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg026/tlg0059.tlg026.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg026.perseus-eng2",
+   "sourceSha256": "c183cca4926a9eca13aa61f7b96319cb296da18c29ca63d8fb7704a13a69530c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c183cca4926a9eca13aa61f7b96319cb296da18c29ca63d8fb7704a13a69530c.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1926,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg026-en-d00a93551fff6181.json",
+   "indexSha256": "d00a93551fff6181cdfa964fcfe8905ab3ed4f064800e5aeb326eccd1d9c8a80"
+  },
+  {
+   "workId": "cts-tlg0059-tlg027",
+   "author": "Platón",
+   "title": "Ion",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg027-en-6ba4ae85744fa71e.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg027-en-6ba4ae85744fa71e.json",
+   "sha256": "6ba4ae85744fa71ee89254b362891e30a4c4de4357691339f5a1298d8130c372",
+   "passages": 174,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg027/tlg0059.tlg027.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg027.perseus-eng2",
+   "sourceSha256": "d3c9fdd6289ce075f9584e55cfd39c07fe09947af37876ec03dce04efd5f23b4",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d3c9fdd6289ce075f9584e55cfd39c07fe09947af37876ec03dce04efd5f23b4.xml",
+   "translators": [
+    "William Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg027-en-c8a3de6470ab5f30.json",
+   "indexSha256": "c8a3de6470ab5f3070c1cb32afcf9479d8842cd26fda82613b39f0bdef777104"
+  },
+  {
+   "workId": "cts-tlg0059-tlg028",
+   "author": "Platón",
+   "title": "Menexenus",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg028-en-d5559f4aacfb99bf.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg028-en-d5559f4aacfb99bf.json",
+   "sha256": "d5559f4aacfb99bf940eb86f55bac760ad8c577623cf5f679b340a8a73b4be8c",
+   "passages": 46,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg028/tlg0059.tlg028.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg028.perseus-eng2",
+   "sourceSha256": "e594287a958fdd507cacda164dac1e7cd582795c4d8c2f85f2b16467d3ecea5e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e594287a958fdd507cacda164dac1e7cd582795c4d8c2f85f2b16467d3ecea5e.xml",
+   "translators": [
+    "Robert Gregg Bury"
+   ],
+   "publicationYear": 1929,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg028-en-a4b9b8c7f76a3d7b.json",
+   "indexSha256": "a4b9b8c7f76a3d7b78f74ef31050330ab816d8781fd6c16ba0f873486c2c384e"
   }
  ],
  "lastDeferred": [

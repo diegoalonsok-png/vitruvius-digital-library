@@ -56279,7 +56279,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg025-grc-8ffd2562c496e673.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg025-grc-8ffd2562c496e673.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg025-en-c97abd158c0470b3.json"
    },
    "localVersions": [
     {
@@ -56291,6 +56292,14 @@
       "urn:cts:greekLit:tlg0059.tlg025.perseus-grc2"
      ],
      "sha256": "8ffd2562c496e6731e88ad11ada9f62cf44fe040e16f0a52a6becd107d0cf79f"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg025-en-c97abd158c0470b3.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg025&lang=en&edition=c97abd158c0470b3",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg025.perseus-eng2",
+     "sha256": "c97abd158c0470b35bb0d7c0bc5746f81d5cd3c41f8e9bdfbdf23c721c927989"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -56327,7 +56336,22 @@
     "characters": 49724,
     "bytes": 154765,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg025-grc-8ffd2562c496e673.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1926,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg025.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg025-en-c97abd158c0470b3.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg025-en-a4bb73d83574efe3.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg026",
@@ -56359,7 +56383,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg026-grc-443f11334af6cbf5.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg026-grc-443f11334af6cbf5.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg026-en-7e73a24f6cbd007b.json"
    },
    "localVersions": [
     {
@@ -56371,6 +56396,14 @@
       "urn:cts:greekLit:tlg0059.tlg026.perseus-grc2"
      ],
      "sha256": "443f11334af6cbf5fbdc3b245238f54f347a7225d5c57c26429dbe2d69650727"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg026-en-7e73a24f6cbd007b.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg026&lang=en&edition=7e73a24f6cbd007b",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg026.perseus-eng2",
+     "sha256": "7e73a24f6cbd007b0999bb661b7c56db7c7f55ab74bc24f1ab588e58f85dd3c3"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -56407,7 +56440,22 @@
     "characters": 25401,
     "bytes": 87826,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg026-grc-443f11334af6cbf5.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1926,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg026.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg026-en-7e73a24f6cbd007b.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg026-en-d00a93551fff6181.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg027",
@@ -56439,7 +56487,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg027-grc-4347dbdeb662852d.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg027-grc-4347dbdeb662852d.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg027-en-6ba4ae85744fa71e.json"
    },
    "localVersions": [
     {
@@ -56451,6 +56500,14 @@
       "urn:cts:greekLit:tlg0059.tlg027.perseus-grc2"
      ],
      "sha256": "4347dbdeb662852d03bef90a649edbd2c01deb813022742980942166dffb4c66"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg027-en-6ba4ae85744fa71e.json",
+     "label": "Traducción humana: William Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg027&lang=en&edition=6ba4ae85744fa71e",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg027.perseus-eng2",
+     "sha256": "6ba4ae85744fa71ee89254b362891e30a4c4de4357691339f5a1298d8130c372"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -56487,7 +56544,22 @@
     "characters": 23088,
     "bytes": 74364,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg027-grc-4347dbdeb662852d.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "William Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg027.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg027-en-6ba4ae85744fa71e.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg027-en-c8a3de6470ab5f30.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg028",
@@ -56519,7 +56591,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg028-grc-aafda82931064a1a.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg028-grc-aafda82931064a1a.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg028-en-d5559f4aacfb99bf.json"
    },
    "localVersions": [
     {
@@ -56531,6 +56604,14 @@
       "urn:cts:greekLit:tlg0059.tlg028.perseus-grc2"
      ],
      "sha256": "aafda82931064a1aba907b79a1cc04c58a79dce9436f3ade729f3375dd584966"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg028-en-d5559f4aacfb99bf.json",
+     "label": "Traducción humana: Robert Gregg Bury",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg028&lang=en&edition=d5559f4aacfb99bf",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg028.perseus-eng2",
+     "sha256": "d5559f4aacfb99bf940eb86f55bac760ad8c577623cf5f679b340a8a73b4be8c"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -56567,7 +56648,22 @@
     "characters": 30428,
     "bytes": 68791,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg028-grc-aafda82931064a1a.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Robert Gregg Bury"
+     ],
+     "publicationYear": 1929,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg028.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg028-en-d5559f4aacfb99bf.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg028-en-a4b9b8c7f76a3d7b.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg033",
