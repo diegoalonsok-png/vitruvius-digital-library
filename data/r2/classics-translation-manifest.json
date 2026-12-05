@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-04T19:29:56.309297+00:00",
+ "generated": "2026-12-05T02:07:50.729385+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3324,6 +3324,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg014-en-99cb5aaf5b6ef3cf.json",
    "indexSha256": "99cb5aaf5b6ef3cf3ff62200a9f8ee4ce1526c1ba3fe0d5ad146b874dff36a94"
+  },
+  {
+   "workId": "cts-tlg0059-tlg015",
+   "author": "Platón",
+   "title": "Hipparchus",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg015-en-8efd7007890f27d8.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg015-en-8efd7007890f27d8.json",
+   "sha256": "8efd7007890f27d834fe29cad359f8e481ed1810e6909fe822e65f2dc8495ef8",
+   "passages": 162,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg015/tlg0059.tlg015.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg015.perseus-eng2",
+   "sourceSha256": "fc839dea235deb7e90e37e7660fde001b08cc86cacd834000eb5da2f9b15a42f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/fc839dea235deb7e90e37e7660fde001b08cc86cacd834000eb5da2f9b15a42f.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg015-en-ae849c049f205816.json",
+   "indexSha256": "ae849c049f20581616640bc8511ba9b33d10be70915f32833741b2b874ec4531"
+  },
+  {
+   "workId": "cts-tlg0059-tlg016",
+   "author": "Platón",
+   "title": "Lovers",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg016-en-f7d7184e606bfd77.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg016-en-f7d7184e606bfd77.json",
+   "sha256": "f7d7184e606bfd77f11cabda0f698bdb1b708badd04c53ba8f4dab06de83ec28",
+   "passages": 126,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg016/tlg0059.tlg016.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg016.perseus-eng2",
+   "sourceSha256": "620dc8fceaf1be9436cf35ceb35065224f2f84fdc1fccb51997c9e30b46585fb",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/620dc8fceaf1be9436cf35ceb35065224f2f84fdc1fccb51997c9e30b46585fb.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg016-en-02fbc3b340cadf99.json",
+   "indexSha256": "02fbc3b340cadf99419da4d55de46840eb3e85d14a6cc58bbfc718a167286c24"
+  },
+  {
+   "workId": "cts-tlg0059-tlg017",
+   "author": "Platón",
+   "title": "Theages",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg017-en-97191575f5a71388.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg017-en-97191575f5a71388.json",
+   "sha256": "97191575f5a713882cfe60ed310fb9cab56b7366f524cfcc893606ecbe4d58f2",
+   "passages": 139,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg017/tlg0059.tlg017.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg017.perseus-eng2",
+   "sourceSha256": "ba6c93d62c3c6e7c4b981f43df02fde8e03792a1232c2e58d9ed103af18c6e94",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ba6c93d62c3c6e7c4b981f43df02fde8e03792a1232c2e58d9ed103af18c6e94.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg017-en-280b60f4c86f54e3.json",
+   "indexSha256": "280b60f4c86f54e32d7d9de59d34a54f10403f74a27b2a7cafacab4b8a877966"
+  },
+  {
+   "workId": "cts-tlg0059-tlg018",
+   "author": "Platón",
+   "title": "Charmides",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg018-en-8a4c9e3a8accae85.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg018-en-8a4c9e3a8accae85.json",
+   "sha256": "8a4c9e3a8accae85e314d0945b10d7817fcaecda53539c79b5e4ed55bd466747",
+   "passages": 24,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg018/tlg0059.tlg018.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg018.perseus-eng2",
+   "sourceSha256": "628b4c2e663d5311f8fe446e7132adc44269a10c44271b93f63cad6ef66c840a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/628b4c2e663d5311f8fe446e7132adc44269a10c44271b93f63cad6ef66c840a.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg018-en-837ec21cd62ee627.json",
+   "indexSha256": "837ec21cd62ee627ab94471536ffc19837c8dfe62ab8e31c22ae1966f5aa2542"
   }
  ],
  "lastDeferred": [
