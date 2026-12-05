@@ -71538,7 +71538,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg019-grc-a5bb934ed14e15a2.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg019-grc-a5bb934ed14e15a2.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg019-en-bdbc3c9a6fad0449.json"
    },
    "localVersions": [
     {
@@ -71550,6 +71551,14 @@
       "urn:cts:greekLit:tlg0059.tlg019.perseus-grc2"
      ],
      "sha256": "a5bb934ed14e15a23c8c4c3f0e1a90b567a000b359b582ed5b7a993807f5d53a"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg019-en-bdbc3c9a6fad0449.json",
+     "label": "Traducción humana: Walter Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg019&lang=en&edition=bdbc3c9a6fad0449",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg019.perseus-eng2",
+     "sha256": "bdbc3c9a6fad0449c3cf8b3d255f2aa7364fbb53ea2128c9e38794b93f5c58db"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -71586,7 +71595,22 @@
     "characters": 45975,
     "bytes": 133215,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg019-grc-a5bb934ed14e15a2.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1924,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg019.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg019-en-bdbc3c9a6fad0449.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg019-en-2c473a867c1f3938.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg020",
@@ -71618,7 +71642,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg020-grc-123ab358849aacd0.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg020-grc-123ab358849aacd0.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg020-en-2c6ecdf453be3caa.json"
    },
    "localVersions": [
     {
@@ -71630,6 +71655,14 @@
       "urn:cts:greekLit:tlg0059.tlg020.perseus-grc2"
      ],
      "sha256": "123ab358849aacd09a484ae299eff92ac054fa5280f49a91306dc95f9e9139fc"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg020-en-2c6ecdf453be3caa.json",
+     "label": "Traducción humana: Walter Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg020&lang=en&edition=2c6ecdf453be3caa",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg020.perseus-eng2",
+     "sha256": "2c6ecdf453be3caa71adf04a043bf586a398a0acaf5b883d47bccfabdaf11920"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -71666,7 +71699,22 @@
     "characters": 39721,
     "bytes": 82957,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg020-grc-123ab358849aacd0.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg020.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg020-en-2c6ecdf453be3caa.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg020-en-177a820114056ebf.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg021",
@@ -71698,7 +71746,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg021-grc-049502b0f7d107f8.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg021-grc-049502b0f7d107f8.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg021-en-34bf4b7eb416e59f.json"
    },
    "localVersions": [
     {
@@ -71710,6 +71759,14 @@
       "urn:cts:greekLit:tlg0059.tlg021.perseus-grc2"
      ],
      "sha256": "049502b0f7d107f848882a9a02bc0a99740e891b4d55ff2d0433d42ec0ac6f46"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg021-en-34bf4b7eb416e59f.json",
+     "label": "Traducción humana: Walter Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg021&lang=en&edition=34bf4b7eb416e59f",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg021.perseus-eng2",
+     "sha256": "34bf4b7eb416e59f5deb9d4e1c3cc1bfa2849c7abdf1af37071aff7af3548085"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -71746,7 +71803,22 @@
     "characters": 73720,
     "bytes": 160562,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg021-grc-049502b0f7d107f8.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1924,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg021.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg021-en-34bf4b7eb416e59f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg021-en-4949b2c7f88fa0eb.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0059-tlg022",
@@ -71778,7 +71850,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg022-grc-5625e8e490292eea.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg022-grc-5625e8e490292eea.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg022-en-32d52042813958e5.json"
    },
    "localVersions": [
     {
@@ -71790,6 +71863,14 @@
       "urn:cts:greekLit:tlg0059.tlg022.perseus-grc2"
      ],
      "sha256": "5625e8e490292eea88d739ad9b9f268602b472c4300f8df82119b42250cd6cca"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg022-en-32d52042813958e5.json",
+     "label": "Traducción humana: Walter Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=cts-tlg0059-tlg022&lang=en&edition=32d52042813958e5",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg022.perseus-eng2",
+     "sha256": "32d52042813958e5edf5878314e40a91003578fae43a14442a0d89af36037ae4"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -71826,7 +71907,22 @@
     "characters": 105214,
     "bytes": 219812,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg022-grc-5625e8e490292eea.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1924,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg022.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg022-en-32d52042813958e5.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg022-en-b4dba2fde5a207f5.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0086-tlg042",

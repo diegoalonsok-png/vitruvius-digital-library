@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-05T02:07:50.729385+00:00",
+ "generated": "2026-12-05T13:53:26.283787+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3416,6 +3416,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg018-en-837ec21cd62ee627.json",
    "indexSha256": "837ec21cd62ee627ab94471536ffc19837c8dfe62ab8e31c22ae1966f5aa2542"
+  },
+  {
+   "workId": "cts-tlg0059-tlg019",
+   "author": "Platón",
+   "title": "Laches",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg019-en-bdbc3c9a6fad0449.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg019-en-bdbc3c9a6fad0449.json",
+   "sha256": "bdbc3c9a6fad0449c3cf8b3d255f2aa7364fbb53ea2128c9e38794b93f5c58db",
+   "passages": 265,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg019/tlg0059.tlg019.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg019.perseus-eng2",
+   "sourceSha256": "cb5357fb3ca91e69295059efc3b5657b3d28f4ae93ee70d8cfba8f98915d2111",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/cb5357fb3ca91e69295059efc3b5657b3d28f4ae93ee70d8cfba8f98915d2111.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1924,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg019-en-2c473a867c1f3938.json",
+   "indexSha256": "2c473a867c1f393883aa8663d405a33fe5c180f93fd1a893a78032b3520c32e4"
+  },
+  {
+   "workId": "cts-tlg0059-tlg020",
+   "author": "Platón",
+   "title": "Lysis",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg020-en-2c6ecdf453be3caa.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg020-en-2c6ecdf453be3caa.json",
+   "sha256": "2c6ecdf453be3caa71adf04a043bf586a398a0acaf5b883d47bccfabdaf11920",
+   "passages": 21,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg020/tlg0059.tlg020.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg020.perseus-eng2",
+   "sourceSha256": "3ab8ee2ccb5de9850047be3730f210adf36a8a3b7462d4aded0b1cbd5475ad08",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/3ab8ee2ccb5de9850047be3730f210adf36a8a3b7462d4aded0b1cbd5475ad08.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg020-en-177a820114056ebf.json",
+   "indexSha256": "177a820114056ebf9fe3d7a68639a74864beaa9cf0db4e7cbbc5f82bc19cb765"
+  },
+  {
+   "workId": "cts-tlg0059-tlg021",
+   "author": "Platón",
+   "title": "Euthydemus",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg021-en-34bf4b7eb416e59f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg021-en-34bf4b7eb416e59f.json",
+   "sha256": "34bf4b7eb416e59f5deb9d4e1c3cc1bfa2849c7abdf1af37071aff7af3548085",
+   "passages": 95,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg021/tlg0059.tlg021.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg021.perseus-eng2",
+   "sourceSha256": "98d72a56fff9a465b6474e0519efca3a6a305ca5becbe1f70466021f3beea46a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/98d72a56fff9a465b6474e0519efca3a6a305ca5becbe1f70466021f3beea46a.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1924,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg021-en-4949b2c7f88fa0eb.json",
+   "indexSha256": "4949b2c7f88fa0eb044049b89f5f482f19835ae117dd4efa3d13f278044dd3b6"
+  },
+  {
+   "workId": "cts-tlg0059-tlg022",
+   "author": "Platón",
+   "title": "Protagoras",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg022-en-32d52042813958e5.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg022-en-32d52042813958e5.json",
+   "sha256": "32d52042813958e5edf5878314e40a91003578fae43a14442a0d89af36037ae4",
+   "passages": 74,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg022/tlg0059.tlg022.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg022.perseus-eng2",
+   "sourceSha256": "14aa3feac05301ade7b7e2af8952a340afa35c4dd2f38c986a85db0ea77ed82a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/14aa3feac05301ade7b7e2af8952a340afa35c4dd2f38c986a85db0ea77ed82a.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1924,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg022-en-b4dba2fde5a207f5.json",
+   "indexSha256": "b4dba2fde5a207f58a4dac5f76a5e9d5599074239692b1166b55b29657413176"
   }
  ],
  "lastDeferred": [
