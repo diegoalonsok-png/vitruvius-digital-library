@@ -873,6 +873,27 @@ if(authorForm){
  const out=mk("div");panel.append(label,bar,datalist,eqLabel,notice,msg,out);
  (authorForm.closest(".search-wrap")||authorForm).after(panel);
  const css=mk("style");css.textContent="#lx-author-search{max-width:1120px;margin:14px 0;text-align:start;color:inherit}#lx-author-search .lx-author-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}#lx-author-name{box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;flex:1 1 300px;border:1px solid #888;border-radius:6px;padding:9px 12px;background:transparent;color:inherit;font:16px/1.35 system-ui}#lx-author-search button{min-height:44px;padding:8px 12px;font:16px/1.35 system-ui;color:inherit;border:1px solid #888;border-radius:6px;background:transparent;cursor:pointer}#lx-author-search label{font:600 15px/1.4 system-ui;color:inherit}#lx-author-search p{font:14px/1.5 system-ui;color:inherit;margin:6px 0}#lx-author-search article{border-bottom:1px solid #8886;padding:10px 0;overflow-wrap:anywhere}#lx-author-search article blockquote{font:18px/1.6 Georgia,serif;margin:8px 0;white-space:pre-wrap}#lx-author-search mark.lx-author-hit{background:#ffdc55!important;color:#201800!important;border-radius:3px;padding:0 2px}#lx-author-search mark.lx-author-hit button{display:inline!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:inherit!important;font:inherit!important;line-height:inherit!important;text-decoration:underline;text-decoration-color:#8d6500;text-underline-offset:3px;cursor:pointer}#lx-author-search mark.lx-author-hit:hover{background:#ffbf26!important}#lx-author-search a{color:inherit;text-decoration:underline}#lx-author-search [hidden]{display:none!important}#lx-author-search :focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:560px){#lx-author-name{flex-basis:100%}}";document.head.append(css);
+
+ // Own the author-hit event before generic document-level word handlers.
+ // If the shared modal is unavailable, reuse the same dictionary renderer inline.
+ async function openAuthorDictionary(hit){
+  const word=hit.dataset.word||hit.textContent.trim(),lang=hit.lang;
+  const card=hit.closest("article");if(!card||!word)return;
+  const popup=window.VitruviaClassicalWordPopup;
+  if(popup?.openMark){
+   try{await popup.openMark(hit,word);const dialog=document.getElementById("classics-lexical-popup");if(dialog?.open&&getComputedStyle(dialog).display!=="none")return}catch(error){console.warn("Author dictionary modal:",error)}
+  }
+  let box=card.querySelector(".lx-author-inline-dictionary");
+  if(!box){box=mk("section");box.className="lx-author-inline-dictionary";box.style.cssText="border:1px solid #bd9b44;border-radius:8px;padding:14px;margin:10px 0";card.append(box)}
+  box.replaceChildren();const close=mk("button","Close dictionary");close.type="button";close.onclick=()=>{box.remove();hit.focus()};const body=mk("div");box.append(close,body);body.textContent="Loading English dictionary…";
+  box.scrollIntoView({block:"nearest"});
+  try{if(!window.ClassicalLexicon?.renderPanel)throw Error("Dictionary module unavailable");await window.ClassicalLexicon.renderPanel(body,word,{lang,work:card.dataset.work||"",englishOnly:true,online:false})}
+  catch(error){body.textContent="The dictionary could not be loaded. ";const a=mk("a",lang==="grc"?"Open Greek dictionary (LSJ)":"Open Latin dictionary (Lewis & Short)");a.href="https://www.perseus.tufts.edu/hopper/morph?l="+encodeURIComponent(word)+"&la="+(lang==="grc"?"greek":"latin");a.target="_blank";a.rel="noopener noreferrer";body.append(a)}
+ }
+ window.addEventListener("click",event=>{
+  const hit=event.target instanceof Element?event.target.closest("#lx-author-search .lx-author-dictionary-word"):null;
+  if(!hit)return;event.preventDefault();event.stopImmediatePropagation();void openAuthorDictionary(hit);
+ },true);
  let catalogueTask=null,active=null;
  function catalogue(){
   if(!catalogueTask)catalogueTask=registeredEditions().then(editions=>{
