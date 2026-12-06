@@ -475,7 +475,7 @@ function showIndexedWorks(rows,registry=[]){
  const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
 
  const prev=make("button","Anterior"),next=make("button","Siguiente"),counter=make("span");prev.type=next.type="button";prev.className=next.className="lx-library-button";
- toolbar.append(search,prev,counter,next);
+ const authorGo=make("button","Buscar autor");authorGo.type="button";authorGo.className="lx-library-button";authorGo.addEventListener("click",()=>{if(authorSearch&&search.value.trim())authorSearch(word.value.trim(),search.value.trim())});toolbar.append(search,authorGo,prev,counter,next);
  const inline=make("section");inline.className="lx-selected-original-passages";inline.hidden=true;inline.setAttribute("aria-label","Selected work passages");const ol=make("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
  const norm=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase().replace(/ς/g,"σ");
  const empty=make("p","No se encontraron obras con ese autor o título entre las coincidencias de la palabra consultada. Probá otro nombre o consultá Todas las obras en Concordancia completa.");empty.setAttribute("role","status");empty.hidden=true;
@@ -510,7 +510,7 @@ function showIndexedWorks(rows,registry=[]){
  action("PDF · imprimir",()=>{const url=URL.createObjectURL(new Blob([report()],{type:"text/html;charset=utf-8"}));const a=make("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();});
  action("Correo",()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(title+"\nAdjuntar manualmente el informe descargado desde Lexicon.")});
  action("Pasajes y traducciones · concordancia completa",()=>{window.VitruviaFullConcordance?.startFromSearch()});
- const wordBox=make("div");wordBox.className="lx-work-filter";const word=make("input");word.type="search";word.value=query;word.placeholder="Buscar otra palabra…";word.setAttribute("aria-label","Buscar otra palabra en las obras");const go=make("button","Buscar palabra");go.type="button";go.className="lx-library-button";const submitWord=()=>{const value=word.value.trim();if(!value)return;input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("lx-form")?.requestSubmit();if(!document.getElementById("lx-form"))void execute("literal")};go.addEventListener("click",submitWord);word.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitWord()}});wordBox.append(word,go);
+ const wordBox=make("div");wordBox.className="lx-work-filter";const word=make("input");word.type="search";word.value=query;word.placeholder="Buscar otra palabra…";word.setAttribute("aria-label","Buscar otra palabra en las obras");const go=make("button","Buscar palabra");go.type="button";go.className="lx-library-button";const submitWord=()=>{const value=word.value.trim();if(!value)return;if(search.value.trim()&&authorSearch){authorSearch(value,search.value.trim());return}input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("lx-form")?.requestSubmit();if(!document.getElementById("lx-form"))void execute("literal")};go.addEventListener("click",submitWord);word.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitWord()}});wordBox.append(word,go);
  const compactBar=make("div");compactBar.className="lx-work-compact-bar";
  const noteLabel=make("span","ⓘ");noteLabel.className="lx-work-index-info";noteLabel.tabIndex=0;
  noteLabel.title=note.textContent;noteLabel.setAttribute("aria-label",note.textContent);
@@ -843,6 +843,102 @@ async function readerAttestation(){
  }catch(error){const p=document.createElement("p");p.textContent="No se pudo consultar automáticamente el pasaje de origen: "+error.message;readerEvidence.append(p)}
 }
 void readerAttestation();
+
+
+/* Author-first concordance: explicit selection, exhaustive per registered work,
+   no candidate-index gate, and no inferred equivalence presented as literal. */
+const authorForm=document.getElementById("lx-form");
+let authorSearch=null;
+if(authorForm){
+ const mk=(tag,txt)=>{const el=document.createElement(tag);if(txt!=null)el.textContent=txt;return el};
+ const foldName=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ const variants=[
+ ["julio cesar","julius caesar","gaius iulius caesar","jules cesar","giulio cesare","iulius caesar"],
+ ["vitruvio","vitruvius","vitruve","marcus vitruvius pollio","marco vitruvio polion"],
+ ["platon","plato","πλατων","platone"],["aristoteles","aristotle","αριστοτελης","aristote"],
+ ["ciceron","cicero","marcus tullius cicero","cicerone"],["homero","homer","ομηρος","homere"],
+ ["virgilio","virgil","vergilius","virgile"],["plutarco","plutarch","πλουταρχος","plutarque"],
+ ["flavio josefo","flavius josephus","josephus"],["filon de alejandria","philo of alexandria","philo"]
+ ].map(a=>a.map(foldName));
+ const panel=mk("section");panel.id="lx-author-search";panel.setAttribute("aria-label","Búsqueda por palabra y autor");
+ const label=mk("label","Autor de Bibliotheca (opcional)");label.htmlFor="lx-author-name";
+ const author=mk("input");author.id="lx-author-name";author.type="search";author.placeholder="Julio César, Platón, Cicerón…";author.setAttribute("list","lx-author-names");author.autocomplete="off";
+ const datalist=mk("datalist");datalist.id="lx-author-names";
+ const eqLabel=mk("label");const eq=mk("input");eq.type="checkbox";eqLabel.append(eq,document.createTextNode(" Equivalencias documentadas (λόγος / ratio / verbum)"));
+ const go=mk("button","Buscar palabra + autor");go.type="button";
+ const stop=mk("button","Cancelar");stop.type="button";stop.hidden=true;
+ const bar=mk("div");bar.className="lx-author-bar";bar.append(author,go,stop);
+ const notice=mk("p","Consulta directa de las obras originales latinas y griegas registradas, incluidas las fuentes R2.");
+ const msg=mk("p");msg.setAttribute("role","status");msg.setAttribute("aria-live","polite");
+ const out=mk("div");panel.append(label,bar,datalist,eqLabel,notice,msg,out);
+ (authorForm.closest(".search-wrap")||authorForm).after(panel);
+ const css=mk("style");css.textContent="#lx-author-search{max-width:1120px;margin:14px 0;text-align:start;color:inherit}#lx-author-search .lx-author-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}#lx-author-name{box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;flex:1 1 300px;border:1px solid #888;border-radius:6px;padding:9px 12px;background:transparent;color:inherit;font:16px/1.35 system-ui}#lx-author-search button{min-height:44px;padding:8px 12px;font:16px/1.35 system-ui;color:inherit;border:1px solid #888;border-radius:6px;background:transparent;cursor:pointer}#lx-author-search label{font:600 15px/1.4 system-ui;color:inherit}#lx-author-search p{font:14px/1.5 system-ui;color:inherit;margin:6px 0}#lx-author-search article{border-bottom:1px solid #8886;padding:10px 0;overflow-wrap:anywhere}#lx-author-search article blockquote{font:18px/1.6 Georgia,serif;margin:8px 0;white-space:pre-wrap}#lx-author-search a{color:inherit;text-decoration:underline}#lx-author-search [hidden]{display:none!important}#lx-author-search :focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:560px){#lx-author-name{flex-basis:100%}}";document.head.append(css);
+ let catalogueTask=null,active=null;
+ function catalogue(){
+  if(!catalogueTask)catalogueTask=registeredEditions().then(editions=>{
+   const groups=new Map();
+   for(const e of editions){if(!e.author||!e.workId||!["la","grc"].includes(e.language))continue;
+    const name=String(e.author).replace(/\s*\(libro VIII: Aulo Hircio\)$/i,"").trim(),key=foldName(name);
+    if(!groups.has(key))groups.set(key,{name,keys:new Set([key]),editions:[]});
+    const g=groups.get(key);g.editions.push(e);g.keys.add(foldName(e.author));
+   }
+   for(const g of groups.values())for(const a of variants)if(a.includes(foldName(g.name)))for(const v of a)g.keys.add(v);
+   const all=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,"es"));
+   datalist.replaceChildren();for(const g of all){const o=mk("option");o.value=g.name;datalist.append(o)}
+   return all;
+  });
+  return catalogueTask;
+ }
+ author.addEventListener("focus",()=>void catalogue(),{once:true});
+ function pick(groups,q){const key=foldName(q);if(!key)return [];const exact=groups.filter(g=>g.keys.has(key));return exact.length?exact:groups.filter(g=>[...g.keys].some(k=>key.split(" ").every(t=>k.includes(t))))}
+ function formsFor(q){
+  const forms=directCorpusTerms(q),out=Object.entries(forms).map(([language,term])=>({language,term,kind:"literal"}));
+  if(eq.checked&&isLogosQuery(q)){out.push({language:"la",term:"ratio",kind:"equivalencia contextual"},{language:"la",term:"verbum",kind:"equivalencia contextual (Vulgata, Jn 1,1)"})}
+  if(eq.checked&&/^(ratio|verbum)$/i.test(q))out.push({language:"grc",term:"λόγος",kind:"equivalencia contextual"});
+  return out;
+ }
+ function render(rows){
+  out.replaceChildren();if(!rows.length)return;
+  let page=0;const size=20,nav=mk("div"),prev=mk("button","Anterior"),next=mk("button","Siguiente"),count=mk("span"),body=mk("div");nav.className="lx-author-bar";prev.type=next.type="button";nav.append(prev,count,next);out.append(nav,body);
+  function paint(){body.replaceChildren();count.textContent=(page+1)+" / "+Math.ceil(rows.length/size)+" · "+rows.length+" pasajes";prev.disabled=page===0;next.disabled=(page+1)*size>=rows.length;
+   for(const {row,form} of rows.slice(page*size,(page+1)*size)){
+    const card=mk("article"),h=mk("strong",[row.author,row.title,row.locus].filter(Boolean).join(" · ")),meta=mk("p",[form.kind,form.term,row.language,row.edition].filter(Boolean).join(" · ")),quote=mk("blockquote");quote.lang=row.language;const raw=row.originalText||"";let cursor=0;for(const [a,b] of exactSpans(raw,form.term)){quote.append(document.createTextNode(raw.slice(cursor,a)),mk("mark",raw.slice(a,b)));cursor=b}quote.append(document.createTextNode(raw.slice(cursor)));card.append(h,meta,quote);
+    const href=safeLocalUrl(row.link);if(href){const a=mk("a","Abrir locus en la edición");a.href=href;card.append(a)}card.append(mk("p","Fuente: "+row.source));body.append(card);
+   }
+  }
+  prev.onclick=()=>{page--;paint()};next.onclick=()=>{page++;paint()};paint();
+ }
+ async function run(q=input.value.trim(),name=author.value.trim()){
+  if(active)active.abort();const task=new AbortController();active=task;const signal=task.signal;const live=()=>active===task&&!signal.aborted;
+  author.value=name;out.replaceChildren();stop.hidden=false;msg.textContent="Consultando el registro de Bibliotheca…";
+  try{
+   if(!q||!name){msg.textContent="Introducí una palabra y un autor.";return}
+   if(/\p{Script=Hebrew}/u.test(q)){msg.textContent="Esta concordancia está limitada al latín y al griego.";return}
+   const groups=await catalogue();if(!live())return;
+   const matches=pick(groups,name);if(!matches.length){msg.textContent="Autor no localizado en el registro textual grecolatino; no equivale a cero coincidencias.";return}
+   if(matches.length>1){msg.textContent="Elegí un autor preciso: "+matches.slice(0,15).map(g=>g.name).join(" · ");return}
+   const g=matches[0];author.value=g.name;
+   const jobs=[];for(const f of formsFor(q)){for(const id of new Set(g.editions.filter(e=>e.language===f.language).map(e=>e.workId)))jobs.push({id,form:f})}
+   if(!jobs.length){msg.textContent=g.name+": no hay ediciones registradas en la lengua solicitada. Podés buscar una forma de la lengua original.";return}
+   const rows=[],seen=new Set();let failed=0,loaded=0,done=0;
+   for(const job of jobs){if(!live())return;
+    try{
+     const found=await window.ClassicsCorpusSearch.searchPassages(job.form.term,{workId:job.id,language:job.form.language,allMatches:true,includeOCR:false,signal});if(!live())return;
+     const diag=window.ClassicsCorpusSearch.diagnostics();failed+=diag.failed||0;loaded+=diag.loaded||0;
+     for(const row of found){const key=[row.workId,row.source,row.locus,job.form.term].join("|");if(!seen.has(key)){seen.add(key);rows.push({row,form:job.form})}}
+    }catch(e){if(!live())return;failed++}
+    msg.textContent=g.name+" · consultas "+(++done)+"/"+jobs.length+" · "+rows.length+" pasajes recuperados";
+   }
+   if(!live())return;
+   rows.sort((a,b)=>a.form.kind.localeCompare(b.form.kind)||compareLoci(a.row,b.row));render(rows);
+   msg.textContent=g.name+" · "+rows.length+" pasajes · "+loaded+" lecturas de edición completadas."+(failed?" "+failed+" fuentes o consultas fallidas; cobertura parcial.":!loaded?" No se pudo verificar ninguna edición.":!rows.length?" Sin coincidencias en las ediciones examinadas.":"");
+  }catch(e){if(live())msg.textContent="Error de consulta: "+String(e.message||e)}
+  finally{if(active===task){active=null;stop.hidden=true}}
+ }
+ stop.onclick=()=>{active?.abort();active=null;stop.hidden=true;msg.textContent="Búsqueda cancelada."};
+ go.onclick=()=>void run();author.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();void run()}});
+ authorSearch=(q,name)=>{panel.scrollIntoView({block:"start"});void run(q,name)};
+}
 
 const initial=new URLSearchParams(location.search).get("q");
 const singleWord=q=>typeof q==="string"&&q.length<=100&&/^[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*$/u.test(q);
