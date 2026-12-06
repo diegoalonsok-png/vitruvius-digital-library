@@ -187,6 +187,7 @@ function linksFor(word,lang,mark){
 async function openMark(mark,explicitWord){
  const openedAt=performance.now();
  const lang=langCode(mark);
+ const englishOnly=!!mark.closest("#lx-author-search");
  if(!supported.has(lang))return;
  const word=explicitWord||lexicon.wordOfMark(mark)||mark.textContent?.trim();
  if(!word||!/^[\p{L}\p{M}ʼ’'-]{2,80}$/u.test(word))return;
@@ -217,7 +218,7 @@ async function openMark(mark,explicitWord){
   // Resolve the exact highlighted form from attested local dictionaries only.
   // Rendering is asynchronous: the modal appears immediately, without an
   // external lookup or blocking the reader. The cache shares repeated clicks.
-  const lookupTask=lexicon.renderPanel(slot,word,{lang,work:edition,online:false})
+  const lookupTask=lexicon.renderPanel(slot,word,{lang,work:edition,online:false,englishOnly})
    .then(result=>{
     if(id!==current)return;
     status.textContent=result?.entries?.length
@@ -229,7 +230,7 @@ async function openMark(mark,explicitWord){
    });
   // The concise curated etymological entry is supplementary, never a
   // substitute for the actual lemma and its local source attribution.
-  const editorialTask=fastEntry(word,lang).then(quick=>{
+  const editorialTask=(englishOnly?Promise.resolve(null):fastEntry(word,lang)).then(quick=>{
    if(id!==current||!quick||contents.querySelector(".cl-popup-quick"))return;
    contents.insertBefore(quick,slot);
   }).catch(()=>{});
@@ -242,7 +243,7 @@ async function openMark(mark,explicitWord){
 }
 const markSelector=inBibliotheca?"#classic-results mark,#bibliotheca-docx-results mark":passages?"mark.cl-hit,mark.cl-parallel-hit":
  inClassicalReader?".txt mark":
- "#lx-viewer .lx-viewer-origin .w,#lx-viewer .lx-viewer-col .w,#lx-results .w,#lx-entry .w,#lx-classics-bridge .lx-library-word,#lx-classics-bridge .lx-reader-attestation mark";
+ "#lx-viewer .lx-viewer-origin .w,#lx-viewer .lx-viewer-col .w,#lx-results .w,#lx-entry .w,#lx-classics-bridge .lx-library-word,#lx-classics-bridge .lx-reader-attestation mark,#lx-author-search .lx-author-dictionary-word";
 function markOf(target){
  return target instanceof Element?target.closest(markSelector):null;
 }
