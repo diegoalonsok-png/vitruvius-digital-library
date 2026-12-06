@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-06",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1392,
+ "count": 1396,
  "works": 1015,
  "entries": [
   {
@@ -7877,6 +7877,19 @@
    "workId": "cts-tlg0059-tlg036",
    "author": "Platón",
    "title": "Letters",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg036-en-1f4faa896f78ed09.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg036&lang=en&edition=1f4faa896f78ed09",
+   "sourceDescription": "Traducción humana acreditada: R. G. Bury, Robert Gregg Bury; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg036.perseus-eng2",
+   "sha256": "1f4faa896f78ed09ee4fd4c0f64ee493363b121a4c454068e756c9cd20961dc1",
+   "passages": 65
+  },
+  {
+   "workId": "cts-tlg0059-tlg036",
+   "author": "Platón",
+   "title": "Letters",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg036-grc-76f9ce9732d9d79d.json",
@@ -8007,6 +8020,32 @@
    "workId": "cts-tlg0062-tlg001",
    "author": "Luciano de Samósata",
    "title": "Phalaris",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg001-en-4baac8648e01e35d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg001&lang=en&edition=4baac8648e01e35d",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg001.perseus-eng4",
+   "sha256": "4baac8648e01e35dd35a780785d3ad2c9b82f81ad6dcb75fa5fd6f0be8fe3486",
+   "passages": 34
+  },
+  {
+   "workId": "cts-tlg0062-tlg001",
+   "author": "Luciano de Samósata",
+   "title": "Phalaris",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg001-en-4c9573c66de3ee36.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg001&lang=en&edition=4c9573c66de3ee36",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg001.perseus-eng2",
+   "sha256": "4c9573c66de3ee36af82222b735f0f7683554b4c711bfff68dca3356c54b8c35",
+   "passages": 30
+  },
+  {
+   "workId": "cts-tlg0062-tlg001",
+   "author": "Luciano de Samósata",
+   "title": "Phalaris",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg001-grc-5a31676d0243490e.json",
@@ -8015,6 +8054,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg001.perseus-grc2",
    "sha256": "5a31676d0243490e453aa5e0819f5abf005e53d0ac9058bb2471c75c3db2ca61",
    "passages": 28
+  },
+  {
+   "workId": "cts-tlg0062-tlg002",
+   "author": "Luciano de Samósata",
+   "title": "Hippias",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg002-en-3a4d12c8aba66cc7.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg002&lang=en&edition=3a4d12c8aba66cc7",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg002.perseus-eng2",
+   "sha256": "3a4d12c8aba66cc7e29d93a564225f1c417bf41815ea9158da97cdf61c019cd0",
+   "passages": 9
   },
   {
    "workId": "cts-tlg0062-tlg002",

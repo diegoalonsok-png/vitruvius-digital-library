@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-06T09:32:01.640348+00:00",
+ "generated": "2026-12-06T18:55:53.177093+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3692,6 +3692,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg035-en-f61fa514adf2bdab.json",
    "indexSha256": "f61fa514adf2bdabfcaa0bead1bc3890595142ef95be542e73fc81243f12f86f"
+  },
+  {
+   "workId": "cts-tlg0059-tlg036",
+   "author": "Platón",
+   "title": "Letters",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg036-en-1f4faa896f78ed09.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg036-en-1f4faa896f78ed09.json",
+   "sha256": "1f4faa896f78ed09ee4fd4c0f64ee493363b121a4c454068e756c9cd20961dc1",
+   "passages": 65,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg036/tlg0059.tlg036.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg036.perseus-eng2",
+   "sourceSha256": "390ae9bab3524521d6646bb073da6e868498e18794e218aec81a2fdb13918f3a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/390ae9bab3524521d6646bb073da6e868498e18794e218aec81a2fdb13918f3a.xml",
+   "translators": [
+    "R. G. Bury",
+    "Robert Gregg Bury"
+   ],
+   "publicationYear": 1929,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg036-en-c8495acd6289b4bc.json",
+   "indexSha256": "c8495acd6289b4bc96f62ceedf23d51c28fdffa35c8b7fc21956394f6a4eb29e"
+  },
+  {
+   "workId": "cts-tlg0062-tlg001",
+   "author": "Luciano de Samósata",
+   "title": "Phalaris",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg001-en-4c9573c66de3ee36.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg001-en-4c9573c66de3ee36.json",
+   "sha256": "4c9573c66de3ee36af82222b735f0f7683554b4c711bfff68dca3356c54b8c35",
+   "passages": 30,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg001/tlg0062.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg001.perseus-eng2",
+   "sourceSha256": "4b80c13c33c7f97f798637ee92670e20e519ce6da9694c00187f3f24e8e48864",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4b80c13c33c7f97f798637ee92670e20e519ce6da9694c00187f3f24e8e48864.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg001-en-1d38fdc1b0939ce2.json",
+   "indexSha256": "1d38fdc1b0939ce2c216adb888ff6699d025573731a1a5bc9a31500bdf577c53"
+  },
+  {
+   "workId": "cts-tlg0062-tlg001",
+   "author": "Luciano de Samósata",
+   "title": "Phalaris",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg001-en-4baac8648e01e35d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg001-en-4baac8648e01e35d.json",
+   "sha256": "4baac8648e01e35dd35a780785d3ad2c9b82f81ad6dcb75fa5fd6f0be8fe3486",
+   "passages": 34,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg001/tlg0062.tlg001.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg001.perseus-eng4",
+   "sourceSha256": "19963c8ea865aef6fb396a29eeda1cc8b13c264eba1509a55c683bd078f31c5a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/19963c8ea865aef6fb396a29eeda1cc8b13c264eba1509a55c683bd078f31c5a.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg001-en-626028e3b8a00783.json",
+   "indexSha256": "626028e3b8a0078396755561c0e96c302738623c36545994ff3fff17267f8921"
+  },
+  {
+   "workId": "cts-tlg0062-tlg002",
+   "author": "Luciano de Samósata",
+   "title": "Hippias",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg002-en-3a4d12c8aba66cc7.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg002-en-3a4d12c8aba66cc7.json",
+   "sha256": "3a4d12c8aba66cc7e29d93a564225f1c417bf41815ea9158da97cdf61c019cd0",
+   "passages": 9,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg002/tlg0062.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg002.perseus-eng2",
+   "sourceSha256": "e682ee3209fae2385605abbe1eca4dc58e3e04dab1b6f437aef99fed17ee9f19",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e682ee3209fae2385605abbe1eca4dc58e3e04dab1b6f437aef99fed17ee9f19.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg002-en-0535d257c97b3256.json",
+   "indexSha256": "0535d257c97b3256fcc4d738cc0336a1eb9def792200ce7b22d23a4b19084c88"
   }
  ],
  "lastDeferred": [
@@ -4697,6 +4791,42 @@
   },
   {
    "workId": "cts-tlg0057-tlg114",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0059-tlg037",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg007",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg008",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],
