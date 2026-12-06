@@ -917,8 +917,8 @@ if(authorForm){
   const heading=mk("h3","Pasajes del autor seleccionado");heading.style.cssText="font:600 20px/1.4 system-ui;margin:12px 0";out.append(heading);
   let page=0;const size=20,nav=mk("div"),prev=mk("button","Anterior"),next=mk("button","Siguiente"),count=mk("span"),body=mk("div");nav.className="lx-author-bar";prev.type=next.type="button";nav.append(prev,count,next);out.append(nav,body);
   function paint(){body.replaceChildren();count.textContent=(page+1)+" / "+Math.ceil(rows.length/size)+" · "+rows.length+" pasajes";prev.disabled=page===0;next.disabled=(page+1)*size>=rows.length;
-   for(const {row,form} of rows.slice(page*size,(page+1)*size)){
-    const card=mk("article"),h=mk("strong",[row.author,row.title,row.locus].filter(Boolean).join(" · ")),meta=mk("p",[form.kind,form.term,row.language,row.edition].filter(Boolean).join(" · ")),quote=mk("blockquote");quote.lang=row.language;card.dataset.work=row.workId||"";card.dataset.locus=row.locus||"";const raw=row.originalText||"";let cursor=0;for(const [a,b] of exactSpans(raw,form.term)){const hit=mk("mark");hit.className="lx-author-hit";const lexical=mk("button",raw.slice(a,b));lexical.type="button";lexical.className="lx-author-dictionary-word";lexical.lang=row.language;lexical.dataset.word=raw.slice(a,b);lexical.title="Open English dictionary";lexical.setAttribute("aria-label","Open English dictionary: "+raw.slice(a,b));hit.append(lexical);quote.append(document.createTextNode(raw.slice(cursor,a)),hit);cursor=b}quote.append(document.createTextNode(raw.slice(cursor)));card.append(h,meta,quote);
+   for(const {row,forms} of rows.slice(page*size,(page+1)*size)){
+    const card=mk("article"),h=mk("strong",[row.author,row.title,row.locus].filter(Boolean).join(" · ")),meta=mk("p",[forms.map(f=>f.kind+": "+f.term).join(" · "),row.language,row.edition].filter(Boolean).join(" · ")),quote=mk("blockquote");quote.lang=row.language;card.dataset.work=row.workId||"";card.dataset.locus=row.locus||"";const raw=row.originalText||"";let cursor=0;for(const [a,b] of [...new Map(forms.flatMap(f=>exactSpans(raw,f.term)).map(span=>[span.join(":"),span])).values()].sort((a,b)=>a[0]-b[0])){const hit=mk("mark");hit.className="lx-author-hit";const lexical=mk("button",raw.slice(a,b));lexical.type="button";lexical.className="lx-author-dictionary-word";lexical.lang=row.language;lexical.dataset.word=raw.slice(a,b);lexical.title="Open English dictionary";lexical.setAttribute("aria-label","Open English dictionary: "+raw.slice(a,b));hit.append(lexical);quote.append(document.createTextNode(raw.slice(cursor,a)),hit);cursor=b}quote.append(document.createTextNode(raw.slice(cursor)));card.append(h,meta,quote);
     const href=safeLocalUrl(row.link);if(href){const a=mk("a","Abrir locus en la edición");a.href=href;card.append(a)}card.append(mk("p","Fuente: "+row.source));body.append(card);
    }
   }
@@ -936,18 +936,18 @@ if(authorForm){
    const g=matches[0];author.value=g.name;
    const jobs=[];for(const language of ["la","grc"]){const forms=formsFor(q).filter(f=>f.language===language);if(!forms.length)continue;for(const id of new Set(g.editions.filter(e=>e.language===language).map(e=>e.workId)))for(let i=0;i<forms.length;i+=12)jobs.push({id,language,forms:forms.slice(i,i+12)})}
    if(!jobs.length){msg.textContent=g.name+": no hay ediciones registradas en la lengua solicitada. Activá las equivalencias documentadas si están disponibles, o consultá una forma de la lengua original.";return}
-   const rows=[],seen=new Set();let failed=0,loaded=0,done=0;
+   const rows=[],seen=new Map();let failed=0,loaded=0,done=0;
    for(const job of jobs){if(!live())return;
     try{
      const found=await window.ClassicsCorpusSearch.searchPassages(job.forms.map(f=>f.term),{workId:job.id,language:job.language,allMatches:true,includeOCR:false,signal});if(!live())return;
      const diag=window.ClassicsCorpusSearch.diagnostics();failed+=diag.failed||0;loaded+=diag.loaded||0;
-     for(const row of found){for(const form of job.forms.filter(f=>exactSpans(row.originalText,f.term).length)){const key=[row.workId,row.source,row.locus,form.term].join("|");if(!seen.has(key)){seen.add(key);rows.push({row,form})}}}
+     for(const row of found){const forms=job.forms.filter(f=>exactSpans(row.originalText,f.term).length);if(!forms.length)continue;const key=[row.workId,row.source,row.locus].join("|");let entry=seen.get(key);if(!entry){entry={row,forms:[]};seen.set(key,entry);rows.push(entry)}for(const form of forms)if(!entry.forms.some(f=>f.term===form.term))entry.forms.push(form)}
     }catch(e){if(!live())return;failed++}
     msg.textContent=g.name+" · consultas "+(++done)+"/"+jobs.length+" · "+rows.length+" pasajes recuperados";
    }
    if(!live())return;
-   rows.sort((a,b)=>a.form.kind.localeCompare(b.form.kind)||compareLoci(a.row,b.row));render(rows);
-   msg.textContent=g.name+" · "+rows.length+" pasajes · "+loaded+" lecturas de edición completadas."+(failed?" "+failed+" fuentes o consultas fallidas; cobertura parcial.":!loaded?" No se pudo verificar ninguna edición.":!rows.length?" Sin coincidencias en las ediciones examinadas.":"");
+   rows.sort((a,b)=>Number(!a.forms.some(f=>f.kind==="literal"))-Number(!b.forms.some(f=>f.kind==="literal"))||compareLoci(a.row,b.row));render(rows);
+   msg.textContent=g.name+" · "+rows.length+" pasajes por edición · "+loaded+" lecturas de edición completadas."+(failed?" "+failed+" fuentes o consultas fallidas; cobertura parcial.":!loaded?" No se pudo verificar ninguna edición.":!rows.length?" Sin coincidencias en las ediciones examinadas.":"");
   }catch(e){if(live())msg.textContent="Error de consulta: "+String(e.message||e)}
   finally{if(active===task){active=null;stop.hidden=true}}
  }
