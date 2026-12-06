@@ -470,20 +470,16 @@ function showIndexedWorks(rows,registry=[]){
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
  const disclosure=make("section");disclosure.className="lx-work-catalogue lx-work-catalogue-flat";
  const summary=make("strong","Obras/ediciones candidatas · "+groups.size);summary.className="lx-work-compact-title";
- const note=make("p","El índice propone obras/ediciones candidatas, no coincidencias literales verificadas. La búsqueda consulta "+Object.values(directCorpusTerms(input.value.trim())).join(" / ")+(isLogosQuery(input.value.trim())?"; Vitruvio también por su equivalente latino ratio (no literal griego)":"")+". Los recuentos por edición no se suman como obras distintas. Filtrá por autor o título.");
+ const note=make("p","El índice propone obras/ediciones candidatas, no coincidencias literales verificadas. La búsqueda consulta "+Object.values(directCorpusTerms(input.value.trim())).join(" / ")+(isLogosQuery(input.value.trim())?"; Vitruvio también por su equivalente latino ratio (no literal griego)":"")+". Los recuentos por edición no se suman como obras distintas. Para restringir por autor, utilizá el buscador principal.");
  const toolbar=make("div");toolbar.className="lx-work-filter";
- const search=make("input");search.type="search";search.placeholder="Buscar obra o autor…";search.setAttribute("aria-label","Buscar por obra o autor");
 
  const prev=make("button","Anterior"),next=make("button","Siguiente"),counter=make("span");prev.type=next.type="button";prev.className=next.className="lx-library-button";
- const authorGo=make("button","Buscar autor");authorGo.type="button";authorGo.className="lx-library-button";authorGo.addEventListener("click",()=>{if(authorSearch&&search.value.trim())authorSearch(word.value.trim(),search.value.trim())});toolbar.append(search,authorGo,prev,counter,next);
+ toolbar.append(prev,counter,next);
  const inline=make("section");inline.className="lx-selected-original-passages";inline.hidden=true;inline.setAttribute("aria-label","Selected work passages");const ol=make("ol"),langs={la:"latín",grc:"griego",es:"castellano",en:"inglés",fr:"francés",it:"italiano",de:"alemán",pt:"portugués"};
- const norm=x=>String(x||"").normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase().replace(/ς/g,"σ");
- const empty=make("p","No se encontraron obras con ese autor o título entre las coincidencias de la palabra consultada. Probá otro nombre o consultá Todas las obras en Concordancia completa.");empty.setAttribute("role","status");empty.hidden=true;
+ const empty=make("p","No se encontraron obras candidatas.");empty.setAttribute("role","status");empty.hidden=true;
  let page=0;const size=10;
  function paint(){
-  const term=norm(search.value).trim();
-  const rank=([id,g])=>workSearchRank(term,norm(g.author),norm(g.title),isVitruviusWork(id,g)?"vitruvio vitruvius vitruve marcus vitruvius pollio marco vitruvio polion de architectura":"");
-  const entries=[...groups].filter(x=>rank(x)>=0).sort((a,b)=>rank(b)-rank(a)||String(a[1].author||a[1].title).localeCompare(String(b[1].author||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
+  const entries=[...groups].sort((a,b)=>String(a[1].author||a[1].title).localeCompare(String(b[1].author||b[1].title),"es",{sensitivity:"base"})||a[1].title.localeCompare(b[1].title,"es"));
   const max=Math.max(0,Math.ceil(entries.length/size)-1);page=Math.min(page,max);counter.textContent=(entries.length?(page+1)+" / "+(max+1):"0 / 0")+" · "+(entries.length?page*size+1:0)+"–"+Math.min((page+1)*size,entries.length)+" de "+entries.length;prev.disabled=page===0;next.disabled=page===max;ol.replaceChildren();ol.start=page*size+1;ol.style.setProperty('--lx-catalogue-rows',String(Math.max(1,Math.ceil(Math.min(size,Math.max(0,entries.length-page*size))/2))));empty.hidden=entries.length!==0;
   for(const [id,g] of entries.slice(page*size,page*size+size)){
    const li=make("li"),a=make("a",[g.author,g.title].filter(Boolean).join(" · ")),counts=make("small");
@@ -492,7 +488,7 @@ function showIndexedWorks(rows,registry=[]){
    li.append(a,counts);ol.append(li);
   }
  }
- const applyFilter=()=>{page=0;paint()};search.addEventListener("input",applyFilter);search.addEventListener("search",applyFilter);search.addEventListener("change",applyFilter);search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilter()}});prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
+ prev.addEventListener("click",()=>{page--;paint()});next.addEventListener("click",()=>{page++;paint()});
  const exports=make("div");exports.className="lx-work-filter";
  const action=(label,fn)=>{const b=make("button",label);b.type="button";b.className="lx-library-button";b.addEventListener("click",fn);exports.append(b);return b};
  const query=input.value.trim();
@@ -510,12 +506,11 @@ function showIndexedWorks(rows,registry=[]){
  action("PDF · imprimir",()=>{const url=URL.createObjectURL(new Blob([report()],{type:"text/html;charset=utf-8"}));const a=make("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();});
  action("Correo",()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(title+"\nAdjuntar manualmente el informe descargado desde Lexicon.")});
  action("Pasajes y traducciones · concordancia completa",()=>{window.VitruviaFullConcordance?.startFromSearch()});
- const wordBox=make("div");wordBox.className="lx-work-filter";const word=make("input");word.type="search";word.value=query;word.placeholder="Buscar otra palabra…";word.setAttribute("aria-label","Buscar otra palabra en las obras");const go=make("button","Buscar palabra");go.type="button";go.className="lx-library-button";const submitWord=()=>{const value=word.value.trim();if(!value)return;if(search.value.trim()&&authorSearch){authorSearch(value,search.value.trim());return}input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("lx-form")?.requestSubmit();if(!document.getElementById("lx-form"))void execute("literal")};go.addEventListener("click",submitWord);word.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitWord()}});wordBox.append(word,go);
  const compactBar=make("div");compactBar.className="lx-work-compact-bar";
  const noteLabel=make("span","ⓘ");noteLabel.className="lx-work-index-info";noteLabel.tabIndex=0;
  noteLabel.title=note.textContent;noteLabel.setAttribute("aria-label",note.textContent);
  summary.title=note.textContent;
- compactBar.append(summary,noteLabel,wordBox,toolbar);
+ compactBar.append(summary,noteLabel,toolbar);
  inline.id="lx-selected-original-passages";disclosure.append(compactBar,empty,ol,inline,exports);workSummary.append(disclosure);workSummary.hidden=false;paint();
 }
 function showLiteralRows(rows,editions){
@@ -865,10 +860,9 @@ if(authorForm){
  const author=mk("input");author.id="lx-author-name";author.type="search";author.placeholder="Julio César, Platón, Cicerón…";author.setAttribute("list","lx-author-names");author.autocomplete="off";
  const datalist=mk("datalist");datalist.id="lx-author-names";
  const eqLabel=mk("label");const eq=mk("input");eq.type="checkbox";eqLabel.append(eq,document.createTextNode(" Equivalencias documentadas (λόγος / ratio / verbum)"));
- const go=mk("button","Buscar palabra + autor");go.type="button";
  const stop=mk("button","Cancelar");stop.type="button";stop.hidden=true;
- const bar=mk("div");bar.className="lx-author-bar";bar.append(author,go,stop);
- const notice=mk("p","Consulta directa de las obras originales latinas y griegas registradas, incluidas las fuentes R2.");
+ const bar=mk("div");bar.className="lx-author-bar";bar.append(author,stop);
+ const notice=mk("p","Usá Buscar arriba: sin autor consulta todo el corpus; con autor consulta sus textos originales latinos y griegos, incluidas las fuentes R2.");
  const msg=mk("p");msg.setAttribute("role","status");msg.setAttribute("aria-live","polite");
  const out=mk("div");panel.append(label,bar,datalist,eqLabel,notice,msg,out);
  (authorForm.closest(".search-wrap")||authorForm).after(panel);
@@ -957,15 +951,19 @@ if(authorForm){
   finally{if(active===task){active=null;stop.hidden=true}}
  }
  stop.onclick=()=>{active?.abort();active=null;stop.hidden=true;msg.textContent="Búsqueda cancelada."};
- go.onclick=()=>void run();author.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();void run()}});
- authorSearch=(q,name)=>{panel.scrollIntoView({block:"start"});void run(q,name)};
+ const clearAuthorResults=()=>{active?.abort();active=null;stop.hidden=true;out.replaceChildren();msg.textContent=""};
+ input.addEventListener("input",clearAuthorResults);author.addEventListener("input",clearAuthorResults);
+ const submitAuthor=()=>{++serial;++inlineRevision;workSummary.replaceChildren();workSummary.hidden=true;list.replaceChildren();currentLiteralRows=[];selectedLiteralRows=[];selectedWorkId="";void run()};
+ window.addEventListener("submit",e=>{if(e.target!==authorForm)return;if(!author.value.trim()){clearAuthorResults();return}e.preventDefault();e.stopImmediatePropagation();submitAuthor()},true);
+ author.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();authorForm.requestSubmit()}});
+ authorSearch=(q,name)=>{input.value=q;author.value=name;submitAuthor()};
 }
 
 const initial=new URLSearchParams(location.search).get("q");
 const singleWord=q=>typeof q==="string"&&q.length<=100&&/^[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*$/u.test(q);
 function autoLiteralQuery(query){
  const q=String(query||"").trim();
- if(!singleWord(q)||input.value.trim()!==q)return;
+ if(!singleWord(q)||input.value.trim()!==q||document.getElementById("lx-author-name")?.value.trim())return;
  if(currentQuery===q&&(semantic.disabled||!workSummary.hidden||list.childElementCount))return;
  void execute("literal");
 }
