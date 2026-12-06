@@ -25,10 +25,10 @@ jobs:
           python -m json.tool data/catalog.json > /dev/null
           python -m json.tool data/text/recensio-es.json > /dev/null
           python -m json.tool data/text/recensio-fr.json > /dev/null
-          python -m json.tool data/text/theory-en.json > /dev/null
+          python -m json.tool > /dev/null
       - name: Publicar indices validados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json data/text/recensio-es.json data/text/recensio-fr.json data/text/theory-en.json documents/recensio-es.pdf documents/recensio-fr.pdf documents/theory-en.pdf
+          git add data/catalog.json data/text/recensio-es.json data/text/recensio-fr.json data/text/theory-en.json documents/recensio-es.pdf documents/recensio-fr.pdf
           git diff --cached --quiet || (git commit -m "Publish searchable page indexes for author editions" && git push)

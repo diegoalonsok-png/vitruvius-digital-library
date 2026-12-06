@@ -4,7 +4,7 @@ import json, pathlib, sys, shutil
 import fitz
 import gdown
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-SOURCES={'recensio-es':'19qZMjNezQqAdrzH9aLt3N4PN_UfxfxwZ','recensio-fr':'12P4-4hADEpR67DfeqOfN9DVntgnOx0DE','theory-en':'1b5sSpZuxpp3QUyradY_l-OJaY09rbir1'}
+SOURCES={'recensio-es':'19qZMjNezQqAdrzH9aLt3N4PN_UfxfxwZ','recensio-fr':'12P4-4hADEpR67DfeqOfN9DVntgnOx0DE'}
 catalog_path=ROOT/'data/catalog.json'
 catalog=json.loads(catalog_path.read_text(encoding='utf-8'))
 for record in catalog['editions']:
