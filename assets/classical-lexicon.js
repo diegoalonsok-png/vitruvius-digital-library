@@ -370,7 +370,7 @@ mark.cl-hit.cl-current{background:#ffb703;outline:2px solid #b07d00}
 }
 async function renderPanel(container,word,opts={}){
  css();container.classList.add("cl-dict");container.replaceChildren();
- const h=document.createElement("h4");h.textContent="Diccionario";container.append(h);
+ const h=document.createElement("h4");h.textContent=opts.englishOnly?"English dictionary":"Diccionario";container.append(h);
  const w=document.createElement("p");w.className="cl-word";w.textContent=clean(word);w.lang=detectLang(word)==="grc"?"grc":"la";container.append(w);
  const wait=document.createElement("p");wait.className="cl-note";wait.textContent="Consultando el glosario local…";container.append(wait);
  let res=await lookup(word,opts);
@@ -388,8 +388,8 @@ async function renderPanel(container,word,opts={}){
   const box=document.createElement("div");box.className="cl-entry";
   const l=document.createElement("span");l.className="cl-lemma";l.lang=e.lang==="grc"?"grc":"la";l.textContent=e.lemma;box.append(l);
   if(e.morph){const m=document.createElement("span");m.className="cl-morph";m.textContent=e.morph;box.append(m)}
-  if(e.es){const es=document.createElement("span");es.className="cl-gloss";es.textContent="Castellano: "+e.es+(e.esSense?" — "+e.esSense:"");box.append(es)}
-  const g=document.createElement("span");g.className="cl-gloss";g.textContent=(e.es?"Inglés (léxico): ":"")+(e.gloss||"(sin glosa breve: ver el léxico completo)");box.append(g);
+  if(e.es&&!opts.englishOnly){const es=document.createElement("span");es.className="cl-gloss";es.textContent="Castellano: "+e.es+(e.esSense?" — "+e.esSense:"");box.append(es)}
+  const g=document.createElement("span");g.className="cl-gloss";g.textContent=opts.englishOnly?(e.gloss||"No English gloss available; consult the linked dictionary."):(e.es?"Inglés (léxico): ":"")+(e.gloss||"(sin glosa breve: ver el léxico completo)");if(opts.englishOnly)g.lang="en";box.append(g);
   if(e.term){const a=document.createElement("a");a.href=ROOT+"termino.html?t="+encodeURIComponent(e.term);a.textContent="Ficha del término en Vitruvio →";a.style.fontSize="12px";box.append(a)}
   container.append(box);
  }
