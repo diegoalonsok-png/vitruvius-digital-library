@@ -86,7 +86,7 @@ function fastEntry(word,lang){
 }
 
 const langCode=mark=>{
- const code=passages?.getAttribute("lang")||mark?.closest("[lang]")?.getAttribute("lang")||"";
+ const code=(mark?.closest("#lx-author-search")?mark.closest("[lang]")?.getAttribute("lang"):passages?.getAttribute("lang"))||mark?.closest("[lang]")?.getAttribute("lang")||"";
  if(code==="el")return "grc";
  return inBibliotheca&&!supported.has(code)?lexicon.detectLang(mark?.textContent):code;
 };
@@ -189,7 +189,7 @@ async function openMark(mark,explicitWord){
  const lang=langCode(mark);
  const englishOnly=!!mark.closest("#lx-author-search");
  if(!supported.has(lang))return;
- const word=explicitWord||lexicon.wordOfMark(mark)||mark.textContent?.trim();
+ const word=explicitWord||mark.dataset?.word||lexicon.wordOfMark(mark)||mark.textContent?.trim();
  if(!word||!/^[\p{L}\p{M}ʼ’'-]{2,80}$/u.test(word))return;
  const id=++current;
  delete root.dataset.readyMs;
@@ -209,9 +209,10 @@ async function openMark(mark,explicitWord){
  const frequency=el("p","Forma «"+word+"»: "+occurrences+
   (occurrences===1?" aparición":" apariciones")+
   " en el fragmento visible. Frecuencia literal, no recuento lematizado del corpus.","cl-popup-note");
- contents.replaceChildren(slot,status,frequency,historicalMedia(word),linksFor(word,lang,mark));
+ contents.replaceChildren(slot,status,frequency);
  if(!root.open)root.showModal();
  close.focus();
+ if(!englishOnly){try{contents.append(historicalMedia(word),linksFor(word,lang,mark))}catch(error){console.warn("Optional dictionary context:",error)}}
  try{
   const params=new URLSearchParams(location.search);
   const edition=contextForWord(mark,lang).work;
