@@ -12,3 +12,9 @@ Status: IN PROGRESS; not a release. Source: user-supplied `kurilo-theory-en(1).d
 
 ## Release gate
 Complete 731-locus comparison with Kurilo ES/FR, Krohn and Rose; check Greek, notes, tables and appendices; document all substantive changes, consult Budé where accessible. Generate PDF from the final DOCX, validate pagination and visual rendering, upload identical versions to GitHub and R2, update indexes, test public readers, and merge. Preserve British Library institutional citations and R2 folios. No release or binary upload performed in this checkpoint.
+
+## Revision 03 — current working checkpoint
+- Input: `Vitruvius_EN_revision_02.docx`; output: `Vitruvius_EN_revision_03.docx` (conversation attachment, binary not uploaded to GitHub or R2). SHA-256: `da828439e8dfe0999bcbc91ce1fc9945dd68b6d677788566f71ebd9970bdad16`.
+- I.2.1–9 compared against Kurilo ES V514, FR V554, Krohn TEI and Rose digital transcription. Main Latin and Greek agree in wording with ES/FR and Krohn, subject to punctuation/casing and critical signs flattened by the digital source. Rose variants retained. Printed facsimiles and Budé not checked in this pass.
+- Applied 37 text replacements in revision 03, including ichnography (not iconography), scenography (not set design), cubit (not elbow), thole-pins, roof-water drainage (not drip irrigation), and restoration of selected Latin and Greek terms in commentary. Main constituted text unchanged. I.3.2 English now renders apta et commoda distributio explicitly.
+- All 105 other ZIP members unchanged; visual QA and pagination remain pending. Next: I.3 apparatus and I.4 onward. Full 731-locus verification and final release not completed. Do not reindex or replace published PDFs with this working checkpoint.
