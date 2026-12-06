@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1388,
+ "count": 1392,
  "works": 1015,
  "entries": [
   {
@@ -7773,6 +7773,19 @@
    "workId": "cts-tlg0059-tlg029",
    "author": "Platón",
    "title": "Cleitophon",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg029-en-339afb2893828a74.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg029&lang=en&edition=339afb2893828a74",
+   "sourceDescription": "Traducción humana acreditada: Robert Gregg Bury; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg029.perseus-eng2",
+   "sha256": "339afb2893828a743a37dba333c067f9b7415da2827fe595be8f67067dcbc2d6",
+   "passages": 7
+  },
+  {
+   "workId": "cts-tlg0059-tlg029",
+   "author": "Platón",
+   "title": "Cleitophon",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg029-grc-af68189a52bb938b.json",
@@ -7781,6 +7794,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0059.tlg029.perseus-grc2",
    "sha256": "af68189a52bb938bef4187f75feebe622697cc7049139ce7a1a3b84108492a10",
    "passages": 7
+  },
+  {
+   "workId": "cts-tlg0059-tlg032",
+   "author": "Platón",
+   "title": "Critias",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg032-en-1f117033be07ccc3.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg032&lang=en&edition=1f117033be07ccc3",
+   "sourceDescription": "Traducción humana acreditada: Robert Gregg Bury; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg032.perseus-eng2",
+   "sha256": "1f117033be07ccc3570be8cee8cb672d8446ff343a39a176e06d510e9f3c70f9",
+   "passages": 20
   },
   {
    "workId": "cts-tlg0059-tlg032",
@@ -7799,6 +7825,19 @@
    "workId": "cts-tlg0059-tlg033",
    "author": "Platón",
    "title": "Minos",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg033-en-4d25dab361d533a5.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg033&lang=en&edition=4d25dab361d533a5",
+   "sourceDescription": "Traducción humana acreditada: Walter Rangeley Maitland Lamb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg033.perseus-eng2",
+   "sha256": "4d25dab361d533a518c635d044c3cbce0ae65ac5bf11ff15eb451edaae70685e",
+   "passages": 192
+  },
+  {
+   "workId": "cts-tlg0059-tlg033",
+   "author": "Platón",
+   "title": "Minos",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg033-grc-174ca29e1b0736fc.json",
@@ -7807,6 +7846,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0059.tlg033.perseus-grc2",
    "sha256": "174ca29e1b0736fc9ccbe955fdf7c165705ec66daa7ca7f2285b69a8b779a280",
    "passages": 192
+  },
+  {
+   "workId": "cts-tlg0059-tlg035",
+   "author": "Platón",
+   "title": "Epinomis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg035-en-3ac1a5f33d830948.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0059-tlg035&lang=en&edition=3ac1a5f33d830948",
+   "sourceDescription": "Traducción humana acreditada: Walter Rangeley Maitland Lamb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg035.perseus-eng2",
+   "sha256": "3ac1a5f33d83094807de439ad17fbcebe5c2e65bbeee650ab4c6aba9e1adba88",
+   "passages": 46
   },
   {
    "workId": "cts-tlg0059-tlg035",

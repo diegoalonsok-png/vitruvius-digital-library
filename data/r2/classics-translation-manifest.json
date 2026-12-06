@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-05T22:54:01.345215+00:00",
+ "generated": "2026-12-06T09:32:01.640348+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3600,6 +3600,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg028-en-a4b9b8c7f76a3d7b.json",
    "indexSha256": "a4b9b8c7f76a3d7b78f74ef31050330ab816d8781fd6c16ba0f873486c2c384e"
+  },
+  {
+   "workId": "cts-tlg0059-tlg029",
+   "author": "Platón",
+   "title": "Cleitophon",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg029-en-339afb2893828a74.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg029-en-339afb2893828a74.json",
+   "sha256": "339afb2893828a743a37dba333c067f9b7415da2827fe595be8f67067dcbc2d6",
+   "passages": 7,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg029/tlg0059.tlg029.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg029.perseus-eng2",
+   "sourceSha256": "97890a89b989a64d63bae06fbab02a4f8df4dd9f30d4b405ce5c5e6d2e5ec0de",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/97890a89b989a64d63bae06fbab02a4f8df4dd9f30d4b405ce5c5e6d2e5ec0de.xml",
+   "translators": [
+    "Robert Gregg Bury"
+   ],
+   "publicationYear": 1929,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg029-en-bc67dee05e22a716.json",
+   "indexSha256": "bc67dee05e22a71618dbf5ab79751f179d114dfe3d3736d79f694ba76ceaef00"
+  },
+  {
+   "workId": "cts-tlg0059-tlg032",
+   "author": "Platón",
+   "title": "Critias",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg032-en-1f117033be07ccc3.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg032-en-1f117033be07ccc3.json",
+   "sha256": "1f117033be07ccc3570be8cee8cb672d8446ff343a39a176e06d510e9f3c70f9",
+   "passages": 20,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg032/tlg0059.tlg032.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg032.perseus-eng2",
+   "sourceSha256": "e8f7762939f5e6c56c32f44d569dbabd2600b196b4dca7ebfa189740333ed8a1",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e8f7762939f5e6c56c32f44d569dbabd2600b196b4dca7ebfa189740333ed8a1.xml",
+   "translators": [
+    "Robert Gregg Bury"
+   ],
+   "publicationYear": 1929,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg032-en-3e5fc41979242fd9.json",
+   "indexSha256": "3e5fc41979242fd9bbdc4d6c1f476563c38a0332e9d60c81c8de2d69c0b1e183"
+  },
+  {
+   "workId": "cts-tlg0059-tlg033",
+   "author": "Platón",
+   "title": "Minos",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg033-en-4d25dab361d533a5.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg033-en-4d25dab361d533a5.json",
+   "sha256": "4d25dab361d533a518c635d044c3cbce0ae65ac5bf11ff15eb451edaae70685e",
+   "passages": 192,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg033/tlg0059.tlg033.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg033.perseus-eng2",
+   "sourceSha256": "2105caf07453b7fa3851ea4e7146f7a4698dfdb2d120c19eb1eb0cf15938b68b",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2105caf07453b7fa3851ea4e7146f7a4698dfdb2d120c19eb1eb0cf15938b68b.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg033-en-62f417f119043957.json",
+   "indexSha256": "62f417f11904395746b6e041e5d2fc04d8e40360632c2013a2507ce9ffdf9edc"
+  },
+  {
+   "workId": "cts-tlg0059-tlg035",
+   "author": "Platón",
+   "title": "Epinomis",
+   "language": "en",
+   "filename": "cts-tlg0059-tlg035-en-3ac1a5f33d830948.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0059-tlg035-en-3ac1a5f33d830948.json",
+   "sha256": "3ac1a5f33d83094807de439ad17fbcebe5c2e65bbeee650ab4c6aba9e1adba88",
+   "passages": 46,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg035/tlg0059.tlg035.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg035.perseus-eng2",
+   "sourceSha256": "acdb96f4ade64165fc4896b300cc56f973389537db78ef81c4ee219c211f5e5b",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/acdb96f4ade64165fc4896b300cc56f973389537db78ef81c4ee219c211f5e5b.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0059-tlg035-en-f61fa514adf2bdab.json",
+   "indexSha256": "f61fa514adf2bdabfcaa0bead1bc3890595142ef95be542e73fc81243f12f86f"
   }
  ],
  "lastDeferred": [
