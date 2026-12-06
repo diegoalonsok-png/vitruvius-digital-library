@@ -859,14 +859,14 @@ if(authorForm){
  const label=mk("label","Autor de Bibliotheca (opcional)");label.htmlFor="lx-author-name";
  const author=mk("input");author.id="lx-author-name";author.type="search";author.placeholder="Julio César, Platón, Cicerón…";author.setAttribute("list","lx-author-names");author.autocomplete="off";
  const datalist=mk("datalist");datalist.id="lx-author-names";
- const eqLabel=mk("label");const eq=mk("input");eq.type="checkbox";eqLabel.append(eq,document.createTextNode(" Equivalencias documentadas (λόγος / ratio / verbum)"));
+ const eqLabel=mk("label");const eq=mk("input");eq.type="checkbox";eq.checked=true;eqLabel.append(eq,document.createTextNode(" Incluir equivalencias grecolatinas documentadas"));
  const stop=mk("button","Cancelar");stop.type="button";stop.hidden=true;
- const bar=mk("div");bar.className="lx-author-bar";bar.append(author,stop);
- const notice=mk("p","Usá Buscar arriba: sin autor consulta todo el corpus; con autor consulta sus textos originales latinos y griegos, incluidas las fuentes R2.");
+ const bar=mk("div");bar.className="lx-author-bar lx-author-search-pill";const lens=mk("span","⌕");lens.className="lx-author-search-icon";lens.setAttribute("aria-hidden","true");const clear=mk("button","✕");clear.type="button";clear.className="lx-author-clear";clear.title="Limpiar autor";clear.setAttribute("aria-label","Limpiar autor");bar.append(lens,author,clear,stop);
+ const notice=mk("p","Usá Buscar arriba o Enter. Con autor, los pasajes aparecen aquí, debajo de la búsqueda. Las equivalencias son candidatas contextuales, no citas literales del término original.");
  const msg=mk("p");msg.setAttribute("role","status");msg.setAttribute("aria-live","polite");
- const out=mk("div");panel.append(label,bar,datalist,eqLabel,notice,msg,out);
+ const out=mk("div");out.id="lx-author-results";panel.append(label,bar,datalist,eqLabel,notice,msg,out);
  (authorForm.closest(".search-wrap")||authorForm).after(panel);
- const css=mk("style");css.textContent="#lx-author-search{max-width:1120px;margin:14px 0;text-align:start;color:inherit}#lx-author-search .lx-author-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}#lx-author-name{box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;flex:1 1 300px;border:1px solid #888;border-radius:6px;padding:9px 12px;background:transparent;color:inherit;font:16px/1.35 system-ui}#lx-author-search button{min-height:44px;padding:8px 12px;font:16px/1.35 system-ui;color:inherit;border:1px solid #888;border-radius:6px;background:transparent;cursor:pointer}#lx-author-search label{font:600 15px/1.4 system-ui;color:inherit}#lx-author-search p{font:14px/1.5 system-ui;color:inherit;margin:6px 0}#lx-author-search article{border-bottom:1px solid #8886;padding:10px 0;overflow-wrap:anywhere}#lx-author-search article blockquote{font:18px/1.6 Georgia,serif;margin:8px 0;white-space:pre-wrap}#lx-author-search mark.lx-author-hit{background:#ffdc55!important;color:#201800!important;border-radius:3px;padding:0 2px}#lx-author-search mark.lx-author-hit button{display:inline!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:inherit!important;font:inherit!important;line-height:inherit!important;text-decoration:underline;text-decoration-color:#8d6500;text-underline-offset:3px;cursor:pointer}#lx-author-search mark.lx-author-hit:hover{background:#ffbf26!important}#lx-author-search a{color:inherit;text-decoration:underline}#lx-author-search [hidden]{display:none!important}#lx-author-search :focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:560px){#lx-author-name{flex-basis:100%}}";document.head.append(css);
+ const css=mk("style");css.textContent="#lx-author-search{max-width:1120px;margin:14px 0;text-align:start;color:inherit}#lx-author-search .lx-author-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}#lx-author-name{box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;flex:1 1 300px;border:1px solid #888;border-radius:6px;padding:9px 12px;background:transparent;color:inherit;font:16px/1.35 system-ui}#lx-author-search button{min-height:44px;padding:8px 12px;font:16px/1.35 system-ui;color:inherit;border:1px solid #888;border-radius:6px;background:transparent;cursor:pointer}#lx-author-search label{font:600 15px/1.4 system-ui;color:inherit}#lx-author-search p{font:14px/1.5 system-ui;color:inherit;margin:6px 0}#lx-author-search article{border-bottom:1px solid #8886;padding:10px 0;overflow-wrap:anywhere}#lx-author-search article blockquote{font:18px/1.6 Georgia,serif;margin:8px 0;white-space:pre-wrap}#lx-author-search mark.lx-author-hit{background:#ffdc55!important;color:#201800!important;border-radius:3px;padding:0 2px}#lx-author-search mark.lx-author-hit button{display:inline!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:inherit!important;font:inherit!important;line-height:inherit!important;text-decoration:underline;text-decoration-color:#8d6500;text-underline-offset:3px;cursor:pointer}#lx-author-search mark.lx-author-hit:hover{background:#ffbf26!important}#lx-author-search a{color:inherit;text-decoration:underline}#lx-author-search [hidden]{display:none!important}#lx-author-search :focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:560px){#lx-author-name{flex-basis:100%}}";css.textContent+="#lx-author-search .lx-author-search-pill{box-sizing:border-box;display:flex;flex-wrap:nowrap;gap:8px;border:1px solid #373737;border-radius:45px;padding:5px 7px 5px 18px;min-height:60px;background:#181818;color:#e8e8e6;box-shadow:0 7px 26px #0003}#lx-author-search .lx-author-search-pill #lx-author-name{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;padding:4px 0!important;width:0!important;min-width:0!important;flex:1 1 0%!important;color:inherit!important;font:400 20px/1.35 Georgia,serif!important}#lx-author-search .lx-author-search-pill:focus-within{border-color:#999}#lx-author-search .lx-author-search-icon{color:#aaa;font-size:20px;flex:none}#lx-author-search .lx-author-search-pill .lx-author-clear{border:0!important;border-radius:50%!important;min-width:44px;background:transparent!important;font-size:19px;flex:none}html[data-theme=light] #lx-author-search .lx-author-search-pill{background:#fff;color:#1d2421;border-color:#c8c6bd}#lx-author-results{margin-top:12px;scroll-margin-top:90px}";document.head.append(css);
 
  // Own the author-hit event before generic document-level word handlers.
  // If the shared modal is unavailable, reuse the same dictionary renderer inline.
@@ -908,12 +908,13 @@ if(authorForm){
  function pick(groups,q){const key=foldName(q);if(!key)return [];const exact=groups.filter(g=>g.keys.has(key));return exact.length?exact:groups.filter(g=>[...g.keys].some(k=>key.split(" ").every(t=>k.includes(t))))}
  function formsFor(q){
   const forms=directCorpusTerms(q),out=Object.entries(forms).map(([language,term])=>({language,term,kind:"literal"}));
-  if(eq.checked&&isLogosQuery(q)){out.push({language:"la",term:"ratio",kind:"equivalencia contextual"},{language:"la",term:"verbum",kind:"equivalencia contextual (Vulgata, Jn 1,1)"})}
-  if(eq.checked&&/^(ratio|verbum)$/i.test(q))out.push({language:"grc",term:"λόγος",kind:"equivalencia contextual"});
+  if(eq.checked&&isLogosQuery(q)){for(const term of logosLatinForms())out.push({language:"la",term,kind:"posible equivalencia contextual · ratio"});for(const term of ["verbum","verbi","verbo","verba","verborum","verbis"])out.push({language:"la",term,kind:"posible equivalencia contextual · verbum"});}
+  if(eq.checked&&/^(ratio|verbum)$/i.test(q))out.push({language:"grc",term:"λόγος",kind:"posible equivalencia contextual"});
   return out;
  }
  function render(rows){
   out.replaceChildren();if(!rows.length)return;
+  const heading=mk("h3","Pasajes del autor seleccionado");heading.style.cssText="font:600 20px/1.4 system-ui;margin:12px 0";out.append(heading);
   let page=0;const size=20,nav=mk("div"),prev=mk("button","Anterior"),next=mk("button","Siguiente"),count=mk("span"),body=mk("div");nav.className="lx-author-bar";prev.type=next.type="button";nav.append(prev,count,next);out.append(nav,body);
   function paint(){body.replaceChildren();count.textContent=(page+1)+" / "+Math.ceil(rows.length/size)+" · "+rows.length+" pasajes";prev.disabled=page===0;next.disabled=(page+1)*size>=rows.length;
    for(const {row,form} of rows.slice(page*size,(page+1)*size)){
@@ -933,14 +934,14 @@ if(authorForm){
    const matches=pick(groups,name);if(!matches.length){msg.textContent="Autor no localizado en el registro textual grecolatino; no equivale a cero coincidencias.";return}
    if(matches.length>1){msg.textContent="Elegí un autor preciso: "+matches.slice(0,15).map(g=>g.name).join(" · ");return}
    const g=matches[0];author.value=g.name;
-   const jobs=[];for(const f of formsFor(q)){for(const id of new Set(g.editions.filter(e=>e.language===f.language).map(e=>e.workId)))jobs.push({id,form:f})}
-   if(!jobs.length){msg.textContent=g.name+": no hay ediciones registradas en la lengua solicitada. Podés buscar una forma de la lengua original.";return}
+   const jobs=[];for(const language of ["la","grc"]){const forms=formsFor(q).filter(f=>f.language===language);if(!forms.length)continue;for(const id of new Set(g.editions.filter(e=>e.language===language).map(e=>e.workId)))for(let i=0;i<forms.length;i+=12)jobs.push({id,language,forms:forms.slice(i,i+12)})}
+   if(!jobs.length){msg.textContent=g.name+": no hay ediciones registradas en la lengua solicitada. Activá las equivalencias documentadas si están disponibles, o consultá una forma de la lengua original.";return}
    const rows=[],seen=new Set();let failed=0,loaded=0,done=0;
    for(const job of jobs){if(!live())return;
     try{
-     const found=await window.ClassicsCorpusSearch.searchPassages(job.form.term,{workId:job.id,language:job.form.language,allMatches:true,includeOCR:false,signal});if(!live())return;
+     const found=await window.ClassicsCorpusSearch.searchPassages(job.forms.map(f=>f.term),{workId:job.id,language:job.language,allMatches:true,includeOCR:false,signal});if(!live())return;
      const diag=window.ClassicsCorpusSearch.diagnostics();failed+=diag.failed||0;loaded+=diag.loaded||0;
-     for(const row of found){const key=[row.workId,row.source,row.locus,job.form.term].join("|");if(!seen.has(key)){seen.add(key);rows.push({row,form:job.form})}}
+     for(const row of found){for(const form of job.forms.filter(f=>exactSpans(row.originalText,f.term).length)){const key=[row.workId,row.source,row.locus,form.term].join("|");if(!seen.has(key)){seen.add(key);rows.push({row,form})}}}
     }catch(e){if(!live())return;failed++}
     msg.textContent=g.name+" · consultas "+(++done)+"/"+jobs.length+" · "+rows.length+" pasajes recuperados";
    }
@@ -952,7 +953,7 @@ if(authorForm){
  }
  stop.onclick=()=>{active?.abort();active=null;stop.hidden=true;msg.textContent="Búsqueda cancelada."};
  const clearAuthorResults=()=>{active?.abort();active=null;stop.hidden=true;out.replaceChildren();msg.textContent=""};
- input.addEventListener("input",clearAuthorResults);author.addEventListener("input",clearAuthorResults);
+ input.addEventListener("input",clearAuthorResults);author.addEventListener("input",clearAuthorResults);clear.onclick=()=>{author.value="";clearAuthorResults();author.focus()};document.getElementById("lx-clear")?.addEventListener("click",clearAuthorResults);
  const submitAuthor=()=>{++serial;++inlineRevision;workSummary.replaceChildren();workSummary.hidden=true;list.replaceChildren();currentLiteralRows=[];selectedLiteralRows=[];selectedWorkId="";void run()};
  window.addEventListener("submit",e=>{if(e.target!==authorForm)return;if(!author.value.trim()){clearAuthorResults();return}e.preventDefault();e.stopImmediatePropagation();submitAuthor()},true);
  author.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();authorForm.requestSubmit()}});
