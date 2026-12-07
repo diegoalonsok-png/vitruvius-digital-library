@@ -15,6 +15,30 @@ pdf=ROOT/"documents/kurilo-theory-en.pdf"
 docx=ROOT/"documents/kurilo-theory-en.docx"
 assert sha(docx)=="7bdde04540b064e7fa6537b7cf09415d91806674edb89ca94f920d0d1d11e9ff", "Unexpected DOCX revision"
 assert sha(pdf)=="dece0f48a54122153e6aa6b0f669af4157cf8c4f6b050e6705f7e8e087f99472", "Unexpected PDF revision"
+# Report actual heading/paragraph structure before attempting extraction.
+import zipfile, collections
+from lxml import etree
+ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+with zipfile.ZipFile(docx) as archive:
+    body=etree.fromstring(archive.read("word/document.xml"))
+ps=body.xpath("//w:body/w:p",namespaces=ns)
+styles=collections.Counter()
+for i,p in enumerate(ps):
+    t="".join(p.xpath(".//w:t/text()",namespaces=ns)).strip()
+    st="".join(p.xpath("./w:pPr/w:pStyle/@w:val",namespaces=ns))
+    styles[st]+=1
+    if len(t)<180 and (re.search(r"\b(?:LIBER|BOOK|CHAPTER|PRAEFATIO)\s+(?:[IVX]+|[0-9]+)",t,re.I) or re.match(r"^(?:Praefatio|Preface|Academic translation|English translation)$",t,re.I)):
+        print("HEADING",i,repr(st),repr(t),flush=True)
+print("PARAGRAPH STYLES",len(ps),styles,flush=True)
+for i in range(0,min(len(ps),len(ps)),1):
+    p=ps[i]
+    t="".join(p.xpath(".//w:t/text()",namespaces=ns)).strip()
+    if re.search(r"\b(?:LIBER|BOOK)\s+II\b",t,re.I) and len(t)<180:
+        for n in range(max(0,i-2),min(len(ps),i+22)):
+            q=ps[n]
+            print("BOOK II SAMPLE",n,repr("".join(q.xpath("./w:pPr/w:pStyle/@w:val",namespaces=ns))),repr("".join(q.xpath(".//w:t/text()",namespaces=ns))[:230]),flush=True)
+        break
+
 old=read("data/structured/theory-en.json")
 with fitz.open(pdf) as document:
     pages=[{"page":i+1,"text":page.get_text("text",sort=True)} for i,page in enumerate(document)]
