@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-07",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1400,
+ "count": 1404,
  "works": 1015,
  "entries": [
   {
@@ -8163,6 +8163,32 @@
    "workId": "cts-tlg0062-tlg005",
    "author": "Luciano de Samósata",
    "title": "Electrum",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg005-en-5062f0374254eda2.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg005&lang=en&edition=5062f0374254eda2",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg005.perseus-eng2",
+   "sha256": "5062f0374254eda2f19e25d4a1a01b1bcf522e0adb8c838ae05cf9083c1a7d14",
+   "passages": 7
+  },
+  {
+   "workId": "cts-tlg0062-tlg005",
+   "author": "Luciano de Samósata",
+   "title": "Electrum",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg005-en-5fd68eaad54072ec.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg005&lang=en&edition=5fd68eaad54072ec",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg005.perseus-eng4",
+   "sha256": "5fd68eaad54072eccc8592729d23948a0ee124c4eb27e14cb5df0c3a91e05047",
+   "passages": 8
+  },
+  {
+   "workId": "cts-tlg0062-tlg005",
+   "author": "Luciano de Samósata",
+   "title": "Electrum",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg005-grc-e9e2908e2672734f.json",
@@ -8171,6 +8197,32 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg005.perseus-grc2",
    "sha256": "e9e2908e2672734f73ee3cb6a9dc0614b3fe9d2b8e195e52d147d47dbeb3720e",
    "passages": 7
+  },
+  {
+   "workId": "cts-tlg0062-tlg006",
+   "author": "Luciano de Samósata",
+   "title": "Muscae Encomium",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg006-en-1ac628d19879c908.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg006&lang=en&edition=1ac628d19879c908",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg006.perseus-eng2",
+   "sha256": "1ac628d19879c908804d311f98c68e536d7df64a4e95eed10dc34a0ffb434ac6",
+   "passages": 13
+  },
+  {
+   "workId": "cts-tlg0062-tlg006",
+   "author": "Luciano de Samósata",
+   "title": "Muscae Encomium",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg006-en-837a03a5e50da7f5.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg006&lang=en&edition=837a03a5e50da7f5",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg006.perseus-eng4",
+   "sha256": "837a03a5e50da7f5e56d64d291d8f61a0a51c1d4da259f3e46e14dd3f58b22c5",
+   "passages": 16
   },
   {
    "workId": "cts-tlg0062-tlg006",

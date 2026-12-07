@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-07T01:32:29.856679+00:00",
+ "generated": "2026-12-07T10:35:28.183456+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3880,6 +3880,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg004-en-b65535f7845aaa38.json",
    "indexSha256": "b65535f7845aaa38d0c23832abec66bfead62b035c82bd8101f0e27ab3ef970b"
+  },
+  {
+   "workId": "cts-tlg0062-tlg005",
+   "author": "Luciano de Samósata",
+   "title": "Electrum",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg005-en-5062f0374254eda2.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg005-en-5062f0374254eda2.json",
+   "sha256": "5062f0374254eda2f19e25d4a1a01b1bcf522e0adb8c838ae05cf9083c1a7d14",
+   "passages": 7,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg005/tlg0062.tlg005.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg005.perseus-eng2",
+   "sourceSha256": "84f49c2567737ed58a3db7bc0d8bfc89bf903d23aaef653272b87f91b701bd0e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/84f49c2567737ed58a3db7bc0d8bfc89bf903d23aaef653272b87f91b701bd0e.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg005-en-5428e614010964d8.json",
+   "indexSha256": "5428e614010964d85a532dbeb354b617e88404c567a64b801e5e17aff73a2b40"
+  },
+  {
+   "workId": "cts-tlg0062-tlg005",
+   "author": "Luciano de Samósata",
+   "title": "Electrum",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg005-en-5fd68eaad54072ec.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg005-en-5fd68eaad54072ec.json",
+   "sha256": "5fd68eaad54072eccc8592729d23948a0ee124c4eb27e14cb5df0c3a91e05047",
+   "passages": 8,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg005/tlg0062.tlg005.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg005.perseus-eng4",
+   "sourceSha256": "b3d834bfc5f5aff5dbc534f5340297a877215acdbe0a671dbd8e74bdf1eddec7",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b3d834bfc5f5aff5dbc534f5340297a877215acdbe0a671dbd8e74bdf1eddec7.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg005-en-31b05037d72c635a.json",
+   "indexSha256": "31b05037d72c635ad4a4448f5855422a6c2a5e15a322f73c91123ac2fb514383"
+  },
+  {
+   "workId": "cts-tlg0062-tlg006",
+   "author": "Luciano de Samósata",
+   "title": "Muscae Encomium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg006-en-1ac628d19879c908.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg006-en-1ac628d19879c908.json",
+   "sha256": "1ac628d19879c908804d311f98c68e536d7df64a4e95eed10dc34a0ffb434ac6",
+   "passages": 13,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg006/tlg0062.tlg006.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg006.perseus-eng2",
+   "sourceSha256": "4b614f219d870065aa4ccb7227fb60030de39f1ba328e835c665451b3efbdb91",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4b614f219d870065aa4ccb7227fb60030de39f1ba328e835c665451b3efbdb91.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg006-en-9d5cdca48f694ad6.json",
+   "indexSha256": "9d5cdca48f694ad6e765fb9843ea6a92f47246613d29deea858423bbc09cf635"
+  },
+  {
+   "workId": "cts-tlg0062-tlg006",
+   "author": "Luciano de Samósata",
+   "title": "Muscae Encomium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg006-en-837a03a5e50da7f5.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg006-en-837a03a5e50da7f5.json",
+   "sha256": "837a03a5e50da7f5e56d64d291d8f61a0a51c1d4da259f3e46e14dd3f58b22c5",
+   "passages": 16,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg006/tlg0062.tlg006.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg006.perseus-eng4",
+   "sourceSha256": "c40283a6c3372796dad0eed9100aeaa8e74e1c55c7b5479e1cf73ad82455dffc",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c40283a6c3372796dad0eed9100aeaa8e74e1c55c7b5479e1cf73ad82455dffc.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg006-en-ccb94f37327046ff.json",
+   "indexSha256": "ccb94f37327046ff0d2f4720b7bebc3b2fe750a4595dc4db4aeb416688444f84"
   }
  ],
  "lastDeferred": [
