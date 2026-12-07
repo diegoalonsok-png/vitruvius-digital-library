@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-06T18:55:53.177093+00:00",
+ "generated": "2026-12-07T01:32:29.856679+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3786,6 +3786,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg002-en-0535d257c97b3256.json",
    "indexSha256": "0535d257c97b3256fcc4d738cc0336a1eb9def792200ce7b22d23a4b19084c88"
+  },
+  {
+   "workId": "cts-tlg0062-tlg003",
+   "author": "Luciano de Samósata",
+   "title": "Bacchus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg003-en-9730e2ae31f0bb4f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg003-en-9730e2ae31f0bb4f.json",
+   "sha256": "9730e2ae31f0bb4f5f99a32ed1fad7616569156c8971789c4dad90906df3efff",
+   "passages": 9,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg003/tlg0062.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg003.perseus-eng2",
+   "sourceSha256": "edc25c0013024e8f419d731a7f2474a290134bc6a9928e1260ce86a117f6657e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/edc25c0013024e8f419d731a7f2474a290134bc6a9928e1260ce86a117f6657e.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg003-en-9bae28c2cd3ddbcf.json",
+   "indexSha256": "9bae28c2cd3ddbcfbc2da6aaf458feadb3c45cc428040c1c471d8865a7b07e89"
+  },
+  {
+   "workId": "cts-tlg0062-tlg003",
+   "author": "Luciano de Samósata",
+   "title": "Bacchus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg003-en-21d403cd1ef420eb.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg003-en-21d403cd1ef420eb.json",
+   "sha256": "21d403cd1ef420eb1dedbb6a62fe445c9e0ab370d2f2a7051a6a65c800a9df8a",
+   "passages": 10,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg003/tlg0062.tlg003.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg003.perseus-eng4",
+   "sourceSha256": "6382461779517bb2fd06e78ff4c55886dd2e6ab7a3276629a6851d770df85fe3",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6382461779517bb2fd06e78ff4c55886dd2e6ab7a3276629a6851d770df85fe3.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg003-en-69971d9fd2a1f9d5.json",
+   "indexSha256": "69971d9fd2a1f9d5f1c9336a3465d7b05c16bb8400c4f97e3afa40b5d0ddeab4"
+  },
+  {
+   "workId": "cts-tlg0062-tlg004",
+   "author": "Luciano de Samósata",
+   "title": "Hercules",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg004-en-0eb1f785b03a162a.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg004-en-0eb1f785b03a162a.json",
+   "sha256": "0eb1f785b03a162a061c4918d6f9ece740ce11ee0fb98930ef1470f42b236b7d",
+   "passages": 10,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg004/tlg0062.tlg004.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg004.perseus-eng2",
+   "sourceSha256": "3c72de842d29031087b9e26f20467454264a335e00e54ad44694136c2af40757",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/3c72de842d29031087b9e26f20467454264a335e00e54ad44694136c2af40757.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg004-en-c2a7b086191d06ff.json",
+   "indexSha256": "c2a7b086191d06ff4c6f947e605945164fba2348fc9c6d54dce93cbb2f7b4f36"
+  },
+  {
+   "workId": "cts-tlg0062-tlg004",
+   "author": "Luciano de Samósata",
+   "title": "Hercules",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg004-en-785d72ab47661a28.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg004-en-785d72ab47661a28.json",
+   "sha256": "785d72ab47661a283da88f513f7249c0920e120949924ccd0e0405d861148a7e",
+   "passages": 11,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg004/tlg0062.tlg004.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg004.perseus-eng4",
+   "sourceSha256": "56d1af718ddcecffb89248e8074a3bf7a5f9e710c9bb8f80b559e8a07cc88106",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/56d1af718ddcecffb89248e8074a3bf7a5f9e710c9bb8f80b559e8a07cc88106.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg004-en-b65535f7845aaa38.json",
+   "indexSha256": "b65535f7845aaa38d0c23832abec66bfead62b035c82bd8101f0e27ab3ef970b"
   }
  ],
  "lastDeferred": [
