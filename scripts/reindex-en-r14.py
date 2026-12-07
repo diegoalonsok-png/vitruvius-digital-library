@@ -30,10 +30,10 @@ for i,p in enumerate(ps):
     if len(t)<180 and (re.search(r"\b(?:LIBER|BOOK|CHAPTER|PRAEFATIO)\s+(?:[IVX]+|[0-9]+)",t,re.I) or re.match(r"^(?:Praefatio|Preface|Academic translation|English translation)$",t,re.I)):
         print("HEADING",i,repr(st),repr(t),flush=True)
 print("PARAGRAPH STYLES",len(ps),styles,flush=True)
-for i in range(0,min(len(ps),len(ps)),1):
+for i in range(len(ps)):
     p=ps[i]
     t="".join(p.xpath(".//w:t/text()",namespaces=ns)).strip()
-    if re.search(r"\b(?:LIBER|BOOK)\s+II\b",t,re.I) and len(t)<180:
+    if t == "LIBER II":
         for n in range(max(0,i-2),min(len(ps),i+22)):
             q=ps[n]
             print("BOOK II SAMPLE",n,repr("".join(q.xpath("./w:pPr/w:pStyle/@w:val",namespaces=ns))),repr("".join(q.xpath(".//w:t/text()",namespaces=ns))[:230]),flush=True)
@@ -56,7 +56,10 @@ def coverage(c):
         loci.extend(f'{p["book"]}.{p["chapter"]}.{n}' for n in range(p["section"],p.get("section_end",p["section"])+1))
     assert len(set(loci))==len(loci),"Overlapping loci"
     return set(loci)
-assert coverage(new)==coverage(old)==coverage(read("data/structured/recensio-es.json"))
+expected=coverage(read("data/structured/recensio-es.json"))
+actual=coverage(new)
+print("COVERAGE",len(actual),"missing",sorted(expected-actual),"extra",sorted(actual-expected),flush=True)
+assert actual==coverage(old)==expected, "Canonical coverage mismatch; do not publish"
 assert len(coverage(new))==731
 assert new["source"]["sha256"]==sha(docx)
 def fold(s):
