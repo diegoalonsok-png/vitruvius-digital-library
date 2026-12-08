@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-07T10:35:28.183456+00:00",
+ "generated": "2026-12-08T00:06:34.644709+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -3974,6 +3974,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg006-en-ccb94f37327046ff.json",
    "indexSha256": "ccb94f37327046ff0d2f4720b7bebc3b2fe750a4595dc4db4aeb416688444f84"
+  },
+  {
+   "workId": "cts-tlg0062-tlg007",
+   "author": "Luciano de Samósata",
+   "title": "Nigrinus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg007-en-b54ad9a352603745.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg007-en-b54ad9a352603745.json",
+   "sha256": "b54ad9a3526037451b27cd620bb375c95d89b26fb137dee6f01e22d73903b914",
+   "passages": 63,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg007/tlg0062.tlg007.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg007.perseus-eng2",
+   "sourceSha256": "25c63b2c2476026eeb14a7fb19f12f6d50d38cf1675c823520e21512302f0e6c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/25c63b2c2476026eeb14a7fb19f12f6d50d38cf1675c823520e21512302f0e6c.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg007-en-9c4bbb84ea9db69a.json",
+   "indexSha256": "9c4bbb84ea9db69aac09f5b7159569176aebb8b7c221e4d6242996c4d1a3c295"
+  },
+  {
+   "workId": "cts-tlg0062-tlg007",
+   "author": "Luciano de Samósata",
+   "title": "Nigrinus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg007-en-e8860ddc4bb23b60.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg007-en-e8860ddc4bb23b60.json",
+   "sha256": "e8860ddc4bb23b607fc90bdd8570ab612e058870920f64755b250ad89dd40c74",
+   "passages": 64,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg007/tlg0062.tlg007.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg007.perseus-eng4",
+   "sourceSha256": "63cebd4d63ac978f7f725dd14d01c4bc8224b049b648c76ff3787894f87a71a1",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/63cebd4d63ac978f7f725dd14d01c4bc8224b049b648c76ff3787894f87a71a1.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg007-en-6201899a6646e326.json",
+   "indexSha256": "6201899a6646e3260a36b8d5d6b420fb6fe52ebf47fcb2ccd61beae5cf7ec33a"
+  },
+  {
+   "workId": "cts-tlg0062-tlg008",
+   "author": "Luciano de Samósata",
+   "title": "Demonax",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg008-en-383e5f8d93470a11.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg008-en-383e5f8d93470a11.json",
+   "sha256": "383e5f8d93470a110d6592964e1b996811358d45bb9b0d9fb79ef1f0eb5c01f8",
+   "passages": 69,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg008/tlg0062.tlg008.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg008.perseus-eng2",
+   "sourceSha256": "da598cb449e00ff8dadd3b068798a3347442d11da6e1a7ee37f53d2f154b2c2f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/da598cb449e00ff8dadd3b068798a3347442d11da6e1a7ee37f53d2f154b2c2f.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg008-en-f259026aa6587770.json",
+   "indexSha256": "f259026aa65877703f0d82073197f3b702fa091e30459bb727d81e505af785a7"
+  },
+  {
+   "workId": "cts-tlg0062-tlg008",
+   "author": "Luciano de Samósata",
+   "title": "Demonax",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg008-en-0a3ef4ace95c9926.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg008-en-0a3ef4ace95c9926.json",
+   "sha256": "0a3ef4ace95c99262726f1f1b4c99dd1902ef82bdf5cb77175bb6037efb22497",
+   "passages": 71,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg008/tlg0062.tlg008.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg008.perseus-eng4",
+   "sourceSha256": "0fc328927fab0eb55b6db66560fd14e423390fdea5de8cbc201c267dca54a6b4",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0fc328927fab0eb55b6db66560fd14e423390fdea5de8cbc201c267dca54a6b4.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg008-en-e7fa1b333108bf0e.json",
+   "indexSha256": "e7fa1b333108bf0ef97a03b47feb6ce1ec9d7ba6e8458ceffc3003aef724716e"
   }
  ],
  "lastDeferred": [
