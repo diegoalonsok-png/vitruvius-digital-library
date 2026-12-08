@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-08",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1408,
+ "count": 1412,
  "works": 1015,
  "entries": [
   {
@@ -8319,6 +8319,32 @@
    "workId": "cts-tlg0062-tlg009",
    "author": "Luciano de Samósata",
    "title": "De Domo",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg009-en-97136be23b2b317d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg009&lang=en&edition=97136be23b2b317d",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg009.perseus-eng4",
+   "sha256": "97136be23b2b317d48d630a57307fb251c7847c97af3640812011a660cb72fd0",
+   "passages": 41
+  },
+  {
+   "workId": "cts-tlg0062-tlg009",
+   "author": "Luciano de Samósata",
+   "title": "De Domo",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg009-en-d158591ab8ccba8a.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg009&lang=en&edition=d158591ab8ccba8a",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg009.perseus-eng2",
+   "sha256": "d158591ab8ccba8a81bb1f154f398f99f405908785e6642402f2146511f82b04",
+   "passages": 34
+  },
+  {
+   "workId": "cts-tlg0062-tlg009",
+   "author": "Luciano de Samósata",
+   "title": "De Domo",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg009-grc-2d979a2075fe771f.json",
@@ -8327,6 +8353,32 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg009.perseus-grc2",
    "sha256": "2d979a2075fe771f37f962407bcc3f29bce6d79195e25b365b4fa8e989eedd96",
    "passages": 37
+  },
+  {
+   "workId": "cts-tlg0062-tlg010",
+   "author": "Luciano de Samósata",
+   "title": "Patriae encomium",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg010-en-977cb95602f0e7ca.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg010&lang=en&edition=977cb95602f0e7ca",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg010.perseus-eng2",
+   "sha256": "977cb95602f0e7ca78b77de31b5e7dd5fd40ed69faf8e95da840ea49a212abe7",
+   "passages": 13
+  },
+  {
+   "workId": "cts-tlg0062-tlg010",
+   "author": "Luciano de Samósata",
+   "title": "Patriae encomium",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg010-en-bea4395feb365b37.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg010&lang=en&edition=bea4395feb365b37",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg010.perseus-eng4",
+   "sha256": "bea4395feb365b375209058387c5983a70804e279516c2ce2d3b8115565b6ac5",
+   "passages": 14
   },
   {
    "workId": "cts-tlg0062-tlg010",

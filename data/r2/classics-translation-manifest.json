@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-08T00:06:34.644709+00:00",
+ "generated": "2026-12-08T12:26:31.292889+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4068,6 +4068,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg008-en-e7fa1b333108bf0e.json",
    "indexSha256": "e7fa1b333108bf0ef97a03b47feb6ce1ec9d7ba6e8458ceffc3003aef724716e"
+  },
+  {
+   "workId": "cts-tlg0062-tlg009",
+   "author": "Luciano de Samósata",
+   "title": "De Domo",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg009-en-d158591ab8ccba8a.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg009-en-d158591ab8ccba8a.json",
+   "sha256": "d158591ab8ccba8a81bb1f154f398f99f405908785e6642402f2146511f82b04",
+   "passages": 34,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg009/tlg0062.tlg009.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg009.perseus-eng2",
+   "sourceSha256": "14f348a580196487317c5f37b96b1f56307b992dd9ee7f9d91c929dcfa9a567c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/14f348a580196487317c5f37b96b1f56307b992dd9ee7f9d91c929dcfa9a567c.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg009-en-094e4f8317ea1cf9.json",
+   "indexSha256": "094e4f8317ea1cf9285efb51fa9c325ab655facbea307dddf7d47ca4869a49ac"
+  },
+  {
+   "workId": "cts-tlg0062-tlg009",
+   "author": "Luciano de Samósata",
+   "title": "De Domo",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg009-en-97136be23b2b317d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg009-en-97136be23b2b317d.json",
+   "sha256": "97136be23b2b317d48d630a57307fb251c7847c97af3640812011a660cb72fd0",
+   "passages": 41,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg009/tlg0062.tlg009.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg009.perseus-eng4",
+   "sourceSha256": "babd56d8463bc648a9c6a380d47e075467e6fe14bf0ff78cfa2a7c9cc960a6f3",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/babd56d8463bc648a9c6a380d47e075467e6fe14bf0ff78cfa2a7c9cc960a6f3.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg009-en-bd5d75674a3e8b85.json",
+   "indexSha256": "bd5d75674a3e8b8585517765d237bed66613fb9ebc3f38bd984a8e860613e9ea"
+  },
+  {
+   "workId": "cts-tlg0062-tlg010",
+   "author": "Luciano de Samósata",
+   "title": "Patriae encomium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg010-en-977cb95602f0e7ca.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg010-en-977cb95602f0e7ca.json",
+   "sha256": "977cb95602f0e7ca78b77de31b5e7dd5fd40ed69faf8e95da840ea49a212abe7",
+   "passages": 13,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg010/tlg0062.tlg010.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg010.perseus-eng2",
+   "sourceSha256": "7edb452ded05b6450ee8fb4e8d5991adf0c5deef18c096d129726494b10b2483",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/7edb452ded05b6450ee8fb4e8d5991adf0c5deef18c096d129726494b10b2483.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg010-en-8caa1f2713c61633.json",
+   "indexSha256": "8caa1f2713c61633f111df2af733253728c4bdc800f077857d2c755de3dd7d33"
+  },
+  {
+   "workId": "cts-tlg0062-tlg010",
+   "author": "Luciano de Samósata",
+   "title": "Patriae encomium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg010-en-bea4395feb365b37.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg010-en-bea4395feb365b37.json",
+   "sha256": "bea4395feb365b375209058387c5983a70804e279516c2ce2d3b8115565b6ac5",
+   "passages": 14,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg010/tlg0062.tlg010.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg010.perseus-eng4",
+   "sourceSha256": "9738e2b4142893903e9e814a0dc2d49ff38aa0ad4e52f7dcea3fcd252ad186c1",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9738e2b4142893903e9e814a0dc2d49ff38aa0ad4e52f7dcea3fcd252ad186c1.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg010-en-d4390fa5c33853b3.json",
+   "indexSha256": "d4390fa5c33853b3fc5ce774e2799e05a635213f855a90b6f9793d3bfb218c66"
   }
  ],
  "lastDeferred": [
