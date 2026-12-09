@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-09T00:23:46.152750+00:00",
+ "generated": "2026-12-09T13:45:26.923644+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4254,6 +4254,101 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cicero-philippicae-en-d066a694464dfbd0.json",
    "indexSha256": "d066a694464dfbd05a8ac224093a68cfd0f6f8a5d1bf04daf912b538037ee796"
+  },
+  {
+   "workId": "cts-tlg0062-tlg011",
+   "author": "Luciano de Samósata",
+   "title": "Macrobii",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg011-en-e8ba8542658f54a1.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg011-en-e8ba8542658f54a1.json",
+   "sha256": "e8ba8542658f54a16433e88ac9db88774e59afa18092a6844796909b0b6d3a7f",
+   "passages": 30,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg011/tlg0062.tlg011.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg011.perseus-eng2",
+   "sourceSha256": "e17989417a07cc8fee0ff81c714056f0fbf05eda0eaff958f842170e07f97474",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e17989417a07cc8fee0ff81c714056f0fbf05eda0eaff958f842170e07f97474.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg011-en-c853d6ec9e51077c.json",
+   "indexSha256": "c853d6ec9e51077c01f8d1429bae4f1f0167bcb005b7cda108934b807a406f65"
+  },
+  {
+   "workId": "cts-tlg0062-tlg013",
+   "author": "Luciano de Samósata",
+   "title": "Calumniae non temere credundum",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg013-en-dbb67721f3494df1.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg013-en-dbb67721f3494df1.json",
+   "sha256": "dbb67721f3494df10a6847395802f586bfb66340e2432238b901bb3035a3fec3",
+   "passages": 34,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg013/tlg0062.tlg013.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg013.perseus-eng4",
+   "sourceSha256": "b185b1cd790615be43e8f16336f73363c06dd2f4690348b974b737117f5529bb",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b185b1cd790615be43e8f16336f73363c06dd2f4690348b974b737117f5529bb.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg013-en-98246b37e17b4b10.json",
+   "indexSha256": "98246b37e17b4b101ffb1f8739fc5d114d26d6e6d8ab89153626371cd5d85fcf"
+  },
+  {
+   "workId": "cts-tlg0062-tlg014",
+   "author": "Luciano de Samósata",
+   "title": "Judicium vocalium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg014-en-d20709680db02ad9.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg014-en-d20709680db02ad9.json",
+   "sha256": "d20709680db02ad91acaea176f683f4d590ec1fbac98a40dfdfca6e1255566f7",
+   "passages": 19,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg014/tlg0062.tlg014.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg014.perseus-eng4",
+   "sourceSha256": "d7c15fe6690bcc5fd2f71d084308a285d5183627c9c277c364ed2ffe662ef4e9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d7c15fe6690bcc5fd2f71d084308a285d5183627c9c277c364ed2ffe662ef4e9.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg014-en-3ad93bbcbafa10fc.json",
+   "indexSha256": "3ad93bbcbafa10fc79fbee866b209f32991175a08bdb9436086bc1c2186ffb7e"
+  },
+  {
+   "workId": "cts-tlg0062-tlg015",
+   "author": "Luciano de Samósata",
+   "title": "Symposium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg015-en-c14c3261bdc4c559.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg015-en-c14c3261bdc4c559.json",
+   "sha256": "c14c3261bdc4c5591037021d9a8dee15c36cabc6b63eff0900c61bef6459be48",
+   "passages": 64,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg015/tlg0062.tlg015.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg015.perseus-eng4",
+   "sourceSha256": "835641d9d163d53337895721486120335292a3e3d0aaa3aabb59a01b83e4d28b",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/835641d9d163d53337895721486120335292a3e3d0aaa3aabb59a01b83e4d28b.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg015-en-ada85cbea4982733.json",
+   "indexSha256": "ada85cbea4982733796107a206d2b91a24e5e47f9ab184aeb3c4cce6cf880853"
   }
  ],
  "lastDeferred": [
@@ -4351,6 +4446,934 @@
   },
   {
    "workId": "cicero-oratore",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cicero-republica",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cicero-tusculanae",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cleonides-harmonica",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-ogl0001-ogl001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0426-phi001",
+   "reason": "Sin traducción publicable: phi0426.phi001.perseus-eng1.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-phi0428-phi001",
+   "reason": "Sin traducción publicable: phi0428.phi001.perseus-eng1.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-phi0430-phi001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi036",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi038",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi040",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi041",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi042",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi045",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi046",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi047",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi054",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0474-phi056",
+   "reason": "Sin traducción publicable: phi0474.phi056.perseus-eng1.xml: No está marcado como traducción humana TEI"
+  },
+  {
+   "workId": "cts-phi0474-phi057",
+   "reason": "Sin traducción publicable: phi0474.phi057.perseus-eng1.xml: No está marcado como traducción humana TEI"
+  },
+  {
+   "workId": "cts-phi0474-phi058",
+   "reason": "Sin traducción publicable: phi0474.phi058.perseus-eng1.xml: No está marcado como traducción humana TEI"
+  },
+  {
+   "workId": "cts-phi0474-phi059",
+   "reason": "Sin traducción publicable: phi0474.phi059.perseus-eng1.xml: No está marcado como traducción humana TEI"
+  },
+  {
+   "workId": "cts-phi0474-phi072",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi007",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi009",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi011",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi012",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-phi0692-phi013",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0033a-tlg028",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0033a-tlg043",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0275-stoa023",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0275-stoa024",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0275-stoa025",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0275-stoa029",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0275-stoa030",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-stoa0276-stoa002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0006-tlg020",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0010-tlg001",
+   "reason": "Sin traducción publicable: tlg0010.tlg001.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg002",
+   "reason": "Sin traducción publicable: tlg0010.tlg002.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg003",
+   "reason": "Sin traducción publicable: tlg0010.tlg003.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg009",
+   "reason": "Sin traducción publicable: tlg0010.tlg009.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg015",
+   "reason": "Sin traducción publicable: tlg0010.tlg015.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg025",
+   "reason": "Sin traducción publicable: tlg0010.tlg025.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg026",
+   "reason": "Sin traducción publicable: tlg0010.tlg026.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0010-tlg027",
+   "reason": "Sin traducción publicable: tlg0010.tlg027.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0011-tlg008",
+   "reason": "Sin traducción publicable: tlg0011.tlg008.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg021",
+   "reason": "Sin traducción publicable: tlg0014.tlg021.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg022",
+   "reason": "Sin traducción publicable: tlg0014.tlg022.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg023",
+   "reason": "Sin traducción publicable: tlg0014.tlg023.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg024",
+   "reason": "Sin traducción publicable: tlg0014.tlg024.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg025",
+   "reason": "Sin traducción publicable: tlg0014.tlg025.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg026",
+   "reason": "Sin traducción publicable: tlg0014.tlg026.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg027",
+   "reason": "Sin traducción publicable: tlg0014.tlg027.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg028",
+   "reason": "Sin traducción publicable: tlg0014.tlg028.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg029",
+   "reason": "Sin traducción publicable: tlg0014.tlg029.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg030",
+   "reason": "Sin traducción publicable: tlg0014.tlg030.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg031",
+   "reason": "Sin traducción publicable: tlg0014.tlg031.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg032",
+   "reason": "Sin traducción publicable: tlg0014.tlg032.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg033",
+   "reason": "Sin traducción publicable: tlg0014.tlg033.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg034",
+   "reason": "Sin traducción publicable: tlg0014.tlg034.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg035",
+   "reason": "Sin traducción publicable: tlg0014.tlg035.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg036",
+   "reason": "Sin traducción publicable: tlg0014.tlg036.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg037",
+   "reason": "Sin traducción publicable: tlg0014.tlg037.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg038",
+   "reason": "Sin traducción publicable: tlg0014.tlg038.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg039",
+   "reason": "Sin traducción publicable: tlg0014.tlg039.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg040",
+   "reason": "Sin traducción publicable: tlg0014.tlg040.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg041",
+   "reason": "Sin traducción publicable: tlg0014.tlg041.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg042",
+   "reason": "Sin traducción publicable: tlg0014.tlg042.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg043",
+   "reason": "Sin traducción publicable: tlg0014.tlg043.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg044",
+   "reason": "Sin traducción publicable: tlg0014.tlg044.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg045",
+   "reason": "Sin traducción publicable: tlg0014.tlg045.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg046",
+   "reason": "Sin traducción publicable: tlg0014.tlg046.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg047",
+   "reason": "Sin traducción publicable: tlg0014.tlg047.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg048",
+   "reason": "Sin traducción publicable: tlg0014.tlg048.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg049",
+   "reason": "Sin traducción publicable: tlg0014.tlg049.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg050",
+   "reason": "Sin traducción publicable: tlg0014.tlg050.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg051",
+   "reason": "Sin traducción publicable: tlg0014.tlg051.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg052",
+   "reason": "Sin traducción publicable: tlg0014.tlg052.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg053",
+   "reason": "Sin traducción publicable: tlg0014.tlg053.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg054",
+   "reason": "Sin traducción publicable: tlg0014.tlg054.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg055",
+   "reason": "Sin traducción publicable: tlg0014.tlg055.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg056",
+   "reason": "Sin traducción publicable: tlg0014.tlg056.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg057",
+   "reason": "Sin traducción publicable: tlg0014.tlg057.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg058",
+   "reason": "Sin traducción publicable: tlg0014.tlg058.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg059",
+   "reason": "Sin traducción publicable: tlg0014.tlg059.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg060",
+   "reason": "Sin traducción publicable: tlg0014.tlg060.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg061",
+   "reason": "Sin traducción publicable: tlg0014.tlg061.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg062",
+   "reason": "Sin traducción publicable: tlg0014.tlg062.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0014-tlg063",
+   "reason": "Sin traducción publicable: tlg0014.tlg063.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0015-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg009",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg010",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg017",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg018",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg019",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg024",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg025",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg026",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg030",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0018-tlg031",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg010",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0019-tlg011",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0022-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0027-tlg003",
+   "reason": "Sin traducción publicable: tlg0027.tlg003.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0027-tlg004",
+   "reason": "Sin traducción publicable: tlg0027.tlg004.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0028-tlg001",
+   "reason": "Sin traducción publicable: tlg0028.tlg001.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0028-tlg005",
+   "reason": "Sin traducción publicable: tlg0028.tlg005.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0028-tlg006",
+   "reason": "Sin traducción publicable: tlg0028.tlg006.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0029-tlg004",
+   "reason": "Sin traducción publicable: tlg0029.tlg004.perseus-eng2.xml: Idioma de traducción no válido"
+  },
+  {
+   "workId": "cts-tlg0030-tlg002",
+   "reason": "Sin traducción publicable: tlg0030.tlg002.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0030-tlg003",
+   "reason": "Sin traducción publicable: tlg0030.tlg003.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0030-tlg004",
+   "reason": "Sin traducción publicable: tlg0030.tlg004.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0033-tlg003",
+   "reason": "Sin traducción publicable: tlg0033.tlg003.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0033-tlg004",
+   "reason": "Sin traducción publicable: tlg0033.tlg004.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0035-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0035-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0035-tlg005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0044-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0045-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0046-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg009",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg011",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg012",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg013",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg014",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg015",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg016",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg018",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg019",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg020",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg021",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg022",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg023",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg024",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg025",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg027",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg028",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg029",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg030",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg031",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg032",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg033",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg034",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg035",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg036",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg037",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg038",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg039",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg040",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg041",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg042",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg043",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg044",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg045",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg046",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg047",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg048",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg049",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg050",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg051",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg052",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg053",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg054",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg055",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg056",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg057",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg058",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg059",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg060",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg061",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg062",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg063",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg064",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg065",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg066",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg067",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg068",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg069",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg070",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg071",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg072",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg073",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg074",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg075",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg076",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg077",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg078",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg079",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg081",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg082",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg083",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg084",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg085",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg086",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg087",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg089",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg092",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg093",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg094",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg095",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg096",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg099",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg100",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg101",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg102",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg103",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg107",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0057-tlg114",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0059-tlg037",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg007",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0061-tlg008",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],
