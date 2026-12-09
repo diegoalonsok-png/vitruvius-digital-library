@@ -29420,7 +29420,8 @@
     "method": "Edición del texto enlazado o alojado en esta ficha (dominio público). No sustituye la edición crítica más reciente, que debe consultarse para citar variantes."
    },
    "corpusFiles": {
-    "la": "data/classics-corpus/cicero-de-amicitia-la.json"
+    "la": "data/classics-corpus/cicero-de-amicitia-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-amicitia-en-09b381236e4e6284.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -29481,6 +29482,14 @@
       "urn:cts:latinLit:phi0474.phi052.perseus-lat2"
      ],
      "sha256": "9676e08312483531de7ed2ac4662b74a397fb7c1b74888e5efb332a4717650ba"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-amicitia-en-09b381236e4e6284.json",
+     "label": "Traducción humana: William Armistead Falconer",
+     "reader": "classics-text-reader.html?work=cicero-de-amicitia&lang=en&edition=09b381236e4e6284",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi052.perseus-eng2",
+     "sha256": "09b381236e4e62846a6e137f2e03b8f88206b67c21abc612f1e9f5ac74488f0e"
     }
    ],
    "indexedEdition": {
@@ -29517,7 +29526,22 @@
     "characters": 62467,
     "bytes": 85656,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-amicitia-la-9676e08312483531.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "William Armistead Falconer"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi052.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-amicitia-en-09b381236e4e6284.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cicero-de-amicitia-en-f0e20a8a1dc511dd.json"
+    }
+   ]
   },
   {
    "id": "cicero-de-senectute",
@@ -29580,7 +29604,8 @@
     "method": "Edición del texto enlazado o alojado en esta ficha (dominio público). No sustituye la edición crítica más reciente, que debe consultarse para citar variantes."
    },
    "corpusFiles": {
-    "la": "data/classics-corpus/cicero-de-senectute-la.json"
+    "la": "data/classics-corpus/cicero-de-senectute-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-senectute-en-757f5a1df4e08e22.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -29641,6 +29666,14 @@
       "urn:cts:latinLit:phi0474.phi051.perseus-lat2"
      ],
      "sha256": "249b2fd918695c2e630a58442dd725167f299faf8053a8dde31ccbd1973183ce"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-senectute-en-757f5a1df4e08e22.json",
+     "label": "Traducción humana: William Armistead Falconer",
+     "reader": "classics-text-reader.html?work=cicero-de-senectute&lang=en&edition=757f5a1df4e08e22",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi051.perseus-eng2",
+     "sha256": "757f5a1df4e08e22997000475899af7c6b61f18cc4f54f549e8f8de9b7b3653c"
     }
    ],
    "indexedEdition": {
@@ -29676,7 +29709,22 @@
     "characters": 56134,
     "bytes": 75750,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-senectute-la-249b2fd918695c2e.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "William Armistead Falconer"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi051.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-senectute-en-757f5a1df4e08e22.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cicero-de-senectute-en-7d311416d73bd494.json"
+    }
+   ]
   },
   {
    "id": "cicero-de-divinatione",
@@ -29739,7 +29787,8 @@
     "method": "Edición del texto enlazado o alojado en esta ficha (dominio público). No sustituye la edición crítica más reciente, que debe consultarse para citar variantes."
    },
    "corpusFiles": {
-    "la": "data/classics-corpus/cicero-de-divinatione-la.json"
+    "la": "data/classics-corpus/cicero-de-divinatione-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-divinatione-en-8d6de8ed01c8012b.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -29800,6 +29849,14 @@
       "urn:cts:latinLit:phi0474.phi053.perseus-lat4"
      ],
      "sha256": "6c4ef5561d4831ed878a71d9bf7b2612f5551c508179a90aa18986960c9fb149"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-divinatione-en-8d6de8ed01c8012b.json",
+     "label": "Traducción humana: William Armistead Falconer",
+     "reader": "classics-text-reader.html?work=cicero-de-divinatione&lang=en&edition=8d6de8ed01c8012b",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi053.perseus-eng2",
+     "sha256": "8d6de8ed01c8012b414f835400313236729130fdc0923150d2899e324539b72b"
     }
    ],
    "indexedEdition": {
@@ -29836,7 +29893,22 @@
     "characters": 188359,
     "bytes": 252990,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-divinatione-la-6c4ef5561d4831ed.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "William Armistead Falconer"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi053.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-divinatione-en-8d6de8ed01c8012b.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cicero-de-divinatione-en-016e360688e4d504.json"
+    }
+   ]
   },
   {
    "id": "cicero-brutus",
@@ -30050,7 +30122,8 @@
     "note": "Pasajes de De architectura en los que Vitruvio nombra a este autor (latín de la edición V514); la mención no implica cita literal de esta obra concreta."
    },
    "corpusFiles": {
-    "la": "data/classics-corpus/cicero-philippicae-la.json"
+    "la": "data/classics-corpus/cicero-philippicae-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cicero-philippicae-en-2353ed814cba2b35.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -30111,6 +30184,14 @@
       "urn:cts:latinLit:phi0474.phi035.perseus-lat2"
      ],
      "sha256": "1b3c469f152e52c89b3d481b19570559a6e735a7cc067f0a680a63736fcfe88e"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-philippicae-en-2353ed814cba2b35.json",
+     "label": "Traducción humana: Charles Duke Yonge",
+     "reader": "classics-text-reader.html?work=cicero-philippicae&lang=en&edition=2353ed814cba2b35",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi035.perseus-eng2",
+     "sha256": "2353ed814cba2b35591a9b047eed31ca1589a992028aefcc565faab59fb7b2de"
     }
    ],
    "indexedEdition": {
@@ -30147,7 +30228,22 @@
     "characters": 361828,
     "bytes": 458217,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-philippicae-la-1b3c469f152e52c8.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Charles Duke Yonge"
+     ],
+     "publicationYear": 1853,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi035.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-philippicae-en-2353ed814cba2b35.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cicero-philippicae-en-d066a694464dfbd0.json"
+    }
+   ]
   },
   {
    "id": "seneca-de-brevitate",

@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1412,
+ "count": 1416,
  "works": 1015,
  "entries": [
   {
@@ -1437,6 +1437,19 @@
    "workId": "cicero-de-amicitia",
    "author": "Cicerón",
    "title": "Laelius de amicitia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-amicitia-en-09b381236e4e6284.json",
+   "reader": "classics-text-reader.html?work=cicero-de-amicitia&lang=en&edition=09b381236e4e6284",
+   "sourceDescription": "Traducción humana acreditada: William Armistead Falconer; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi052.perseus-eng2",
+   "sha256": "09b381236e4e62846a6e137f2e03b8f88206b67c21abc612f1e9f5ac74488f0e",
+   "passages": 134
+  },
+  {
+   "workId": "cicero-de-amicitia",
+   "author": "Cicerón",
+   "title": "Laelius de amicitia",
    "language": "la",
    "format": "json-passages",
    "path": "data/classics-corpus/cicero-de-amicitia-la.json",
@@ -1455,6 +1468,19 @@
    "sourceUrn": "urn:cts:latinLit:phi0474.phi052.perseus-lat2",
    "sha256": "9676e08312483531de7ed2ac4662b74a397fb7c1b74888e5efb332a4717650ba",
    "passages": 134
+  },
+  {
+   "workId": "cicero-de-divinatione",
+   "author": "Cicerón",
+   "title": "De divinatione",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-divinatione-en-8d6de8ed01c8012b.json",
+   "reader": "classics-text-reader.html?work=cicero-de-divinatione&lang=en&edition=8d6de8ed01c8012b",
+   "sourceDescription": "Traducción humana acreditada: William Armistead Falconer; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi053.perseus-eng2",
+   "sha256": "8d6de8ed01c8012b414f835400313236729130fdc0923150d2899e324539b72b",
+   "passages": 387
   },
   {
    "workId": "cicero-de-divinatione",
@@ -1524,6 +1550,19 @@
    "sourceUrn": "urn:cts:latinLit:phi0474.phi050.perseus-lat2",
    "sha256": "3619661c4eb3575d1cf9f44c54420d9bf301bdc71b8b1a22e46c523d44eee5f8",
    "passages": 489
+  },
+  {
+   "workId": "cicero-de-senectute",
+   "author": "Cicerón",
+   "title": "Cato Maior de senectute",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-de-senectute-en-757f5a1df4e08e22.json",
+   "reader": "classics-text-reader.html?work=cicero-de-senectute&lang=en&edition=757f5a1df4e08e22",
+   "sourceDescription": "Traducción humana acreditada: William Armistead Falconer; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi051.perseus-eng2",
+   "sha256": "757f5a1df4e08e22997000475899af7c6b61f18cc4f54f549e8f8de9b7b3653c",
+   "passages": 114
   },
   {
    "workId": "cicero-de-senectute",
@@ -1603,6 +1642,19 @@
    "sourceUrn": "urn:cts:latinLit:phi0474.phi037.perseus-lat2",
    "sha256": "31925594830fad31e3547708467423e72f7bbe74ec0f29529a45799cf3cd11df",
    "passages": 885
+  },
+  {
+   "workId": "cicero-philippicae",
+   "author": "Cicerón",
+   "title": "Philippicae",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-philippicae-en-2353ed814cba2b35.json",
+   "reader": "classics-text-reader.html?work=cicero-philippicae&lang=en&edition=2353ed814cba2b35",
+   "sourceDescription": "Traducción humana acreditada: Charles Duke Yonge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi035.perseus-eng2",
+   "sha256": "2353ed814cba2b35591a9b047eed31ca1589a992028aefcc565faab59fb7b2de",
+   "passages": 873
   },
   {
    "workId": "cicero-philippicae",
