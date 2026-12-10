@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1420,
+ "count": 1424,
  "works": 1015,
  "entries": [
   {
@@ -8690,6 +8690,45 @@
    "workId": "cts-tlg0062-tlg019",
    "author": "Luciano de Samósata",
    "title": "Gallus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg019-en-1d565d14d857583e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg019&lang=en&edition=1d565d14d857583e",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg019.perseus-eng2",
+   "sha256": "1d565d14d857583ed93248a890e59275050784daa12d7875bb2c77b49776c120",
+   "passages": 135
+  },
+  {
+   "workId": "cts-tlg0062-tlg019",
+   "author": "Luciano de Samósata",
+   "title": "Gallus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg019-en-26deaf2aa875b1d8.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg019&lang=en&edition=26deaf2aa875b1d8",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg019.perseus-eng4",
+   "sha256": "26deaf2aa875b1d8bb2827aa672fdf744a123e8233aeefd338dff774261ae0c8",
+   "passages": 143
+  },
+  {
+   "workId": "cts-tlg0062-tlg019",
+   "author": "Luciano de Samósata",
+   "title": "Gallus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg019-en-9c07b71df0abe8e8.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg019&lang=en&edition=9c07b71df0abe8e8",
+   "sourceDescription": "Traducción humana acreditada: Emily James Smith; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg019.perseus-eng5",
+   "sha256": "9c07b71df0abe8e8df1cd2f833e2f47d1d944323dfa6f374870bf1b58e0e50a1",
+   "passages": 140
+  },
+  {
+   "workId": "cts-tlg0062-tlg019",
+   "author": "Luciano de Samósata",
+   "title": "Gallus",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg019-grc-017f1262e3b96b68.json",
@@ -8698,6 +8737,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg019.perseus-grc2",
    "sha256": "017f1262e3b96b68b224249edcb78c4eb57a7f359a13acaf3e4552a26514b6b7",
    "passages": 136
+  },
+  {
+   "workId": "cts-tlg0062-tlg020",
+   "author": "Luciano de Samósata",
+   "title": "Prometheus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg020-en-e924ce5a17605d79.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg020&lang=en&edition=e924ce5a17605d79",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg020.perseus-eng2",
+   "sha256": "e924ce5a17605d79e51b98f25e0b1b50ed2f92324f02a9700763b0a344f47f4f",
+   "passages": 36
   },
   {
    "workId": "cts-tlg0062-tlg020",
