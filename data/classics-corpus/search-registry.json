@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-10",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1424,
+ "count": 1428,
  "works": 1015,
  "entries": [
   {
@@ -8744,6 +8744,19 @@
    "title": "Prometheus",
    "language": "en",
    "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg020-en-6af17693907b4857.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg020&lang=en&edition=6af17693907b4857",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg020.perseus-eng4",
+   "sha256": "6af17693907b485702020e669a585e605a0a0b6a8759a848705f5b29f6222792",
+   "passages": 37
+  },
+  {
+   "workId": "cts-tlg0062-tlg020",
+   "author": "Luciano de Samósata",
+   "title": "Prometheus",
+   "language": "en",
+   "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg020-en-e924ce5a17605d79.json",
    "reader": "classics-text-reader.html?work=cts-tlg0062-tlg020&lang=en&edition=e924ce5a17605d79",
    "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
@@ -8763,6 +8776,32 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg020.perseus-grc2",
    "sha256": "5d74e55e000cfc486d96f075d945775d26b77df2530682f68f3c446c073cf3cb",
    "passages": 35
+  },
+  {
+   "workId": "cts-tlg0062-tlg021",
+   "author": "Luciano de Samósata",
+   "title": "Icaromenippus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg021-en-025be8ece63a5abf.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg021&lang=en&edition=025be8ece63a5abf",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg021.perseus-eng2",
+   "sha256": "025be8ece63a5abfb6548fbf18f3d3d65c7b34380eb66eaf8af42e875c672bf8",
+   "passages": 61
+  },
+  {
+   "workId": "cts-tlg0062-tlg021",
+   "author": "Luciano de Samósata",
+   "title": "Icaromenippus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg021-en-c3cb3bdeeb93776f.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg021&lang=en&edition=c3cb3bdeeb93776f",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg021.perseus-eng4",
+   "sha256": "c3cb3bdeeb93776fbcba28265e894ab5a85548a9d041853139075e470b99f3e7",
+   "passages": 62
   },
   {
    "workId": "cts-tlg0062-tlg021",
@@ -8951,6 +8990,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg026.perseus-eng2",
    "sha256": "97e4487ad9086066213a79ba21d3dc2d950aca606b9272f084dc78200acd187c",
    "passages": 122
+  },
+  {
+   "workId": "cts-tlg0062-tlg026",
+   "author": "Luciano de Samósata",
+   "title": "Bis accusatus sive tribunalia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg026-en-aba730a8deb50ea5.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg026&lang=en&edition=aba730a8deb50ea5",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg026.perseus-eng4",
+   "sha256": "aba730a8deb50ea56fdce23428c14ab167cecbb2928ca3862aa94cc7878f903d",
+   "passages": 125
   },
   {
    "workId": "cts-tlg0062-tlg026",

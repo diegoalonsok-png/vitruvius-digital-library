@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1263,
+    "indexedTextVersions": 1267,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -6619,6 +6619,7 @@
       ],
       "indexedTextFiles": [
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg026-en-97e4487ad9086066.json",
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg026-en-aba730a8deb50ea5.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg026-grc-5c566e511a39164c.json"
       ],
       "manuscriptRecords": 0,
@@ -8827,6 +8828,7 @@
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg020-en-6af17693907b4857.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg020-en-e924ce5a17605d79.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg020-grc-5d74e55e000cfc48.json"
       ],
@@ -8855,9 +8857,12 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg021-en-025be8ece63a5abf.json",
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg021-en-c3cb3bdeeb93776f.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg021-grc-ff72e7901679280c.json"
       ],
       "manuscriptRecords": 0,

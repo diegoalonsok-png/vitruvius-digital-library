@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-10T04:43:27.852863+00:00",
+ "generated": "2026-12-10T20:21:19.319760+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4442,6 +4442,101 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg020-en-4078841a63c9b679.json",
    "indexSha256": "4078841a63c9b6798cae86a0099d70e582f1a002f47827f26df1599570817a22"
+  },
+  {
+   "workId": "cts-tlg0062-tlg020",
+   "author": "Luciano de Samósata",
+   "title": "Prometheus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg020-en-6af17693907b4857.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg020-en-6af17693907b4857.json",
+   "sha256": "6af17693907b485702020e669a585e605a0a0b6a8759a848705f5b29f6222792",
+   "passages": 37,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg020/tlg0062.tlg020.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg020.perseus-eng4",
+   "sourceSha256": "52148cb253082d3271d44298633c5499e5b053a9078901120878255fe445e5ff",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/52148cb253082d3271d44298633c5499e5b053a9078901120878255fe445e5ff.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg020-en-a1a25439293d2cab.json",
+   "indexSha256": "a1a25439293d2cab2392bf84261f59cf6967bdb27a63cb0a6bf11c14e53af8e6"
+  },
+  {
+   "workId": "cts-tlg0062-tlg021",
+   "author": "Luciano de Samósata",
+   "title": "Icaromenippus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg021-en-025be8ece63a5abf.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg021-en-025be8ece63a5abf.json",
+   "sha256": "025be8ece63a5abfb6548fbf18f3d3d65c7b34380eb66eaf8af42e875c672bf8",
+   "passages": 61,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg021/tlg0062.tlg021.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg021.perseus-eng2",
+   "sourceSha256": "537f540520b77c14f941eeaa94f5d52f21f164b4ff1dcc680ac4e405cc8998f9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/537f540520b77c14f941eeaa94f5d52f21f164b4ff1dcc680ac4e405cc8998f9.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1915,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg021-en-a974bdd0c09cd1f9.json",
+   "indexSha256": "a974bdd0c09cd1f99281a45444ef2f0d57e8ecf61b99cab8c0d34380f6431e53"
+  },
+  {
+   "workId": "cts-tlg0062-tlg021",
+   "author": "Luciano de Samósata",
+   "title": "Icaromenippus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg021-en-c3cb3bdeeb93776f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg021-en-c3cb3bdeeb93776f.json",
+   "sha256": "c3cb3bdeeb93776fbcba28265e894ab5a85548a9d041853139075e470b99f3e7",
+   "passages": 62,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg021/tlg0062.tlg021.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg021.perseus-eng4",
+   "sourceSha256": "9a02875347ff3b05c081f8b911baf1484b543624d909a5208415d5f68c68a79c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9a02875347ff3b05c081f8b911baf1484b543624d909a5208415d5f68c68a79c.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg021-en-bbfe62efd33e6b62.json",
+   "indexSha256": "bbfe62efd33e6b62409acba0e4f2f564d1025232268a672dcae46148818e499b"
+  },
+  {
+   "workId": "cts-tlg0062-tlg026",
+   "author": "Luciano de Samósata",
+   "title": "Bis accusatus sive tribunalia",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg026-en-aba730a8deb50ea5.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg026-en-aba730a8deb50ea5.json",
+   "sha256": "aba730a8deb50ea56fdce23428c14ab167cecbb2928ca3862aa94cc7878f903d",
+   "passages": 125,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg026/tlg0062.tlg026.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg026.perseus-eng4",
+   "sourceSha256": "5ed8d92d4f08b48a96a7f651a846ba412a726dc52b5d9a18d97791c167ebb6d0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/5ed8d92d4f08b48a96a7f651a846ba412a726dc52b5d9a18d97791c167ebb6d0.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg026-en-460d1b7dac9b3856.json",
+   "indexSha256": "460d1b7dac9b3856ccd252fed8d35ccd0f09cb98e82e940e9d1f40445d9ec64c"
   }
  ],
  "lastDeferred": [
