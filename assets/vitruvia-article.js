@@ -1031,9 +1031,10 @@ function appendLocalRepositoryResources(rows,query){
   r.type==="edition"&&/^(?:lector-bilingue|bibliotheca-graeca-latina)\.html(?:\?|$)/.test(r.link||""));
  let local=hosted;
  if(query){
-  const related=hosted.filter(r=>localResourceMatches(r,query));
-  // A term found inside De architectura keeps the Vitruvian readers; otherwise only related holdings.
-  local=related.length?related:((rows||[]).some(r=>r.type==="passage")?hosted.filter(r=>/vitruv/.test(normalized([r.title,r.author].join(" ")))):[]);
+  const passageWorks=new Set((rows||[]).filter(r=>(r.type==="passage"||r.kind==="classic-text")&&r.workId).map(r=>r.workId));
+  const related=hosted.filter(r=>localResourceMatches(r,query)||passageWorks.has(r.workId)||(r.workIds||[]).some(id=>passageWorks.has(id)));
+  // Keep only catalogue holdings related to the query or to an identified classical work.
+  local=related;
  }
  if(!local.length)return;
  const unique=[],seen=new Set();
@@ -1054,7 +1055,7 @@ function appendLocalRepositoryResources(rows,query){
   card.append(make("p",[r.author,r.meta].filter(Boolean).join(" · "),"article-license"));
   if(r.excerpt)card.append(make("p",cut(r.excerpt,260),"article-note"));
   const nav=make("div",undefined,"article-local-actions");
-  const internal=[r.localViewer?{label:phrase("Leer folios locales","Read local folios","Lire les folios locaux"),url:r.localViewer}:null,
+  const internal=[...(r.type==="book"&&r.workId?(window.VitruviaClassicalAccess?.forWork(r.workId)||[]):[]),r.localViewer?{label:phrase("Leer folios locales","Read local folios","Lire les folios locaux"),url:r.localViewer}:null,
    ...((r.links||[]).filter(x=>/^(?:codex-h-folios-local|lector-bilingue|bibliotheca-graeca-latina|corpus\/[a-z0-9/_-]+|documents\/[a-z0-9/_-]+)\.html|^documents\/(?:classics\/)?[a-z0-9-]+\.pdf/i.test(x.url||"")).slice(0,5)),
    r.pdf?{label:phrase("Abrir PDF","Open PDF","Ouvrir PDF"),url:r.pdf}:null,
    {label:phrase("Ficha de la obra","Work record","Notice de l’œuvre"),url:r.link}
@@ -1373,21 +1374,22 @@ async function renderTopic(top,rows,query,token,person=null){
  const ark=topic.includes("arca de la alianza")||topic.includes("ark of the covenant")||topic.includes("arca del pacto");
  const sources=rows.filter(x=>x.link&&relevance({...x,title:[x.title,x.author||""].join(" ")},query)>=35&&["wikipedia","article","wikidata","openlibrary","googlebook","museum","book","edition","manuscript"].includes(x.type));
  const wanted=document.documentElement.lang||"es";
+ const verifiedAuthority=rows.find(r=>r.preferredAuthority&&/^Q\d+$/.test(r.wikidataId||""));
  const candidates=rows.filter(x=>x.type==="wikipedia"&&x.pageid&&(
-  x.preferredWiki||relevance(x,person?.name||query)>=40
+  verifiedAuthority?x.wikidataId===verifiedAuthority.wikidataId:
+  (x.preferredWiki||relevance(x,person?.name||query)>=40)
  ));
  const wiki=candidates.sort((x,y)=>
   Number(!!y.preferredWiki)-Number(!!x.preferredWiki)||
   Number(y.wikiLang===wanted)-Number(x.wikiLang===wanted)||
   relevance(y,person?.name||query)-relevance(x,person?.name||query))[0];
  if(wiki?.preferredWiki&&wiki.title)$("article-title").textContent=wiki.title;
- const verifiedAuthority=rows.find(r=>r.preferredAuthority&&r.wikidataId);
- if(!wiki&&verifiedAuthority?.title)$("article-title").textContent=verifiedAuthority.title;
- const preview=wiki?.excerpt||localConcept?.excerpt||verifiedAuthority?.excerpt||verifiedAuthority?.entityDescription||"";
+ if(!wiki&&verifiedAuthority){if(verifiedAuthority.title)$("article-title").textContent=verifiedAuthority.title;}
+ const preview=wiki?.excerpt||verifiedAuthority?.excerpt||verifiedAuthority?.entityDescription||localConcept?.excerpt||"";
  const previewNode=preview&&!identified?make("p",preview,"article-lead article-subject-preview"):null;
  if(previewNode){$("article-body").append(previewNode);if(localConcept&&!wiki){const ref=href(localConcept.link,localConcept.source);if(ref)$("article-body").append(ref);}}
- const profilePromise=wanted==="es"?biographyProfile(person?.name||query).catch(()=>null):Promise.resolve(null);
- const dataPromise=identified?Promise.resolve(null):wiki?.fullExtract?Promise.resolve({extract:wiki.fullExtract,fullurl:wiki.link,title:wiki.title,lang:wiki.wikiLang}):wiki?wikiSummary(wiki).then(d=>d?{...d,lang:wiki.wikiLang}:null):topicWikiData(verifiedAuthority?.entityCanonical||person?.name||query);
+ const profilePromise=wanted==="es"&&!verifiedAuthority?biographyProfile(person?.name||query).catch(()=>null):Promise.resolve(null);
+ const dataPromise=identified?Promise.resolve(null):wiki?.fullExtract?Promise.resolve({extract:wiki.fullExtract,fullurl:wiki.link,title:wiki.title,lang:wiki.wikiLang}):wiki?wikiSummary(wiki).then(d=>d?{...d,lang:wiki.wikiLang}:null):verifiedAuthority?Promise.resolve(null):topicWikiData(person?.name||query);
  const data=await dataPromise.catch(()=>null);
  if(token!==active)return;
  if(data?.extract){

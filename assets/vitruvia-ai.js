@@ -177,9 +177,9 @@ function sourceIdentityOK(source,data){
 
 // Query-aware passage selection. Preserve some distributed coverage for the
 // semantic reranker, but reserve most of the budget for lexical evidence.
-function selectPassages(passages,query,maxSamples=48){
+function selectPassages(passages,query,maxSamples=48,workId=""){
  if(passages.length<=maxSamples)return passages;
- const q=normalize(query),wanted=[...new Set(terms(query))].slice(0,24);
+ const q=normalize(query),wanted=[...academicTerms(query,workId)].slice(0,48);
  const budget=Math.max(1,Math.floor(maxSamples));
  const spread=Math.min(budget,Math.max(1,Math.floor(budget/4)));
  const chosen=new Set();
@@ -188,7 +188,7 @@ function selectPassages(passages,query,maxSamples=48){
   const scored=passages.map((p,i)=>{
    const raw=[p?.latin,p?.original,p?.greek,p?.text,p?.translation].filter(Boolean).join(" ");
    const normalized=normalize(raw), tokens=new Set(terms(raw));
-   const matched=wanted.reduce((n,t)=>n+Number(tokens.has(t)),0);
+   const matched=wanted.reduce((n,[t,weight])=>n+(tokens.has(t)?weight:0),0);
    const exact=q.length>=3&&(" "+normalized+" ").includes(" "+q+" ");
    return {i,score:matched+(exact?2+wanted.length:0)};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i);
@@ -216,7 +216,7 @@ async function prepareCorpus(selection,registryError,query){
    const before=documents.length;
    // Representative loci from each edition: bounded memory, not exhaustive passage coverage.
    sourcePassages+=data.passages.length;
-   const passages=explicit?data.passages:selectPassages(data.passages,query,48);
+   const passages=explicit?data.passages:selectPassages(data.passages,query,48,source.workId);
    if(passages.length<data.passages.length)sampledSources++;
    for(const passage of passages){
     if(!passage||typeof passage.locus!=="string"||!passage.locus.trim())continue;
@@ -259,14 +259,18 @@ async function narrowBroad(query,selection){
  const idx=window.VitruviaClassicsIndex;
  const hits=new Map();
  if(idx?.lookup){
-  const queryTerms=[...new Set(terms(query))].filter(t=>t.length>=3).slice(0,5);
-  const results=await Promise.allSettled(queryTerms.map(t=>idx.lookup(t,{translations:true})));
-  for(const result of results){
+  const literal=[...new Set(terms(query))].filter(t=>t.length>=3).slice(0,5);
+  const hints=new Map();
+  for(const workId of new Set(selection.sources.map(s=>s.workId)))for(const [term,weight] of academicTerms(query,workId))if(weight<1&&term.length>=4&&!literal.includes(term))hints.set(term,weight);
+  const queryTerms=[...literal.map(t=>[t,1]),...[...hints].slice(0,3)];
+  const results=await Promise.allSettled(queryTerms.map(([t])=>idx.lookup(t,{translations:true})));
+  for(const [i,result] of results.entries()){
    if(result.status!=="fulfilled")continue;
+   const weight=queryTerms[i][1];
    for(const hit of result.value?.hits||[]){
     const file=hit.work?.file;if(!file)continue;
     const old=hits.get(file)||{matches:0,weight:0};
-    old.matches++;old.weight+=Math.log1p(Math.max(0,Number(hit.per10k||hit.count)||0));hits.set(file,old);
+    old.matches+=weight;old.weight+=weight*Math.log1p(Math.max(0,Number(hit.per10k||hit.count)||0));hits.set(file,old);
    }
   }
  }
@@ -731,5 +735,5 @@ async function rank(query,docs,{limit=30,candidates=40}={}){
   notify("IA semántica activa en el visor.","success");return {mode:"neural",rows};
  }catch(e){return {mode:"bm25-fallback",rows:pool.slice(0,limit),warning:String(e.message||e)}}
 }
-window.VitruviaAI={search,rank,model:MODEL,version:"1.10.0-query-aware-evidence",sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
+window.VitruviaAI={search,rank,model:MODEL,version:"1.11.0-indexed-concept-candidates",sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
 })();
