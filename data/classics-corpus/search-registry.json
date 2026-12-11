@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1428,
+ "count": 1432,
  "works": 1015,
  "entries": [
   {
@@ -9020,6 +9020,32 @@
    "workId": "cts-tlg0062-tlg027",
    "author": "Luciano de Samósata",
    "title": "De Sacrificiis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-en-05b3ec83f307db6e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg027&lang=en&edition=05b3ec83f307db6e",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg027.perseus-eng2",
+   "sha256": "05b3ec83f307db6ec8efd840130714805fe3119baf0edf466a8affba00f2f91f",
+   "passages": 21
+  },
+  {
+   "workId": "cts-tlg0062-tlg027",
+   "author": "Luciano de Samósata",
+   "title": "De Sacrificiis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-en-bfe180871ce4145a.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg027&lang=en&edition=bfe180871ce4145a",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg027.perseus-eng4",
+   "sha256": "bfe180871ce4145aaf90fed4c3a7de90851918e450decfbf44badc29598e4c88",
+   "passages": 17
+  },
+  {
+   "workId": "cts-tlg0062-tlg027",
+   "author": "Luciano de Samósata",
+   "title": "De Sacrificiis",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-grc-9ead483cea0934e1.json",
@@ -9027,6 +9053,32 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sha256": "9ead483cea0934e160dc038eef4efe0f14e5baab62d7354c2414e8ade243b286",
    "passages": 20
+  },
+  {
+   "workId": "cts-tlg0062-tlg028",
+   "author": "Luciano de Samósata",
+   "title": "Adversus indoctum et libros multos ementem",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg028-en-a522ba4fc62a2ee4.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg028&lang=en&edition=a522ba4fc62a2ee4",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg028.perseus-eng2",
+   "sha256": "a522ba4fc62a2ee4a94dc17ac495999f404ed0b537a1b055cb9fe5f678f5a3a2",
+   "passages": 39
+  },
+  {
+   "workId": "cts-tlg0062-tlg028",
+   "author": "Luciano de Samósata",
+   "title": "Adversus indoctum et libros multos ementem",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg028-en-b068ad65f162783b.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg028&lang=en&edition=b068ad65f162783b",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg028.perseus-eng4",
+   "sha256": "b068ad65f162783bfe638802437dc9e1e64e59fa51f1f8bb8fb8e1720ba25575",
+   "passages": 36
   },
   {
    "workId": "cts-tlg0062-tlg028",

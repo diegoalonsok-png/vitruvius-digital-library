@@ -1,6 +1,6 @@
 {
   "schema": "vitruvia-classics-coverage-audit-v1",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "scope": "Se auditan exclusivamente 271 fichas de obras del catálogo local; no es un censo universal de literatura grecolatina.",
   "method": "Cruce de fichas bibliográficas, vínculos locales, corpus legible, registro de búsqueda y testimonios manuscritos; sin OCR ni verificación externa de los enlaces.",
   "counts": {
@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1267,
+    "indexedTextVersions": 1271,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -6599,9 +6599,12 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-en-05b3ec83f307db6e.json",
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-en-bfe180871ce4145a.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-grc-9ead483cea0934e1.json"
       ],
       "manuscriptRecords": 0,
@@ -8842,9 +8845,12 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg028-en-a522ba4fc62a2ee4.json",
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg028-en-b068ad65f162783b.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg028-grc-8bcbf72bbccdfad2.json"
       ],
       "manuscriptRecords": 0,

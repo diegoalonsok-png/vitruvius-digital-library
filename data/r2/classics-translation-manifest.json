@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-10T20:21:19.319760+00:00",
+ "generated": "2026-12-11T11:51:21.803681+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4537,6 +4537,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg026-en-460d1b7dac9b3856.json",
    "indexSha256": "460d1b7dac9b3856ccd252fed8d35ccd0f09cb98e82e940e9d1f40445d9ec64c"
+  },
+  {
+   "workId": "cts-tlg0062-tlg027",
+   "author": "Luciano de Samósata",
+   "title": "De Sacrificiis",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg027-en-05b3ec83f307db6e.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-en-05b3ec83f307db6e.json",
+   "sha256": "05b3ec83f307db6ec8efd840130714805fe3119baf0edf466a8affba00f2f91f",
+   "passages": 21,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg027/tlg0062.tlg027.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg027.perseus-eng2",
+   "sourceSha256": "c38061f1916270ee5bdcd371d5a735d5c0e3e35ec72d53082dd3542f91e9ebdf",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c38061f1916270ee5bdcd371d5a735d5c0e3e35ec72d53082dd3542f91e9ebdf.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg027-en-c25058f046c3207d.json",
+   "indexSha256": "c25058f046c3207dad4ba2084704b7bc0ac05014e27b9a3ace81c6bf6779e988"
+  },
+  {
+   "workId": "cts-tlg0062-tlg027",
+   "author": "Luciano de Samósata",
+   "title": "De Sacrificiis",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg027-en-bfe180871ce4145a.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg027-en-bfe180871ce4145a.json",
+   "sha256": "bfe180871ce4145aaf90fed4c3a7de90851918e450decfbf44badc29598e4c88",
+   "passages": 17,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg027/tlg0062.tlg027.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg027.perseus-eng4",
+   "sourceSha256": "5df8636e72ba0dd7b18ee1cb188e60103904d156450f7f72fdb5e971ab62dbea",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/5df8636e72ba0dd7b18ee1cb188e60103904d156450f7f72fdb5e971ab62dbea.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg027-en-fd1b78b41b9140c9.json",
+   "indexSha256": "fd1b78b41b9140c91344e209ced2d21f4cbc4d6b56334e7b56ff778b533254d1"
+  },
+  {
+   "workId": "cts-tlg0062-tlg028",
+   "author": "Luciano de Samósata",
+   "title": "Adversus indoctum et libros multos ementem",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg028-en-a522ba4fc62a2ee4.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg028-en-a522ba4fc62a2ee4.json",
+   "sha256": "a522ba4fc62a2ee4a94dc17ac495999f404ed0b537a1b055cb9fe5f678f5a3a2",
+   "passages": 39,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg028/tlg0062.tlg028.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg028.perseus-eng2",
+   "sourceSha256": "0fd35e1b0f6ca0b14b6ceb8944152d0f4eb2c131ebaa2af29d0585463eb1d4aa",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0fd35e1b0f6ca0b14b6ceb8944152d0f4eb2c131ebaa2af29d0585463eb1d4aa.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg028-en-f88b57ad7cd06718.json",
+   "indexSha256": "f88b57ad7cd06718b01d047dd89b3352f1d9573f9154c42e4af6d22b0eee9e78"
+  },
+  {
+   "workId": "cts-tlg0062-tlg028",
+   "author": "Luciano de Samósata",
+   "title": "Adversus indoctum et libros multos ementem",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg028-en-b068ad65f162783b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg028-en-b068ad65f162783b.json",
+   "sha256": "b068ad65f162783bfe638802437dc9e1e64e59fa51f1f8bb8fb8e1720ba25575",
+   "passages": 36,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg028/tlg0062.tlg028.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg028.perseus-eng4",
+   "sourceSha256": "124c369802edf496e68948c6e2723571d4c40e1ded9e9a5382549838b86b1c90",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/124c369802edf496e68948c6e2723571d4c40e1ded9e9a5382549838b86b1c90.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg028-en-62d7c02f89c0763a.json",
+   "indexSha256": "62d7c02f89c0763a84d5f089fddf6c8c381cabe134212a25e2b9764d3db2d433"
   }
  ],
  "lastDeferred": [
