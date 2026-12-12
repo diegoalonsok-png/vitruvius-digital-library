@@ -45,13 +45,14 @@ for(const name of ['wiki','wikidata','openLibrary','crossref'])sandbox[name]=asy
 };
 vm.runInNewContext(code+';globalThis.runSearch=search',sandbox);
 $('query').value='Jorge Luis Borges';
-S.expandedFor=$('query').value; // Explicitly request the full scholarly pipeline.
+// Ordinary All mode must use the integrated scholarly pipeline.
 const running=sandbox.runSearch();
 await new Promise(resolve=>setTimeout(resolve,0));
 assert(paints.some(p=>p.rows.some(r=>r.title==='Jorge Luis Borges')),
  'The first identity must be painted while optional modules are still pending');
 assert.equal(calls.includes('openLibrary'),false,'Bibliography must not delay the first identity');
 release();await running;
+assert(calls.includes('wiki'),'Ordinary All mode must query Wikipedia directly');
 assert(calls.includes('openLibrary'),'Ordinary All search must fetch books without an expand click');
 assert(calls.includes('crossref'),'Ordinary All search must include scholarly records');
 assert(calls.includes('Wikisource'),'Ordinary All search must discover original literary texts');
@@ -79,8 +80,8 @@ assert.equal(readers.window.VitruviaLocalManuscripts.locate('https://library.tes
 assert.equal(readers.window.VitruviaLocalManuscripts.locate('https://other.test/codex-h-folios-local.html'),null);
 assert.equal(readers.window.VitruviaLocalManuscripts.locate('https://library.test/unrelated.html'),null);
 S.expandedFor="";
-assert.equal(sandbox.useWeb("Who designed the Guggenheim Museum?"),true);
-assert.equal(sandbox.useWeb("¿Quién fue Leonardo da Vinci?"),true);
+assert.equal(sandbox.useWeb("Who designed the Guggenheim Museum?"),false);
+assert.equal(sandbox.useWeb("¿Quién fue Leonardo da Vinci?"),false);
 assert.equal(sandbox.useWeb("De architectura III.1.1"),false);
 assert.equal(sandbox.useWeb("III.1.1"),false);
 assert.equal(sandbox.useWeb("Leer la Ilíada"),false);
