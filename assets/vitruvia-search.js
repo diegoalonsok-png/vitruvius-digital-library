@@ -1849,15 +1849,9 @@ function renderFastLexicon(entry,query,id){
 // Web questions use a single cancellable request. Exact references, reading
 // commands and deliberate library searches keep their documentary pipeline.
 function useWeb(q){
- if(S.mode==="external")return true;
- if(!["all","ai"].includes(S.mode)||S.expandedFor===q||$("ai-method")?.value==="neural")return false;
- const s=q.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
- if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)||/^(?:[ivx]+|\d+)[.,:/]\d+/i.test(s))return false;
- if(/^(?:leer|abrir|read|open|lire|mostrar el texto|traducir|translate)\b/.test(s))return false;
- if(/\b(?:codex|codices?|codic[ei]s?|harley|harleianus|locus|loci|prefacio|prologo|praefatio|preface|capitulo|chapter|pasaje|passage|manuscri\w*|lemma|lema|lexicon|kwic|cotejo|aparato critico|etimologia|etymology|declinacion|krohn|cesariano|firmitas|utilitas|venustas|symmetria)\b/.test(s))return false;
- if(/\b(?:libro|book|livre|liber)\s+([ivx]+|\d+)\b/.test(s)||/\bde architectura\b.*\d/.test(s))return false;
- if(/^(?:de architectura|vitruvio|vitruvius|vitruve|marco vitruvio polion|marcus vitruvius pollio)$/.test(s))return false;
- return true;
+ // Preserve the integrated encyclopedia, library and scholarly path from December 6.
+ // The newer web-only engine remains available in explicit external mode.
+ return S.mode==="external"&&S.expandedFor!==q;
 }
 function resetWeb(){
  document.body.classList.remove("vr-web");
@@ -2344,18 +2338,12 @@ async function searchImpl(){
   if(engine)pending.push(engine.query(q,{concept,language:S.lang,primaryOnly:!expanded}).then(value=>({name:intent?.preface?"Prefacios y prólogos de Vitruvio":"Loci, léxico y códices",rows:value.rows||[],warnings:value.warnings||[]})).catch(e=>({name:"Índice documental no disponible",rows:[],warnings:[e.message]})));
   else pending.push(passages().then(ps=>({name:"Corpus de Vitruvio",rows:livePassages(ps,q,concept)})).catch(e=>({name:"Corpus no disponible: "+e.message,rows:[]})));
  }
- // Independent scholarly retrieval: do not use Wikipedia as a search engine.
- if((academicEnabled||wikiEnabled)&&!exactLocusRequest){
-  const candidate=person?person.name:generalQuery;
-  if(!academicEnabled)for(const [name,provider] of [["Crossref",crossref],["Open Library",openLibrary]]){
-   pending.push(provider(candidate).then(rows=>({name,rows})).catch(e=>({name:name+" unavailable",rows:[],warnings:[String(e.message||e)]})));
-  }
-  if(questionPlan?.queries?.length)for(const term of questionPlan.queries.slice(0,3)){
-   pending.push(crossref(term).then(rows=>({name:"Comparative evidence · "+term,rows:rows.slice(0,3)})).catch(()=>({name:"Comparative evidence unavailable",rows:[]})));
-  }
-
+ if(wikiEnabled){
+  if(questionPlan?.queries?.length)for(const candidate of questionPlan.queries.slice(0,3))pending.push(wiki(candidate,S.lang).then(rows=>({name:'Comparative evidence · '+candidate,rows:rows.slice(0,3)})).catch(()=>({name:'Comparative evidence unavailable',rows:[]})));
+  /* Wikipedia is queried even for precise codex/locus searches in All mode. */
+  pending.push((expanded?wiki(person?person.name:generalQuery,S.lang):Promise.resolve(earlyIdentity).then(identity=>identity?[]:wiki(generalQuery,S.lang))).then(rows=>({name:person?"Biografía · Wikipedia":"Wikipedia",rows})).catch(e=>({name:"Wikipedia sin respuesta: "+e.message,rows:[]})));
+  if(expanded&&S.lang!=="en")pending.push(wiki(person?person.name:generalQuery,"en").then(rows=>({name:"Wikipedia EN",rows})).catch(e=>({name:"Wikipedia EN sin respuesta: "+e.message,rows:[]})));
  }
-
  if(expanded&&academicEnabled){
   // Pick sources by subject: an art name should not wait on biomedical APIs.
   const route=window.VitruviaWebRouting?.plan(q,S.identifiedSubject)||{providers:["wikidata","crossref","openAlex","openLibrary"]};
