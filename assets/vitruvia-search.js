@@ -2322,7 +2322,7 @@ async function search(){
   // in private mode or on data-saving connections. Exact fast lexical and
   // reading routes are handled above.
   const explicitE5=$("ai-method")?.value==="neural";
-  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion||originalQuery.trim().split(/\s+/).length>=3);
+  const autoE5=false; // Neural refinement is opt-in; ordinary searches must not download a model.
   if(["all","ai"].includes(mode)&&(explicitE5||autoE5)&&!(mode==="ai"&&explicitE5)&&!searchSignal.aborted){
    timingState.dataset.e5="pending";
    void (async()=>{
