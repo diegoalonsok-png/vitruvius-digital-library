@@ -38,7 +38,7 @@ async function run(query){
    if(mode==="wiki"&&!/(^|\.)wikipedia\.org$/i.test(url.hostname))return [];
    seen.add(url.href);return [{url,title:String(r.title).slice(0,280),excerpt:String(r.content||"").slice(0,850),source:String(r.source||url.hostname).slice(0,90)}];
   }).slice(0,12);
-  status.textContent=rows.length?rows.length+L(" results · verified links to returned sources"," resultados · enlaces a las fuentes recuperadas"," résultats · liens vers les sources récupérées"):L("No close web results; consult the library below.","Sin resultados web cercanos; consultá la biblioteca debajo.","Aucun résultat proche ; consultez la bibliothèque.");
+  status.textContent=rows.length?rows.length+L(" results · links to returned sources"," resultados · enlaces a las fuentes recuperadas"," résultats · liens vers les sources récupérées"):L("No close web results; consult the library below.","Sin resultados web cercanos; consultá la biblioteca debajo.","Aucun résultat proche ; consultez la bibliothèque.");
   const list=element("div");list.className="direct-source-list";
   for(const r of rows){const article=element("article"),a=element("a",r.title);
    a.href=r.url.href;a.target="_blank";a.rel="noopener noreferrer";a.referrerPolicy="no-referrer";
