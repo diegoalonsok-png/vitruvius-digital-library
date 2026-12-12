@@ -17,7 +17,7 @@ let release;
 const optionalModules=new Promise(resolve=>{release=resolve});
 const identity={kind:'person',canonical:'Jorge Luis Borges',wikidataId:'Q236'};
 const window={
- VitruviaFeatures:{load(group){calls.push('load:'+group);return optionalModules}},
+ VitruviaFeatures:{load(group){calls.push('load:'+group);return group==='documentary'?Promise.resolve():optionalModules}},
  VitruviaEntityResolver:{subject:q=>q,resolve:async()=>identity,resolveFast:async()=>identity},
  VitruviaWebRouting:{plan:()=>({providers:['wikidata','openLibrary','crossref']})},
  VitruviaResearchEngine:{classify:()=>({}),query:async()=>({rows:[]})},

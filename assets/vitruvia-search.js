@@ -1854,7 +1854,7 @@ function useWeb(q){
  const s=q.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
  if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)||/^(?:[ivx]+|\d+)[.,:/]\d+/i.test(s))return false;
  if(/^(?:leer|abrir|read|open|lire|mostrar el texto|traducir|translate)\b/.test(s))return false;
- if(/\b(?:codex|codices?|codic[ei]s?|harley|harleianus|locus|loci|prefacio|prologo|praefatio|preface|capitulo|chapter|pasaje|passage|manuscrit\w*|manusc[ri]\w*|lemma|lema|lexicon|kwic|cotejo|aparato critico|etimologia|etymology|declinacion|krohn|cesariano|firmitas|utilitas|venustas|symmetria)\b/.test(s))return false;
+ if(/\b(?:codex|codices?|codic[ei]s?|harley|harleianus|locus|loci|prefacio|prologo|praefatio|preface|capitulo|chapter|pasaje|passage|manuscri\w*|lemma|lema|lexicon|kwic|cotejo|aparato critico|etimologia|etymology|declinacion|krohn|cesariano|firmitas|utilitas|venustas|symmetria)\b/.test(s))return false;
  if(/\b(?:libro|book|livre|liber)\s+([ivx]+|\d+)\b/.test(s)||/\bde architectura\b.*\d/.test(s))return false;
  if(/^(?:de architectura|vitruvio|vitruvius|vitruve|marco vitruvio polion|marcus vitruvius pollio)$/.test(s))return false;
  return true;
@@ -1967,7 +1967,14 @@ async function searchImpl(){
   window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));return;
  }
  if(useWeb(originalQuery))return quickWeb(follow?q:originalQuery,originalQuery,id,searchSignal);
+ // Secondary documentary tools are only needed after an explicit academic request.
+ window.VitruviaSearchSnapshot=null;
  void ensureCatalogue();
+ if(window.VitruviaFeatures){
+  $("result-state").textContent=T().waiting;
+  await window.VitruviaFeatures.load("documentary").catch(()=>{});
+  if(id!==S.searchId||searchSignal.aborted)return;
+ }
  const compoundQuestion=window.VitruviaClassicalResearch?.plan(q);
  const lexicalQuestion=compoundQuestion||window.VitruviaSemanticAnswers?.lexicalPlan(q);
  let semanticQuestion=lexicalQuestion||(!window.VitruviaQuestionIntent?.plan(q)?window.VitruviaSemanticAnswers?.plan(q):null);
