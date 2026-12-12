@@ -1846,7 +1846,18 @@ function renderFastLexicon(entry,query,id){
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
 let conversationState={subject:""};
-async function search(){
+function search(){
+ const promise=searchImpl(),id=S.searchId;
+ return promise.catch(error=>{
+  if(id!==S.searchId||S.searchController?.signal.aborted)return;
+  S.searchComplete=true;
+  const state=$("result-state"),list=$("result-list");
+  if(state)state.textContent=S.lang==="en"?"Some search sources failed. Please retry.":S.lang==="fr"?"Certaines sources ont échoué. Réessayez.":"Algunas fuentes no respondieron. Volvé a intentar.";
+  if(list)list.setAttribute("aria-busy","false");
+  console.warn("Vitruvia search failed",error);
+ });
+}
+async function searchImpl(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
  const originalQuery=q;
  const planner=window.VitruviaQuestionIntent;
@@ -2238,12 +2249,22 @@ async function search(){
   if(engine)pending.push(engine.query(q,{concept,language:S.lang,primaryOnly:!expanded}).then(value=>({name:intent?.preface?"Prefacios y prólogos de Vitruvio":"Loci, léxico y códices",rows:value.rows||[],warnings:value.warnings||[]})).catch(e=>({name:"Índice documental no disponible",rows:[],warnings:[e.message]})));
   else pending.push(passages().then(ps=>({name:"Corpus de Vitruvio",rows:livePassages(ps,q,concept)})).catch(e=>({name:"Corpus no disponible: "+e.message,rows:[]})));
  }
- if(wikiEnabled){
-  if(questionPlan?.queries?.length)for(const candidate of questionPlan.queries.slice(0,3))pending.push(wiki(candidate,S.lang).then(rows=>({name:'Comparative evidence · '+candidate,rows:rows.slice(0,3)})).catch(()=>({name:'Comparative evidence unavailable',rows:[]})));
-  /* Wikipedia is queried even for precise codex/locus searches in All mode. */
-  pending.push((expanded?wiki(person?person.name:generalQuery,S.lang):Promise.resolve(earlyIdentity).then(identity=>identity?[]:wiki(generalQuery,S.lang))).then(rows=>({name:person?"Biografía · Wikipedia":"Wikipedia",rows})).catch(e=>({name:"Wikipedia sin respuesta: "+e.message,rows:[]})));
-  if(expanded&&S.lang!=="en")pending.push(wiki(person?person.name:generalQuery,"en").then(rows=>({name:"Wikipedia EN",rows})).catch(e=>({name:"Wikipedia EN sin respuesta: "+e.message,rows:[]})));
+ // Independent scholarly retrieval: do not use Wikipedia as a search engine.
+ if((academicEnabled||wikiEnabled)&&!exactLocusRequest){
+  const candidate=person?person.name:generalQuery;
+  if(!academicEnabled)for(const [name,provider] of [["Crossref",crossref],["Open Library",openLibrary]]){
+   pending.push(provider(candidate).then(rows=>({name,rows})).catch(e=>({name:name+" unavailable",rows:[],warnings:[String(e.message||e)]})));
+  }
+  if(questionPlan?.queries?.length)for(const term of questionPlan.queries.slice(0,3)){
+   pending.push(crossref(term).then(rows=>({name:"Comparative evidence · "+term,rows:rows.slice(0,3)})).catch(()=>({name:"Comparative evidence unavailable",rows:[]})));
+  }
+  pending.push(fetch("/api/web-search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:candidate}),signal:searchSignal,credentials:"same-origin"}).then(async r=>{
+   if(!r.ok)throw Error("HTTP "+r.status);
+   const data=await r.json();
+   return {name:"Independent web index",rows:(data.results||[]).map((x,i)=>({type:"web",title:x.title,excerpt:x.content,link:x.url,source:"Independent web index",rating:35-i}))};
+  }).catch(()=>({name:"Independent web index unavailable",rows:[]})));
  }
+
  if(expanded&&academicEnabled){
   // Pick sources by subject: an art name should not wait on biomedical APIs.
   const route=window.VitruviaWebRouting?.plan(q,S.identifiedSubject)||{providers:["wikidata","crossref","openAlex","openLibrary"]};
