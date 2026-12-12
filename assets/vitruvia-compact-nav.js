@@ -14,6 +14,7 @@
  const categories=[
   {kind:'mode',id:'ai'},
   {kind:'mode',id:'all'},
+  {kind:'mode',id:'external'},
   {kind:'lexicon',id:'lexicon'},
   {kind:'images',id:'images'},
   {kind:'external',id:'videos'},
@@ -24,11 +25,11 @@
  ];
  const dict={
   es:{aria:'Categorías de búsqueda',lexicon:'Lexicon',lexiconTitle:'Vitruvia Lexicon: léxico, etimología, sintaxis y frases del griego y el latín antiguos',ai:'Modo IA',all:'Todo',images:'Imágenes',videos:'Vídeos',news:'Noticias',shopping:'Shopping',maps:'Maps',reading:'Aa · Lectura',more:'Más',
-   other:'Más búsquedas',site:'Biblioteca',wiki:'Wikipedia',external:'Internet y academia',concept:'Conceptos',externalTitle:'Búsqueda externa en',imagesTitle:'Buscar imágenes en Vitruvia',aiTitle:'Búsqueda semántica de documentos indexados',allTitle:'Buscar en todas las fuentes',readingTitle:'Mostrar y mover los controles de lectura'},
+   other:'Más búsquedas',site:'Biblioteca',wiki:'Catálogos',external:'Web',concept:'Conceptos',externalTitle:'Búsqueda externa en',imagesTitle:'Buscar imágenes en Vitruvia',aiTitle:'Búsqueda semántica de documentos indexados',allTitle:'Buscar en todas las fuentes',readingTitle:'Mostrar y mover los controles de lectura'},
   en:{aria:'Search categories',lexicon:'Lexicon',lexiconTitle:'Vitruvia Lexicon: Greek and Latin vocabulary, etymology, syntax and phrases',ai:'AI mode',all:'All',images:'Images',videos:'Videos',news:'News',shopping:'Shopping',maps:'Maps',reading:'Aa · Reading',more:'More',
-   other:'More search types',site:'Library',wiki:'Wikipedia',external:'Web & research',concept:'Concepts',externalTitle:'External search on',imagesTitle:'Search images in Vitruvia',aiTitle:'Semantic search of indexed documents',allTitle:'Search all available sources',readingTitle:'Show and move reading controls'},
+   other:'More search types',site:'Library',wiki:'Catalogs',external:'Web',concept:'Concepts',externalTitle:'External search on',imagesTitle:'Search images in Vitruvia',aiTitle:'Semantic search of indexed documents',allTitle:'Search all available sources',readingTitle:'Show and move reading controls'},
   fr:{aria:'Catégories de recherche',lexicon:'Lexicon',lexiconTitle:'Vitruvia Lexicon : lexique, étymologie, syntaxe et phrases du grec et du latin',ai:'Mode IA',all:'Tout',images:'Images',videos:'Vidéos',news:'Actualités',shopping:'Shopping',maps:'Plans',reading:'Aa · Lecture',more:'Plus',
-   other:'Autres catégories',site:'Bibliothèque',wiki:'Wikipédia',external:'Web et recherche',concept:'Concepts',externalTitle:'Recherche externe sur',imagesTitle:'Rechercher des images dans Vitruvia',aiTitle:'Recherche sémantique du corpus',allTitle:'Rechercher dans toutes les sources',readingTitle:'Afficher et déplacer les commandes de lecture'}
+   other:'Autres catégories',site:'Bibliothèque',wiki:'Catalogues',external:'Web',concept:'Concepts',externalTitle:'Recherche externe sur',imagesTitle:'Rechercher des images dans Vitruvia',aiTitle:'Recherche sémantique du corpus',allTitle:'Rechercher dans toutes les sources',readingTitle:'Afficher et déplacer les commandes de lecture'}
  };
  const lang=()=>dict[document.documentElement.lang?.slice(0,2)]||dict.es;
  const controls=new Map();
@@ -79,7 +80,7 @@
  }
  const extra=document.createElement('select');
  extra.id='vitruvia-compact-more';extra.className='vitruvia-compact-more';
- const modes=['','site','wiki','external','concept'];
+ const modes=['','site','wiki','concept'];
  for(const id of modes){
   const option=document.createElement('option');option.value=id;
   extra.append(option);
