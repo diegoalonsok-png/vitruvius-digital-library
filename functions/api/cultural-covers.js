@@ -15,7 +15,7 @@ async function albums(q){
 }
 function appleURL(raw,media=false){
  try{const u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password)return null;
- return (media?/(^|\.)mzstatic\.com$/:/(^|\.)apple\.com$/).test(u.hostname)?u.href:null}catch{return null}
+ return (media?/(^|\.)(?:mzstatic\.com|itunes\.apple\.com)$/:/(^|\.)apple\.com$/).test(u.hostname)?u.href:null}catch{return null}
 }
 async function songs(q,id){
  const target=new URL(id?"https://itunes.apple.com/lookup":"https://itunes.apple.com/search");
