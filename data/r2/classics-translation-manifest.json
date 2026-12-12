@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-12T06:49:45.087705+00:00",
+ "generated": "2026-12-12T23:26:05.314772+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4724,6 +4724,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg030-en-f0bdb492045efb7a.json",
    "indexSha256": "f0bdb492045efb7a306445ebbd0465f7baf5f4f85fe02c336637d7fe6db05404"
+  },
+  {
+   "workId": "cts-tlg0062-tlg030",
+   "author": "Luciano de Samósata",
+   "title": "De parasito sive artem esse parasiticam",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg030-en-88566bc419ff8326.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg030-en-88566bc419ff8326.json",
+   "sha256": "88566bc419ff83260af2d4481cf6efb62f93128a6d0d56a7e84b2f42f78af79d",
+   "passages": 188,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg030/tlg0062.tlg030.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg030.perseus-eng4",
+   "sourceSha256": "a5b9d17454267f397e7003954157bd8c935d5ba9de1163ce84d09e9bf29fc8fe",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a5b9d17454267f397e7003954157bd8c935d5ba9de1163ce84d09e9bf29fc8fe.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg030-en-be9919fa8fae4325.json",
+   "indexSha256": "be9919fa8fae4325fe475e9000167a9ba9982d3ef08da1f618d0df7ccba91888"
+  },
+  {
+   "workId": "cts-tlg0062-tlg031",
+   "author": "Luciano de Samósata",
+   "title": "Philopseudes sive incredulus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg031-en-d499c393e70aa583.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg031-en-d499c393e70aa583.json",
+   "sha256": "d499c393e70aa58365443486e473b0748875e7145396d4a4f969dea1aa4b40aa",
+   "passages": 79,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg031/tlg0062.tlg031.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg031.perseus-eng2",
+   "sourceSha256": "7169a1f54b081664775703f51998eec8e35a7192fa6ec76a3ffc39cbfb605fbc",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/7169a1f54b081664775703f51998eec8e35a7192fa6ec76a3ffc39cbfb605fbc.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg031-en-92350b3d5bcf2334.json",
+   "indexSha256": "92350b3d5bcf2334c019af6dc5e31214357e3254387398bdb10009ae1c73b2e8"
+  },
+  {
+   "workId": "cts-tlg0062-tlg031",
+   "author": "Luciano de Samósata",
+   "title": "Philopseudes sive incredulus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg031-en-d38f8c2bb470a2cb.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg031-en-d38f8c2bb470a2cb.json",
+   "sha256": "d38f8c2bb470a2cb061f5b9c009b5eafcb8b4e845f48e0aa5a457f0e3d355c9d",
+   "passages": 60,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg031/tlg0062.tlg031.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg031.perseus-eng4",
+   "sourceSha256": "a125774276597de16454a1a5662c736fe98ba8afbc6454fa815faa9cfaf662cc",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a125774276597de16454a1a5662c736fe98ba8afbc6454fa815faa9cfaf662cc.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg031-en-4ba0782144e95d13.json",
+   "indexSha256": "4ba0782144e95d13b832d4dc481e01f3623e0b7ff5e90bc60678d8489a9270ea"
+  },
+  {
+   "workId": "cts-tlg0062-tlg032",
+   "author": "Luciano de Samósata",
+   "title": "Dearum judicium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg032-en-18ac282b16d37071.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg032-en-18ac282b16d37071.json",
+   "sha256": "18ac282b16d37071c4fe137f44621ca923f258c7f906c886e1f4dc921511416b",
+   "passages": 66,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg032/tlg0062.tlg032.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg032.perseus-eng2",
+   "sourceSha256": "be6581d88c080a326ec357a67e240238ef4a283aa3bc0f7d061d723b9fa86614",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/be6581d88c080a326ec357a67e240238ef4a283aa3bc0f7d061d723b9fa86614.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg032-en-123854348f48de57.json",
+   "indexSha256": "123854348f48de579a967a8a1486c7c81ec828257271a5a52046dd81d7b21d2b"
   }
  ],
  "lastDeferred": [
