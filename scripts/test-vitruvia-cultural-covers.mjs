@@ -21,3 +21,16 @@ test("inline figures are restricted to attributed Wikimedia records; tracks defa
  assert.match(js,/details\.open=false/);assert.match(js,/paragraphs\[Math\.min\(1\+i\*3,paragraphs\.length-1\)\]\.after\(figure\)/);
  assert.match(js,/catalogController\?\.abort/);assert.match(html,/vr-inline-documentary/);assert.match(html,/vr-rail-covers/);
 });
+
+test("artist tracks preserve actual preview URLs, reject unrelated artists and unsafe media",async t=>{
+ const song=(artist,title,id,preview)=>({wrapperType:"track",kind:"song",artistName:artist,trackName:title,trackId:id,collectionId:42,trackViewUrl:"https://music.apple.com/us/song/"+id,previewUrl:preview});
+ t.mock.method(globalThis,"fetch",async url=>{assert.equal(url.searchParams.get("entity"),"song");return Response.json({results:[song("Pink Floyd","Time",1,"https://audio-ssl.itunes.apple.com/preview.m4a"),song("Pink Floyd","Echoes",2,"https://audio-ssl.mzstatic.com/preview.m4a"),song("Another artist","Time",3,"https://audio-ssl.mzstatic.com/other.m4a"),song("Pink Floyd","Money",4,"https://evil.example/track.mp3")]})});
+ const {items}=await (await onRequestPost({request:req({action:"tracks",q:"Pink Floyd"})})).json();
+ assert.equal(items.length,3);assert.equal(items.find(x=>x.title==="Echoes").preview,"https://audio-ssl.mzstatic.com/preview.m4a");
+ assert.equal(items.find(x=>x.title==="Money").preview,null);
+});
+test("album tracks remain in track order and expose no copied lyrics",async t=>{
+ t.mock.method(globalThis,"fetch",async()=>Response.json({results:[{wrapperType:"track",kind:"song",trackId:1,collectionId:42,trackName:"Second",artistName:"Artist",trackNumber:2},{wrapperType:"track",kind:"song",trackId:2,collectionId:42,trackName:"First",artistName:"Artist",trackNumber:1},{wrapperType:"track",kind:"song",trackId:3,collectionId:43,trackName:"Other",artistName:"Artist"}]}));
+ const {items}=await (await onRequestPost({request:req({action:"tracks",collectionId:"42"})})).json();
+ assert.deepEqual(items.map(x=>x.title),["First","Second"]);assert.ok(items.every(x=>!Object.hasOwn(x,"lyrics")));
+});
