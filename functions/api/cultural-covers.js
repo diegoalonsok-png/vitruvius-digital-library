@@ -13,11 +13,25 @@ async function albums(q){
  const d=await get(url,3500),seen=new Set(),key=s=>norm(s).replace(/^the /,"");
  return (d.results||[]).filter(x=>x.collectionType==="Album"&&x.collectionId&&x.artworkUrl100&&x.collectionViewUrl&&key(x.artistName)===key(q)&&!seen.has(norm(x.collectionName))&&seen.add(norm(x.collectionName))).map(x=>({category:"album",title:String(x.collectionName).slice(0,200),artist:x.artistName,collectionId:x.collectionId,releaseDate:x.releaseDate,url:x.collectionViewUrl,image:x.artworkUrl100.replace(/100x100bb/,"300x300bb"),source:"Apple Music"})).sort((a,b)=>String(a.releaseDate||"9999").localeCompare(String(b.releaseDate||"9999"))).slice(0,30);
 }
+function appleURL(raw,media=false){
+ try{const u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password)return null;
+ return (media?/(^|\.)mzstatic\.com$/:/(^|\.)apple\.com$/).test(u.hostname)?u.href:null}catch{return null}
+}
+async function songs(q,id){
+ const target=new URL(id?"https://itunes.apple.com/lookup":"https://itunes.apple.com/search");
+ target.search=new URLSearchParams(id?{id,entity:"song",country:"US",limit:"200"}:{term:q,entity:"song",media:"music",country:"US",limit:"50"});
+ const d=await get(target,3500),seen=new Set(),key=s=>norm(s).replace(/^the /,"");
+ const found=(Array.isArray(d.results)?d.results:[]).filter(x=>x.wrapperType==="track"&&x.kind==="song"&&x.trackName&&x.artistName&&(id?String(x.collectionId)===id:key(x.artistName)===key(q)));
+ if(id)found.sort((a,b)=>(a.discNumber||1)-(b.discNumber||1)||(a.trackNumber||0)-(b.trackNumber||0));
+ return found.filter(x=>{const k=id?String(x.trackId):norm(x.trackName);if(!k||seen.has(k))return false;seen.add(k);return true}).slice(0,id?100:24).map(x=>({category:"track",title:String(x.trackName).slice(0,220),artist:String(x.artistName).slice(0,180),album:String(x.collectionName||"").slice(0,220),url:appleURL(x.trackViewUrl),preview:appleURL(x.previewUrl,true),source:"Apple Music",trackNumber:x.trackNumber||null,discNumber:x.discNumber||null}));
+}
 export async function onRequestPost({request}){
  const origin=request.headers.get("Origin");if(origin!==new URL(request.url).origin&&!(origin==="null"&&request.headers.get("Sec-Fetch-Site")==="same-origin"))return reply([],403);
  if(!request.headers.get("Content-Type")?.startsWith("application/json"))return reply([],415);
  let body;try{const reader=request.body.getReader(),decoder=new TextDecoder();let bytes=0,raw="";for(;;){const {done,value}=await reader.read();if(done)break;if((bytes+=value.byteLength)>2048){await reader.cancel();return reply([],413)}raw+=decoder.decode(value,{stream:true})}body=JSON.parse(raw+decoder.decode())}catch{return reply([],400)}
- const q=typeof body?.q==="string"?body.q.trim():"";if(!q||q.length>180)return reply([],400);
+ const q=typeof body?.q==="string"?body.q.trim():"";const id=String(body?.collectionId||"");
+ if(body?.action==="tracks"){if(id&&!/^\d{1,16}$/.test(id)||!id&&(!q||q.length>180))return reply([],400);try{return reply(await songs(q,id))}catch{return reply([],502)}}
+ if(!q||q.length>180)return reply([],400);
  const jobs=await Promise.allSettled(body.music===true?[albums(q)]:[books(q,body.author===true)]);
  return reply(jobs.flatMap(x=>x.status==="fulfilled"?x.value:[]));
 }
