@@ -12,7 +12,7 @@ function albumMatches(subject){const a=musicAuthority();return !!subject&&[query
 function external(label,href){const a=node("a",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
 function searchLink(base,param,q){return base+new URLSearchParams({[param]:q})}
 let currentAudio=null;
-function safePreview(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&/(^|\.)mzstatic\.com$/.test(u.hostname)?u.href:null}catch{return null}}
+function safePreview(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&/(^|\.)(?:mzstatic\.com|itunes\.apple\.com)$/.test(u.hostname)?u.href:null}catch{return null}}
 function trackRow(t){
  const p=node("div",null,"vr-rail-track vr-rail-playable");p.append(node("strong",t.title));
  if(t.album)p.append(node("small",t.album+" · "+(t.artist||"")));
