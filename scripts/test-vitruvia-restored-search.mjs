@@ -5,10 +5,10 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync('assets/vitruvia-search.js','utf8');
-const code=source.slice(source.indexOf('async function search(){'),source.indexOf('\nfunction language('));
+const code=source.slice(source.indexOf('function useWeb(q){'),source.indexOf('\nfunction language('));
 const elements=new Map();
 const $=id=>{
- if(!elements.has(id))elements.set(id,{value:'',dataset:{},setAttribute(){},replaceChildren(){}});
+ if(!elements.has(id))elements.set(id,{value:'',dataset:{},hidden:true,setAttribute(){},replaceChildren(){}});
  return elements.get(id);
 };
 const S={mode:'all',lang:'es',searchId:0,ready:true,supplementalReady:true,works:[],lexicon:[]};
@@ -26,10 +26,10 @@ const window={
  addEventListener(){},removeEventListener(){},
  dispatchEvent(event){events.push(event.type)}
 };
-const sandbox={window,S,$,AbortController,URLSearchParams,setTimeout,clearTimeout,
+const sandbox={console,window,S,$,ensureCatalogue:()=>{},primaryAcademicSubject:()=>null,historicalIdentityConflict:()=>false,navigator:{},AbortController,URLSearchParams,setTimeout,clearTimeout,
  performance:{now:()=>0},history:{replaceState(){}},
  CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail}},
- document:{body:{classList:{add(){}}}},
+ document:{body:{classList:{add(){},remove(){},toggle(){}}}},
  currentAuthorityFor:()=>null,identifyHistoricalPerson:()=>null,topicQuery:q=>q,
  T:()=>({heading:'Resultados',waiting:'Buscando',searching:'Buscando'}),node:()=>({}),
  restoreFeature(){},promotePrimaryManuscript(){},sourceLinks(){},applyFeatured(){},considerFeatured(){},
@@ -45,6 +45,7 @@ for(const name of ['wiki','wikidata','openLibrary','crossref'])sandbox[name]=asy
 };
 vm.runInNewContext(code+';globalThis.runSearch=search',sandbox);
 $('query').value='Jorge Luis Borges';
+S.expandedFor=$('query').value; // Explicitly request the full scholarly pipeline.
 const running=sandbox.runSearch();
 await new Promise(resolve=>setTimeout(resolve,0));
 assert(paints.some(p=>p.rows.some(r=>r.title==='Jorge Luis Borges')),
@@ -60,7 +61,7 @@ assert.equal($('expand-search-sources').hidden,true,'Normal search already inclu
 
 // A new query must cancel in-flight work and discard the previous result snapshot.
 let oldAborted=false;S.searchController.signal.addEventListener('abort',()=>{oldAborted=true});
-$('query').value='Andrea Palladio';await sandbox.runSearch();
+$('query').value='Andrea Palladio';S.expandedFor=$('query').value;await sandbox.runSearch();
 assert(oldAborted,'Consecutive searches must abort the previous controller');
 assert.equal(window.VitruviaSearchSnapshot.query,'Andrea Palladio');
 const ranking={};
@@ -77,4 +78,12 @@ assert.equal(readers.window.VitruviaLocalManuscripts.locate('codex-h-folios-loca
 assert.equal(readers.window.VitruviaLocalManuscripts.locate('https://library.test/codex-h-folios-local.html?folio=f.1r'),'https://library.test/codex-h-folios-local.html?folio=f.1r');
 assert.equal(readers.window.VitruviaLocalManuscripts.locate('https://other.test/codex-h-folios-local.html'),null);
 assert.equal(readers.window.VitruviaLocalManuscripts.locate('https://library.test/unrelated.html'),null);
+S.expandedFor="";
+assert.equal(sandbox.useWeb("Who designed the Guggenheim Museum?"),true);
+assert.equal(sandbox.useWeb("¿Quién fue Leonardo da Vinci?"),true);
+assert.equal(sandbox.useWeb("De architectura III.1.1"),false);
+assert.equal(sandbox.useWeb("III.1.1"),false);
+assert.equal(sandbox.useWeb("Leer la Ilíada"),false);
+S.mode="external";assert.equal(sandbox.useWeb("Vitruvio"),true);
+S.mode="site";assert.equal(sandbox.useWeb("geometría"),false);
 console.log('PASS: identity before optional modules; automatic books, scholarship and texts; one search event; consecutive-query cancellation.');
