@@ -33,7 +33,7 @@ test("query must reach web even when D1 works; errors are isolated",async t=>{
  });
  const env={SEARCH_DB:{prepare:()=>({bind:x=>{bound=x;return {all:async()=>({results:[{title:"Acueductos romanos",url:"https://library.example/r"}]})}}})}};
  const data=await findSites(env,q,"es");
- assert.equal(called.length,2);assert.match(bound,/aqueducts/);
+ assert.equal(called.length,3);assert.match(bound,/aqueducts/);
  assert.equal(data.scope,"web");
  assert(data.results.some(r=>r.kind==="own-index"));
  assert(data.answer.length);
@@ -78,4 +78,17 @@ test("a specific design credit wins over unrelated buildings and directory metad
 test("terms in noise or newsletter prompts never become an answer",()=>{
  const q="arquitectura moderna";
  assert.deepEqual(answerFrom(q,[{title:q,kind:"web",url:"https://example.com",content:"Suscribite a nuestro boletín de arquitectura moderna para estar al día."}]),[]);
+});
+
+test("keyless provider handles a slow source without charging, persisting or requesting generative text",async t=>{
+ let payload,headers;
+ t.mock.method(globalThis,'fetch',async (url,o)=>{
+  if(url!=="https://api.tavily.com/search")return new Response(null,{status:503});
+  payload=JSON.parse(o.body);headers=o.headers;
+  return Response.json({results:rows.map(r=>({...r,content:r.description,description:undefined}))});
+ });
+ const data=await findSites({},q,"es");
+ assert.equal(headers["X-Tavily-Access-Mode"],"keyless");
+ assert.equal(headers.Authorization,undefined);assert.equal(payload.include_answer,false);
+ assert.equal(data.source,"Tavily");assert(data.answer.length);
 });
