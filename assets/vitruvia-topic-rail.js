@@ -206,16 +206,53 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  const card=node("div",null,"vr-rail-card");card.append(external(label,href));further.append(card)
  }rail.append(further);rail.scrollTop=oldScroll;
 }
-function start(q){catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];rail.scrollTop=0;generation++;battles=[];battleId="";query=String(q||"").trim();identity="";rows=[];works=[];albums=[];albumSubject="";tracks=[];trackSubject="";pictures=[];limits={};complete=false;render()}
+// Inline visual documentation uses the same attributed results as the related rail.
+let inlineFrame=0;
+function clearInline(){document.querySelectorAll("#article-body > .vr-inline-documentary").forEach(x=>x.remove());}
+function scheduleInline(){
+ if(inlineFrame)return;
+ inlineFrame=requestAnimationFrame(()=>{inlineFrame=0;paintInline()});
+}
+function paintInline(){
+ const body=document.getElementById("article-body");
+ if(!body||!query||document.getElementById("search-privacy")?.getAttribute("aria-pressed")==="true")return;
+ if(/^(?:(?:locus|loc\.?)\s*)?(?:[ivx]+|\d+)[.:/]\d+[.:/]\d+$/i.test(query.trim()))return;
+ const paragraphs=[...body.children].filter(x=>x.tagName==="P"&&!x.classList.contains("article-note")&&x.textContent.trim().length>=130);
+ if(paragraphs.length<2)return;
+ const authority=musicAuthority(),seen=new Set(),items=[];
+ for(const p of pictures){
+  const image=url(p.preview||p.original),source=url(p.page),caption=p.name||p.title||p.caption;
+  if(!image||!source||!caption||seen.has(image)||!/^https:\/\/upload\.wikimedia\.org\//i.test(image)||!/^https:\/\/commons\.wikimedia\.org\//i.test(source))continue;
+  seen.add(image);items.push({image,source,caption,credit:p.credit||p.source||"Wikimedia Commons"});
+  if(items.length===3)break;
+ }
+ if(!items.length&&authority?.image&&authority?.imageRights&&/^https:\/\/upload\.wikimedia\.org\//i.test(authority.image)){
+  const source=url(authority.imageRights);if(source)items.push({image:authority.image,source,caption:authority.title,credit:authority.imageCredit||"Wikipedia / Wikimedia Commons"});
+ }
+ if(!items.length)return;
+ const desired=items.slice(0,Math.min(items.length,Math.max(1,Math.floor(paragraphs.length/3))));
+ for(const [i,item] of desired.entries()){
+  if([...body.querySelectorAll(".vr-inline-documentary")].some(x=>x.dataset.image===item.image))continue;
+  const figure=node("figure",null,"vr-inline-documentary");figure.dataset.image=item.image;
+  const a=external("",item.source),img=node("img");img.src=item.image;img.alt=item.caption;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+  img.addEventListener("error",()=>{figure.remove();seen.delete(item.image);},{once:true});
+  a.append(img);const cap=node("figcaption");cap.append(node("span",item.caption),external(item.credit+" · "+N("Procedencia y licencia","Source and license","Source et licence"),item.source));figure.append(a,cap);
+  paragraphs[Math.min(1+i*3,paragraphs.length-1)].after(figure);
+ }
+}
+const articleBody=document.getElementById("article-body");
+if(articleBody)new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.tagName==="P")))scheduleInline()}).observe(articleBody,{childList:true});
+
+function start(q){clearInline();catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];rail.scrollTop=0;generation++;battles=[];battleId="";query=String(q||"").trim();identity="";rows=[];works=[];albums=[];albumSubject="";tracks=[];trackSubject="";pictures=[];limits={};complete=false;render()}
 function results(s){if(!s?.query)return;if(s.query!==query)start(s.query);rows=s.rows||[];complete=!!s.complete;
  const id=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&r.wikidataId)?.wikidataId||"";
- if(id!==identity){catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];generation++;identity=id;works=[];battles=[];battleId=""}render()}
+ if(id!==identity){catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];generation++;identity=id;works=[];battles=[];battleId=""}render();scheduleInline()}
 window.addEventListener("vitruvia:search",e=>start(e.detail?.query));
 window.addEventListener("vitruvia:results",e=>results(e.detail));
 window.addEventListener("vitruvia:cultural-works",e=>{if(identity&&e.detail?.wikidataId===identity){works=e.detail.works||[];render()}});
 window.addEventListener("vitruvia:albums",e=>{const d=e.detail;if(!query||!albumMatches(d?.query)||!Array.isArray(d.albums))return;albumSubject=d.query;albums=d.albums;render()});
 window.addEventListener("vitruvia:tracks",e=>{const d=e.detail;if(!query||!albumMatches(d?.query)||!Array.isArray(d.tracks))return;trackSubject=d.query;tracks=d.tracks;render()});
-window.addEventListener("vitruvia:documentary-images",e=>{const d=e.detail;if(!query||norm(d?.query)!==norm(query)||!Array.isArray(d.items))return;pictures=d.items;render()});
+window.addEventListener("vitruvia:documentary-images",e=>{const d=e.detail;if(!query||norm(d?.query)!==norm(query)||!Array.isArray(d.items))return;pictures=d.items;render();scheduleInline()});
 // Continue in small batches as the reader approaches the end of the rail.
 let batchFrame=0;
 rail.addEventListener("scroll",()=>{
