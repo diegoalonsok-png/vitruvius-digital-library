@@ -4,14 +4,53 @@ const rail=document.getElementById("search-topic-rail");if(!rail)return;
 const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const lang=()=>document.documentElement.lang||"es";
 const labels={es:["Relacionado con la búsqueda","Libros","Música","Planos y obras","Buscando documentación relacionada…","No se recuperaron obras relacionadas verificables."],en:["Related to your search","Books","Music","Plans and buildings","Finding related documentation…","No verified related works retrieved."],fr:["Lié à la recherche","Livres","Musique","Plans et œuvres","Recherche de documents associés…","Aucune œuvre associée vérifiable retrouvée."]};
-let query="",identity="",rows=[],works=[],albums=[],albumSubject="",tracks=[],trackSubject="",complete=false,signature="",pictures=[],limits={},battles=[],battleId="",generation=0;
+let query="",identity="",rows=[],works=[],albums=[],albumSubject="",tracks=[],trackSubject="",complete=false,signature="",pictures=[],limits={},battles=[],battleId="",generation=0,catalogKey="",catalogController=null,catalogBooks=[],catalogAlbums=[];
 const N=(es,en,fr)=>lang()==="fr"?fr:lang()==="es"?es:en;
 const musicAuthority=()=>rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&r.wikidataId);
 const artistKey=s=>norm(s).replace(/^(the|los|las|el|la) /,"");
 function albumMatches(subject){const a=musicAuthority();return !!subject&&[query,a?.catalogName,a?.entityCanonical,a?.title].some(x=>artistKey(x)===artistKey(subject))}
 function external(label,href){const a=node("a",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
 function searchLink(base,param,q){return base+new URLSearchParams({[param]:q})}
-function trackList(card,item){if(!/^\d+$/.test(String(item.collectionId||"")))return;const d=node("details"),summary=node("summary",N("Canciones y letras","Tracks and lyrics","Titres et paroles"));d.append(summary);card.append(d);let loaded=false;d.addEventListener("toggle",async()=>{if(!d.open||loaded)return;loaded=true;const body=node("div",N("Cargando…","Loading…","Chargement…"));d.append(body);try{const res=await fetch("https://itunes.apple.com/lookup?"+new URLSearchParams({id:String(item.collectionId),entity:"song",country:"US",limit:"200"}),{signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error();const data=await res.json();const tracks=(data.results||[]).filter(t=>t.wrapperType==="track"&&t.kind==="song"&&String(t.collectionId)===String(item.collectionId)&&t.trackName&&t.artistName).sort((a,b)=>(a.discNumber||1)-(b.discNumber||1)||(a.trackNumber||0)-(b.trackNumber||0));if(!tracks.length)throw Error();body.replaceChildren();for(const t of tracks){const p=node("div",null,"vr-rail-track");p.append(node("strong",t.trackName));const u=url(t.trackViewUrl);if(u)p.append(external(N("Escuchar","Listen","Écouter"),u));p.append(external(N("Buscar letra autorizada","Find licensed lyrics","Chercher les paroles autorisées"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+t.artistName+" "+t.trackName)));body.append(p)}}catch{body.textContent=N("Lista no disponible. Consultar el álbum.","Track list unavailable. Open album.","Liste indisponible. Consulter l’album.");loaded=false;d.addEventListener("toggle",()=>{if(!d.open)body.remove()},{once:true})}})}
+let currentAudio=null;
+function safePreview(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&/(^|\.)(?:mzstatic\.com|itunes\.apple\.com)$/.test(u.hostname)?u.href:null}catch{return null}}
+function trackRow(t){
+ const p=node("div",null,"vr-rail-track vr-rail-playable");p.append(node("strong",t.title));
+ if(t.album)p.append(node("small",t.album+" · "+(t.artist||"")));
+ const preview=safePreview(t.preview||t.previewUrl);
+ if(preview){
+  const play=node("button",N("▶ Escuchar fragmento","▶ Play preview","▶ Écouter un extrait"));play.type="button";
+  play.addEventListener("click",()=>{
+   if(!play.isConnected)return;
+   currentAudio?.pause();
+   const old=p.querySelector("audio");if(old)old.remove();
+   const audio=node("audio");audio.controls=true;audio.preload="none";audio.src=preview;audio.setAttribute("aria-label",t.title);p.append(audio);currentAudio=audio;
+   audio.play().catch(()=>{});
+  });p.append(play);
+ }
+ if(url(t.url))p.append(external(N("Escuchar tema completo","Listen to full track","Écouter le titre complet"),t.url));
+ p.append(external(N("Consultar letra autorizada ↗","Find licensed lyrics ↗","Chercher les paroles autorisées ↗"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+t.artist+" "+t.title)));
+ return p;
+}
+function trackList(card,item){
+ const id=String(item.collectionId||""),name=String(item.artist||"").trim();if(!/^\d+$/.test(id)&&!name)return;
+ const d=node("details"),summary=node("summary",id?N("Canciones y letras","Tracks and lyrics","Titres et paroles"):N("Escuchar canciones del artista","Listen to artist tracks","Écouter les titres de l’artiste"));
+ d.append(summary);card.append(d);let loaded=false;
+ d.addEventListener("toggle",async()=>{
+  if(!d.open||loaded)return;loaded=true;
+  const body=node("div",N("Cargando…","Loading…","Chargement…"));d.append(body);
+  const token=generation;
+  try{
+   const res=await fetch("/api/cultural-covers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"tracks",q:name,collectionId:id}),credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(6500)});
+   if(!res.ok)throw Error();const data=await res.json();
+   if(token!==generation||!d.isConnected)return;
+   const found=(Array.isArray(data.items)?data.items:[]).filter(t=>t.category==="track"&&t.title&&t.artist);
+   if(!found.length)throw Error();
+   body.replaceChildren();body.append(node("small",N("Fragmentos proporcionados por Apple Music; la disponibilidad depende del catálogo.","Previews provided by Apple Music; availability depends on the catalog.","Extraits fournis par Apple Music ; disponibilité selon le catalogue.")));
+   for(const t of found)body.append(trackRow(t));
+  }catch{if(token!==generation||!d.isConnected)return;body.textContent=N("Lista no disponible. Consultar el álbum o el artista.","Track list unavailable. Open the album or artist.","Liste indisponible. Consulter l’album ou l’artiste.");loaded=false;d.addEventListener("toggle",()=>{if(!d.open)body.remove()},{once:true})}
+ });
+}
+
 function url(value){if(!value)return null;try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}}
 function classify(row){const t=row.type||"",m=row.medium||"";
  if(["battle","campaign","military-conflict"].includes(m)||["battle","campaign","military-conflict"].includes(t))return "battles";
@@ -64,13 +103,30 @@ async function loadBattles(id,token){
   }
  }catch{/* External catalogues may be unavailable; preserve sourced search links. */}
 }
+function loadCovers(authority,role){
+ const name=authority?.catalogName||authority?.entityCanonical||authority?.title;
+ if(!name||!authority.wikidataId)return;
+ const music=/\b(band|banda|musician|musicien|musico|music group|groupe musical|rock group|cantante|singer|chanteur|composer|compositor|songwriter)\b/.test(role);
+ const author=/\b(writer|author|novelist|escritor|escritora|ecrivain|romancier|philosopher|filosofo|philosophe|poet|poeta|historian|historiador)\b/.test(role);
+ if(!music&&!author)return;
+ if(document.getElementById("search-privacy")?.getAttribute("aria-pressed")==="true")return;
+ const key=identity+"|"+name+"|"+music;if(key===catalogKey)return;
+ catalogController?.abort();catalogKey=key;const c=new AbortController();catalogController=c;const token=generation;
+ const timer=setTimeout(()=>c.abort(),6500);
+ fetch("/api/cultural-covers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:name,music,author}),signal:c.signal,credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
+ if(token!==generation||c.signal.aborted)return;
+ const items=Array.isArray(d.items)?d.items:[];
+ catalogBooks=items.filter(x=>x.category==="book");catalogAlbums=items.filter(x=>x.category==="album");render();
+ }).catch(()=>{}).finally(()=>clearTimeout(timer));
+}
 function collect(rows,works,query,canonical){
  const groups={books:[],codices:[],music:[],plans:[],films:[],stage:[],art:[],sculpture:[],poetry:[],images:[],battles:[]},seen=new Set();
  function add(r,verified){const key=classify(r),href=url(r.href||r.link);if(!key||!href||!r.title||(!verified&&!related(r,canonical||query)&&!related(r,query)))return;
  if(!verified&&["googlebook","openlibrary"].includes(r.type)&&!(window.VitruviaSourceModel?.acceptsBook(r)))return;
  const id=key+"|"+norm(r.title)+"|"+href;if(seen.has(id)||groups[key].length>=80)return;seen.add(id);
  groups[key].push({title:r.title,href,meta:[r.author,r.date||r.year,r.source].filter(Boolean).join(" · "),plan:url(r.plan),image:url(r.image||r.cover||r.artworkUrl100),verified,collectionId:r.collectionId,artist:r.author||canonical||query});}
- for(const a of (albumMatches(albumSubject)?albums:[]))add({type:"album",title:a.title,href:a.url,image:a.image,date:String(a.releaseDate||"").slice(0,4),author:a.artist||albumSubject,source:"Apple Music",collectionId:a.collectionId},true);
+ for(const b of catalogBooks)add({type:"book",title:b.title,href:b.url,image:b.image,author:b.author,date:b.year,source:b.source},true);
+ for(const a of [...catalogAlbums,...(albumMatches(albumSubject)?albums:[])])add({type:"album",title:a.title,href:a.url,image:a.image,date:String(a.releaseDate||"").slice(0,4),author:a.artist||albumSubject,source:"Apple Music",collectionId:a.collectionId},true);
  for(const w of works.slice().sort((a,b)=>Number(b.notable)-Number(a.notable)||Number(!!b.plan)-Number(!!a.plan)))add(w,true);
  for(const r of rows)add(r,false);
  for(const b of battles)add(b,true);
@@ -122,12 +178,12 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  const primary=authority&&url(authority.link)?authority:sources[0];
  const matchingTracks=albumMatches(trackSubject)?tracks:[];
  const role=norm(authority?.entityDescription||String(authority?.excerpt||"").slice(0,350)||authority?.entityKind);
- const order=priority(role,groups);
+ const order=priority(role,groups);void loadCovers(authority,role);
  if(order[0]==="battles"&&identity)void loadBattles(identity,generation);
  const poet=/\b(poet|poeta|poetisa|poete|poetess)\b/.test(role);
  const musician=groups.music.length>0||matchingTracks.length>0||/\b(music group|band|banda|musician|musico|cantante|singer|groupe musical|musicien|chanteur|songwriter|cantautor)\b/.test(role);
  const next=JSON.stringify([query,lang(),groups,limits,order,matchingTracks,poet,musician,complete,primary?.title,primary?.image,primary?.entityBirthYear,primary?.entityDeathYear,sources.map(x=>x.link)]);if(next===signature)return;signature=next;
- const oldScroll=rail.scrollTop;rail.replaceChildren(node("h2",L[0],"vr-rail-heading"));
+ currentAudio?.pause();currentAudio=null;const oldScroll=rail.scrollTop;rail.replaceChildren(node("h2",L[0],"vr-rail-heading"));
  let count=0;
  const dossier=orwellDossier();if(dossier){rail.append(dossier);count++;}
  const summary=[primary,...sources].filter(x=>x&&url(x.link)).filter((x,i,a)=>a.findIndex(y=>y.link===x.link)===i).slice(0,2);
@@ -144,9 +200,10 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  const name=authority?.catalogName||authority?.entityCanonical||authority?.title||query;
  section.append(node("h3",musician?N("Canciones y letras","Songs and lyrics","Chansons et paroles"):N("Poemas y textos","Poems and texts","Poèmes et textes")));
  if(musician){
+  trackList(section,{artist:name});
   section.append(external(N("Consultar letras · Musixmatch","Find lyrics · Musixmatch","Chercher les paroles · Musixmatch"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+name)));
   const dedup=new Set();const list=matchingTracks.filter(t=>{const k=norm(t.title);if(!k||dedup.has(k))return false;dedup.add(k);return true}).slice(0,24);
-  if(list.length){const details=node("details"),summary=node("summary",N("Listado de canciones","Track list","Liste des titres")+" ("+list.length+")");details.open=true;details.append(summary);for(const t of list){const p=node("div",null,"vr-rail-track");p.append(node("strong",t.title));if(url(t.url))p.append(external(N("Escuchar","Listen","Écouter"),t.url));p.append(external(N("Consultar letra ↗","Find lyrics ↗","Chercher les paroles ↗"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+t.artist+" "+t.title)));details.append(p)}section.append(details)}
+  if(list.length){const details=node("details"),summary=node("summary",N("Listado de canciones","Track list","Liste des titres")+" ("+list.length+")");details.open=false;details.append(summary);for(const t of list)details.append(trackRow(t));section.append(details)}
   section.append(external(N("Buscar videos con letra","Find lyric videos","Chercher les vidéos avec paroles"),searchLink("https://www.youtube.com/results?","search_query",name+" official lyric video")));
  }
  if(poet){
@@ -159,8 +216,9 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  rail.append(section);count++;
  }
  for(const key of [...new Set([...order,"music","books","codices","poetry","art","sculpture","plans","battles","films","stage","images"])]){
-  if(!groups[key].length)continue;const ordered=key==="music"?groups[key].slice().sort((a,b)=>Number(!!b.image)-Number(!!a.image)):groups[key];const limited=ordered.slice(0,limits[key]||4);count+=limited.length;
+  if(!groups[key].length)continue;const covered=key==="music"||key==="books";const ordered=covered?groups[key].slice().sort((a,b)=>Number(!!b.image)-Number(!!a.image)):groups[key];const unique=covered?ordered.filter((item,i,a)=>a.findIndex(x=>norm(x.title)===norm(item.title))===i):ordered;const limited=unique.slice(0,limits[key]||(covered?8:4));count+=limited.length;
   const section=node("section",null,"vr-rail-section");section.append(node("h3",({books:L[1],battles:N("Batallas y campañas documentadas","Documented battles and campaigns","Batailles et campagnes documentées"),music:N("Discografía y obras musicales","Discography and musical works","Discographie et œuvres musicales"),codices:N("Códices y manuscritos","Codices and manuscripts","Codex et manuscrits"),poetry:N("Poemas","Poems","Poèmes"),art:N("Pinturas y obras de arte","Paintings and artworks","Peintures et œuvres d’art"),sculpture:N("Esculturas y bustos","Sculptures and busts","Sculptures et bustes"),images:N("Imágenes documentales","Documentary images","Images documentaires"),plans:L[3],films:N("Películas y documentales","Films and documentaries","Films et documentaires"),stage:N("Ópera y teatro","Opera and stage works","Opéra et théâtre")})[key]));
+  if(covered)section.classList.add("vr-rail-covers");
   for(const item of limited){
    const card=node("div",null,"vr-rail-card"),a=node("a",item.title,"vr-rail-title");a.href=item.href;
    if(new URL(item.href).origin!==location.origin){a.target="_blank";a.rel="noopener noreferrer"}
@@ -170,7 +228,7 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
    if(item.plan){const p=node("a",lang()==="en"?"Documented plan":lang()==="fr"?"Plan documenté":"Plano documentado");p.href=item.plan;p.target="_blank";p.rel="noopener noreferrer";card.append(p)}
    section.append(card);
   }
-  if(limited.length<groups[key].length){const more=node("button",N("Mostrar 4 más","Show 4 more","Afficher 4 de plus")+" · "+(groups[key].length-limited.length),"vr-rail-more");more.type="button";more.dataset.nextBatch=key;more.addEventListener("click",()=>{const top=rail.scrollTop;limits[key]=limited.length+4;render();rail.scrollTop=top;rail.querySelector('[data-rail-group="'+key+'"] .vr-rail-more')?.focus({preventScroll:true})});section.append(more)}
+  if(limited.length<unique.length){const more=node("button",N("Mostrar 4 más","Show 4 more","Afficher 4 de plus")+" · "+(unique.length-limited.length),"vr-rail-more");more.type="button";more.dataset.nextBatch=key;more.addEventListener("click",()=>{const top=rail.scrollTop;limits[key]=limited.length+4;render();rail.scrollTop=top;rail.querySelector('[data-rail-group="'+key+'"] .vr-rail-more')?.focus({preventScroll:true})});section.append(more)}
   section.dataset.railGroup=key;rail.append(section);
  }
  // Subject-specific works lead, ahead of generic biography and lyric tools.
@@ -188,16 +246,53 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  const card=node("div",null,"vr-rail-card");card.append(external(label,href));further.append(card)
  }rail.append(further);rail.scrollTop=oldScroll;
 }
-function start(q){rail.scrollTop=0;generation++;battles=[];battleId="";query=String(q||"").trim();identity="";rows=[];works=[];albums=[];albumSubject="";tracks=[];trackSubject="";pictures=[];limits={};complete=false;render()}
+// Inline visual documentation uses the same attributed results as the related rail.
+let inlineFrame=0;
+function clearInline(){document.querySelectorAll("#article-body > .vr-inline-documentary").forEach(x=>x.remove());}
+function scheduleInline(){
+ if(inlineFrame)return;
+ inlineFrame=requestAnimationFrame(()=>{inlineFrame=0;paintInline()});
+}
+function paintInline(){
+ const body=document.getElementById("article-body");
+ if(!body||!query||document.getElementById("search-privacy")?.getAttribute("aria-pressed")==="true")return;
+ if(/^(?:(?:locus|loc\.?)\s*)?(?:[ivx]+|\d+)[.:/]\d+[.:/]\d+$/i.test(query.trim()))return;
+ const paragraphs=[...body.children].filter(x=>x.tagName==="P"&&!x.classList.contains("article-note")&&x.textContent.trim().length>=130);
+ if(paragraphs.length<2)return;
+ const authority=musicAuthority(),seen=new Set(),items=[];
+ for(const p of pictures){
+  const image=url(p.preview||p.original),source=url(p.page),caption=p.name||p.title||p.caption;
+  if(!image||!source||!caption||seen.has(image)||!/^https:\/\/upload\.wikimedia\.org\//i.test(image)||!/^https:\/\/commons\.wikimedia\.org\//i.test(source))continue;
+  seen.add(image);items.push({image,source,caption,credit:p.credit||p.source||"Wikimedia Commons"});
+  if(items.length===3)break;
+ }
+ if(!items.length&&authority?.image&&authority?.imageRights&&/^https:\/\/upload\.wikimedia\.org\//i.test(authority.image)){
+  const source=url(authority.imageRights);if(source)items.push({image:authority.image,source,caption:authority.title,credit:authority.imageCredit||"Wikipedia / Wikimedia Commons"});
+ }
+ if(!items.length)return;
+ const desired=items.slice(0,Math.min(items.length,Math.max(1,Math.floor(paragraphs.length/3))));
+ for(const [i,item] of desired.entries()){
+  if([...body.querySelectorAll(".vr-inline-documentary")].some(x=>x.dataset.image===item.image))continue;
+  const figure=node("figure",null,"vr-inline-documentary");figure.dataset.image=item.image;
+  const a=external("",item.source),img=node("img");img.src=item.image;img.alt=item.caption;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+  img.addEventListener("error",()=>{figure.remove();seen.delete(item.image);},{once:true});
+  a.append(img);const cap=node("figcaption");cap.append(node("span",item.caption),external(item.credit+" · "+N("Procedencia y licencia","Source and license","Source et licence"),item.source));figure.append(a,cap);
+  paragraphs[Math.min(1+i*3,paragraphs.length-1)].after(figure);
+ }
+}
+const articleBody=document.getElementById("article-body");
+if(articleBody)new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.tagName==="P")))scheduleInline()}).observe(articleBody,{childList:true});
+
+function start(q){currentAudio?.pause();currentAudio=null;clearInline();catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];rail.scrollTop=0;generation++;battles=[];battleId="";query=String(q||"").trim();identity="";rows=[];works=[];albums=[];albumSubject="";tracks=[];trackSubject="";pictures=[];limits={};complete=false;render()}
 function results(s){if(!s?.query)return;if(s.query!==query)start(s.query);rows=s.rows||[];complete=!!s.complete;
  const id=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&r.wikidataId)?.wikidataId||"";
- if(id!==identity){generation++;identity=id;works=[];battles=[];battleId=""}render()}
+ if(id!==identity){catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];generation++;identity=id;works=[];battles=[];battleId=""}render();scheduleInline()}
 window.addEventListener("vitruvia:search",e=>start(e.detail?.query));
 window.addEventListener("vitruvia:results",e=>results(e.detail));
 window.addEventListener("vitruvia:cultural-works",e=>{if(identity&&e.detail?.wikidataId===identity){works=e.detail.works||[];render()}});
 window.addEventListener("vitruvia:albums",e=>{const d=e.detail;if(!query||!albumMatches(d?.query)||!Array.isArray(d.albums))return;albumSubject=d.query;albums=d.albums;render()});
 window.addEventListener("vitruvia:tracks",e=>{const d=e.detail;if(!query||!albumMatches(d?.query)||!Array.isArray(d.tracks))return;trackSubject=d.query;tracks=d.tracks;render()});
-window.addEventListener("vitruvia:documentary-images",e=>{const d=e.detail;if(!query||norm(d?.query)!==norm(query)||!Array.isArray(d.items))return;pictures=d.items;render()});
+window.addEventListener("vitruvia:documentary-images",e=>{const d=e.detail;if(!query||norm(d?.query)!==norm(query)||!Array.isArray(d.items))return;pictures=d.items;render();scheduleInline()});
 // Continue in small batches as the reader approaches the end of the rail.
 let batchFrame=0;
 rail.addEventListener("scroll",()=>{

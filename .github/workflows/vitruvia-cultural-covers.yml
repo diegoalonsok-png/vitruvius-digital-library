@@ -1,0 +1,21 @@
+name: Vitruvia cultural covers and inline images
+on:
+  pull_request:
+    paths:
+      - 'assets/vitruvia-topic-rail.js'
+      - 'functions/api/cultural-covers.js'
+      - 'scripts/test-vitruvia-cultural-covers.mjs'
+      - 'vitruvia.html'
+      - '.github/workflows/vitruvia-cultural-covers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/vitruvia-topic-rail.js && node --test scripts/test-vitruvia-cultural-covers.mjs

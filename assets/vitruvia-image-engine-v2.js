@@ -89,7 +89,7 @@ const safeLink=u=>{try{const x=new URL(u,location.href);return x.protocol==="htt
 const locale=(es,en,fr)=>document.documentElement.lang==="en"?en:document.documentElement.lang==="fr"?fr:es;
 const groupLabel=group=>window.VitruviaDiscovery?.groups[group]?.[document.documentElement.lang||"es"]||window.VitruviaDiscovery?.groups[group]?.es||group;
 function external(label,url){const a=create(actions,"a","",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer"}
-function reset(){active++;lastGalleryItems=[];if(controller)controller.abort();controller=null;section.hidden=true;grid.hidden=true;grid.replaceChildren();actions.replaceChildren();status.textContent="";quick.replaceChildren();quick.hidden=true;const preview=document.getElementById("article-image-preview");if(preview){preview.replaceChildren();preview.hidden=true}}
+function reset(){active++;currentImageQuery="";lastGalleryItems=[];if(controller)controller.abort();controller=null;section.hidden=true;grid.hidden=true;grid.replaceChildren();actions.replaceChildren();status.textContent="";quick.replaceChildren();quick.hidden=true;const preview=document.getElementById("article-image-preview");if(preview){preview.replaceChildren();preview.hidden=true}}
 async function getJSON(params,signal){
  const url="https://commons.wikimedia.org/w/api.php?"+new URLSearchParams({...params,format:"json",origin:"*"});
  // Centralize Commons requests: the shared transport deduplicates identical
@@ -173,6 +173,23 @@ function groupTitle(label){
  const h=create(grid,"h4","vitruvia-gallery-heading",label);
  h.style.gridColumn="1/-1";
 }
+// Identity proof, not mere topical association: a file may be mentioned in
+// an article without depicting the subject (another artist, director, etc.).
+function documentaryIdentityMatch(page,topic){
+ if(!topic||!["person","music-group"].includes(topic.kind))return true;
+ if(page.fromEntityImage===true)return true;
+ const canonical=fold(topic.authorityName||topic.subject||"");
+ const names=[canonical,...(topic.identityNames||[]).map(fold),fold(topic.requireFullIdentity||"")].filter(n=>n.length>=4);
+ const name=fold(page.title||page.name||"");
+ const meta=page.imageinfo?.[0]?.extmetadata||{};
+ const caption=fold((window.VitruviaDiscovery?.plain||String)(meta.ObjectName?.value||""));
+ const category=fold(page.sourceCategory||"");
+ const contains=(text,n)=>(" "+text+" ").includes(" "+n+" ");
+ // A generic description mentioning Mozart is not evidence that Pasolini is pictured.
+ if(names.some(n=>contains(name,n)||contains(caption,n)))return true;
+ return page.fromTrustedCategory===true&&!!topic.commonsIdentityCategory&&category===fold("Category:"+topic.commonsIdentityCategory);
+}
+
 function collectedImages(pages,topic){
  const merged=new Map();
  for(const page of pages){
@@ -188,7 +205,7 @@ function collectedImages(pages,topic){
  const items=[];
  for(const page of candidates){
   const info=page.imageinfo?.[0];
-  if(!info?.thumburl||!safeLink(info.thumburl)||!safeLink(info.descriptionurl))continue;
+  if(!info?.thumburl||!safeLink(info.thumburl)||!safeLink(info.descriptionurl)||!documentaryIdentityMatch(page,topic))continue;
   if(!/^image\/(?:jpeg|png|webp|gif|svg\+xml)$/i.test(info.mime||""))continue;
   // Identity gate: a given name followed by a title (e.g. "Stephen, King
   // of Hungary") is NOT the complete name of a contemporary writer. Accept
@@ -304,7 +321,7 @@ function displayGroups(items,topic){
  if(preview){preview.replaceChildren();preview.hidden=true}
  // Only already-vetted Wikimedia files are shared with the featured illustration.
  window.dispatchEvent(new CustomEvent("vitruvia:documentary-images",{
-  detail:{query:currentImageQuery,kind:topic.kind,items:items.slice(0,12)}
+  detail:{query:currentImageQuery,kind:topic.kind,subject:topic.subject,items:items.slice(0,12)}
  }));
 }
 async function localCodex(id){
@@ -350,7 +367,7 @@ async function addArticleImages(id,identity,seen,topic){
   const d=await fetch("https://"+lang+".wikipedia.org/w/api.php?"+params,{headers:{Accept:"application/json"}}).then(r=>r.ok?r.json():null).catch(()=>null);
   for(const p of Object.values(d?.query?.pages||{})){
    const info=p.imageinfo?.[0];if(!info?.thumburl||!/^image\/(jpeg|png|webp|gif)$/.test(info.mime||""))continue;
-   if(topic&&window.VitruviaDiscovery&&!window.VitruviaDiscovery.formulaImageAllowed(p,topic))continue;
+   if(topic&&(!documentaryIdentityMatch(p,topic)||window.VitruviaDiscovery&&!window.VitruviaDiscovery.formulaImageAllowed(p,topic)))continue;
    if(ICONISH.test(p.title)||(info.width&&info.width<160)||(info.height&&info.height<160))continue;
    const key=info.thumburl.replace(/\/\d+px-.*$/,"");if(seen.has(key))continue;seen.add(key);
    const meta=info.extmetadata||{},nonfree=/true/i.test(meta.NonFree?.value||"")||!/commons\.wikimedia\.org/.test(info.descriptionurl||"");
@@ -644,6 +661,8 @@ async function searchImages(query){
   if(!/jewish christian|judeocristian|cristianos judios/.test(names))identity=null;
  }
  const topic=window.VitruviaDiscovery?.plan(q,identity||{})||{kind:"topic",subject:identity?.canonical||q,aliases:distinct([q,identity?.canonical]),queries:[q]};
+ if(identity?.kind==="person"||identity?.instanceOf?.includes("Q5"))topic.kind="person";
+ if(identity?.commonsCategory)topic.commonsIdentityCategory=identity.commonsCategory;
  if(earlyJewishChristianity){
   topic.kind="topic";topic.intent="overview";topic.ancient=false;topic.historical=true;
   topic.subject="Jewish Christianity";
