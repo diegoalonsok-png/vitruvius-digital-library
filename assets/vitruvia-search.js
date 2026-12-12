@@ -4,8 +4,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
 let cataloguePromise=null;
-function ensureCatalogue(){return cataloguePromise ||= load()}
-const S={mode:"all",lang:"en",theme:"dark",works:[],pages:[],witnesses:[],editions:[],passages:null,passagePromise:null,searchId:0,ready:false,privateMode:false,visibleResultCount:60,people:[],historical:[],academicRecords:[],currentAuthorities:[]};
+const S={mode:"all",lang:"es",theme:"dark",works:[],pages:[],witnesses:[],editions:[],passages:null,passagePromise:null,searchId:0,ready:false,privateMode:false,visibleResultCount:60,people:[],historical:[],academicRecords:[],currentAuthorities:[]};
 const lex={
  arquitectura:"architectura architecture arquitectura architecturae edificios aedificia edificaciones construcción building architettura",
  historia:"historia history historique histoire historien history historical roman romain antiguo ancient antigüedad antiquity",
@@ -38,9 +37,9 @@ const localUrl=/^(?:[a-z0-9/_-]+\.html(?:\?[^#]*)?(?:#[a-z0-9=&_-]+)?|documents\
 function anchor(text,url){const a=node("a",null,text);if(!url)return null;const external=/^https:\/\//i.test(url);
  if(!external&&!localUrl.test(url))return null;a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer"}return a}
 const I18N={
- es:{lead:"Vitruvia es un buscador universal con orientación académica. Puedes investigar cualquier persona, obra, lugar o tema; combina enciclopedias, fuentes institucionales, bibliografía, documentos e imágenes con procedencia identificable.",placeholder:"Pregunta sobre cualquier tema, obra, autor o concepto…",submit:"Buscar",modes:["◎ Todo","Biblioteca","Catálogos","Internet y academia","⌁ Conceptos"],explain:["Busca en la biblioteca, el índice propio y fuentes académicas verificables.","Consulta libros, manuscritos, pasajes en latín y traducciones de la Biblioteca Vitruviana.","Busca en catálogos abiertos y fuentes bibliográficas independientes.","Busca en catálogos, museos, Wikidata y registros académicos. Para la web general ofrecemos enlaces de búsqueda directa.","Relacioná términos, sinónimos y lenguas en los documentos internos; no se afirma utilizar IA generativa."],heading:"Resultados documentados",idle:"Consulta la biblioteca y las enciclopedias",waiting:"Consultando fuentes verificables…",none:"No se obtuvieron resultados comprobados; puedes usar las búsquedas institucionales directas.",book:"LIBRO DEL CATÁLOGO",edition:"EDICIÓN HISTÓRICA",preface:"PREFACIO · DE ARCHITECTURA",passage:"TEXTO · LOCUS",section:"DOCUMENTO DEL SITIO",wikipedia:"ENCICLOPEDIA · WIKIPEDIA",wikidata:"DATOS · WIKIDATA",openlibrary:"CATÁLOGO · OPEN LIBRARY",museum:"ARTE · THE MET",article:"ARTÍCULO CIENTÍFICO",googlebook:"LIBRO · GOOGLE BOOKS",read:"Leer en la biblioteca",document:"Abrir documento",source:"Consultar fuente",pdf:"Leer PDF",unpublished:"Ficha en preparación · lector no disponible",synthesis:"Síntesis de resultados documentados",detail:"Selección de fragmentos recuperados; verifica las afirmaciones en cada fuente. No es una respuesta generativa de IA.",external:"Búsquedas adicionales en fuentes reconocidas",searching:"La búsqueda continúa en fuentes externas…"},
- en:{lead:"Vitruvia is a universal search tool with an academic focus. Explore people, books, places and any topic through encyclopedias, institutional sources, scholarly records, documents and source-linked images.",placeholder:"Search any topic, author, book or concept…",submit:"Search",modes:["◎ All","Library","Catalogs","Web & research","⌁ Concepts"],explain:["Search this library, the independent index and verifiable scholarly sources.","Search books, manuscripts, Latin passages and translations in this library.","Search independent open catalogs and bibliographic sources.","Explore open catalogs, museum records, Wikidata and scholarly sources; use direct links for the wider web.","Explore related terms and languages in local documents; this is not generative AI."],heading:"Documented results",idle:"Explore library and encyclopedias",waiting:"Searching verifiable sources…",none:"No confirmed results; use the direct institutional searches.",book:"CATALOG BOOK",edition:"HISTORICAL EDITION",preface:"PREFACE · DE ARCHITECTURA",passage:"TEXT · LOCUS",section:"SITE DOCUMENT",wikipedia:"ENCYCLOPEDIA · WIKIPEDIA",wikidata:"DATA · WIKIDATA",openlibrary:"CATALOG · OPEN LIBRARY",museum:"ART · THE MET",article:"RESEARCH ARTICLE",googlebook:"BOOK · GOOGLE BOOKS",read:"Read in library",document:"Open document",source:"View original",pdf:"Read PDF",unpublished:"Catalog entry pending · no reader",synthesis:"Source-based synthesis",detail:"Selected excerpts from retrieved documents; verify claims at the source. Not generative AI.",external:"Additional reputable sources",searching:"External sources are still loading…"},
- fr:{lead:"Vitruvia est un moteur de recherche universel à vocation académique. Explorez les personnes, œuvres, lieux et sujets grâce aux encyclopédies, institutions, références scientifiques, documents et images sourcées.",placeholder:"Chercher n’importe quel sujet, auteur ou ouvrage…",submit:"Rechercher",modes:["◎ Tout","Bibliothèque","Catalogues","Web et recherche","⌁ Concepts"],explain:["Rechercher dans cette bibliothèque, l’index indépendant et les sources académiques vérifiables.","Explorer les livres, manuscrits, passages latins et traductions de la bibliothèque.","Consulter les catalogues ouverts et les sources bibliographiques indépendantes.","Explorer les catalogues ouverts, musées, Wikidata et références scientifiques ; liens directs pour le web général.","Relier les termes et synonymes des documents internes ; ce service n’est pas une IA générative."],heading:"Résultats documentés",idle:"Explorer les fonds",waiting:"Interrogation des sources vérifiables…",none:"Aucun résultat confirmé ; utiliser les recherches institutionnelles directes.",book:"LIVRE DU CATALOGUE",edition:"ÉDITION HISTORIQUE",preface:"PRÉFACE · DE ARCHITECTURA",passage:"TEXTE · LOCUS",section:"DOCUMENT DU SITE",wikipedia:"ENCYCLOPÉDIE · WIKIPÉDIA",wikidata:"DONNÉES · WIKIDATA",openlibrary:"CATALOGUE · OPEN LIBRARY",museum:"ART · THE MET",article:"ARTICLE SCIENTIFIQUE",googlebook:"LIVRE · GOOGLE BOOKS",read:"Lire dans la bibliothèque",document:"Ouvrir document",source:"Voir la source",pdf:"Lire PDF",unpublished:"Notice en attente · pas de lecteur",synthesis:"Synthèse sourcée",detail:"Extraits récupérés ; vérifier les sources. Ce n'est pas une IA générative.",external:"Autres références de qualité",searching:"Interrogation des sources externes en cours…"}
+ es:{lead:"Vitruvia es un buscador universal con orientación académica. Puedes investigar cualquier persona, obra, lugar o tema; combina enciclopedias, fuentes institucionales, bibliografía, documentos e imágenes con procedencia identificable.",placeholder:"Pregunta sobre cualquier tema, obra, autor o concepto…",submit:"Buscar",modes:["◎ Todo","Biblioteca","Wikipedia","Internet y academia","⌁ Conceptos"],explain:["Busca en la biblioteca, Wikipedia y fuentes de Internet verificables, sin salir de Vitruvia cuando existe una API pública.","Consulta libros, manuscritos, pasajes en latín y traducciones de la Biblioteca Vitruviana.","Resultados de Wikipedia en el idioma elegido y en inglés como referencia complementaria.","Busca en catálogos, museos, Wikidata y registros académicos. Para la web general ofrecemos enlaces de búsqueda directa.","Relacioná términos, sinónimos y lenguas en los documentos internos; no se afirma utilizar IA generativa."],heading:"Resultados documentados",idle:"Consulta la biblioteca y las enciclopedias",waiting:"Consultando fuentes verificables…",none:"No se obtuvieron resultados comprobados; puedes usar las búsquedas institucionales directas.",book:"LIBRO DEL CATÁLOGO",edition:"EDICIÓN HISTÓRICA",preface:"PREFACIO · DE ARCHITECTURA",passage:"TEXTO · LOCUS",section:"DOCUMENTO DEL SITIO",wikipedia:"ENCICLOPEDIA · WIKIPEDIA",wikidata:"DATOS · WIKIDATA",openlibrary:"CATÁLOGO · OPEN LIBRARY",museum:"ARTE · THE MET",article:"ARTÍCULO CIENTÍFICO",googlebook:"LIBRO · GOOGLE BOOKS",read:"Leer en la biblioteca",document:"Abrir documento",source:"Consultar fuente",pdf:"Leer PDF",unpublished:"Ficha en preparación · lector no disponible",synthesis:"Síntesis de resultados documentados",detail:"Selección de fragmentos recuperados; verifica las afirmaciones en cada fuente. No es una respuesta generativa de IA.",external:"Búsquedas adicionales en fuentes reconocidas",searching:"La búsqueda continúa en fuentes externas…"},
+ en:{lead:"Vitruvia is a universal search tool with an academic focus. Explore people, books, places and any topic through encyclopedias, institutional sources, scholarly records, documents and source-linked images.",placeholder:"Search any topic, author, book or concept…",submit:"Search",modes:["◎ All","Library","Wikipedia","Web & research","⌁ Concepts"],explain:["Search this library, Wikipedia and verifiable web sources in one place when public APIs allow it.","Search books, manuscripts, Latin passages and translations in this library.","Search Wikipedia in your selected language, plus English results when useful.","Explore open catalogs, museum records, Wikidata and scholarly sources; use direct links for the wider web.","Explore related terms and languages in local documents; this is not generative AI."],heading:"Documented results",idle:"Explore library and encyclopedias",waiting:"Searching verifiable sources…",none:"No confirmed results; use the direct institutional searches.",book:"CATALOG BOOK",edition:"HISTORICAL EDITION",preface:"PREFACE · DE ARCHITECTURA",passage:"TEXT · LOCUS",section:"SITE DOCUMENT",wikipedia:"ENCYCLOPEDIA · WIKIPEDIA",wikidata:"DATA · WIKIDATA",openlibrary:"CATALOG · OPEN LIBRARY",museum:"ART · THE MET",article:"RESEARCH ARTICLE",googlebook:"BOOK · GOOGLE BOOKS",read:"Read in library",document:"Open document",source:"View original",pdf:"Read PDF",unpublished:"Catalog entry pending · no reader",synthesis:"Source-based synthesis",detail:"Selected excerpts from retrieved documents; verify claims at the source. Not generative AI.",external:"Additional reputable sources",searching:"External sources are still loading…"},
+ fr:{lead:"Vitruvia est un moteur de recherche universel à vocation académique. Explorez les personnes, œuvres, lieux et sujets grâce aux encyclopédies, institutions, références scientifiques, documents et images sourcées.",placeholder:"Chercher n’importe quel sujet, auteur ou ouvrage…",submit:"Rechercher",modes:["◎ Tout","Bibliothèque","Wikipédia","Web et recherche","⌁ Concepts"],explain:["Rechercher dans cette bibliothèque, Wikipédia et les sources web vérifiables disposant d’API ouvertes.","Explorer les livres, manuscrits, passages latins et traductions de la bibliothèque.","Consulter Wikipédia dans la langue choisie et, en complément, en anglais.","Explorer les catalogues ouverts, musées, Wikidata et références scientifiques ; liens directs pour le web général.","Relier les termes et synonymes des documents internes ; ce service n’est pas une IA générative."],heading:"Résultats documentés",idle:"Explorer les fonds",waiting:"Interrogation des sources vérifiables…",none:"Aucun résultat confirmé ; utiliser les recherches institutionnelles directes.",book:"LIVRE DU CATALOGUE",edition:"ÉDITION HISTORIQUE",preface:"PRÉFACE · DE ARCHITECTURA",passage:"TEXTE · LOCUS",section:"DOCUMENT DU SITE",wikipedia:"ENCYCLOPÉDIE · WIKIPÉDIA",wikidata:"DONNÉES · WIKIDATA",openlibrary:"CATALOGUE · OPEN LIBRARY",museum:"ART · THE MET",article:"ARTICLE SCIENTIFIQUE",googlebook:"LIVRE · GOOGLE BOOKS",read:"Lire dans la bibliothèque",document:"Ouvrir document",source:"Voir la source",pdf:"Lire PDF",unpublished:"Notice en attente · pas de lecteur",synthesis:"Synthèse sourcée",detail:"Extraits récupérés ; vérifier les sources. Ce n'est pas une IA générative.",external:"Autres références de qualité",searching:"Interrogation des sources externes en cours…"}
 };
 const UI_TEXT={"es":{"navLibrary":"Biblioteca Vitruviana","navAuthors":"Autores y libros","navCodices":"Códices","navMethod":"Método académico","otherAI":"CONSULTAR OTRAS IA","explore":"Explorar","universities":"UNIVERSIDADES","research":"INVESTIGACIÓN","academicHint":"Cada botón busca el término escrito arriba dentro del dominio académico seleccionado.","metricWorks":"fichas de obras","metricPages":"secciones documentadas","metricImages":"imágenes del Codex H","metricRead":"lecturas disponibles","headingIdle":"Consultar la biblioteca","print":"Imprimir / PDF","email":"Correo","copy":"Copiar enlace","sourcesMethod":"Fuentes y método","sidebarIntro":"Los resultados internos enlazan a documentos del repositorio y distinguen los títulos disponibles de las fichas pendientes. Los resultados externos se abren en sus instituciones de origen.","sideGraeco":"Biblioteca griega y latina ↗","sideReader":"Lector latino y traducciones ↗","sideCodex":"Galería Codex H ↗","sideBib":"Bibliografía académica ↗","sidePhilology":"Criterio filológico ↗","sidebarCaveat":"No se inventan traducciones. La búsqueda conceptual utiliza relaciones temáticas y recuperación textual; no es un chatbot generativo. El contenido de los PDF escaneados sin OCR sigue requiriendo lectura de facsímiles.","footerDesc":"Biblioteca digital abierta para las ciencias, las artes y las humanidades. Búsqueda documental con fuentes identificadas.","footerAuthors":"Autores y obras clásicas","footerCodices":"Índice de códices","footerBib":"Bibliografía","footerCite":"Cómo citar","footerLegal":"© 2026 Diego A. Kurilo · Todos los derechos reservados sobre los contenidos originales y el diseño editorial. Las fuentes externas conservan sus propias licencias.","footerMain":"Biblioteca principal"},"en":{"navLibrary":"Vitruvian Library","navAuthors":"Authors and books","navCodices":"Codices","navMethod":"Scholarly methodology","otherAI":"OTHER AI SERVICES","explore":"Explore","universities":"UNIVERSITIES","research":"RESEARCH","academicHint":"Each button searches the selected academic domain for your query.","metricWorks":"work records","metricPages":"documented sections","metricImages":"Codex H images","metricRead":"readable works","headingIdle":"Explore the library","print":"Print / PDF","email":"Email","copy":"Copy link","sourcesMethod":"Sources and method","sidebarIntro":"Local results link to repository documents, distinguishing available texts from pending records. External results open on the source institution's site.","sideGraeco":"Greek and Latin library ↗","sideReader":"Latin reader and translations ↗","sideCodex":"Codex H gallery ↗","sideBib":"Scholarly bibliography ↗","sidePhilology":"Philological criteria ↗","sidebarCaveat":"No translations are invented. Conceptual search uses related terms and text retrieval; it is not a generative chatbot. Scanned PDFs without OCR still require reading facsimiles.","footerDesc":"Open digital library for science, arts and humanities. Documentary research with identified sources.","footerAuthors":"Classical authors and works","footerCodices":"Codex index","footerBib":"Bibliography","footerCite":"How to cite","footerLegal":"© 2026 Diego A. Kurilo · All rights reserved for original content and editorial design. External sources retain their own licenses.","footerMain":"Main library"},"fr":{"navLibrary":"Bibliothèque vitruvienne","navAuthors":"Auteurs et livres","navCodices":"Codex","navMethod":"Méthode académique","otherAI":"AUTRES IA","explore":"Explorer","universities":"UNIVERSITÉS","research":"RECHERCHE","academicHint":"Chaque bouton recherche dans le domaine académique sélectionné.","metricWorks":"notices d’œuvres","metricPages":"sections documentées","metricImages":"images du Codex H","metricRead":"œuvres consultables","headingIdle":"Consulter la bibliothèque","print":"Imprimer / PDF","email":"Courriel","copy":"Copier le lien","sourcesMethod":"Sources et méthode","sidebarIntro":"Les résultats locaux renvoient aux documents du dépôt et distinguent les textes accessibles des notices en attente. Les résultats externes s’ouvrent sur le site de leur institution.","sideGraeco":"Bibliothèque grecque et latine ↗","sideReader":"Lecteur latin et traductions ↗","sideCodex":"Galerie Codex H ↗","sideBib":"Bibliographie académique ↗","sidePhilology":"Critères philologiques ↗","sidebarCaveat":"Aucune traduction n’est inventée. La recherche conceptuelle relie des termes et retrouve des textes ; ce n’est pas un agent génératif. Les PDF numérisés sans OCR nécessitent la lecture des fac-similés.","footerDesc":"Bibliothèque numérique ouverte pour les sciences, les arts et les humanités. Recherche documentaire avec sources identifiées.","footerAuthors":"Auteurs et œuvres classiques","footerCodices":"Index des codex","footerBib":"Bibliographie","footerCite":"Comment citer","footerLegal":"© 2026 Diego A. Kurilo · Tous droits réservés sur les contenus originaux et la conception éditoriale. Les sources externes conservent leurs licences.","footerMain":"Bibliothèque principale"}};
 const RESULT_TEXT={"es":{"encyclopedia":"Enciclopedia, biografía y contexto","semantic":"IA semántica · fragmentos documentales","universities":"Universidades y centros de investigación","manuscripts":"Códices conservados · orden por antigüedad","apparatus":"Aparato crítico · ediciones de Diego Kurilo (V514 · V554 · V297)","fragments":"Papiros y fragmentos antiguos","editions":"Ediciones y traducciones · orden cronológico","scholars":"Investigadores y estudios fundamentales","library":"Obras y pasajes de la Biblioteca Vitruviana","external-texts":"Textos digitalizados · Wikisource","research":"Investigación, bibliografía y catálogos externos","matching":"coincidencias","visible":"visibles","sourceNote":"Los enlaces de búsqueda externa no son resultados verificados ni textos recuperados íntegramente."},"en":{"encyclopedia":"Encyclopedia, biography and context","semantic":"Semantic AI · documentary passages","universities":"Universities and research centers","manuscripts":"Surviving codices · earliest indexed first","apparatus":"Critical apparatus · Diego Kurilo editions (V514 · V554 · V297)","fragments":"Ancient papyri and fragments","editions":"Editions and translations · chronological","scholars":"Scholars and key studies","library":"Works and passages in the Vitruvian Library","external-texts":"Digitized texts · Wikisource","research":"Research, bibliography and external catalogues","matching":"matches","visible":"shown","sourceNote":"External search links are not verified results or fully retrieved texts."},"fr":{"encyclopedia":"Encyclopédie, biographies et contexte","semantic":"IA sémantique · extraits documentés","universities":"Universités et centres de recherche","manuscripts":"Codex conservés · par ancienneté","apparatus":"Apparat critique · éditions de Diego Kurilo (V514 · V554 · V297)","fragments":"Papyrus et fragments anciens","editions":"Éditions et traductions · chronologie","scholars":"Chercheurs et études fondamentales","library":"Œuvres et passages de la Bibliothèque vitruvienne","external-texts":"Textes numérisés · Wikisource","research":"Recherche, bibliographie et catalogues externes","matching":"résultats","visible":"affichés","sourceNote":"Les liens de recherche externe ne sont pas des résultats vérifiés ou des textes intégraux."}};
@@ -1688,7 +1687,7 @@ function display(rows,query,phase){
      section.setAttribute("data-result-group",group);list.append(section);lastGroup=group;
     }
    }
-
+  
    const card=cardFor(r);card.dataset.rank=String(ordered.indexOf(r));
    list.append(card)
   }
@@ -1846,105 +1845,9 @@ function renderFastLexicon(entry,query,id){
  window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query,originalQuery:query,lexical:true,fastLocal:true}}));
  window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));
 }
-// Web questions use a single cancellable request. Exact references, reading
-// commands and deliberate library searches keep their documentary pipeline.
-function useWeb(q){
- if(S.mode==="external")return true;
- if(!["all","ai"].includes(S.mode)||S.expandedFor===q||$("ai-method")?.value==="neural")return false;
- const s=q.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
- if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)||/^(?:[ivx]+|\d+)[.,:/]\d+/i.test(s))return false;
- if(/^(?:leer|abrir|read|open|lire|mostrar el texto|traducir|translate)\b/.test(s))return false;
- if(/\b(?:codex|codices?|codic[ei]s?|harley|harleianus|locus|loci|prefacio|prologo|praefatio|preface|capitulo|chapter|pasaje|passage|manuscri\w*|lemma|lema|lexicon|kwic|cotejo|aparato critico|etimologia|etymology|declinacion|krohn|cesariano|firmitas|utilitas|venustas|symmetria)\b/.test(s))return false;
- if(/\b(?:libro|book|livre|liber)\s+([ivx]+|\d+)\b/.test(s)||/\bde architectura\b.*\d/.test(s))return false;
- if(/^(?:de architectura|vitruvio|vitruvius|vitruve|marco vitruvio polion|marcus vitruvius pollio)$/.test(s))return false;
- return true;
-}
-function resetWeb(){
- document.body.classList.remove("vr-web");
- const box=$("web-answer");if(box){box.hidden=true;box.replaceChildren()}
-}
-async function quickWeb(query,original,id,signal){
- const L=(en,es,fr)=>S.lang==="es"?es:S.lang==="fr"?fr:en;
- const box=$("web-answer"),state=$("result-state");
- window.dispatchEvent(new Event("vitruvia:clear"));
- document.body.classList.add("vitruvia-reading","vr-web");document.body.classList.remove("vr-direct-reading");
- $("clear-search").hidden=false;$("clear-all").hidden=false;
- $("result-list").replaceChildren();$("result-list").setAttribute("aria-busy","false");
- $("search-suggestions").hidden=true;
- history.replaceState(null,"",S.privateMode?location.pathname:location.pathname+"?"+new URLSearchParams({q:original,mode:S.mode}));
- box.hidden=false;box.setAttribute("aria-busy","true");
- const caption=node("div","web-caption",L("Searching the web…","Buscando en Internet…","Recherche sur le Web…"));
- const expand=node("button","web-expand",L("Search the library and scholarly sources","Ampliar en la biblioteca y fuentes académicas","Consulter la bibliothèque et les sources savantes"));
- expand.type="button";expand.onclick=()=>{if(S.mode==="external")mode("all");S.expandedFor=$("query").value.trim();void search()};
- box.replaceChildren(caption,expand);
- state.dataset.searchId=String(id);state.dataset.searchQuery=query;
- delete state.dataset.firstResultMs;delete state.dataset.completeMs;
- window.VitruviaSearchSnapshot={query,rows:[],searchId:id,complete:false};
- const ctrl=new AbortController(),abort=()=>ctrl.abort(),timer=setTimeout(abort,5600);
- signal.addEventListener("abort",abort,{once:true});
- const valid=()=>id===S.searchId&&!signal.aborted;
- let rows=[];
- try{
-  const res=await fetch("/api/web-search",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
-   body:JSON.stringify({q:query,lang:S.lang}),credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"});
-  if(!res.ok)throw Error("web search unavailable");
-  const data=await res.json();if(!valid())return;
-  rows=data.results.slice(0,24).flatMap(x=>{
-   try{
-    const u=new URL(x.url);
-    if(!/^https?:$/.test(u.protocol)||u.username||u.password)return [];
-    return [{type:"web",link:u.href,title:String(x.title),excerpt:String(x.content||""),source:u.hostname.replace(/^www\./,"")}];
-   }catch{return []}
-  });
-  const link=(r,label)=>{const a=node("a",null,label);a.href=r.link;a.target="_blank";a.rel="noopener noreferrer";a.referrerPolicy="no-referrer";return a};
-  const content=document.createDocumentFragment();
-  const answer=node("div","web-summary");
-  for(const a of (data.answer||[]).slice(0,2)){
-   const i=rows.findIndex(r=>r.link===a.url&&a.text&&r.excerpt.includes(a.text));if(i<0)continue;
-   const p=node("p",null,a.text+" ");p.append(link(rows[i],"["+(i+1)+"] "+rows[i].source));answer.append(p);
-  }
-  if(answer.childElementCount){
-   answer.prepend(node("h2",null,L("Answer from sources","Respuesta de las fuentes","Réponse tirée des sources")));
-   answer.append(node("small",null,L("Selected excerpts","Fragmentos seleccionados","Extraits sélectionnés")));content.append(answer);
-  }
-  const ms=Math.round(performance.now()-S.searchStarted),sites=new Set(rows.map(r=>r.source));
-  caption.textContent=rows.length?(data.scope==="web"?"Web":L("Site index","Índice de sitios","Index des sites"))+" · "+rows.length+
-   L(" results"," resultados"," résultats")+" · "+sites.size+L(" sites"," sitios"," sites")+" · "+(ms/1000).toFixed(2)+" s":
-   L("No close matches. Try fewer words or broaden the search.","Sin resultados cercanos. Probá con menos palabras o ampliá la búsqueda.","Aucun résultat proche. Essayez moins de mots ou élargissez la recherche.");
-  if(rows.length){state.dataset.firstResultMs=String(ms);S.firstResultAt=ms}
-  for(const [i,r] of rows.entries()){
-   const card=node("article","web-result");
-   card.append(node("small",null,"["+(i+1)+"] "+r.source),link(r,r.title));
-   if(r.excerpt)card.append(node("p",null,r.excerpt));content.append(card);
-  }
-  box.append(content);
- }catch{
-  if(valid())caption.textContent=L("Web search is unavailable. Try the library below.","La web no respondió. Podés ampliar la búsqueda en la biblioteca.","Web indisponible. Consultez la bibliothèque.");
- }finally{
-  clearTimeout(timer);signal.removeEventListener("abort",abort);
-  if(valid()){
-   box.setAttribute("aria-busy","false");state.dataset.completeMs=String(Math.round(performance.now()-S.searchStarted));
-   state.textContent=caption.textContent;S.searchComplete=true;
-   window.VitruviaSearchSnapshot={query,rows,searchId:id,complete:true,web:true};
-  }
- }
-}
-
 let conversationState={subject:""};
-function search(){
- const promise=searchImpl(),id=S.searchId;
- return promise.catch(error=>{
-  if(id!==S.searchId||S.searchController?.signal.aborted)return;
-  S.searchComplete=true;
-  const state=$("result-state"),list=$("result-list");
-  if(state)state.textContent=S.lang==="en"?"Some search sources failed. Please retry.":S.lang==="fr"?"Certaines sources ont échoué. Réessayez.":"Algunas fuentes no respondieron. Volvé a intentar.";
-  if(list)list.setAttribute("aria-busy","false");
-  console.warn("Vitruvia search failed",error);
- });
-}
-async function searchImpl(){
+async function search(){
  let q=$("query").value.trim();S.searchController?.abort();S.searchController=new AbortController();const searchSignal=S.searchController.signal;const later=task=>window.VitruviaData?window.VitruviaData.defer(task,{signal:searchSignal,delay:45}):Promise.resolve().then(task);S.searchStarted=performance.now();S.firstResultAt=null;S.searchComplete=false;S.cardCache=new Map();S.identifiedSubject=null;const id=++S.searchId;S.visibleResultCount=60;S.facet="";if(!q)return;
- resetWeb();
  const originalQuery=q;
  const planner=window.VitruviaQuestionIntent;
  const turn=planner?.conversationTurn?.(q,conversationState,window.VitruviaUnderstand?.parseQuestion)||{query:q,subject:"",followup:false,requiresContext:false};
@@ -1965,15 +1868,6 @@ async function searchImpl(){
   window.VitruviaSearchSnapshot=snapshot;
   window.dispatchEvent(new CustomEvent("vitruvia:search",{detail:{query:q,originalQuery,semanticQuestion:{kind:"missing-context",subject:q,question:q}}}));
   window.dispatchEvent(new CustomEvent("vitruvia:results",{detail:snapshot}));return;
- }
- if(useWeb(originalQuery))return quickWeb(follow?q:originalQuery,originalQuery,id,searchSignal);
- // Secondary documentary tools are only needed after an explicit academic request.
- window.VitruviaSearchSnapshot=null;
- void ensureCatalogue();
- if(window.VitruviaFeatures){
-  $("result-state").textContent=T().waiting;
-  await window.VitruviaFeatures.load("documentary").catch(()=>{});
-  if(id!==S.searchId||searchSignal.aborted)return;
  }
  const compoundQuestion=window.VitruviaClassicalResearch?.plan(q);
  const lexicalQuestion=compoundQuestion||window.VitruviaSemanticAnswers?.lexicalPlan(q);
@@ -2344,18 +2238,12 @@ async function searchImpl(){
   if(engine)pending.push(engine.query(q,{concept,language:S.lang,primaryOnly:!expanded}).then(value=>({name:intent?.preface?"Prefacios y prólogos de Vitruvio":"Loci, léxico y códices",rows:value.rows||[],warnings:value.warnings||[]})).catch(e=>({name:"Índice documental no disponible",rows:[],warnings:[e.message]})));
   else pending.push(passages().then(ps=>({name:"Corpus de Vitruvio",rows:livePassages(ps,q,concept)})).catch(e=>({name:"Corpus no disponible: "+e.message,rows:[]})));
  }
- // Independent scholarly retrieval: do not use Wikipedia as a search engine.
- if((academicEnabled||wikiEnabled)&&!exactLocusRequest){
-  const candidate=person?person.name:generalQuery;
-  if(!academicEnabled)for(const [name,provider] of [["Crossref",crossref],["Open Library",openLibrary]]){
-   pending.push(provider(candidate).then(rows=>({name,rows})).catch(e=>({name:name+" unavailable",rows:[],warnings:[String(e.message||e)]})));
-  }
-  if(questionPlan?.queries?.length)for(const term of questionPlan.queries.slice(0,3)){
-   pending.push(crossref(term).then(rows=>({name:"Comparative evidence · "+term,rows:rows.slice(0,3)})).catch(()=>({name:"Comparative evidence unavailable",rows:[]})));
-  }
-
+ if(wikiEnabled){
+  if(questionPlan?.queries?.length)for(const candidate of questionPlan.queries.slice(0,3))pending.push(wiki(candidate,S.lang).then(rows=>({name:'Comparative evidence · '+candidate,rows:rows.slice(0,3)})).catch(()=>({name:'Comparative evidence unavailable',rows:[]})));
+  /* Wikipedia is queried even for precise codex/locus searches in All mode. */
+  pending.push((expanded?wiki(person?person.name:generalQuery,S.lang):Promise.resolve(earlyIdentity).then(identity=>identity?[]:wiki(generalQuery,S.lang))).then(rows=>({name:person?"Biografía · Wikipedia":"Wikipedia",rows})).catch(e=>({name:"Wikipedia sin respuesta: "+e.message,rows:[]})));
+  if(expanded&&S.lang!=="en")pending.push(wiki(person?person.name:generalQuery,"en").then(rows=>({name:"Wikipedia EN",rows})).catch(e=>({name:"Wikipedia EN sin respuesta: "+e.message,rows:[]})));
  }
-
  if(expanded&&academicEnabled){
   // Pick sources by subject: an art name should not wait on biomedical APIs.
   const route=window.VitruviaWebRouting?.plan(q,S.identifiedSubject)||{providers:["wikidata","crossref","openAlex","openLibrary"]};
@@ -2434,12 +2322,12 @@ async function searchImpl(){
   // in private mode or on data-saving connections. Exact fast lexical and
   // reading routes are handled above.
   const explicitE5=$("ai-method")?.value==="neural";
-
-  if(["all","ai"].includes(mode)&&explicitE5&&mode!=="ai"&&!searchSignal.aborted){
+  const autoE5=!S.privateMode&&!navigator.connection?.saveData&&(mode==="ai"||!!questionPlan||!!semanticQuestion||originalQuery.trim().split(/\s+/).length>=3);
+  if(["all","ai"].includes(mode)&&(explicitE5||autoE5)&&!(mode==="ai"&&explicitE5)&&!searchSignal.aborted){
    timingState.dataset.e5="pending";
    void (async()=>{
     try{
-     const refined=await refineAcademicResults(follow?turn.query:contextualRetrieval!==q?contextualRetrieval:originalQuery,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal,{budget:32});
+     const refined=await refineAcademicResults(follow?turn.query:contextualRetrieval!==q?contextualRetrieval:originalQuery,window.VitruviaSearchSnapshot?.academicRows||rows,searchSignal,{budget:explicitE5?32:16});
      if(id!==S.searchId||searchSignal.aborted)return;
      timingState.dataset.e5=refined?.size?"ran":"fallback";
      timingState.dataset.e5CompleteMs=String(Math.round(performance.now()-S.searchStarted));
@@ -2477,7 +2365,7 @@ function language(lang){S.lang=I18N[lang]?lang:"es";document.documentElement.lan
  theme(S.theme);
  document.dispatchEvent(new CustomEvent("vitruvius:language-changed",{detail:{language:S.lang,origin:"vitruvia"}}));
 }
-function mode(m){S.expandedFor="";S.mode=["all","site","wiki","external","concept","ai"].includes(m)?m:"all";
+function mode(m){S.mode=["all","site","wiki","external","concept","ai"].includes(m)?m:"all";
  document.body.classList.toggle("vitruvia-ai-active",["all","ai"].includes(S.mode));
  {const status=document.getElementById("ai-status");if(status)status.hidden=true;}
  document.querySelectorAll("button.tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
@@ -2663,7 +2551,7 @@ function setupAutocomplete(){
   pv.append(node("p","sp-source",T3("Fuente: Wikidata y Wikipedia","Source: Wikidata and Wikipedia","Source : Wikidata et Wikipédia")));
  }
  async function fetchRemote(){
-  const raw=input.value.trim(),me=++serial;if(raw.length<2||!U()||S.privateMode||useWeb(raw))return;
+  const raw=input.value.trim(),me=++serial;if(raw.length<2||!U())return;
   const r=await U().suggest(raw,S.lang).catch(()=>null);if(me!==serial||input.value.trim()!==raw)return;
   remote=r||{entities:[],completions:[]};remoteFor=raw;if(document.activeElement===input)build();
  }
@@ -2671,12 +2559,8 @@ function setupAutocomplete(){
   const selected=options[index],historic=selected.dataset.historical;
   if(historic){const person=S.people.find(x=>x.id===historic);if(person)previewHistorical(person)}
   const id=selected.dataset.entity;if(id){const e=remote.entities.find(x=>x.id===id);if(e)preview(e)}}else input.removeAttribute("aria-activedescendant")};
- input.addEventListener("input",()=>{
-  S.expandedFor="";clearTimeout(timer);
-  if(useWeb(input.value)){serial++;hide();return}
-  build();if(!S.privateMode)timer=setTimeout(fetchRemote,350);
- });
- input.addEventListener("focus",()=>{if(input.value.trim().length>=2&&!useWeb(input.value)){build();if(!S.privateMode&&remoteFor!==input.value.trim())fetchRemote()}});
+ input.addEventListener("input",()=>{build();clearTimeout(timer);timer=setTimeout(fetchRemote,230)});
+ input.addEventListener("focus",()=>{if(input.value.trim().length>=2){build();if(remoteFor!==input.value.trim())fetchRemote()}});
  input.addEventListener("keydown",e=>{
   if(menu.hidden)return;
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!options.length)return;e.preventDefault();index=(index+(e.key==="ArrowDown"?1:-1)+options.length)%options.length;paint()}
@@ -2684,7 +2568,7 @@ function setupAutocomplete(){
   else if(e.key==="Enter"&&index>=0){e.preventDefault();options[index].click()}
  });
  document.addEventListener("pointerdown",e=>{if(!menu.contains(e.target)&&e.target!==input)hide()});
- $("search-form").addEventListener("submit",()=>{clearTimeout(timer);serial++;hide()});
+ $("search-form").addEventListener("submit",hide);
 }
 setupAutocomplete();
 
@@ -2695,7 +2579,6 @@ function updateClearControl(){
  clearControl.hidden=empty;clearAll.hidden=empty;
 }
 function clearSearch(options){
- resetWeb();
  conversationState={subject:""};S.questionTopics=[];
  document.body.classList.remove("vr-fast-local");
  S.expandedFor="";
@@ -2751,8 +2634,29 @@ const initialQuery=params.get("q")||"";
 if(initialQuery)$("query").value=initialQuery;
 const bootSearchId=S.searchId;
 paintMetricSnapshot();
-// General web searches do not need the full bibliographic catalogues.
+/* Arranque del catálogo sin bloquear el primer pintado.
+   Una consulta enlazada (?q=) necesita los índices ya: se piden en el acto.
+   Si no, se espera a que el navegador quede libre —con tope de 1,5 s— o a la
+   primera señal de que el lector va a buscar, lo que ocurra antes. El contrato
+   de eventos no cambia: `vitruvia:catalogue-core` sigue emitiéndose igual,
+   sólo un instante más tarde. */
+function bootCatalogue(){
+ if(initialQuery&&!window.VitruviaFastLexicon?.lookup(initialQuery))return load();
+ return new Promise(resolve=>{
+  let started=false;
+  const begin=()=>{if(started)return;started=true;resolve(load())};
+  const field=$("query");
+  for(const event of ["focus","pointerdown","keydown"])field?.addEventListener(event,begin,{once:true,passive:true});
+  for(const event of ["pointerdown","keydown","wheel","touchstart"])window.addEventListener(event,begin,{once:true,passive:true});
+  if(typeof requestIdleCallback==="function")requestIdleCallback(begin,{timeout:1500});
+  else setTimeout(begin,1200);
+ });
+}
+cataloguePromise=bootCatalogue();
+// A linked query must identify the subject immediately, while heavy local
+// holdings load independently. search() will reconcile those indices later.
 if(initialQuery&&S.searchId===bootSearchId&&$("query").value.trim()===initialQuery)void search();
+cataloguePromise.catch(e=>{console.error("Catálogo no disponible:",e)});
 window.addEventListener("popstate",()=>{
  const p=new URLSearchParams(location.search);
  mode(p.get("mode")||"all");
