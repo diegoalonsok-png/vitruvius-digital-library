@@ -34,3 +34,14 @@ test("album tracks remain in track order and expose no copied lyrics",async t=>{
  const {items}=await (await onRequestPost({request:req({action:"tracks",collectionId:"42"})})).json();
  assert.deepEqual(items.map(x=>x.title),["First","Second"]);assert.ok(items.every(x=>!Object.hasOwn(x,"lyrics")));
 });
+
+test("Mozart visual identity rejects a Pasolini image despite topical description",async()=>{
+ const vm=await import("node:vm");
+ const src=readFileSync("assets/vitruvia-image-engine-v2.js","utf8");
+ const context={window:{},fold:v=>String(v||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()};
+ vm.runInNewContext(src.slice(src.indexOf("function documentaryIdentityMatch("),src.indexOf("function collectedImages("))+";globalThis.match=documentaryIdentityMatch;",context);
+ const topic={kind:"person",subject:"Wolfgang Amadeus Mozart",authorityName:"Wolfgang Amadeus Mozart",identityNames:["Wolfgang Amadeus Mozart"]};
+ assert.equal(context.match({title:"File:Pier Paolo Pasolini.jpg",imageinfo:[{extmetadata:{ImageDescription:{value:"Mozart and Pasolini"}}}]},topic),false);
+ assert.equal(context.match({title:"File:Wolfgang Amadeus Mozart portrait.jpg"},topic),true);
+ assert.equal(context.match({title:"File:portrait.jpg",fromEntityImage:true},topic),true);
+});
