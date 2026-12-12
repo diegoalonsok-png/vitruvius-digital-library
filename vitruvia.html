@@ -5,7 +5,7 @@
 <script defer src="assets/vitruvia-data.js?v=20261111-responsive-literal-v1"></script>
 <!-- Los tres indices del catalogo (836 KB) ya no se precargan: competian con
      el texto y los estilos por el ancho de banda antes del primer pintado.
-     assets/vitruvia-search.js?v=20261211-independent-search1 los pide en cuanto el navegador queda libre, o
+     assets/vitruvia-search.js?v=20261211-independent-search2 los pide en cuanto el navegador queda libre, o
      antes si el lector toca el campo de busqueda o llega con ?q= en la URL.
      Los recuentos se muestran mientras tanto desde la instantanea
      precalculada por scripts/build-vitruvia-metrics.mjs. -->
@@ -1035,7 +1035,7 @@ html[data-theme=light] #vitruvia-welcome .welcome-examples a:hover{background:#e
 }
 .hero .featured #featured-title.featured-title-break{overflow-wrap:anywhere!important}
 </style>
-<link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261211-independent-search1" fetchpriority="high">
+<link rel="preload" as="script" href="assets/vitruvia-search.js?v=20261211-independent-search2" fetchpriority="high">
 <link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261129-full-name-v2" fetchpriority="high">
 <style id="vitruvia-academic-accessibility">.vdl-skip-link{position:absolute;left:14px;top:-80px;z-index:99999;padding:9px 15px;border:2px solid #e1bb74;border-radius:7px;background:#181818;color:#fff;font:600 14px system-ui,sans-serif}.vdl-skip-link:focus{top:12px}.semantic-coverage{max-width:850px;margin:10px 0 16px;border:1px solid #666;border-radius:8px;padding:8px 15px;color:inherit;font:13px/1.55 system-ui,sans-serif}.semantic-coverage summary{cursor:pointer;font-weight:600}.semantic-coverage p{margin:9px 0}.semantic-coverage a{color:inherit;text-decoration:underline;text-underline-offset:3px}.semantic-coverage :is(summary,a):focus-visible{outline:3px solid #c6a266;outline-offset:3px}</style><link rel="stylesheet" href="assets/unified-books-discovery.css?v=20261115-v1">
 <style id="vitruvia-footer-no-columns-v1">.footer .footer-columns{display:none!important} .footer .wrap:has(a[href="instalar-apps.html"]){display:none!important}.footer .footer-legal{width:100%;max-width:100%;margin:0 auto}</style>
@@ -1323,13 +1323,13 @@ html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semanti
 <div class="tabs" role="group" aria-label="Tipo de búsqueda">
 <button type="button" class="tab" data-mode="all" aria-pressed="true">◎ Todo</button>
 <button type="button" class="tab" data-mode="site" aria-pressed="false">Biblioteca</button>
-<button type="button" class="tab" data-mode="wiki" aria-pressed="false">Wikipedia</button>
+<button type="button" class="tab" data-mode="wiki" aria-pressed="false">Catálogos</button>
 <button type="button" class="tab" data-mode="external" aria-pressed="false">Internet y academia</button>
 <button type="button" class="tab" data-mode="concept" aria-pressed="false">⌁ Conceptos</button>
 <button type="button" class="tab ai-mode-tab" data-mode="ai" aria-pressed="false" aria-describedby="ai-help" title="Búsqueda híbrida con modelo multilingüe de IA local y coincidencia textual BM25">✦ IA semántica</button>
 <button type="button" class="image-search-trigger" id="search-images-button" aria-controls="vitruvia-images" aria-label="Buscar imágenes de la consulta" title="Buscar imágenes de la consulta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-5 3.5 3.5 2.7-2.7L20 18"/></svg><span>Imágenes</span></button>
 </div>
-<p class="explain" id="mode-note">Busca cualquier tema en Wikipedia, Wikidata y catálogos abiertos; prioriza arte, historia y arquitectura y también consulta esta biblioteca.</p>
+<p class="explain" id="mode-note">Busca en el índice propio, catálogos abiertos y esta biblioteca; prioriza fuentes documentadas de arte, historia y arquitectura.</p>
 <p class="ai-mode-help" id="ai-help">BM25 responde primero; E5 refina consultas complejas en segundo plano (primera descarga estimada: 120 MB, cuantización q8), salvo ahorro de datos o modo privado automático. Consulta el registro de textos compatibles de Bibliotheca y el manifiesto de reserva; las búsquedas generales utilizan un muestreo de pasajes.</p>
 <label class="ai-mode-method" for="ai-method"><span id="ai-method-label">Motor de búsqueda</span><select id="ai-method" aria-describedby="ai-help"><option value="bm25">BM25 · académico, sin descarga</option><option value="neural">E5 · neuronal, descarga opcional</option></select></label>
 <div class="ai-mode-status" id="ai-status" role="status" aria-live="polite" hidden></div>
@@ -1553,7 +1553,7 @@ html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semanti
 <script defer src="assets/vitruvia-egypt-dossier.js?v=20261127-primary-texts-v4"></script>
 <script defer src="assets/vitruvia-question-intent.js?v=20261129-comparison-memory-v4"></script>
 <script defer src="assets/vitruvia-torch-rank.js?v=20261129-mlp-v3"></script>
-<script src="assets/vitruvia-search.js?v=20261211-independent-search1" defer></script>
+<script src="assets/vitruvia-search.js?v=20261211-independent-search2" defer></script>
 <!-- Experimental local generative module reserved for separate future Vitruvia page. -->
 <script src="assets/vitruvia-result-filters.js?v=20261111-humanities-restored-v4" defer></script>
 
