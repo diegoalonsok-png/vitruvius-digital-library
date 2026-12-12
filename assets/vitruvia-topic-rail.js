@@ -11,7 +11,46 @@ const artistKey=s=>norm(s).replace(/^(the|los|las|el|la) /,"");
 function albumMatches(subject){const a=musicAuthority();return !!subject&&[query,a?.catalogName,a?.entityCanonical,a?.title].some(x=>artistKey(x)===artistKey(subject))}
 function external(label,href){const a=node("a",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
 function searchLink(base,param,q){return base+new URLSearchParams({[param]:q})}
-function trackList(card,item){if(!/^\d+$/.test(String(item.collectionId||"")))return;const d=node("details"),summary=node("summary",N("Canciones y letras","Tracks and lyrics","Titres et paroles"));d.append(summary);card.append(d);let loaded=false;d.addEventListener("toggle",async()=>{if(!d.open||loaded)return;loaded=true;const body=node("div",N("Cargando…","Loading…","Chargement…"));d.append(body);try{const res=await fetch("https://itunes.apple.com/lookup?"+new URLSearchParams({id:String(item.collectionId),entity:"song",country:"US",limit:"200"}),{signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error();const data=await res.json();const tracks=(data.results||[]).filter(t=>t.wrapperType==="track"&&t.kind==="song"&&String(t.collectionId)===String(item.collectionId)&&t.trackName&&t.artistName).sort((a,b)=>(a.discNumber||1)-(b.discNumber||1)||(a.trackNumber||0)-(b.trackNumber||0));if(!tracks.length)throw Error();body.replaceChildren();for(const t of tracks){const p=node("div",null,"vr-rail-track");p.append(node("strong",t.trackName));const u=url(t.trackViewUrl);if(u)p.append(external(N("Escuchar","Listen","Écouter"),u));p.append(external(N("Buscar letra autorizada","Find licensed lyrics","Chercher les paroles autorisées"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+t.artistName+" "+t.trackName)));body.append(p)}}catch{body.textContent=N("Lista no disponible. Consultar el álbum.","Track list unavailable. Open album.","Liste indisponible. Consulter l’album.");loaded=false;d.addEventListener("toggle",()=>{if(!d.open)body.remove()},{once:true})}})}
+let currentAudio=null;
+function safePreview(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&/(^|\.)mzstatic\.com$/.test(u.hostname)?u.href:null}catch{return null}}
+function trackRow(t){
+ const p=node("div",null,"vr-rail-track vr-rail-playable");p.append(node("strong",t.title));
+ if(t.album)p.append(node("small",t.album+" · "+(t.artist||"")));
+ const preview=safePreview(t.preview||t.previewUrl);
+ if(preview){
+  const play=node("button",N("▶ Escuchar fragmento","▶ Play preview","▶ Écouter un extrait"));play.type="button";
+  play.addEventListener("click",()=>{
+   if(!play.isConnected)return;
+   currentAudio?.pause();
+   const old=p.querySelector("audio");if(old)old.remove();
+   const audio=node("audio");audio.controls=true;audio.preload="none";audio.src=preview;audio.setAttribute("aria-label",t.title);p.append(audio);currentAudio=audio;
+   audio.play().catch(()=>{});
+  });p.append(play);
+ }
+ if(url(t.url))p.append(external(N("Escuchar tema completo","Listen to full track","Écouter le titre complet"),t.url));
+ p.append(external(N("Consultar letra autorizada ↗","Find licensed lyrics ↗","Chercher les paroles autorisées ↗"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+t.artist+" "+t.title)));
+ return p;
+}
+function trackList(card,item){
+ const id=String(item.collectionId||""),name=String(item.artist||"").trim();if(!/^\d+$/.test(id)&&!name)return;
+ const d=node("details"),summary=node("summary",id?N("Canciones y letras","Tracks and lyrics","Titres et paroles"):N("Escuchar canciones del artista","Listen to artist tracks","Écouter les titres de l’artiste"));
+ d.append(summary);card.append(d);let loaded=false;
+ d.addEventListener("toggle",async()=>{
+  if(!d.open||loaded)return;loaded=true;
+  const body=node("div",N("Cargando…","Loading…","Chargement…"));d.append(body);
+  const token=generation;
+  try{
+   const res=await fetch("/api/cultural-covers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"tracks",q:name,collectionId:id}),credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(6500)});
+   if(!res.ok)throw Error();const data=await res.json();
+   if(token!==generation||!d.isConnected)return;
+   const found=(Array.isArray(data.items)?data.items:[]).filter(t=>t.category==="track"&&t.title&&t.artist);
+   if(!found.length)throw Error();
+   body.replaceChildren();body.append(node("small",N("Fragmentos proporcionados por Apple Music; la disponibilidad depende del catálogo.","Previews provided by Apple Music; availability depends on the catalog.","Extraits fournis par Apple Music ; disponibilité selon le catalogue.")));
+   for(const t of found)body.append(trackRow(t));
+  }catch{if(token!==generation||!d.isConnected)return;body.textContent=N("Lista no disponible. Consultar el álbum o el artista.","Track list unavailable. Open the album or artist.","Liste indisponible. Consulter l’album ou l’artiste.");loaded=false;d.addEventListener("toggle",()=>{if(!d.open)body.remove()},{once:true})}
+ });
+}
+
 function url(value){if(!value)return null;try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}}
 function classify(row){const t=row.type||"",m=row.medium||"";
  if(["battle","campaign","military-conflict"].includes(m)||["battle","campaign","military-conflict"].includes(t))return "battles";
@@ -144,7 +183,7 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  const poet=/\b(poet|poeta|poetisa|poete|poetess)\b/.test(role);
  const musician=groups.music.length>0||matchingTracks.length>0||/\b(music group|band|banda|musician|musico|cantante|singer|groupe musical|musicien|chanteur|songwriter|cantautor)\b/.test(role);
  const next=JSON.stringify([query,lang(),groups,limits,order,matchingTracks,poet,musician,complete,primary?.title,primary?.image,primary?.entityBirthYear,primary?.entityDeathYear,sources.map(x=>x.link)]);if(next===signature)return;signature=next;
- const oldScroll=rail.scrollTop;rail.replaceChildren(node("h2",L[0],"vr-rail-heading"));
+ currentAudio?.pause();currentAudio=null;const oldScroll=rail.scrollTop;rail.replaceChildren(node("h2",L[0],"vr-rail-heading"));
  let count=0;
  const dossier=orwellDossier();if(dossier){rail.append(dossier);count++;}
  const summary=[primary,...sources].filter(x=>x&&url(x.link)).filter((x,i,a)=>a.findIndex(y=>y.link===x.link)===i).slice(0,2);
@@ -161,9 +200,10 @@ function render(){rail.hidden=!query;if(!query){rail.replaceChildren();signature
  const name=authority?.catalogName||authority?.entityCanonical||authority?.title||query;
  section.append(node("h3",musician?N("Canciones y letras","Songs and lyrics","Chansons et paroles"):N("Poemas y textos","Poems and texts","Poèmes et textes")));
  if(musician){
+  trackList(section,{artist:name});
   section.append(external(N("Consultar letras · Musixmatch","Find lyrics · Musixmatch","Chercher les paroles · Musixmatch"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+name)));
   const dedup=new Set();const list=matchingTracks.filter(t=>{const k=norm(t.title);if(!k||dedup.has(k))return false;dedup.add(k);return true}).slice(0,24);
-  if(list.length){const details=node("details"),summary=node("summary",N("Listado de canciones","Track list","Liste des titres")+" ("+list.length+")");details.open=false;details.append(summary);for(const t of list){const p=node("div",null,"vr-rail-track");p.append(node("strong",t.title));if(url(t.url))p.append(external(N("Escuchar","Listen","Écouter"),t.url));p.append(external(N("Consultar letra ↗","Find lyrics ↗","Chercher les paroles ↗"),searchLink("https://www.google.com/search?","q","site:musixmatch.com "+t.artist+" "+t.title)));details.append(p)}section.append(details)}
+  if(list.length){const details=node("details"),summary=node("summary",N("Listado de canciones","Track list","Liste des titres")+" ("+list.length+")");details.open=false;details.append(summary);for(const t of list)details.append(trackRow(t));section.append(details)}
   section.append(external(N("Buscar videos con letra","Find lyric videos","Chercher les vidéos avec paroles"),searchLink("https://www.youtube.com/results?","search_query",name+" official lyric video")));
  }
  if(poet){
@@ -243,7 +283,7 @@ function paintInline(){
 const articleBody=document.getElementById("article-body");
 if(articleBody)new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.tagName==="P")))scheduleInline()}).observe(articleBody,{childList:true});
 
-function start(q){clearInline();catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];rail.scrollTop=0;generation++;battles=[];battleId="";query=String(q||"").trim();identity="";rows=[];works=[];albums=[];albumSubject="";tracks=[];trackSubject="";pictures=[];limits={};complete=false;render()}
+function start(q){currentAudio?.pause();currentAudio=null;clearInline();catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];rail.scrollTop=0;generation++;battles=[];battleId="";query=String(q||"").trim();identity="";rows=[];works=[];albums=[];albumSubject="";tracks=[];trackSubject="";pictures=[];limits={};complete=false;render()}
 function results(s){if(!s?.query)return;if(s.query!==query)start(s.query);rows=s.rows||[];complete=!!s.complete;
  const id=rows.find(r=>(r.preferredWiki||r.preferredAuthority)&&r.wikidataId)?.wikidataId||"";
  if(id!==identity){catalogController?.abort();catalogKey="";catalogBooks=[];catalogAlbums=[];generation++;identity=id;works=[];battles=[];battleId=""}render();scheduleInline()}
