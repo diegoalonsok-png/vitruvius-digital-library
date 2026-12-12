@@ -1,0 +1,22 @@
+name: Vitruvia direct web smoke tests
+on:
+  pull_request:
+    paths:
+      - 'assets/vitruvia-direct-sources.js'
+      - 'scripts/test-vitruvia-direct-sources.mjs'
+      - 'assets/vitruvia-search.js'
+      - 'vitruvia.html'
+      - '.github/workflows/vitruvia-direct-sources.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/vitruvia-direct-sources.js && node --check assets/vitruvia-search.js
+      - run: node --test scripts/test-vitruvia-direct-sources.mjs
