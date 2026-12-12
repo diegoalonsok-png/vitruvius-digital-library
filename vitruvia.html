@@ -3,6 +3,13 @@
 <meta charset="utf-8"><meta name="google" content="notranslate">
 <script defer src="assets/vitruvia-fast-lexicon.js?v=20261129-fast-local-v2" fetchpriority="high"></script>
 <script defer src="assets/vitruvia-data.js?v=20261111-responsive-literal-v1"></script>
+<!-- Los tres indices del catalogo (836 KB) ya no se precargan: competian con
+     el texto y los estilos por el ancho de banda antes del primer pintado.
+     assets/vitruvia-search.js?v=rollback-nov30-20261211 los pide en cuanto el navegador queda libre, o
+     antes si el lector toca el campo de busqueda o llega con ?q= en la URL.
+     Los recuentos se muestran mientras tanto desde la instantanea
+     precalculada por scripts/build-vitruvia-metrics.mjs. -->
+
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VITRUVIA · Buscador académico de Vitruvio, arquitectura y cultura</title>
 <meta name="description" content="Vitruvia: buscador académico de Vitruvio, arquitectura y cultura. Consulta libros, manuscritos, autores y lugares con fuentes y bibliografía.">
@@ -1028,8 +1035,8 @@ html[data-theme=light] #vitruvia-welcome .welcome-examples a:hover{background:#e
 }
 .hero .featured #featured-title.featured-title-break{overflow-wrap:anywhere!important}
 </style>
-<link rel="preload" as="script" href="assets/vitruvia-search.js?v=web-answer-2" fetchpriority="high">
-
+<link rel="preload" as="script" href="assets/vitruvia-search.js?v=rollback-nov30-20261211" fetchpriority="high">
+<link rel="preload" as="script" href="assets/vitruvia-entity-resolver.js?v=20261129-full-name-v2" fetchpriority="high">
 <style id="vitruvia-academic-accessibility">.vdl-skip-link{position:absolute;left:14px;top:-80px;z-index:99999;padding:9px 15px;border:2px solid #e1bb74;border-radius:7px;background:#181818;color:#fff;font:600 14px system-ui,sans-serif}.vdl-skip-link:focus{top:12px}.semantic-coverage{max-width:850px;margin:10px 0 16px;border:1px solid #666;border-radius:8px;padding:8px 15px;color:inherit;font:13px/1.55 system-ui,sans-serif}.semantic-coverage summary{cursor:pointer;font-weight:600}.semantic-coverage p{margin:9px 0}.semantic-coverage a{color:inherit;text-decoration:underline;text-underline-offset:3px}.semantic-coverage :is(summary,a):focus-visible{outline:3px solid #c6a266;outline-offset:3px}</style><link rel="stylesheet" href="assets/unified-books-discovery.css?v=20261115-v1">
 <style id="vitruvia-footer-no-columns-v1">.footer .footer-columns{display:none!important} .footer .wrap:has(a[href="instalar-apps.html"]){display:none!important}.footer .footer-legal{width:100%;max-width:100%;margin:0 auto}</style>
 <style id="vitruvia-identity-panel-removal-v1">
@@ -1253,24 +1260,7 @@ html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semanti
 #vr-question-answer .vr-concept-evidence p{margin:6px 0;line-height:1.5}
 #vr-question-answer .vr-concept-evidence small{display:block;line-height:1.5;opacity:.85}
 </style>
-<style id="vr-web-search">
-body.vr-web #results>:not(#web-answer):not(#vitruvia-images),body.vr-web #search-topic-rail{display:none!important}
-body.vr-web #main-content:has(>#results){display:block!important}
-body.vr-web #results{width:100%!important;max-width:none!important;margin:0 auto!important;padding-top:0!important}
-#web-answer[hidden]{display:none!important}
-#web-answer{max-width:900px;margin:10px auto 40px;line-height:1.55;text-align:left;overflow-wrap:anywhere;padding:0 12px}
-#web-answer .web-caption,#web-answer small,#web-answer button{font:14px/1.5 system-ui,sans-serif}
-#web-answer .web-caption,#web-answer small{opacity:.8}
-#web-answer .web-expand{display:inline-block;margin:12px 0 18px;border:1px solid #8888;border-radius:20px;background:none;color:inherit;padding:7px 14px;cursor:pointer}
-#web-answer .web-summary{padding:18px 22px;background:#8b99891a;border:1px solid #89968455;border-radius:12px;margin-bottom:20px}
-#web-answer h2{margin:0 0 8px;font:600 19px/1.3 system-ui,sans-serif;color:inherit}
-#web-answer p{font:inherit;line-height:1.58;margin:8px 0}
-#web-answer a{color:inherit;text-underline-offset:3px}
-#web-answer p a{font:14px system-ui,sans-serif}
-#web-answer article{padding:16px 0;border-top:1px solid #8885}
-#web-answer article a{font:500 1.24rem/1.35 system-ui,sans-serif;display:block;margin-top:5px;text-decoration:none}
-#web-answer article a:hover,#web-answer button:hover{text-decoration:underline}
-</style>
+<style id="vitruvia-minimal-search-toolbar">.search-wrap #vitruvia-compact-nav,.search-wrap .vitruvia-session-tools,.search-wrap .vitruvia-session-status{display:none!important}.search-wrap .search-utility{overflow:visible!important;flex-wrap:wrap!important;scrollbar-width:none!important}.search-wrap .search-utility::-webkit-scrollbar{display:none!important}</style>
 </head><body><a class="vdl-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div class="site-shell">
 <header class="nav"><a class="logo-small" href="vitruvia.html" aria-label="Vitruvia — inicio del buscador">Vitruvia<span class="logo-dot" aria-hidden="true">.</span></a>
@@ -1334,17 +1324,17 @@ body.vr-web #results{width:100%!important;max-width:none!important;margin:0 auto
 <div class="tabs" role="group" aria-label="Tipo de búsqueda">
 <button type="button" class="tab" data-mode="all" aria-pressed="true">◎ Todo</button>
 <button type="button" class="tab" data-mode="site" aria-pressed="false">Biblioteca</button>
-<button type="button" class="tab" data-mode="wiki" aria-pressed="false">Catálogos</button>
+<button type="button" class="tab" data-mode="wiki" aria-pressed="false">Wikipedia</button>
 <button type="button" class="tab" data-mode="external" aria-pressed="false">Internet y academia</button>
 <button type="button" class="tab" data-mode="concept" aria-pressed="false">⌁ Conceptos</button>
 <button type="button" class="tab ai-mode-tab" data-mode="ai" aria-pressed="false" aria-describedby="ai-help" title="Búsqueda híbrida con modelo multilingüe de IA local y coincidencia textual BM25">✦ IA semántica</button>
 <button type="button" class="image-search-trigger" id="search-images-button" aria-controls="vitruvia-images" aria-label="Buscar imágenes de la consulta" title="Buscar imágenes de la consulta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-5 3.5 3.5 2.7-2.7L20 18"/></svg><span>Imágenes</span></button>
 </div>
-<p class="explain" id="mode-note">Busca en el índice propio, catálogos abiertos y esta biblioteca; prioriza fuentes documentadas de arte, historia y arquitectura.</p>
-<p class="ai-mode-help" id="ai-help">BM25 responde primero; E5 se activa solo si lo elegís (primera descarga estimada: 120 MB, cuantización q8), salvo ahorro de datos o modo privado automático. Consulta el registro de textos compatibles de Bibliotheca y el manifiesto de reserva; las búsquedas generales utilizan un muestreo de pasajes.</p>
+<p class="explain" id="mode-note">Busca cualquier tema en Wikipedia, Wikidata y catálogos abiertos; prioriza arte, historia y arquitectura y también consulta esta biblioteca.</p>
+<p class="ai-mode-help" id="ai-help">BM25 responde primero; E5 refina consultas complejas en segundo plano (primera descarga estimada: 120 MB, cuantización q8), salvo ahorro de datos o modo privado automático. Consulta el registro de textos compatibles de Bibliotheca y el manifiesto de reserva; las búsquedas generales utilizan un muestreo de pasajes.</p>
 <label class="ai-mode-method" for="ai-method"><span id="ai-method-label">Motor de búsqueda</span><select id="ai-method" aria-describedby="ai-help"><option value="bm25">BM25 · académico, sin descarga</option><option value="neural">E5 · neuronal, descarga opcional</option></select></label>
 <div class="ai-mode-status" id="ai-status" role="status" aria-live="polite" hidden></div>
-<p id="semantic-scope-note" role="note" style="font:12px/1.6 system-ui,sans-serif;margin:8px 0 12px;color:inherit;opacity:.82"><strong>Alcance semántico experimental:</strong> E5, al seleccionarlo, reordena candidatos académicos de la búsqueda habitual y textos compatibles del registro de Bibliotheca; las consultas por autor u obra priorizan sus pasajes sin muestreo. La cobertura se declara en cada búsqueda. BM25 permanece disponible sin descarga neuronal. <a href="data/ai-corpora.json">Ver fuentes y límites</a>.</p>
+<p id="semantic-scope-note" role="note" style="font:12px/1.6 system-ui,sans-serif;margin:8px 0 12px;color:inherit;opacity:.82"><strong>Alcance semántico experimental:</strong> E5, en consultas complejas elegibles o al seleccionarlo, reordena candidatos académicos de la búsqueda habitual y textos compatibles del registro de Bibliotheca; las consultas por autor u obra priorizan sus pasajes sin muestreo. La cobertura se declara en cada búsqueda. BM25 permanece disponible sin descarga neuronal. <a href="data/ai-corpora.json">Ver fuentes y límites</a>.</p>
 <details class="semantic-coverage" id="semantic-coverage" aria-label="Cobertura y límites de la búsqueda semántica">
  <summary>Fuentes incluidas y método de búsqueda</summary>
  <p>El motor consulta el registro de textos compatibles y, como reserva, el manifiesto de seis fuentes. Las búsquedas dirigidas examinan los pasajes disponibles de las ediciones seleccionadas; las generales utilizan un muestreo. La inclusión no certifica integridad ni colación textual. El resto del catálogo utiliza índices bibliográficos y textuales diferentes.</p>
@@ -1398,7 +1388,6 @@ body.vr-web #results{width:100%!important;max-width:none!important;margin:0 auto
 <script type="application/json" id="vitruvia-metrics-snapshot">{"generated":"2026-11-11","note":"Instantánea precalculada de los índices locales. No sustituye la verificación contra las fuentes; la página la reemplaza por el recuento del índice cargado.","sources":["data/bibliotheca-graeca-latina-I-bce-I-ce.json","data/witruvia-pages.json","data/bibliotheca-testimonia-verified.json"],"metrics":{"metric-works":227,"metric-pages":62,"metric-read":52,"metric-witnesses":100,"metric-editions":63}}</script>
 <div class="metrics" id="metrics" role="status" aria-label="Indicadores del catálogo: datos en carga" aria-live="polite" aria-atomic="false"><span><b id="metric-works">—</b> <span data-i18n="metricWorks">fichas de obras</span></span><span><b id="metric-pages">—</b> <span data-i18n="metricPages">secciones documentadas</span></span><span><b>341</b> <span data-i18n="metricImages">imágenes del Codex H</span></span><span><b id="metric-read">—</b> <span data-i18n="metricRead">lecturas disponibles</span></span><span><b id="metric-witnesses">—</b> testimonios manuscritos</span><span><b id="metric-editions">—</b> ediciones vinculadas</span></div>
 <section class="results" id="results" aria-live="polite">
-<section id="web-answer" translate="no" hidden aria-label="Web"></section>
 <div class="section-head"><h2 id="results-heading" data-i18n="headingIdle">Consultar la biblioteca</h2><span id="result-state">Consultando el índice académico de la biblioteca.</span><button id="expand-search-sources" type="button" class="tab" hidden>Ampliar fuentes y bibliografía</button></div>
 
 <section id="vitruvia-welcome" aria-label="Presentación del buscador y la biblioteca">
@@ -1516,7 +1505,7 @@ body.vr-web #results{width:100%!important;max-width:none!important;margin:0 auto
 
 
 
-
+<script src="assets/vitruvia-research-engine.js?v=20261111-primary-only-v1" defer></script>
 
 
 
@@ -1524,8 +1513,8 @@ body.vr-web #results{width:100%!important;max-width:none!important;margin:0 auto
 
 <script src="assets/documentary-relevance.js?v=20261109-unicode-precision-2" defer></script>
 <script src="assets/vitruvia-optical-reader.js?v=20261127-optical-v1" defer></script>
-
-
+<script src="assets/vitruvia-article.js?v=20261129-editorial-first-v3" defer></script>
+<script src="assets/vitruvia-entity-resolver.js?v=20261130-recovery-d228a91" defer></script>
 
 
 
@@ -1535,7 +1524,7 @@ body.vr-web #results{width:100%!important;max-width:none!important;margin:0 auto
 <script src="assets/classical-lexicon.js?v=20261112-externo" defer></script><script defer src="assets/dictionary-everywhere.js?v=20261111-diccionario-v1"></script>
 <script src="assets/bibliotheca-offsite-greek.js?v=20261110-plutarch-greek-v1" defer></script>
 <script defer src="assets/bibliotheca-offsite-latin.js?v=20261110-macrobius-7books-v4"></script>
-
+<script defer src="assets/classics-lexical-index.js?v=20261127-critical-lexical-v1"></script><script src="assets/classics-corpus-search.js?v=20261129-cancellable-scan-v3" defer></script>
 <script src="assets/vitruvia-understand.js?v=20261129-factual-es-en-fr-v2" defer></script>
 
 
@@ -1554,28 +1543,28 @@ body.vr-web #results{width:100%!important;max-width:none!important;margin:0 auto
 <script src="assets/vitruvia-web-routing.js?v=20261111-topic-v1" defer></script><script src="assets/vitruvia-historical-paragraphs.js?v=20261111-ocr-paragraphs-v1" defer></script>
 <script defer src="assets/vitruvia-egypt-script-viewer.js?v=20261127-leprohon-academic-v3"></script>
 <script defer src="assets/vitruvia-context-panel.js?v=20261129-fast-lexical-v2"></script>
-<script type="application/json" id="vitruvia-feature-manifest">{"documentary":["assets/vitruvia-article.js?v=20261129-editorial-first-v3","assets/vitruvia-academic-timeline.js?v=20261129-full-biographical-period-v7","assets/classics-corpus-search.js?v=20261129-cancellable-scan-v3","assets/vitruvia-entity-resolver.js?v=20261130-recovery-d228a91","assets/vitruvia-research-engine.js?v=20261111-primary-only-v1","assets/vitruvia-rank.js?v=20261111-orden-v1","assets/vitruvia-philology.js?v=20261111-filologia-v1","assets/classics-lexical-index.js?v=20261127-critical-lexical-v1","assets/vitruvia-egypt-dossier.js?v=20261127-primary-texts-v4"],"images":["assets/vitruvia-image-engine-v2.js?v=20261128-drawing-intent-v1","assets/vitruvia-featured-documentary.js?v=20261127-portrait-reliability-v6","assets/vitruvia-architect-visuals.js?v=20261128-compact-slots-v1","assets/vitruvia-heritage-gallery.js?v=20261127-classical-atlas-v1"],"research":["assets/vitruvia-science.js?v=20261105-v2","assets/vitruvia-mathematics.js?v=20261109-engineering-v2","assets/vitruvia-author-reading.js?v=20261127-parallel-reader-links-v2","assets/vitruvia-egypt-research.js?v=20261110-dynasty-readable-v9","assets/vitruvia-mesopotamia-research.js?v=20261109-dynasty-tree-v2","assets/search-agentic.js?v=20261105-academic-navigation-2","assets/vitruvia-archives.js?v=20261104-linked-authorities-v1","assets/vitruvia-text-discovery.js?v=20261104-universal-wikisource-v1","assets/vitruvia-ai.js?v=20261127-phrase-evidence-v10","assets/vitruvia-architecture-panel.js?v=20261127-classical-atlas-v1","assets/vitruvia-cultural-works.js?v=20261129-music-credits-v2","assets/vitruvia-web-dossier.js?v=20261129-tracks-v4","assets/vitruvia-entity-card.js?v=20261128-core-routing-v1","assets/vitruvia-evidence.js?v=20261105-1","assets/vitruvia-historical-names.js?v=20261105-1","assets/vitruvia-reading-shelf.js?v=20261127-leprohon-academic-v3","assets/vitruvia-term-panel.js?v=20261116-parallel-reader-v2","assets/vitruvia-featured-bio.js?v=20261127-portrait-reliability-v3","assets/vitruvian-world.js?v=20261105-v1","assets/hiero-render.js?v=20261109-quadrats-v1","assets/vitruvia-math-engineering.js?v=20261110-formulas-v1","assets/vitruvia-author-books.js?v=20261115-caesar-bibliotheca-v3","assets/critical-note-bridge.js?v=20261111-apparatus-inventory-v2"],"reader":["assets/vitruvia-photo-background.js?v=20261104-photo-bg-v1","assets/vitruvia-floating-reader.js?v=20261104-draggable-v3","assets/vitruvia-paragraph-magnifier.js?v=20261104-paragraph-loupe-v1","assets/vitruvia-selection-speech.js?v=20261104-selected-paragraph-audio-v1","assets/academic-inline-translation.js?v=20261109-v1","assets/vitruvia-individual-citations.js?v=20261110-per-result-v1","assets/page-autotranslate.js?v=20261106-v1","assets/vitruvia-academic-reader.js?v=20261104-sidebar-ai-v3","assets/vitruvia-pdf-local.js?v=20261109-egypt-mesopotamia-v4","assets/vitruvia-visual-import.js?v=20261104-private-pdf-v2","assets/research-folder.js?v=20261106-share-v1","assets/scholarly-query-tools.js?v=20261109-university-v1"],"research-core":["assets/search-agentic.js?v=20261105-academic-navigation-2","assets/vitruvia-archives.js?v=20261104-linked-authorities-v1","assets/vitruvia-ai.js?v=20261127-phrase-evidence-v10"]}</script>
+<script type="application/json" id="vitruvia-feature-manifest">{"images":["assets/vitruvia-image-engine-v2.js?v=20261128-drawing-intent-v1","assets/vitruvia-featured-documentary.js?v=20261127-portrait-reliability-v6","assets/vitruvia-architect-visuals.js?v=20261128-compact-slots-v1","assets/vitruvia-heritage-gallery.js?v=20261127-classical-atlas-v1"],"research":["assets/vitruvia-science.js?v=20261105-v2","assets/vitruvia-mathematics.js?v=20261109-engineering-v2","assets/vitruvia-author-reading.js?v=20261127-parallel-reader-links-v2","assets/vitruvia-egypt-research.js?v=20261110-dynasty-readable-v9","assets/vitruvia-mesopotamia-research.js?v=20261109-dynasty-tree-v2","assets/search-agentic.js?v=20261105-academic-navigation-2","assets/vitruvia-archives.js?v=20261104-linked-authorities-v1","assets/vitruvia-text-discovery.js?v=20261104-universal-wikisource-v1","assets/vitruvia-ai.js?v=20261127-phrase-evidence-v10","assets/vitruvia-architecture-panel.js?v=20261127-classical-atlas-v1","assets/vitruvia-cultural-works.js?v=20261129-music-credits-v2","assets/vitruvia-web-dossier.js?v=20261129-tracks-v4","assets/vitruvia-entity-card.js?v=20261128-core-routing-v1","assets/vitruvia-evidence.js?v=20261105-1","assets/vitruvia-historical-names.js?v=20261105-1","assets/vitruvia-reading-shelf.js?v=20261127-leprohon-academic-v3","assets/vitruvia-term-panel.js?v=20261116-parallel-reader-v2","assets/vitruvia-featured-bio.js?v=20261127-portrait-reliability-v3","assets/vitruvian-world.js?v=20261105-v1","assets/hiero-render.js?v=20261109-quadrats-v1","assets/vitruvia-math-engineering.js?v=20261110-formulas-v1","assets/vitruvia-author-books.js?v=20261115-caesar-bibliotheca-v3","assets/critical-note-bridge.js?v=20261111-apparatus-inventory-v2"],"reader":["assets/vitruvia-photo-background.js?v=20261104-photo-bg-v1","assets/vitruvia-floating-reader.js?v=20261104-draggable-v3","assets/vitruvia-paragraph-magnifier.js?v=20261104-paragraph-loupe-v1","assets/vitruvia-selection-speech.js?v=20261104-selected-paragraph-audio-v1","assets/academic-inline-translation.js?v=20261109-v1","assets/vitruvia-individual-citations.js?v=20261110-per-result-v1","assets/page-autotranslate.js?v=20261106-v1","assets/vitruvia-academic-reader.js?v=20261104-sidebar-ai-v3","assets/vitruvia-pdf-local.js?v=20261109-egypt-mesopotamia-v4","assets/vitruvia-visual-import.js?v=20261104-private-pdf-v2","assets/research-folder.js?v=20261106-share-v1","assets/scholarly-query-tools.js?v=20261109-university-v1"],"research-core":["assets/search-agentic.js?v=20261105-academic-navigation-2","assets/vitruvia-archives.js?v=20261104-linked-authorities-v1","assets/vitruvia-ai.js?v=20261127-phrase-evidence-v10"]}</script>
 <script defer src="assets/vitruvia-features.js?v=20261128-drawing-intent-v1"></script>
 <script defer src="assets/vitruvia-dictation.js?v=20261104-microphone-v1"></script>
 <script defer src="assets/vitruvia-scholarly-export.js?v=20261127-documentary-identity-v2"></script>
 <script defer src="assets/vitruvia-local-manuscripts.js?v=20261111-humanities-restored-v4"></script>
-<script defer src="assets/scholarly-passage-citation.js?v=20261113-citable-1"></script>
+<script defer src="assets/vitruvia-philology.js?v=20261111-filologia-v1"></script><script defer src="assets/vitruvia-rank.js?v=20261111-orden-v1"></script><script defer src="assets/scholarly-passage-citation.js?v=20261113-citable-1"></script>
 <script src="assets/vitruvia-reader-links.js?v=20261127-v2" defer></script>
 <script src="assets/vitruvia-person-passages.js?v=20261127-v2" defer></script>
-
+<script defer src="assets/vitruvia-egypt-dossier.js?v=20261127-primary-texts-v4"></script>
 <script defer src="assets/vitruvia-question-intent.js?v=20261129-comparison-memory-v4"></script>
 <script defer src="assets/vitruvia-torch-rank.js?v=20261129-mlp-v3"></script>
-<script src="assets/vitruvia-search.js?v=web-answer-2" defer></script>
+<script src="assets/vitruvia-search.js?v=rollback-nov30-20261211" defer></script>
 <!-- Experimental local generative module reserved for separate future Vitruvia page. -->
 <script src="assets/vitruvia-result-filters.js?v=20261111-humanities-restored-v4" defer></script>
 
-
+<script src="assets/vitruvia-academic-timeline.js?v=20261129-full-biographical-period-v7" defer></script>
 
 
 
 
 <script src="assets/vitruvia-button-feedback.js?v=20261111-press-loading-v1" defer></script>
-<script src="assets/vitruvia-compact-nav.js?v=web-answer-2" defer></script>
+
 
 
 
