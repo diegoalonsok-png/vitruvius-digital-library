@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1432,
+ "count": 1436,
  "works": 1015,
  "entries": [
   {
@@ -9097,6 +9097,45 @@
    "workId": "cts-tlg0062-tlg029",
    "author": "Luciano de Samósata",
    "title": "Somnium sive vita Luciani",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg029-en-5f76d924c74403fa.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg029&lang=en&edition=5f76d924c74403fa",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-eng2",
+   "sha256": "5f76d924c74403fabdead258e81b5636e4846fe10e58bb63c2e15686adfb193c",
+   "passages": 23
+  },
+  {
+   "workId": "cts-tlg0062-tlg029",
+   "author": "Luciano de Samósata",
+   "title": "Somnium sive vita Luciani",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg029-en-7f25158f5418fe98.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg029&lang=en&edition=7f25158f5418fe98",
+   "sourceDescription": "Traducción humana acreditada: Emily James Smith; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-eng5",
+   "sha256": "7f25158f5418fe98ed8d801a682421bf1392ad7d2a021845b09917dcffe50b1b",
+   "passages": 19
+  },
+  {
+   "workId": "cts-tlg0062-tlg029",
+   "author": "Luciano de Samósata",
+   "title": "Somnium sive vita Luciani",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg029-en-cfaccd032b847214.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg029&lang=en&edition=cfaccd032b847214",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-eng4",
+   "sha256": "cfaccd032b8472147794192b9b4131ea41f05355a3e8a36bfb71a3d008b315e0",
+   "passages": 20
+  },
+  {
+   "workId": "cts-tlg0062-tlg029",
+   "author": "Luciano de Samósata",
+   "title": "Somnium sive vita Luciani",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg029-grc-faa86b3dcec6d59f.json",
@@ -9105,6 +9144,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-grc2",
    "sha256": "faa86b3dcec6d59f582c71d88dcacfd90f4753e8ced8095d9656d6febc79ad28",
    "passages": 22
+  },
+  {
+   "workId": "cts-tlg0062-tlg030",
+   "author": "Luciano de Samósata",
+   "title": "De parasito sive artem esse parasiticam",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg030-en-9d41bc5c9c43fc40.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg030&lang=en&edition=9d41bc5c9c43fc40",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg030.perseus-eng2",
+   "sha256": "9d41bc5c9c43fc40d24b5dfcd64fb6f45186721b8644bb23c3ccb6ff20a367b7",
+   "passages": 181
   },
   {
    "workId": "cts-tlg0062-tlg030",

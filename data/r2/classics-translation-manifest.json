@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-11T11:51:21.803681+00:00",
+ "generated": "2026-12-12T06:49:45.087705+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4631,6 +4631,99 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg028-en-62d7c02f89c0763a.json",
    "indexSha256": "62d7c02f89c0763a84d5f089fddf6c8c381cabe134212a25e2b9764d3db2d433"
+  },
+  {
+   "workId": "cts-tlg0062-tlg029",
+   "author": "Luciano de Samósata",
+   "title": "Somnium sive vita Luciani",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg029-en-5f76d924c74403fa.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg029-en-5f76d924c74403fa.json",
+   "sha256": "5f76d924c74403fabdead258e81b5636e4846fe10e58bb63c2e15686adfb193c",
+   "passages": 23,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg029/tlg0062.tlg029.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-eng2",
+   "sourceSha256": "b90d51e41b4a9c9c249e1d51faa4c02a0522683a45414c60350d0d431e22b7b0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b90d51e41b4a9c9c249e1d51faa4c02a0522683a45414c60350d0d431e22b7b0.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg029-en-8a9cea4c0ca39e38.json",
+   "indexSha256": "8a9cea4c0ca39e3867bfdd8616298b62c3fb05e7de712d599c8268935635377e"
+  },
+  {
+   "workId": "cts-tlg0062-tlg029",
+   "author": "Luciano de Samósata",
+   "title": "Somnium sive vita Luciani",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg029-en-cfaccd032b847214.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg029-en-cfaccd032b847214.json",
+   "sha256": "cfaccd032b8472147794192b9b4131ea41f05355a3e8a36bfb71a3d008b315e0",
+   "passages": 20,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg029/tlg0062.tlg029.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-eng4",
+   "sourceSha256": "1554213f2449216ce0d7578c4c6ffe9b9c4792922e2e9ac672afb674cbfaaf0f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1554213f2449216ce0d7578c4c6ffe9b9c4792922e2e9ac672afb674cbfaaf0f.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg029-en-022fa6495c416ff7.json",
+   "indexSha256": "022fa6495c416ff7f07c93f20cf02c74a00c168b33a72749e0d3c63bb9b87b27"
+  },
+  {
+   "workId": "cts-tlg0062-tlg029",
+   "author": "Luciano de Samósata",
+   "title": "Somnium sive vita Luciani",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg029-en-7f25158f5418fe98.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg029-en-7f25158f5418fe98.json",
+   "sha256": "7f25158f5418fe98ed8d801a682421bf1392ad7d2a021845b09917dcffe50b1b",
+   "passages": 19,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg029/tlg0062.tlg029.perseus-eng5.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg029.perseus-eng5",
+   "sourceSha256": "0329b8002cf56d96f3f48fb63a82dd8c0ff7d73c1a88bae92c22b2d4ac83bde0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0329b8002cf56d96f3f48fb63a82dd8c0ff7d73c1a88bae92c22b2d4ac83bde0.xml",
+   "translators": [
+    "Emily James Smith"
+   ],
+   "publicationYear": 1892,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg029-en-e0be42c236126a26.json",
+   "indexSha256": "e0be42c236126a263a0152993dcb9c3915dc87c92ce6ecd9ce7bcaa7200cf5f9"
+  },
+  {
+   "workId": "cts-tlg0062-tlg030",
+   "author": "Luciano de Samósata",
+   "title": "De parasito sive artem esse parasiticam",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg030-en-9d41bc5c9c43fc40.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg030-en-9d41bc5c9c43fc40.json",
+   "sha256": "9d41bc5c9c43fc40d24b5dfcd64fb6f45186721b8644bb23c3ccb6ff20a367b7",
+   "passages": 181,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg030/tlg0062.tlg030.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg030.perseus-eng2",
+   "sourceSha256": "adc265a2109538ae11d7e0bfbd90c70058c8383922e574920a8ee8e583d50fcf",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/adc265a2109538ae11d7e0bfbd90c70058c8383922e574920a8ee8e583d50fcf.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg030-en-f0bdb492045efb7a.json",
+   "indexSha256": "f0bdb492045efb7a306445ebbd0465f7baf5f4f85fe02c336637d7fe6db05404"
   }
  ],
  "lastDeferred": [
