@@ -42629,7 +42629,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-grc-1c3742073628e32b.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-grc-1c3742073628e32b.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-f4165cc4be8771b9.json"
    },
    "localVersions": [
     {
@@ -42637,6 +42638,22 @@
      "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-grc-1c3742073628e32b.json",
      "label": "Original grc · edición TEI en R2",
      "reader": "classics-text-reader.html?work=cts-tlg0062-tlg034&lang=grc"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-f4165cc4be8771b9.json",
+     "label": "Traducción humana: Austin Morris Harmon",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg034&lang=en&edition=f4165cc4be8771b9",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng2",
+     "sha256": "f4165cc4be8771b9e5ce23aad866274e1e1c1d1152a95e75180d0953a3c641fb"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-106dde03c3bdc73f.json",
+     "label": "Traducción humana: Henry Watson Fowler, Francis George Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg034&lang=en&edition=106dde03c3bdc73f",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng4",
+     "sha256": "106dde03c3bdc73ff3806b18a5c675d7fd97f7f8d12ac4eb2232aaf07a6c5a9a"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -42673,7 +42690,36 @@
     "characters": 40161,
     "bytes": 91397,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-grc-1c3742073628e32b.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Austin Morris Harmon"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-f4165cc4be8771b9.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg034-en-3c19943425312071.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Henry Watson Fowler",
+      "Francis George Fowler"
+     ],
+     "publicationYear": 1905,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-106dde03c3bdc73f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg034-en-1c56f76eb50dd359.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0062-tlg036",
@@ -87380,7 +87426,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-0218e480753b04a1.json"
    },
    "localVersions": [
     {
@@ -87392,6 +87439,22 @@
       "urn:cts:greekLit:tlg0062.tlg033.perseus-grc2"
      ],
      "sha256": "401672f7c2cd23d7f3033f81fcc304fb515de6dad6ed947521f37eb895fe4868"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-0218e480753b04a1.json",
+     "label": "Traducción humana: Austin Morris Harmon",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg033&lang=en&edition=0218e480753b04a1",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng2",
+     "sha256": "0218e480753b04a175af5758b0b67dac9a676141ff9cb60c82d595689e9e2388"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-af24a9854092c77d.json",
+     "label": "Traducción humana: Henry Watson Fowler, Francis George Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg033&lang=en&edition=af24a9854092c77d",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng4",
+     "sha256": "af24a9854092c77de1b7dc98f6e51b411c2e9105b7b4a295cfddb9bf78bf1a15"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -87428,7 +87491,36 @@
     "characters": 44441,
     "bytes": 99671,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Austin Morris Harmon"
+     ],
+     "publicationYear": 1921,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-0218e480753b04a1.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg033-en-1445176d0c8bcce3.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Henry Watson Fowler",
+      "Francis George Fowler"
+     ],
+     "publicationYear": 1905,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-af24a9854092c77d.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg033-en-e083adec2f49efb3.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0031-tlg003",

@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1440,
+ "count": 1444,
  "works": 1015,
  "entries": [
   {
@@ -9253,6 +9253,32 @@
    "workId": "cts-tlg0062-tlg033",
    "author": "Luciano de Samósata",
    "title": "De mercede",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-0218e480753b04a1.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg033&lang=en&edition=0218e480753b04a1",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng2",
+   "sha256": "0218e480753b04a175af5758b0b67dac9a676141ff9cb60c82d595689e9e2388",
+   "passages": 64
+  },
+  {
+   "workId": "cts-tlg0062-tlg033",
+   "author": "Luciano de Samósata",
+   "title": "De mercede",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-af24a9854092c77d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg033&lang=en&edition=af24a9854092c77d",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng4",
+   "sha256": "af24a9854092c77de1b7dc98f6e51b411c2e9105b7b4a295cfddb9bf78bf1a15",
+   "passages": 53
+  },
+  {
+   "workId": "cts-tlg0062-tlg033",
+   "author": "Luciano de Samósata",
+   "title": "De mercede",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-grc-401672f7c2cd23d7.json",
@@ -9260,6 +9286,32 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-grc2",
    "sha256": "401672f7c2cd23d7f3033f81fcc304fb515de6dad6ed947521f37eb895fe4868",
+   "passages": 66
+  },
+  {
+   "workId": "cts-tlg0062-tlg034",
+   "author": "Luciano de Samósata",
+   "title": "Anacharsis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-106dde03c3bdc73f.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg034&lang=en&edition=106dde03c3bdc73f",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng4",
+   "sha256": "106dde03c3bdc73ff3806b18a5c675d7fd97f7f8d12ac4eb2232aaf07a6c5a9a",
+   "passages": 69
+  },
+  {
+   "workId": "cts-tlg0062-tlg034",
+   "author": "Luciano de Samósata",
+   "title": "Anacharsis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-f4165cc4be8771b9.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg034&lang=en&edition=f4165cc4be8771b9",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng2",
+   "sha256": "f4165cc4be8771b9e5ce23aad866274e1e1c1d1152a95e75180d0953a3c641fb",
    "passages": 66
   },
   {

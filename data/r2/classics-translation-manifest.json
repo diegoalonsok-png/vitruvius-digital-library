@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-12T23:26:05.314772+00:00",
+ "generated": "2026-12-13T15:06:43.306009+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4818,6 +4818,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg032-en-123854348f48de57.json",
    "indexSha256": "123854348f48de579a967a8a1486c7c81ec828257271a5a52046dd81d7b21d2b"
+  },
+  {
+   "workId": "cts-tlg0062-tlg033",
+   "author": "Luciano de Samósata",
+   "title": "De mercede",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg033-en-0218e480753b04a1.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-0218e480753b04a1.json",
+   "sha256": "0218e480753b04a175af5758b0b67dac9a676141ff9cb60c82d595689e9e2388",
+   "passages": 64,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg033/tlg0062.tlg033.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng2",
+   "sourceSha256": "904ecbc7c43daf4c7aa23d322a3423c1176cc01a05aacf2debaff031f9c8e3d5",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/904ecbc7c43daf4c7aa23d322a3423c1176cc01a05aacf2debaff031f9c8e3d5.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg033-en-1445176d0c8bcce3.json",
+   "indexSha256": "1445176d0c8bcce3b2f6edf65b8e811380d64e7b8f06a518d6a6da5468fccf33"
+  },
+  {
+   "workId": "cts-tlg0062-tlg033",
+   "author": "Luciano de Samósata",
+   "title": "De mercede",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg033-en-af24a9854092c77d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg033-en-af24a9854092c77d.json",
+   "sha256": "af24a9854092c77de1b7dc98f6e51b411c2e9105b7b4a295cfddb9bf78bf1a15",
+   "passages": 53,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg033/tlg0062.tlg033.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg033.perseus-eng4",
+   "sourceSha256": "7d34854b1ecbfc9a1674bebeb4a044720a4a2378b9b80268ff998c7e25616b57",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/7d34854b1ecbfc9a1674bebeb4a044720a4a2378b9b80268ff998c7e25616b57.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg033-en-e083adec2f49efb3.json",
+   "indexSha256": "e083adec2f49efb3ac7a1cdd103f383d1d14ad51542cd8396a39453e802978a2"
+  },
+  {
+   "workId": "cts-tlg0062-tlg034",
+   "author": "Luciano de Samósata",
+   "title": "Anacharsis",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg034-en-f4165cc4be8771b9.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-f4165cc4be8771b9.json",
+   "sha256": "f4165cc4be8771b9e5ce23aad866274e1e1c1d1152a95e75180d0953a3c641fb",
+   "passages": 66,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg034/tlg0062.tlg034.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng2",
+   "sourceSha256": "d9c8384bfa4ae5137418369c213f921fe51db639070797fa2ce0d5453a87cb3f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d9c8384bfa4ae5137418369c213f921fe51db639070797fa2ce0d5453a87cb3f.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg034-en-3c19943425312071.json",
+   "indexSha256": "3c1994342531207187c02fe473fe4b92f486a8dbbff7b147af6496a0fae10034"
+  },
+  {
+   "workId": "cts-tlg0062-tlg034",
+   "author": "Luciano de Samósata",
+   "title": "Anacharsis",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg034-en-106dde03c3bdc73f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg034-en-106dde03c3bdc73f.json",
+   "sha256": "106dde03c3bdc73ff3806b18a5c675d7fd97f7f8d12ac4eb2232aaf07a6c5a9a",
+   "passages": 69,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg034/tlg0062.tlg034.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg034.perseus-eng4",
+   "sourceSha256": "d14faa1018efd5c4036617f7aad244189883e5395bbd99ea2b51deb8589a7baa",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d14faa1018efd5c4036617f7aad244189883e5395bbd99ea2b51deb8589a7baa.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg034-en-1c56f76eb50dd359.json",
+   "indexSha256": "1c56f76eb50dd35902247cc7ca7a443b0023572f964dbef8e250ebe46deb8515"
   }
  ],
  "lastDeferred": [

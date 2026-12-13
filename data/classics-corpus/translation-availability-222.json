@@ -1,6 +1,6 @@
 {
   "schema": "vitruvius-classics-translation-availability-v1",
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "basis": "Cálculo a partir de works[] y search-registry.json. Los campos de compatibilidad locallyIndexedWorks y localEditionLanguages incluyen índices registrados en R2. originalIndexed y verifiedLocalEditionLanguages solo cuentan archivos locales. originalR2Registered identifica declaraciones remotas; no certifica disponibilidad HTTP ni cotejo.",
   "scope": "271 obras del repertorio grecolatino; originales locales, índices remotos declarados y traducciones alojadas ES/EN/FR",
   "totals": {
@@ -19,11 +19,11 @@
     "declaredRemoteOnlyWorks": 688,
     "declaredR2OriginalWorks": 783,
     "registeredOriginalWorks": 887,
-    "registeredTextVersions": 1279,
+    "registeredTextVersions": 1283,
     "verifiedLocalTextVersions": 281,
     "verifiedLocalOriginalTextIndexed": 197,
     "supplementaryTextVersions": 161,
-    "allRegisteredTextVersions": 1440
+    "allRegisteredTextVersions": 1444
   },
   "works": [
     {
@@ -7926,6 +7926,7 @@
       "originalLanguage": "grc",
       "translationLanguages": [],
       "localEditionLanguages": [
+        "en",
         "grc"
       ],
       "notes": "Edición TEI incorporada en R2; sin traducción humana ni colación independiente acreditadas.",
@@ -7934,9 +7935,11 @@
       "registeredOriginal": true,
       "verifiedLocalEditionLanguages": [],
       "registeredEditionLanguages": [
+        "en",
         "grc"
       ],
       "remoteEditionLanguages": [
+        "en",
         "grc"
       ],
       "readingStatus": "lectura-local-parcial"
@@ -19681,6 +19684,7 @@
       "originalLanguage": "grc",
       "translationLanguages": [],
       "localEditionLanguages": [
+        "en",
         "grc"
       ],
       "notes": "Edición TEI incorporada en R2; sin traducción humana ni colación independiente acreditadas.",
@@ -19689,9 +19693,11 @@
       "registeredOriginal": true,
       "verifiedLocalEditionLanguages": [],
       "registeredEditionLanguages": [
+        "en",
         "grc"
       ],
       "remoteEditionLanguages": [
+        "en",
         "grc"
       ],
       "readingStatus": "lectura-local-parcial"
