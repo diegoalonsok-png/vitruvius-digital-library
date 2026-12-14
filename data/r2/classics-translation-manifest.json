@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-13T15:06:43.306009+00:00",
+ "generated": "2026-12-14T06:50:52.837417+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -4912,6 +4912,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg034-en-1c56f76eb50dd359.json",
    "indexSha256": "1c56f76eb50dd35902247cc7ca7a443b0023572f964dbef8e250ebe46deb8515"
+  },
+  {
+   "workId": "cts-tlg0062-tlg035",
+   "author": "Luciano de Samósata",
+   "title": "Necyomantia",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg035-en-e7ac5c2645811f1b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg035-en-e7ac5c2645811f1b.json",
+   "sha256": "e7ac5c2645811f1b8a297060729896f8b9ef7bc70006aaa5ae972c6adf96ddca",
+   "passages": 43,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg035/tlg0062.tlg035.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg035.perseus-eng2",
+   "sourceSha256": "59f8fac8f7ef888dbe891396fe74ca82f1b92eb801750cb5d194dbf991bd86ae",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/59f8fac8f7ef888dbe891396fe74ca82f1b92eb801750cb5d194dbf991bd86ae.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg035-en-ef9b7af67a1e3ac4.json",
+   "indexSha256": "ef9b7af67a1e3ac4918926779d0c36d7caf82488ff95896bbc7f18d0612ef38a"
+  },
+  {
+   "workId": "cts-tlg0062-tlg035",
+   "author": "Luciano de Samósata",
+   "title": "Necyomantia",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg035-en-63c93b15e804d9bd.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg035-en-63c93b15e804d9bd.json",
+   "sha256": "63c93b15e804d9bd70f0b54563af51c9e5dc272b717381c368b318d62ad1e719",
+   "passages": 54,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg035/tlg0062.tlg035.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg035.perseus-eng4",
+   "sourceSha256": "aec42e30da9ac532b479c4d82fe5ec51dc63583b12e474d95fce75973717c8ca",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/aec42e30da9ac532b479c4d82fe5ec51dc63583b12e474d95fce75973717c8ca.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg035-en-ecfeb8bb4744863e.json",
+   "indexSha256": "ecfeb8bb4744863eca36dc5b92cb42e8eba19631347e2bf0ce5cc7e1fa60d445"
+  },
+  {
+   "workId": "cts-tlg0062-tlg036",
+   "author": "Luciano de Samósata",
+   "title": "De luctu",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg036-en-6c785166f719b7d0.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg036-en-6c785166f719b7d0.json",
+   "sha256": "6c785166f719b7d0006126b776163730e1d1365311331bde5b7a35dba4f2a0cc",
+   "passages": 25,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg036/tlg0062.tlg036.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg036.perseus-eng2",
+   "sourceSha256": "8f0247414bb9d93e903e27613d2b29eda5bc4c1e573d0f5e3ca718fedc3abec5",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8f0247414bb9d93e903e27613d2b29eda5bc4c1e573d0f5e3ca718fedc3abec5.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg036-en-8f1108459a7accf9.json",
+   "indexSha256": "8f1108459a7accf9f9757543a2e2bcf8a3cf8ccf8d3bab8db216f3ec7ce661af"
+  },
+  {
+   "workId": "cts-tlg0062-tlg036",
+   "author": "Luciano de Samósata",
+   "title": "De luctu",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg036-en-1c95329d2ba16991.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg036-en-1c95329d2ba16991.json",
+   "sha256": "1c95329d2ba169918a65ed714efb3ae1f87ea63695dd08fb474db42c25c3019e",
+   "passages": 30,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg036/tlg0062.tlg036.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg036.perseus-eng4",
+   "sourceSha256": "428d44bfb96c7d58b0a627a80a79f0314406722c50efd80edd3bdc846f9af443",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/428d44bfb96c7d58b0a627a80a79f0314406722c50efd80edd3bdc846f9af443.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg036-en-5d559ff7551da9b0.json",
+   "indexSha256": "5d559ff7551da9b0667ca83965f1d74ec4e9112b1e5b40904ac0505f53156e76"
   }
  ],
  "lastDeferred": [

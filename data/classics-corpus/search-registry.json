@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1444,
+ "count": 1448,
  "works": 1015,
  "entries": [
   {
@@ -9330,6 +9330,32 @@
    "workId": "cts-tlg0062-tlg035",
    "author": "Luciano de Samósata",
    "title": "Necyomantia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg035-en-63c93b15e804d9bd.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg035&lang=en&edition=63c93b15e804d9bd",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg035.perseus-eng4",
+   "sha256": "63c93b15e804d9bd70f0b54563af51c9e5dc272b717381c368b318d62ad1e719",
+   "passages": 54
+  },
+  {
+   "workId": "cts-tlg0062-tlg035",
+   "author": "Luciano de Samósata",
+   "title": "Necyomantia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg035-en-e7ac5c2645811f1b.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg035&lang=en&edition=e7ac5c2645811f1b",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg035.perseus-eng2",
+   "sha256": "e7ac5c2645811f1b8a297060729896f8b9ef7bc70006aaa5ae972c6adf96ddca",
+   "passages": 43
+  },
+  {
+   "workId": "cts-tlg0062-tlg035",
+   "author": "Luciano de Samósata",
+   "title": "Necyomantia",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg035-grc-d818b14ed454755c.json",
@@ -9337,6 +9363,32 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sha256": "d818b14ed454755c036207d93da1a658a908abfd159afa91e4bea7ea3781e46d",
    "passages": 48
+  },
+  {
+   "workId": "cts-tlg0062-tlg036",
+   "author": "Luciano de Samósata",
+   "title": "De luctu",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg036-en-1c95329d2ba16991.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg036&lang=en&edition=1c95329d2ba16991",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg036.perseus-eng4",
+   "sha256": "1c95329d2ba169918a65ed714efb3ae1f87ea63695dd08fb474db42c25c3019e",
+   "passages": 30
+  },
+  {
+   "workId": "cts-tlg0062-tlg036",
+   "author": "Luciano de Samósata",
+   "title": "De luctu",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg036-en-6c785166f719b7d0.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg036&lang=en&edition=6c785166f719b7d0",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg036.perseus-eng2",
+   "sha256": "6c785166f719b7d0006126b776163730e1d1365311331bde5b7a35dba4f2a0cc",
+   "passages": 25
   },
   {
    "workId": "cts-tlg0062-tlg036",
