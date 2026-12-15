@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1448,
+ "count": 1452,
  "works": 1015,
  "entries": [
   {
@@ -9406,6 +9406,32 @@
    "workId": "cts-tlg0062-tlg037",
    "author": "Luciano de Samósata",
    "title": "Rhetorum praeceptor",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg037-en-096671e2bee5b5ea.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg037&lang=en&edition=096671e2bee5b5ea",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg037.perseus-eng2",
+   "sha256": "096671e2bee5b5eacf4b41cdfdf032f8c9e406270eba551f50f52ab5121264b5",
+   "passages": 36
+  },
+  {
+   "workId": "cts-tlg0062-tlg037",
+   "author": "Luciano de Samósata",
+   "title": "Rhetorum praeceptor",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg037-en-2de9cb448a8f6ffb.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg037&lang=en&edition=2de9cb448a8f6ffb",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg037.perseus-eng4",
+   "sha256": "2de9cb448a8f6ffba24600e99c6ddd61a832c413a6f356d8ad980babc6ea9486",
+   "passages": 28
+  },
+  {
+   "workId": "cts-tlg0062-tlg037",
+   "author": "Luciano de Samósata",
+   "title": "Rhetorum praeceptor",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg037-grc-b23980a6fe98f20c.json",
@@ -9414,6 +9440,32 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg037.perseus-grc2",
    "sha256": "b23980a6fe98f20c0469f23979680a95f7f23869278b9558f38f19b3ab595c0b",
    "passages": 36
+  },
+  {
+   "workId": "cts-tlg0062-tlg038",
+   "author": "Luciano de Samósata",
+   "title": "Alexander",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg038-en-3a453b58c9e87407.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg038&lang=en&edition=3a453b58c9e87407",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg038.perseus-eng4",
+   "sha256": "3a453b58c9e87407ece68fcf72f1926c45bfdd09b1b700e693bad5c50c1e3ac0",
+   "passages": 62
+  },
+  {
+   "workId": "cts-tlg0062-tlg038",
+   "author": "Luciano de Samósata",
+   "title": "Alexander",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg038-en-c11cf94d32f70049.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg038&lang=en&edition=c11cf94d32f70049",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg038.perseus-eng2",
+   "sha256": "c11cf94d32f700490d4228fad2e41a6c630927b72590c3052bf1dc8abd60aafa",
+   "passages": 70
   },
   {
    "workId": "cts-tlg0062-tlg038",

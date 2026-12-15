@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-14T06:50:52.837417+00:00",
+ "generated": "2026-12-15T04:07:28.677131+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5006,6 +5006,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg036-en-5d559ff7551da9b0.json",
    "indexSha256": "5d559ff7551da9b0667ca83965f1d74ec4e9112b1e5b40904ac0505f53156e76"
+  },
+  {
+   "workId": "cts-tlg0062-tlg037",
+   "author": "Luciano de Samósata",
+   "title": "Rhetorum praeceptor",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg037-en-096671e2bee5b5ea.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg037-en-096671e2bee5b5ea.json",
+   "sha256": "096671e2bee5b5eacf4b41cdfdf032f8c9e406270eba551f50f52ab5121264b5",
+   "passages": 36,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg037/tlg0062.tlg037.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg037.perseus-eng2",
+   "sourceSha256": "a17c003f7178faec5cf2405f42830cc7f71668c8d6c5290e1e7e65e768052eeb",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a17c003f7178faec5cf2405f42830cc7f71668c8d6c5290e1e7e65e768052eeb.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg037-en-74f5c9da3346fa3d.json",
+   "indexSha256": "74f5c9da3346fa3d681e61a3d9733266fe5b5ab87a125f74d720d2079927cd86"
+  },
+  {
+   "workId": "cts-tlg0062-tlg037",
+   "author": "Luciano de Samósata",
+   "title": "Rhetorum praeceptor",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg037-en-2de9cb448a8f6ffb.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg037-en-2de9cb448a8f6ffb.json",
+   "sha256": "2de9cb448a8f6ffba24600e99c6ddd61a832c413a6f356d8ad980babc6ea9486",
+   "passages": 28,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg037/tlg0062.tlg037.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg037.perseus-eng4",
+   "sourceSha256": "654ae8ef7cb1f9c7df5fb7e4214e1e80878aa38acd531966f5c74f41a473b4ae",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/654ae8ef7cb1f9c7df5fb7e4214e1e80878aa38acd531966f5c74f41a473b4ae.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg037-en-d10faf3a44a353d1.json",
+   "indexSha256": "d10faf3a44a353d1a84de3738cd9308fbb5f68bc573e1bc3078f3091235131fd"
+  },
+  {
+   "workId": "cts-tlg0062-tlg038",
+   "author": "Luciano de Samósata",
+   "title": "Alexander",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg038-en-c11cf94d32f70049.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg038-en-c11cf94d32f70049.json",
+   "sha256": "c11cf94d32f700490d4228fad2e41a6c630927b72590c3052bf1dc8abd60aafa",
+   "passages": 70,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg038/tlg0062.tlg038.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg038.perseus-eng2",
+   "sourceSha256": "9243dea89226b1fe0fb15ff601373088c9baff57cf431da11081faf101bf4cb1",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9243dea89226b1fe0fb15ff601373088c9baff57cf431da11081faf101bf4cb1.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg038-en-d6b7224ef700ff6c.json",
+   "indexSha256": "d6b7224ef700ff6ca754f8b8553c5ea4501b38d703f37618d7038f2860a683a2"
+  },
+  {
+   "workId": "cts-tlg0062-tlg038",
+   "author": "Luciano de Samósata",
+   "title": "Alexander",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg038-en-3a453b58c9e87407.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg038-en-3a453b58c9e87407.json",
+   "sha256": "3a453b58c9e87407ece68fcf72f1926c45bfdd09b1b700e693bad5c50c1e3ac0",
+   "passages": 62,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg038/tlg0062.tlg038.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg038.perseus-eng4",
+   "sourceSha256": "427af8bc4f10a8ffbcdff938a94d5f39206fd4c32a96bb99cbfa537a84cd0cae",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/427af8bc4f10a8ffbcdff938a94d5f39206fd4c32a96bb99cbfa537a84cd0cae.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg038-en-6fb6fb7e67a223f1.json",
+   "indexSha256": "6fb6fb7e67a223f1af6af851330662a5a41e11265fcead2ce8dd87298c83d187"
   }
  ],
  "lastDeferred": [
