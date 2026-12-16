@@ -270,6 +270,9 @@ jobs:
       - name: Test 4 · node scripts/test-search.mjs
         if: always()
         run: node scripts/test-search.mjs
+      - name: Regression · Full passage PDF export
+        if: always()
+        run: node scripts/test-found-paragraphs-pdf.mjs
       - name: Test 5 · node --test scripts/test-query-discovery.mjs
         if: always()
         run: node --test scripts/test-query-discovery.mjs
