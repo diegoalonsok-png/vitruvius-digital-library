@@ -218,7 +218,9 @@ const relevanceNorm=value=>String(value||"").normalize("NFD")
 const resolverStart=entityResolverSrc.indexOf("const clean=q=>{");
 const resolverEnd=entityResolverSrc.indexOf("const invalid=p=>");
 assert(resolverStart>0&&resolverEnd>resolverStart,"Missing generic name-cleaning function");
-const cleanSubject=new Function("norm",entityResolverSrc.slice(resolverStart,resolverEnd)+"\nreturn clean;")(relevanceNorm);
+const resolverSandbox={window:{}};
+vm.runInNewContext(entityResolverSrc,resolverSandbox,{filename:"assets/vitruvia-entity-resolver.js"});
+const cleanSubject=resolverSandbox.window.VitruviaEntityResolver.subject;
 assert.equal(cleanSubject("Rey Tut"),"Tutankhamun","Documented royal shorthand must resolve to historical Tutankhamun");
 assert.equal(cleanSubject("Rey Herodes"),"Herodes");
 assert.equal(cleanSubject("Faraón Ramsés II"),"Ramsés II");
