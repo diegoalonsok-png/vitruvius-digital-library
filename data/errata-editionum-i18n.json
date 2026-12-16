@@ -82,5 +82,135 @@
       "locus_or_page": "9.praef.4 · seconde version anglaise du passage; DOCX, paragraphe 4270 (indice à partir de zéro); PDF physique p. 600, imprimée 589",
       "amended_in_version": "Registre des errata uniquement ; texte publié inchangé."
     }
+  },
+  "SITE-20261115-simple-source-notes": {
+    "en": {
+      "title": "Separating source text and notes in the simple reader",
+      "correction": "The simple reader uses the source-fingerprint separation already used by the academic reader. Notes and the entire imported text are preserved; translation receives the reading text."
+    },
+    "fr": {
+      "title": "Séparation du texte source et des notes dans le lecteur simple",
+      "correction": "The simple reader uses the source-fingerprint separation already used by the academic reader. Notes and the entire imported text are preserved; translation receives the reading text."
+    }
+  },
+  "SITE-20261115-remote-coverage": {
+    "en": {
+      "title": "Remote editions and locus fragment checks",
+      "correction": "R2 addresses are checked via HTTPS, identity and manifest SHA-256. Distinct consecutive fragments remain parts of one locus. Identical or non-consecutive duplicates are rejected."
+    },
+    "fr": {
+      "title": "Contrôle des éditions distantes et des fragments par locus",
+      "correction": "R2 addresses are checked via HTTPS, identity and manifest SHA-256. Distinct consecutive fragments remain parts of one locus. Identical or non-consecutive duplicates are rejected."
+    }
+  },
+  "SITE-20261115-reader-language": {
+    "en": {
+      "title": "Explicit language in R2 reading links",
+      "correction": "The lang parameter is added to the 32 R2 edition links and generator so that the reader and validation identify the requested edition."
+    },
+    "fr": {
+      "title": "Langue explicite dans les liens de lecture R2",
+      "correction": "The lang parameter is added to the 32 R2 edition links and generator so that the reader and validation identify the requested edition."
+    }
+  },
+  "SITE-20261115-snapshot": {
+    "en": {
+      "title": "Current corpus provenance snapshot",
+      "correction": "A new snapshot dated 15 November records the current fingerprints of the three JSON files. The 14 November snapshot remains a historical document."
+    },
+    "fr": {
+      "title": "Instantané actuel de provenance du corpus",
+      "correction": "A new snapshot dated 15 November records the current fingerprints of the three JSON files. The 14 November snapshot remains a historical document."
+    }
+  },
+  "SITE-20261115-syntax-link": {
+    "en": {
+      "title": "Access to Lexicon syntax mode",
+      "correction": "The laboratory link opens syntax mode and an existing anchor."
+    },
+    "fr": {
+      "title": "Accès au mode syntaxe du Lexicon",
+      "correction": "The laboratory link opens syntax mode and an existing anchor."
+    }
+  },
+  "FRONT-UNIFIED-SCRIPT-PRINT": {
+    "en": {
+      "title": "Homepage initialisation and book search",
+      "correction": "The unified search loader is moved outside the print string. The embedded script closing tag and newline broke homepage JavaScript."
+    },
+    "fr": {
+      "title": "Initialisation de l’accueil et recherche de livres",
+      "correction": "The unified search loader is moved outside the print string. The embedded script closing tag and newline broke homepage JavaScript."
+    }
+  },
+  "APPARATUS-VENUSTAS-INFLECTIONS": {
+    "en": {
+      "title": "Searching venustas and its inflections",
+      "correction": "The v/u normalisation also applies to the lemma catalogue. venustas, uenustas, belleza and beauty retrieve venustatis and synchronise I.3.2."
+    },
+    "fr": {
+      "title": "Recherche de venustas et de ses formes",
+      "correction": "The v/u normalisation also applies to the lemma catalogue. venustas, uenustas, belleza and beauty retrieve venustatis and synchronise I.3.2."
+    }
+  },
+  "METHODOLOGY-SHARED-ANALYTICS": {
+    "en": {
+      "title": "Shared methodology page configuration",
+      "correction": "The catalogue methodology uses one shared measurement configuration and loader, preserving existing privacy preferences."
+    },
+    "fr": {
+      "title": "Configuration partagée de la page méthodologique",
+      "correction": "The catalogue methodology uses one shared measurement configuration and loader, preserving existing privacy preferences."
+    }
+  },
+  "SITE-20261201-rhodanus": {
+    "en": {
+      "title": "Onomasticon · VIII.2.6 — Rhodanus (Rhône), not Rhodes",
+      "correction": "The association with Rhodes is removed. The Rhône is added as a separate entity in the Onomasticon and Atlas Geographicus, without unverified historical coordinates or external identifiers. V514 Latin remains unchanged."
+    },
+    "fr": {
+      "title": "Onomasticon · VIII.2.6 — Rhodanus (Rhône), non Rhodes",
+      "correction": "The association with Rhodes is removed. The Rhône is added as a separate entity in the Onomasticon and Atlas Geographicus, without unverified historical coordinates or external identifiers. V514 Latin remains unchanged."
+    }
+  },
+  "SITE-20261201-spartum": {
+    "en": {
+      "title": "Onomasticon · VII.3.2 — spartum (esparto), not Sparta",
+      "correction": "The geographical entry for Sparta, whose sole locus was 7.3.2, is removed. Sparto denotes a plant fibre; the passage remains accessible in the reader and textual search."
+    },
+    "fr": {
+      "title": "Onomasticon · VII.3.2 — spartum (sparterie), non Sparte",
+      "correction": "The geographical entry for Sparta, whose sole locus was 7.3.2, is removed. Sparto denotes a plant fibre; the passage remains accessible in the reader and textual search."
+    }
+  },
+  "SITE-20261201-corinthus": {
+    "en": {
+      "title": "Onomasticon · Corinth — place name, ethnonym and technical terminology",
+      "correction": "Of 24 loci previously grouped geographically, four concerning the city or its community are retained (3.praef.2, 4.1.9, 4.1.10, 5.5.8). The 21 technical uses, including mixed locus 4.1.10 and the Corinthian vessel 8.4.1, remain in a separate concordance. Rhodiacum (6.7.3) is also recorded outside geographical references to Rhodes."
+    },
+    "fr": {
+      "title": "Onomasticon · Corinthe — toponyme, gentilé et terminologie technique",
+      "correction": "Of 24 loci previously grouped geographically, four concerning the city or its community are retained (3.praef.2, 4.1.9, 4.1.10, 5.5.8). The 21 technical uses, including mixed locus 4.1.10 and the Corinthian vessel 8.4.1, remain in a separate concordance. Rhodiacum (6.7.3) is also recorded outside geographical references to Rhodes."
+    }
+  },
+  "SITE-20261201-attestation-loci": {
+    "en": {
+      "title": "Onomasticon · Alexandria and coverage of Latin attestations",
+      "correction": "Alexandria’s latin_attestation.loci field expands from five to seven loci, restoring 9.7.1 and 9.8.2. Whole-word matching is checked for all records and 13 attestation fields are expanded, including Alexandria. Lexical agreement is not full semantic validation."
+    },
+    "fr": {
+      "title": "Onomasticon · Alexandrie et couverture des attestations latines",
+      "correction": "Alexandria’s latin_attestation.loci field expands from five to seven loci, restoring 9.7.1 and 9.8.2. Whole-word matching is checked for all records and 13 attestation fields are expanded, including Alexandria. Lexical agreement is not full semantic validation."
+    }
+  },
+  "SITE-20261201-onomasticon-plenum-sync": {
+    "en": {
+      "title": "Onomasticon plenum · record synchronisation and Alexandriam",
+      "correction": "Duplicate entries in the expanded index are synchronised with the main index. Rhodanus refers to the Rhône, not Rhodes; Corinthium (IV.1.8) has no geographical entry; Alexandriam refers to Alexandria, not Alexander the Great. Attestation fields are updated, preserving the lexical repertoire."
+    },
+    "fr": {
+      "title": "Onomasticon plenum · synchronisation des fiches et Alexandriam",
+      "correction": "Duplicate entries in the expanded index are synchronised with the main index. Rhodanus refers to the Rhône, not Rhodes; Corinthium (IV.1.8) has no geographical entry; Alexandriam refers to Alexandria, not Alexander the Great. Attestation fields are updated, preserving the lexical repertoire."
+    }
   }
 }
