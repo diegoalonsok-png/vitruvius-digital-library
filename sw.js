@@ -92,7 +92,8 @@ async function pageResponse(event){
  const livePages=new Set(['vitruvia.html','vitruvia-lexicon.html','bibliotheca-graeca-latina.html',
   'classics-text-reader.html','classics-parallel-reader.html','classics-simple-parallel.html',
   'lector-bilingue.html','lectura-comparada.html','apparatus-bude.html','rose-1899.html','krohn-1912.html',
-  'harleianus.html','codex-h-folios-local.html','buscador-facsimiles-clasicos.html']);
+  'harleianus.html','codex-h-folios-local.html','buscador-facsimiles-clasicos.html',
+  'docencia-roma-antigua.html','docencia-clasica.html','errata-editionum.html','erratas-ediciones.html']);
  if(livePages.has(page)){
   try{
    const fresh=await updatePage(new Request(event.request,{cache:"no-store"}),cache);
