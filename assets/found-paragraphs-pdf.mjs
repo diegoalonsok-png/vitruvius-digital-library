@@ -46,7 +46,7 @@ export function makePrintHTML({query,rows,lang="en",base,warnings=[]}){
 }
 function init(){
  const status=document.getElementById("search-status"),input=document.getElementById("query");if(!status||!input||document.getElementById("found-paragraphs-pdf"))return;
- const button=document.createElement("button");button.id="found-paragraphs-pdf";button.type="button";button.className="button outline";button.hidden=true;
+ const button=document.createElement("button");button.id="found-paragraphs-pdf";button.type="button";button.className="button outline";button.setAttribute("translate","no");button.setAttribute("data-no-ui-i18n","");button.hidden=true;
  status.after(button);
  const snapshots={main:null,supplement:null,...window.__vdlPassageExportSnapshots};
  const locale=()=>labels[document.documentElement.lang]?document.documentElement.lang:"en";
