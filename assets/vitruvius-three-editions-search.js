@@ -128,7 +128,7 @@ function paint(){
  }
  if(filtered.length>ordered.length)list.append(create("p","Se muestran "+ordered.length+" resultados; refine la búsqueda o seleccione una edición.","vdl-status"));
 }
-function publishExport(q,scope,rows,pending,warnings=[]){if(!home)return;document.dispatchEvent(new CustomEvent("vdl:passage-export",{detail:{source:"supplement",query:q,scope,rows,pending,warnings}}))}
+function publishExport(q,scope,rows,pending,warnings=[]){if(!home)return;const detail={source:"supplement",query:q,scope,rows,pending,warnings};(window.__vdlPassageExportSnapshots??={}).supplement=detail;document.dispatchEvent(new CustomEvent("vdl:passage-export",{detail}))}
 async function search(q){
  const n=++sequence,q0=String(q||"").trim(),scope=scopeSelect?.value||"all";publishExport(q0,scope,[],Boolean(q0));if(!q0){status.textContent="";status.hidden=true;list.replaceChildren();tabs.replaceChildren();lastHits=[];heading.open=false;return}
  status.hidden=false;heading.open=true;status.textContent="Consultando textos latinos de Kurilo, Krohn y Rose por locus…";let data;
