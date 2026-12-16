@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-16",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1464,
+ "count": 1468,
  "works": 1015,
  "entries": [
   {
@@ -9793,6 +9793,19 @@
    "workId": "cts-tlg0062-tlg051",
    "author": "Luciano de Samósata",
    "title": "Tyrannicida",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg051-en-7e1adee33d91372c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg051&lang=en&edition=7e1adee33d91372c",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg051.perseus-eng4",
+   "sha256": "7e1adee33d91372c7bc50f866faab6737049fe791d578a37b9c270e04e99d528",
+   "passages": 29
+  },
+  {
+   "workId": "cts-tlg0062-tlg051",
+   "author": "Luciano de Samósata",
+   "title": "Tyrannicida",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg051-grc-1f17c8d70e1d41e7.json",
@@ -9801,6 +9814,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg051.perseus-grc2",
    "sha256": "1f17c8d70e1d41e7b0e4351135a289fe23726492ffecacec52be0c1aefdbb9b8",
    "passages": 29
+  },
+  {
+   "workId": "cts-tlg0062-tlg052",
+   "author": "Luciano de Samósata",
+   "title": "Abdicatus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg052-en-7414f7954c3ac47b.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg052&lang=en&edition=7414f7954c3ac47b",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg052.perseus-eng4",
+   "sha256": "7414f7954c3ac47bb39a540c47e5f2419e62271bf84b18d92a57da980d7367dd",
+   "passages": 35
   },
   {
    "workId": "cts-tlg0062-tlg052",
@@ -9819,6 +9845,19 @@
    "workId": "cts-tlg0062-tlg053",
    "author": "Luciano de Samósata",
    "title": "Quomodo historia conscribenda sit",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg053-en-188ce40a4a495e40.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg053&lang=en&edition=188ce40a4a495e40",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg053.perseus-eng4",
+   "sha256": "188ce40a4a495e404129ca607d2ca2f90c8bd8fb724566c03873822b02b1be88",
+   "passages": 69
+  },
+  {
+   "workId": "cts-tlg0062-tlg053",
+   "author": "Luciano de Samósata",
+   "title": "Quomodo historia conscribenda sit",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg053-grc-9d2d90652477afb8.json",
@@ -9827,6 +9866,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg053.perseus-grc3",
    "sha256": "9d2d90652477afb83ab7b7ced82b5793ce2c31c1c86b11fd4bd44b6df3d97231",
    "passages": 71
+  },
+  {
+   "workId": "cts-tlg0062-tlg054",
+   "author": "Luciano de Samósata",
+   "title": "Dipsades",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg054-en-c501760d8347bbe5.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg054&lang=en&edition=c501760d8347bbe5",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg054.perseus-eng4",
+   "sha256": "c501760d8347bbe5a77b5f90fd62beca61ad67caa47c67d74d541d970379ec36",
+   "passages": 11
   },
   {
    "workId": "cts-tlg0062-tlg054",

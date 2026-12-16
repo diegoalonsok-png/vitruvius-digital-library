@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-16T19:06:22.309279+00:00",
+ "generated": "2026-12-16T21:59:48.912321+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5384,6 +5384,102 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg050-en-4a12ac1878c66386.json",
    "indexSha256": "4a12ac1878c663865d1ce132dbe94710b2e32a3be2e03b0e44ceacfe43c126af"
+  },
+  {
+   "workId": "cts-tlg0062-tlg051",
+   "author": "Luciano de Samósata",
+   "title": "Tyrannicida",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg051-en-7e1adee33d91372c.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg051-en-7e1adee33d91372c.json",
+   "sha256": "7e1adee33d91372c7bc50f866faab6737049fe791d578a37b9c270e04e99d528",
+   "passages": 29,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg051/tlg0062.tlg051.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg051.perseus-eng4",
+   "sourceSha256": "30b028e8a0f66fdd7fab3dcd30b0bd96a0b261413469a3976543119215978df9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/30b028e8a0f66fdd7fab3dcd30b0bd96a0b261413469a3976543119215978df9.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg051-en-282598e1dd4397b9.json",
+   "indexSha256": "282598e1dd4397b93fa8c50469d1ae7d40efae0571082076222406aecf09cd42"
+  },
+  {
+   "workId": "cts-tlg0062-tlg052",
+   "author": "Luciano de Samósata",
+   "title": "Abdicatus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg052-en-7414f7954c3ac47b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg052-en-7414f7954c3ac47b.json",
+   "sha256": "7414f7954c3ac47bb39a540c47e5f2419e62271bf84b18d92a57da980d7367dd",
+   "passages": 35,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg052/tlg0062.tlg052.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg052.perseus-eng4",
+   "sourceSha256": "3bc90b5db9a0316787f808ce0e716ebae7549ebdd11116d9f641f7e13528b2b9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/3bc90b5db9a0316787f808ce0e716ebae7549ebdd11116d9f641f7e13528b2b9.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg052-en-6578c085cbe2cf0e.json",
+   "indexSha256": "6578c085cbe2cf0e35e795b2f9414c4fff534b8ad2a443ca13cc3ccfb10d7046"
+  },
+  {
+   "workId": "cts-tlg0062-tlg053",
+   "author": "Luciano de Samósata",
+   "title": "Quomodo historia conscribenda sit",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg053-en-188ce40a4a495e40.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg053-en-188ce40a4a495e40.json",
+   "sha256": "188ce40a4a495e404129ca607d2ca2f90c8bd8fb724566c03873822b02b1be88",
+   "passages": 69,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg053/tlg0062.tlg053.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg053.perseus-eng4",
+   "sourceSha256": "bedb1e9cf1f159584c0f8fd17f2f133c12f8b895515aa374a5f68a338ae5e389",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/bedb1e9cf1f159584c0f8fd17f2f133c12f8b895515aa374a5f68a338ae5e389.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg053-en-c93ece21fbef1e8f.json",
+   "indexSha256": "c93ece21fbef1e8fd05506f54e42a848cdd3046e59f81ce94841bcec6dbf7143"
+  },
+  {
+   "workId": "cts-tlg0062-tlg054",
+   "author": "Luciano de Samósata",
+   "title": "Dipsades",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg054-en-c501760d8347bbe5.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg054-en-c501760d8347bbe5.json",
+   "sha256": "c501760d8347bbe5a77b5f90fd62beca61ad67caa47c67d74d541d970379ec36",
+   "passages": 11,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg054/tlg0062.tlg054.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg054.perseus-eng4",
+   "sourceSha256": "d838117cb12644d11170d62f0ae1840ff3ebc3a35d6fba853d98c8b5096f4221",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d838117cb12644d11170d62f0ae1840ff3ebc3a35d6fba853d98c8b5096f4221.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg054-en-6aee29e61647dd77.json",
+   "indexSha256": "6aee29e61647dd7745e9af964d8211cc0bf93b10070a51bf2112b34a89b66f61"
   }
  ],
  "lastDeferred": [
@@ -6432,6 +6528,18 @@
    "reason": "Sin traducción publicable: tlg0062.tlg043.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
   },
   {
+   "workId": "cts-tlg0062-tlg044",
+   "reason": "Sin traducción publicable: tlg0062.tlg044.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg045",
+   "reason": "Sin traducción publicable: tlg0062.tlg045.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg046",
+   "reason": "Sin traducción publicable: tlg0062.tlg046.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
    "workId": "cts-tlg0062-tlg047",
    "reason": "Sin traducción publicable: tlg0062.tlg047.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
   },
@@ -6442,6 +6550,10 @@
   {
    "workId": "cts-tlg0062-tlg049",
    "reason": "Sin traducción publicable: tlg0062.tlg049.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg050",
+   "reason": "Sin traducción publicable: tlg0062.tlg050.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"
