@@ -80,7 +80,7 @@ test('the article renderer also retains text beyond its former 75-paragraph cuto
 });
 test('image records retain attribution, remove markup and reject unsafe image URLs',()=>{
  const engine=source('assets/vitruvia-image-engine-v2.js');
- const fn=engine.slice(engine.indexOf('function documentedYear('),engine.indexOf('\n}\n',engine.indexOf('function documentedYear('))+3)+engine.slice(engine.indexOf('function collectedImages('),engine.indexOf('function displayGroups(')); // el motor fecha las imágenes
+ const fn=engine.slice(engine.indexOf('const fold='),engine.indexOf('\n',engine.indexOf('const fold=')))+'\n'+engine.slice(engine.indexOf('function colourEvidence('),engine.indexOf('function preferColour('))+engine.slice(engine.indexOf('function documentedYear('),engine.indexOf('\n}\n',engine.indexOf('function documentedYear('))+3)+engine.slice(engine.indexOf('function collectedImages('),engine.indexOf('function displayGroups(')); // exercise the actual normalization, colour and date helpers
  const safeLink=url=>{try{const u=new URL(url);return u.protocol==='https:'?u.href:null}catch{return null}};
  const collect=new Function('window','safeLink','matchingScore',fn+';return collectedImages;')({VitruviaDiscovery:D},safeLink,()=>0);
  const bust=page('Pythagoras bust.jpg'),unsafe=page('Pythagoras portrait.jpg');unsafe.imageinfo[0].thumburl='javascript:alert(1)';
@@ -109,7 +109,7 @@ test('object history requests obey provider limits and retain both related sourc
 });
 test('an identified object collection excludes a namesake from generic image search',()=>{
  const engine=source('assets/vitruvia-image-engine-v2.js');
- const fn=engine.slice(engine.indexOf('function documentedYear('),engine.indexOf('\n}\n',engine.indexOf('function documentedYear('))+3)+engine.slice(engine.indexOf('function collectedImages('),engine.indexOf('function displayGroups(')); // el motor fecha las imágenes
+ const fn=engine.slice(engine.indexOf('const fold='),engine.indexOf('\n',engine.indexOf('const fold=')))+'\n'+engine.slice(engine.indexOf('function colourEvidence('),engine.indexOf('function preferColour('))+engine.slice(engine.indexOf('function documentedYear('),engine.indexOf('\n}\n',engine.indexOf('function documentedYear('))+3)+engine.slice(engine.indexOf('function collectedImages('),engine.indexOf('function displayGroups(')); // exercise the actual normalization, colour and date helpers
  const collect=new Function('window','safeLink','matchingScore',fn+';return collectedImages;')({VitruviaDiscovery:D},x=>x.startsWith('https:')?x:null,()=>0);
  const fixtures=Array.from({length:9},(_,i)=>page('Frying pan museum '+i+'.jpg','',{fromTrustedCategory:true}));
  fixtures.push(page('Frying Pan Chelsea ship.jpg'));
