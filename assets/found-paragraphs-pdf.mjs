@@ -48,7 +48,7 @@ function init(){
  const status=document.getElementById("search-status"),input=document.getElementById("query");if(!status||!input||document.getElementById("found-paragraphs-pdf"))return;
  const button=document.createElement("button");button.id="found-paragraphs-pdf";button.type="button";button.className="button outline";button.hidden=true;
  status.after(button);
- const snapshots={main:null,supplement:null};
+ const snapshots={main:null,supplement:null,...window.__vdlPassageExportSnapshots};
  const locale=()=>labels[document.documentElement.lang]?document.documentElement.lang:"en";
  const selected=()=>({query:input.value.trim(),scope:document.getElementById("scope")?.value||"all"});
  function active(){const s=selected();return Object.values(snapshots).filter(x=>x&&x.query===s.query&&x.scope===s.scope)}
