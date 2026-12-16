@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-15T04:07:28.677131+00:00",
+ "generated": "2026-12-16T00:49:55.674785+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5100,6 +5100,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg038-en-6fb6fb7e67a223f1.json",
    "indexSha256": "6fb6fb7e67a223f1af6af851330662a5a41e11265fcead2ce8dd87298c83d187"
+  },
+  {
+   "workId": "cts-tlg0062-tlg039",
+   "author": "Luciano de Samósata",
+   "title": "Imagines",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg039-en-c3385dad00edc8a0.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg039-en-c3385dad00edc8a0.json",
+   "sha256": "c3385dad00edc8a036cfb00c41b1f925280e5bf72ca48090b8c7e87931ef5be4",
+   "passages": 58,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg039/tlg0062.tlg039.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg039.perseus-eng2",
+   "sourceSha256": "8331f80f6af24672b515ab56325b4a5606bca795179634ae95a32ce2dbbb4955",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8331f80f6af24672b515ab56325b4a5606bca795179634ae95a32ce2dbbb4955.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg039-en-beead3924633f322.json",
+   "indexSha256": "beead3924633f32298890b5367e44305a8a5f19d08ab7c42c40714d6baf55d7e"
+  },
+  {
+   "workId": "cts-tlg0062-tlg039",
+   "author": "Luciano de Samósata",
+   "title": "Imagines",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg039-en-d3ddd4aa9c3d8c51.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg039-en-d3ddd4aa9c3d8c51.json",
+   "sha256": "d3ddd4aa9c3d8c51f4a8b324ee8c1e79cd9337502e960fa62a943211ac3573af",
+   "passages": 67,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg039/tlg0062.tlg039.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg039.perseus-eng4",
+   "sourceSha256": "446cfa76ebfb71a6ae30bd55f3d24facee9531b000aa03fef188315cd1555f66",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/446cfa76ebfb71a6ae30bd55f3d24facee9531b000aa03fef188315cd1555f66.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg039-en-fb018700fc4fc301.json",
+   "indexSha256": "fb018700fc4fc301bf6223d3b29a277df7b38d5f96d054955c4ee3b4b5461a9d"
+  },
+  {
+   "workId": "cts-tlg0062-tlg040",
+   "author": "Luciano de Samósata",
+   "title": "Pro imaginibus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg040-en-141586bb8fce8071.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg040-en-141586bb8fce8071.json",
+   "sha256": "141586bb8fce807113f5fe315b3e0c7f6ac80f8f69f25e9ae90ca5cde3a480f6",
+   "passages": 47,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg040/tlg0062.tlg040.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg040.perseus-eng2",
+   "sourceSha256": "6c5e9f5dae5b57c5e3f1f9a5c6ace6a484cf649364dda95feb7348e00fc81561",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6c5e9f5dae5b57c5e3f1f9a5c6ace6a484cf649364dda95feb7348e00fc81561.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg040-en-90a2de511fae3b73.json",
+   "indexSha256": "90a2de511fae3b733a192e2de4744c8d162ab0ce820adfc309560744b8cf97ec"
+  },
+  {
+   "workId": "cts-tlg0062-tlg040",
+   "author": "Luciano de Samósata",
+   "title": "Pro imaginibus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg040-en-f3beb98c5f21cbcb.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg040-en-f3beb98c5f21cbcb.json",
+   "sha256": "f3beb98c5f21cbcb0fb39c550ffa72b4f96a582029d7ce63646111e1f9ba7df6",
+   "passages": 39,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg040/tlg0062.tlg040.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg040.perseus-eng4",
+   "sourceSha256": "9bffbd5e87173e929d06f829383d18972d6ad3fdf7e6064720ddf12ab564a4c7",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9bffbd5e87173e929d06f829383d18972d6ad3fdf7e6064720ddf12ab564a4c7.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg040-en-847b1cae3a9ec0c2.json",
+   "indexSha256": "847b1cae3a9ec0c2bb01a9d80126e27d5124219b9b0abec60b7db97028c13e7c"
   }
  ],
  "lastDeferred": [
