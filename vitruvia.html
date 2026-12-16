@@ -1249,7 +1249,7 @@ body.vr-fast-local #results .results-grid>.sidebar{display:none!important}
 </style>
 <style id="vitruvia-hide-engine-diagnostics">
 /* Keep the engine controls in the DOM for search and localization, but remove the technical panel from the public interface. */
-html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semantic-scope-note,#semantic-coverage){display:none!important;margin:0!important;padding:0!important}
+html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status){display:none!important;margin:0!important;padding:0!important}
 </style>
 <style id="vr-concept-evidence-style">
 #vr-question-answer .vr-concept-evidence{display:grid;gap:10px;margin-top:12px}
@@ -1334,7 +1334,7 @@ html body :is(#ai-help,label.ai-mode-method[for="ai-method"],#ai-status,#semanti
 <p class="ai-mode-help" id="ai-help">BM25 responde primero; E5 refina consultas complejas en segundo plano (primera descarga estimada: 120 MB, cuantización q8), salvo ahorro de datos o modo privado automático. Consulta el registro de textos compatibles de Bibliotheca y el manifiesto de reserva; las búsquedas generales utilizan un muestreo de pasajes.</p>
 <label class="ai-mode-method" for="ai-method"><span id="ai-method-label">Motor de búsqueda</span><select id="ai-method" aria-describedby="ai-help"><option value="bm25">BM25 · académico, sin descarga</option><option value="neural">E5 · neuronal, descarga opcional</option></select></label>
 <div class="ai-mode-status" id="ai-status" role="status" aria-live="polite" hidden></div>
-<p id="semantic-scope-note" role="note" style="font:12px/1.6 system-ui,sans-serif;margin:8px 0 12px;color:inherit;opacity:.82"><strong>Alcance semántico experimental:</strong> E5, en consultas complejas elegibles o al seleccionarlo, reordena candidatos académicos de la búsqueda habitual y textos compatibles del registro de Bibliotheca; las consultas por autor u obra priorizan sus pasajes sin muestreo. La cobertura se declara en cada búsqueda. BM25 permanece disponible sin descarga neuronal. <a href="data/ai-corpora.json">Ver fuentes y límites</a>.</p>
+<p id="semantic-scope-note" role="note" style="font:12px/1.6 system-ui,sans-serif;margin:8px 0 12px;color:inherit;opacity:.82"><strong>Alcance semántico experimental:</strong> E5, en consultas complejas elegibles o al seleccionarlo, reordena candidatos académicos de la búsqueda habitual y textos compatibles del registro de Bibliotheca; las consultas por autor u obra priorizan sus pasajes sin muestreo. La cobertura se declara en cada búsqueda: comprende textos compatibles, no toda Bibliotheca. BM25 permanece disponible sin descarga neuronal. <a href="data/ai-corpora.json">Ver fuentes y límites</a>.</p>
 <details class="semantic-coverage" id="semantic-coverage" aria-label="Cobertura y límites de la búsqueda semántica">
  <summary>Fuentes incluidas y método de búsqueda</summary>
  <p>El motor consulta el registro de textos compatibles y, como reserva, el manifiesto de seis fuentes. Las búsquedas dirigidas examinan los pasajes disponibles de las ediciones seleccionadas; las generales utilizan un muestreo. La inclusión no certifica integridad ni colación textual. El resto del catálogo utiliza índices bibliográficos y textuales diferentes.</p>
@@ -2617,7 +2617,7 @@ body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) #sear
 body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) #vitruvia-article .article-grid{display:block!important}
 body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) #results .results-grid{grid-template-columns:minmax(0,1fr)!important}
 body.vitruvia-reading #main-content:has(>#search-topic-rail:not([hidden])) #vitruvia-context{width:100%!important;max-width:none!important;border-left:0!important}
-body.vitruvia-reading .hero:not(:has([data-mode="ai"][aria-pressed="true"])) :is(#ai-help,#semantic-scope-note){display:none!important}
+body.vitruvia-reading .hero:not(:has([data-mode="ai"][aria-pressed="true"])) :is(#ai-help){display:none!important}
 body.vitruvia-reading .hero .semantic-coverage{margin:8px 0!important}
 #search-topic-rail .vr-rail-lyrics>a{display:block;margin:6px 0;color:inherit}
 #search-topic-rail .vr-rail-track strong{display:block}
