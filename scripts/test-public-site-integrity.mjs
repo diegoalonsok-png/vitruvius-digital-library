@@ -6,10 +6,29 @@ import {readFileSync,existsSync} from "node:fs";
 import {resolve,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import vm from "node:vm";
-const manifiestoR2=existsSync(resolve(dirname(new URL(import.meta.url).pathname),"../data/r2/corpus-manifest.json"))?JSON.parse(readFileSync(resolve(dirname(new URL(import.meta.url).pathname),"../data/r2/corpus-manifest.json"),"utf8")).obras:[];
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>readFileSync(resolve(root,p),"utf8");
 const json=p=>JSON.parse(read(p));
+/* The three provenance inventories describe different acquisitions, not
+   three copies of every edition. Keep exact URL, work, language and hash checks. */
+const remoteBase="https://libros.vitruvius-digital-library.org/corpus/";
+const legacy=json("data/r2/corpus-manifest.json");
+const expansion=json("data/r2/classics-expansion-manifest.json");
+const translations=json("data/r2/classics-translation-manifest.json");
+assert.equal(legacy.schema,"vdl-corpus-r2-1");
+assert.equal(expansion.schema,"vdl-classics-expansion-manifest-v1");
+assert.equal(translations.schema,"vdl-classics-translation-manifest-v1");
+const manifiestoR2=[
+ ...legacy.obras.map(o=>({...o,url:remoteBase+o.archivo})),
+ ...[...expansion.editions,...translations.editions].map(o=>({...o,archivo:o.filename,pasajes:o.passages}))
+];
+function matchingRemote(entry){
+ // The explicitly documented grouped Homeric record preserves a distinct
+ // CTS source; this is an identity check, not a claim of textual equivalence.
+ const alias=entry.workId==="cts-tlg1805-tlg005"&&entry.sourceWorkId==="cts-tlg1805-tlg006"&&entry.sourceUrn==="urn:cts:greekLit:tlg1805.tlg006.1st1K-grc1"&&entry.sha256==="0135e0fd160b26ac65146360ba9866a9e81b7ffbd95557b0b3957a704e67848d";
+ return manifiestoR2.find(o=>o.url===entry.path&&o.workId===(alias?entry.sourceWorkId:entry.workId)&&o.language===entry.language&&o.pasajes>0&&/^[a-f0-9]{64}$/.test(o.sha256||"")&&(!entry.sha256||entry.sha256===o.sha256)&&(!entry.passages||entry.passages===o.pasajes)&&(!entry.sourceUrn||entry.sourceUrn===o.sourceUrn||o.sources?.some(v=>v.editionUrn===entry.sourceUrn)));
+}
+
 const mainPages=["index.html","vitruvia.html","bibliotheca-graeca-latina.html","classics-text-reader.html","classics-parallel-reader.html"];
 for(const page of mainPages){
  const html=read(page);
@@ -50,11 +69,8 @@ for(const entry of registry.entries){
  else assert(existsSync(resolve(root,entry.path)),"Missing indexed text "+entry.path);
  if(entry.format==="json-passages"&&/^https:/.test(entry.path)){
   /* Texto alojado en R2: el repositorio guarda el manifiesto, no el texto. */
-  const ficha=manifiestoR2.find(o=>entry.path.endsWith(o.archivo));
-  assert(ficha,"Texto en R2 sin constancia en el manifiesto: "+entry.path);
-  assert.equal(ficha.workId,entry.workId,"Work ID differs: "+entry.path);
-  assert.equal(ficha.language,entry.language,"Wrong translation language: "+entry.path);
-  assert(ficha.pasajes>0,"Empty indexed corpus: "+entry.path);
+  const ficha=matchingRemote(entry);
+  assert(ficha,"Texto en R2 sin coincidencia de identidad, idioma, procedencia o huella en los manifiestos: "+entry.path);
  }else if(entry.format==="json-passages"){
   const canonical=/^data\/classics-corpus\/[a-z0-9-]+\.json$/.test(entry.path);
   const shared=isSharedLatin(entry.workId,entry.language,entry.path,entry.sourceWorkId);
@@ -74,14 +90,15 @@ for(const work of catalogue.works){
   const entry=registry.entries.find(e=>e.workId===work.id&&e.language===language&&e.path===path);
   const shared=entry&&isSharedLatin(work.id,language,path,entry.sourceWorkId);
   const remote=entry&&path.startsWith("https://libros.vitruvius-digital-library.org/corpus/")&& /^[a-z0-9-]+\.json$/.test(path.split("/").pop())&&
-   manifiestoR2.some(o=>path.endsWith(o.archivo)&&o.workId===work.id&&o.language===language&&o.pasajes>0);
+   Boolean(matchingRemote(entry));
   assert(canonical||shared||remote,"Unexpected work text path "+path);
   assert(registry.entries.some(e=>e.workId===work.id&&e.language===language&&e.path===path),
    "Unregistered reader text "+path);
  }
 }
 assert.equal(registry.entries.length,registry.count,"Registry version total differs");
-assert.equal(indexed.size,registry.works,"Registry distinct work total differs");
+assert.equal(new Set(registry.entries.map(e=>e.workId)).size,registry.works,"Registry distinct work total differs");
+assert.equal(indexed.size,registry.works-2,"The two independently indexed historical Vitruvius editions must not inflate the ancient-work catalogue");
 assert.equal(report.counts.cataloguedWorks,catalogue.works.length,"Published catalogue audit stale");
 assert.equal(report.counts.indexedTextVersions,
  registry.entries.filter(e=>workIds.includes(e.workId)).length,
