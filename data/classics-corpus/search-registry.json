@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-16",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1456,
+ "count": 1460,
  "works": 1015,
  "entries": [
   {
@@ -9562,6 +9562,19 @@
    "workId": "cts-tlg0062-tlg041",
    "author": "Luciano de Samósata",
    "title": "De Syria dea",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg041-en-27360a62dfd28d34.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg041&lang=en&edition=27360a62dfd28d34",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg041.perseus-eng2",
+   "sha256": "27360a62dfd28d347c134e3891c90a58f0ba95c8584f2dafb7d067777dd3a703",
+   "passages": 73
+  },
+  {
+   "workId": "cts-tlg0062-tlg041",
+   "author": "Luciano de Samósata",
+   "title": "De Syria dea",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg041-grc-a2816ad5e2cd2baa.json",
@@ -9570,6 +9583,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg041.perseus-grc2",
    "sha256": "a2816ad5e2cd2baa314c1b4fa63d42856b1e03e93e33516b5d21571bc1e6829b",
    "passages": 75
+  },
+  {
+   "workId": "cts-tlg0062-tlg042",
+   "author": "Luciano de Samósata",
+   "title": "De Morte Peregrini",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg042-en-e919ccc4548245b7.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg042&lang=en&edition=e919ccc4548245b7",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg042.perseus-eng4",
+   "sha256": "e919ccc4548245b75226c828f0b226b4d16eb2aa56a9ace6fe5d1cb8164293e9",
+   "passages": 51
   },
   {
    "workId": "cts-tlg0062-tlg042",
@@ -9588,6 +9614,19 @@
    "workId": "cts-tlg0062-tlg043",
    "author": "Luciano de Samósata",
    "title": "Fugitivi",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg043-en-792eeb70495a0352.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg043&lang=en&edition=792eeb70495a0352",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg043.perseus-eng4",
+   "sha256": "792eeb70495a0352420438a53111d0f3df80f6dc8516adbc81d54f71231244bc",
+   "passages": 98
+  },
+  {
+   "workId": "cts-tlg0062-tlg043",
+   "author": "Luciano de Samósata",
+   "title": "Fugitivi",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg043-grc-f93f4a86394a5e5b.json",
@@ -9595,6 +9634,19 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sha256": "f93f4a86394a5e5b8ed7d04d41b59c77bc750eed28f1b001387268962ef07c86",
    "passages": 97
+  },
+  {
+   "workId": "cts-tlg0062-tlg044",
+   "author": "Luciano de Samósata",
+   "title": "Toxaris vel amicitia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg044-en-4556b42add0c1473.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg044&lang=en&edition=4556b42add0c1473",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg044.perseus-eng4",
+   "sha256": "4556b42add0c1473c8269c352c2604c11da40700df734783c86759df52c829a7",
+   "passages": 101
   },
   {
    "workId": "cts-tlg0062-tlg044",

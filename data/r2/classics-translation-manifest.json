@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-16T00:49:55.674785+00:00",
+ "generated": "2026-12-16T12:56:05.196014+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5194,6 +5194,101 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg040-en-847b1cae3a9ec0c2.json",
    "indexSha256": "847b1cae3a9ec0c2bb01a9d80126e27d5124219b9b0abec60b7db97028c13e7c"
+  },
+  {
+   "workId": "cts-tlg0062-tlg041",
+   "author": "Luciano de Samósata",
+   "title": "De Syria dea",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg041-en-27360a62dfd28d34.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg041-en-27360a62dfd28d34.json",
+   "sha256": "27360a62dfd28d347c134e3891c90a58f0ba95c8584f2dafb7d067777dd3a703",
+   "passages": 73,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg041/tlg0062.tlg041.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg041.perseus-eng2",
+   "sourceSha256": "729bd676bd18a3aeb146b7357fcc04cc6d61752d28a63bff5ef6c78c962e5d5e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/729bd676bd18a3aeb146b7357fcc04cc6d61752d28a63bff5ef6c78c962e5d5e.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg041-en-d740e66d46903d3d.json",
+   "indexSha256": "d740e66d46903d3dbe2732e8950f89f8163f1d8d82643c576a6c6f37ea3f8af9"
+  },
+  {
+   "workId": "cts-tlg0062-tlg042",
+   "author": "Luciano de Samósata",
+   "title": "De Morte Peregrini",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg042-en-e919ccc4548245b7.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg042-en-e919ccc4548245b7.json",
+   "sha256": "e919ccc4548245b75226c828f0b226b4d16eb2aa56a9ace6fe5d1cb8164293e9",
+   "passages": 51,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg042/tlg0062.tlg042.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg042.perseus-eng4",
+   "sourceSha256": "d441e36ea2ef345300f916f35b1e2b6c8cf8dad20f747b1016a4ac29f5b3e8e9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d441e36ea2ef345300f916f35b1e2b6c8cf8dad20f747b1016a4ac29f5b3e8e9.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg042-en-23289790fc109e73.json",
+   "indexSha256": "23289790fc109e73112b7e28114fd28cbe2c95b6f949a1be43a4fbdde89c05f6"
+  },
+  {
+   "workId": "cts-tlg0062-tlg043",
+   "author": "Luciano de Samósata",
+   "title": "Fugitivi",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg043-en-792eeb70495a0352.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg043-en-792eeb70495a0352.json",
+   "sha256": "792eeb70495a0352420438a53111d0f3df80f6dc8516adbc81d54f71231244bc",
+   "passages": 98,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg043/tlg0062.tlg043.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg043.perseus-eng4",
+   "sourceSha256": "e5fe4b5710269e52809a8eb6b4735837ac4021f24b46af91f734ec102948fb95",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e5fe4b5710269e52809a8eb6b4735837ac4021f24b46af91f734ec102948fb95.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg043-en-0f360f4704d59a04.json",
+   "indexSha256": "0f360f4704d59a041ed7c75d95aa0e5733fd44887022244be9495abd6df4d8ee"
+  },
+  {
+   "workId": "cts-tlg0062-tlg044",
+   "author": "Luciano de Samósata",
+   "title": "Toxaris vel amicitia",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg044-en-4556b42add0c1473.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg044-en-4556b42add0c1473.json",
+   "sha256": "4556b42add0c1473c8269c352c2604c11da40700df734783c86759df52c829a7",
+   "passages": 101,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg044/tlg0062.tlg044.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg044.perseus-eng4",
+   "sourceSha256": "40ec86d3de3073cd5c945276edfcc8848beecef1b44e092ceb242d0d5bd3c003",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/40ec86d3de3073cd5c945276edfcc8848beecef1b44e092ceb242d0d5bd3c003.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg044-en-726b4d86835403fa.json",
+   "indexSha256": "726b4d86835403fa36af5b44aba3b1b6a30e26474e43018b689569ef8c1d345e"
   }
  ],
  "lastDeferred": [
