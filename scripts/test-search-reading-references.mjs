@@ -6,7 +6,8 @@ import {pdfReferenceAnchor,resolvedPDFPage} from '../assets/search-pdf-reference
 import * as linked from '../assets/classics-linked-highlight-core.mjs';
 const read=p=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const references=json('data/search-pdf-references.json');
-for(const [id,page] of [['recensio-es',226],['recensio-fr',228],['theory-en',274]]){
+// V297: the current PDF text index contains the unique Latin anchor on page 216.
+for(const [id,page] of [['recensio-es',226],['recensio-fr',228],['theory-en',216]]){
  const p=json(`data/structured/${id}.json`).passages.find(p=>p.locus==='1.2.4');
  assert.equal(resolvedPDFPage(p,'latin',references.editions[id].loci[p.locus]),page);
  assert.equal(resolvedPDFPage({...p,pdf_pages:{},latin:'A different passage'},'latin',references.editions[id].loci[p.locus]),null,'Never reuse another passage’s PDF anchor');
