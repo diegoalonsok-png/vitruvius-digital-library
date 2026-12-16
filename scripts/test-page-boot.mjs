@@ -108,5 +108,44 @@ for(const page of PAGES){
  }else console.log("OK     "+label+" · "+evaluated+" scripts evaluados sin excepciones");
 }
 
+// Regression: exercise the real secondary language selector on the Roman
+// teaching guide, including every registered element and all seven readers.
+{
+ const problems=[];
+ const vc=new VirtualConsole();
+ vc.on("jsdomError",e=>{if(!ignorable(e))problems.push(e.message)});
+ const html=readFileSync("docencia-roma-antigua.html","utf8");
+ const original=new JSDOM(html);
+ const dom=new JSDOM(html,{url:"https://vitruvius-digital-library.org/docencia-roma-antigua?lang=es",runScripts:"dangerously",virtualConsole:vc});
+ const {window:w}=dom,doc=w.document;
+ try{
+  const source=doc.getElementById("roman-teaching-locale").textContent;
+  const match=source.match(/const specs=(\[.*\]);\s*const records=/);
+  if(!match)throw Error("No teaching locale dictionary");
+  const specs=JSON.parse(match[1]);
+  w.eval(readFileSync("assets/secondary-reader-controls.js","utf8"));
+  doc.dispatchEvent(new w.Event("DOMContentLoaded",{bubbles:true}));
+  const select=doc.getElementById("secondary-language");
+  if(!select)throw Error("Missing shared language selector");
+  for(const lang of ["fr","en","es","fr","es"]){
+   select.value=lang;select.dispatchEvent(new w.Event("change",{bubbles:true}));
+   if(doc.documentElement.lang!==lang)throw Error("Incorrect root language: "+lang);
+   for(const [selector,en,fr,es] of specs){
+    const node=doc.querySelector(selector);
+    const prior=original.window.document.querySelector(selector);
+    if(!node||!prior)throw Error("Missing registered selector "+selector);
+    const expected=lang==="en"?en:lang==="fr"?fr:es??prior.innerHTML;
+    // Compare visible text rather than HTML serialization or propagated link parameters.
+    const temp=doc.createElement("div");temp.innerHTML=expected;
+    if(node.textContent.trim()!==temp.textContent.trim())throw Error(lang+": "+selector+" not localized");
+   }
+   if(doc.querySelectorAll(".module").length!==7||doc.querySelectorAll(".module-actions a[hreflang]").length!==21)throw Error("Teaching content or links lost");
+  }
+ }catch(e){problems.push(e.message)}
+ finally{dom.window.close();original.window.close()}
+ if(problems.length){failures++;console.log("FALLA  docencia-roma-antigua language switch: "+problems.join("; "))}
+ else console.log("OK     docencia-roma-antigua · ES/EN/FR switching, registered content and 21 reader links");
+}
+
 console.log(failures?"\n"+failures+" página(s) con excepciones de arranque":"\nNinguna excepción de arranque");
 process.exit(failures?1:0);
