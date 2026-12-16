@@ -128,10 +128,11 @@ function paint(){
  }
  if(filtered.length>ordered.length)list.append(create("p","Se muestran "+ordered.length+" resultados; refine la búsqueda o seleccione una edición.","vdl-status"));
 }
+function publishExport(q,scope,rows,pending,warnings=[]){if(!home)return;document.dispatchEvent(new CustomEvent("vdl:passage-export",{detail:{source:"supplement",query:q,scope,rows,pending,warnings}}))}
 async function search(q){
- const n=++sequence,q0=String(q||"").trim();if(!q0){status.textContent="";status.hidden=true;list.replaceChildren();tabs.replaceChildren();lastHits=[];heading.open=false;return}
+ const n=++sequence,q0=String(q||"").trim(),scope=scopeSelect?.value||"all";publishExport(q0,scope,[],Boolean(q0));if(!q0){status.textContent="";status.hidden=true;list.replaceChildren();tabs.replaceChildren();lastHits=[];heading.open=false;return}
  status.hidden=false;heading.open=true;status.textContent="Consultando textos latinos de Kurilo, Krohn y Rose por locus…";let data;
- try{[data]=await Promise.all([getData(),highlighter])}catch(error){if(n===sequence)status.textContent="Los índices no están disponibles: "+error.message;return}
+ try{[data]=await Promise.all([getData(),highlighter])}catch(error){if(n===sequence){status.textContent="Los índices no están disponibles: "+error.message;publishExport(q0,scope,[],false,[error.message])}return}
  if(n!==sequence)return;
  const ref=romanLocus(q0),mode=document.getElementById("search-mode")?.value||"words";
  lastHits=[];for(const {ed,passages} of data){
@@ -142,6 +143,8 @@ async function search(q){
    }
  }
  if(n!==sequence)return;currentFilter="all";
+ const missing=editions.filter(ed=>allowedEdition(ed.id)&&!data.some(d=>d.ed.id===ed.id)).map(ed=>ed.label+" · index unavailable");
+ publishExport(q0,scope,lastHits.map(({ed,p})=>({edition:ed.id,locus:p.locus,latin:p.latin,translation:p.translation,status:p.status})),false,missing);
  const counts=editions.filter(ed=>allowedEdition(ed.id)).map(ed=>ed.label+" "+lastHits.filter(h=>h.ed.id===ed.id).length).join(" · ");
  status.textContent=lastHits.length?counts+" · coincidencias en los índices de las ediciones seleccionadas, sin alterar los textos.":"Sin coincidencias en los índices disponibles para la edición seleccionada. Pruebe otra grafía o un ámbito más amplio.";
  paint();
