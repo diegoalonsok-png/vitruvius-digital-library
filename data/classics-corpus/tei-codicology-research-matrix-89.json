@@ -1,8 +1,8 @@
 {
   "schema": "vitruvius-tei-codicology-research-matrix-v1",
-  "updated": "2026-11-14",
+  "updated": "2026-12-16",
   "model": "TEI P5 msDesc: msIdentifier, msContents, physDesc (objectDesc, handDesc, decoDesc, bindingDesc), history (origin, provenance, acquisition), additional; source status attached per field",
-  "registeredWitnesses": 106,
+  "registeredWitnesses": 107,
   "fieldCount": 22,
   "globalMissing": [
     {
@@ -13,67 +13,67 @@
     {
       "category": "physical",
       "key": "dimensions",
-      "missing": 97
+      "missing": 98
     },
     {
       "category": "physical",
       "key": "collationFormula",
-      "missing": 104
+      "missing": 105
     },
     {
       "category": "physical",
       "key": "ruling",
-      "missing": 104
+      "missing": 105
     },
     {
       "category": "physical",
       "key": "binding",
-      "missing": 97
+      "missing": 98
     },
     {
       "category": "physical",
       "key": "watermarks",
-      "missing": 105
+      "missing": 106
     },
     {
       "category": "scribal",
       "key": "script",
-      "missing": 81
+      "missing": 82
     },
     {
       "category": "scribal",
       "key": "hands",
-      "missing": 103
+      "missing": 104
     },
     {
       "category": "scribal",
       "key": "corrections",
-      "missing": 106
+      "missing": 107
     },
     {
       "category": "paratext",
       "key": "scholia",
-      "missing": 101
+      "missing": 102
     },
     {
       "category": "paratext",
       "key": "glosses",
-      "missing": 105
+      "missing": 106
     },
     {
       "category": "paratext",
       "key": "subscriptiones",
-      "missing": 106
+      "missing": 107
     },
     {
       "category": "history",
       "key": "origin",
-      "missing": 87
+      "missing": 88
     },
     {
       "category": "history",
       "key": "provenance",
-      "missing": 87
+      "missing": 88
     },
     {
       "category": "text",
@@ -88,17 +88,17 @@
     {
       "category": "text",
       "key": "lacunae",
-      "missing": 104
-    },
-    {
-      "category": "text",
-      "key": "transpositions",
       "missing": 105
     },
     {
       "category": "text",
-      "key": "palimpsest",
+      "key": "transpositions",
       "missing": 106
+    },
+    {
+      "category": "text",
+      "key": "palimpsest",
+      "missing": 107
     },
     {
       "category": "digital",
@@ -16898,8 +16898,169 @@
         "palimpsest",
         "manifest"
       ]
+    },
+    {
+      "witnessId": "homeric-hymns-leiden-bpg-33h",
+      "workIds": [
+        "homeric-hymns"
+      ],
+      "shelfmark": "BPG 33 H",
+      "repository": "Leiden, Universiteitsbibliotheek",
+      "repositoryUrl": "https://pinakes.irht.cnrs.fr/notices/cote/37662/",
+      "verificationSource": "Biblissima / Digital Collections Leiden; control complementario en Pinakes (IRHT-CNRS)",
+      "fields": {
+        "physical": {
+          "material": {
+            "value": "Papel (según descripción codicológica; comprobar folios y cuadernos en el catálogo institucional)",
+            "status": "recorded_not_individually_collated",
+            "scholarlyQuestion": "Soporte material y composición de bifolios",
+            "sourceUrl": "https://iiif.biblissima.fr/collections/manifest/95790aa1610bb55add49e4ed370142e5d7f582e7"
+          },
+          "dimensions": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Dimensiones del bloque y de la caja escrita"
+          },
+          "collationFormula": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Fórmula de cuadernos y estructura de la encuadernación"
+          },
+          "ruling": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Pautado, picado y número de líneas por página"
+          },
+          "binding": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Encuadernación y restauraciones"
+          },
+          "watermarks": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Filigranas para testimonios en papel"
+          }
+        },
+        "scribal": {
+          "script": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Escritura y fecha paleográfica"
+          },
+          "hands": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Número de manos y distribución por folios"
+          },
+          "corrections": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Manos correctoras M¹/M² y sus lecturas"
+          }
+        },
+        "paratext": {
+          "scholia": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Escolios marginales"
+          },
+          "glosses": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Glosas interlineales"
+          },
+          "subscriptiones": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Subscriptiones y colofones"
+          }
+        },
+        "history": {
+          "origin": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Origen / scriptorium"
+          },
+          "provenance": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Historia de propietarios y transferencias"
+          }
+        },
+        "text": {
+          "folioRange": {
+            "value": "ff. 31r–50r",
+            "status": "recorded_not_individually_collated",
+            "scholarlyQuestion": "Folios y distribución por libros",
+            "sourceUrl": "https://iiif.biblissima.fr/collections/manifest/95790aa1610bb55add49e4ed370142e5d7f582e7"
+          },
+          "coverage": {
+            "value": "Folios 31r–50r: himnos a Dioniso (final fragmentario), Deméter, Apolo, Hermes, Afrodita y trece himnos breves; el manuscrito es incompleto y no reproduce necesariamente los 33 himnos de la colección moderna.",
+            "status": "recorded_not_individually_collated",
+            "scholarlyQuestion": "Inc./expl., lagunas y cobertura exacta",
+            "sourceUrl": "https://iiif.biblissima.fr/collections/manifest/95790aa1610bb55add49e4ed370142e5d7f582e7"
+          },
+          "lacunae": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Lagunas localizadas por locus"
+          },
+          "transpositions": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Desorden de folios y sus causas"
+          },
+          "palimpsest": {
+            "value": null,
+            "status": "missing_requires_source",
+            "scholarlyQuestion": "Escritura inferior, superior y técnica de lectura"
+          }
+        },
+        "digital": {
+          "record": {
+            "value": "https://pinakes.irht.cnrs.fr/notices/cote/37662/",
+            "status": "recorded_not_individually_collated",
+            "scholarlyQuestion": "Ficha institucional",
+            "sourceUrl": "https://iiif.biblissima.fr/collections/manifest/95790aa1610bb55add49e4ed370142e5d7f582e7"
+          },
+          "viewer": {
+            "value": "https://iiif.biblissima.fr/collections/manifest/95790aa1610bb55add49e4ed370142e5d7f582e7",
+            "status": "recorded_not_individually_collated",
+            "scholarlyQuestion": "Visor institucional o colección verificada",
+            "sourceUrl": "https://iiif.biblissima.fr/collections/manifest/95790aa1610bb55add49e4ed370142e5d7f582e7"
+          },
+          "manifest": {
+            "value": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:1615207/manifest",
+            "status": "recorded_not_individually_collated",
+            "scholarlyQuestion": "IIIF Manifest cotejado con el registro",
+            "sourceUrl": "https://iiif.biblissima.fr/collections/manifest/95790aa1610bb55add49e4ed370142e5d7f582e7"
+          }
+        }
+      },
+      "missingCount": 16,
+      "missingKeys": [
+        "dimensions",
+        "collationFormula",
+        "ruling",
+        "binding",
+        "watermarks",
+        "script",
+        "hands",
+        "corrections",
+        "scholia",
+        "glosses",
+        "subscriptiones",
+        "origin",
+        "provenance",
+        "lacunae",
+        "transpositions",
+        "palimpsest"
+      ],
+      "sourcePolicy": "Imported only documented registry fields; no independent facsimile collation or inferred missing properties.",
+      "canonicalPhysicalId": "homeric-hymns-leiden-bpg-33h"
     }
   ],
-  "uniquePhysicalObjects": 99,
+  "uniquePhysicalObjects": 100,
   "note": "Counted by witness records; shared canonicalPhysicalId groups indicate one codex with multiple texts."
 }
