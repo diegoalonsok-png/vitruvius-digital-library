@@ -7,7 +7,7 @@ const catalogue=JSON.parse(read('data/bibliotheca-testimonia-verified.json'));
 const S={works,witnesses:catalogue.records,editions:catalogue.editions};
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const source=read('assets/vitruvia-search.js');
-const ctx=vm.createContext({window:{},S,norm,URLSearchParams,score:(a,b)=>norm(a).includes(norm(b))?100:0,workString:w=>[w.title,w.author,...(w.aliases||[])].join(' '),verified:w=>!!w.localHtml,witnessesFor:id=>S.witnesses.filter(r=>r.workIds.includes(id)),editionsFor:id=>S.editions.filter(r=>r.workId===id),libraryURL:(id,view)=>'bibliotheca-graeca-latina.html?work='+id+(view?'&view='+view:''),topicQuery:q=>q});
+const ctx=vm.createContext({window:{addEventListener(){},removeEventListener(){}},S,norm,URLSearchParams,score:(a,b)=>norm(a).includes(norm(b))?100:0,workString:w=>[w.title,w.author,...(w.aliases||[])].join(' '),verified:w=>!!w.localHtml,witnessesFor:id=>S.witnesses.filter(r=>r.workIds.includes(id)),editionsFor:id=>S.editions.filter(r=>r.workId===id),libraryURL:(id,view)=>'bibliotheca-graeca-latina.html?work='+id+(view?'&view='+view:''),topicQuery:q=>q});
 vm.runInContext(source.slice(source.indexOf('function codexDateStart('),source.indexOf('function promotePrimaryManuscript(')),ctx);
 vm.runInContext(source.slice(source.indexOf('function liveManuscripts('),source.indexOf('/* Vetted institutional records:')),ctx);
 vm.runInContext(source.slice(source.indexOf('function liveBooks('),source.indexOf('function livePages(')),ctx);
