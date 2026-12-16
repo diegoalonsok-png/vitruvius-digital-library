@@ -13,7 +13,7 @@ for(const [id,expected] of [["krohn-1912",314],["rose-1899",358],["perrault-1673
  assert(source.reduce((n,r)=>n+r.text.length,0)>100000,"OCR too short: "+id);
  assert(js.includes(path),"Historical OCR comparison omits "+id);
 }
-assert(js.includes('encodeURIComponent(term)')&&js.includes('concordancia-historica.html?ed='),
+assert(js.includes('encodeURIComponent(term)')&&js.includes('e.id+".html?image="'),
  "Historical results need escaped edition, query and page links");
 assert(html.includes("OCR por página")&&html.includes("no establece equivalencias"),
  "Historical page must distinguish OCR from critical collation");
