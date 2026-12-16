@@ -26,10 +26,10 @@ const window={
  addEventListener(){},removeEventListener(){},
  dispatchEvent(event){events.push(event.type)}
 };
-const sandbox={window,S,$,AbortController,URLSearchParams,setTimeout,clearTimeout,
+const sandbox={window,S,$,conversationState:{},AbortController,URLSearchParams,setTimeout,clearTimeout,
  performance:{now:()=>0},history:{replaceState(){}},
  CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail}},
- document:{body:{classList:{add(){},remove(){}}}},
+ document:{body:{classList:(()=>{const values=new Set();return {add(...names){names.forEach(n=>values.add(n))},remove(...names){names.forEach(n=>values.delete(n))},contains(n){return values.has(n)},toggle(n,force){const on=force===undefined?!values.has(n):Boolean(force);if(on)values.add(n);else values.delete(n);return on}}})()}},
  currentAuthorityFor:()=>null,identifyHistoricalPerson:()=>null,topicQuery:q=>q,
  T:()=>({heading:'Resultados',waiting:'Buscando',searching:'Buscando'}),node:()=>({}),
  restoreFeature(){},promotePrimaryManuscript(){},sourceLinks(){},applyFeatured(){},considerFeatured(){},
