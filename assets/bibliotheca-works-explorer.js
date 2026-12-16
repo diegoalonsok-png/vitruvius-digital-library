@@ -213,7 +213,12 @@ function init(){
    if(badge){
     let extra=badge.querySelector(".vdl-works-indexed-subcount");
     if(!extra){extra=document.createElement("small");extra.className="vdl-works-indexed-subcount";extra.style.cssText="display:block;font:12px/1.4 system-ui,sans-serif;color:inherit";badge.append(extra)}
-    extra.textContent=new Intl.NumberFormat("es-AR").format(indexed)+" con original indexado";
+    const locale=document.documentElement.lang||"en";
+    const fmt=new Intl.NumberFormat(locale==="es"?"es-AR":locale);
+    let number=extra.querySelector('[data-cifra="obrasConTextoIndexado"]');
+    if(!number){number=document.createElement("span");number.dataset.cifra="obrasConTextoIndexado";}
+    number.textContent=fmt.format(indexed);
+    extra.replaceChildren(number,document.createTextNode(locale==="fr"?" avec original indexé":locale==="en"?" with indexed original":" con original indexado"));
    }
   }).catch(()=>{
    display.textContent="—";
