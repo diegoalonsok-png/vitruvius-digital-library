@@ -1,57 +1,62 @@
-/* Libro de erratas: distingue correcciones documentadas de casos pendientes.
- * No sustituye en silencio archivos DOCX/PDF ni atribuye lecturas manuscritas por OCR.
- */
+/* Responsive, multilingual errata. Documentary readings are never altered. */
 (()=>{"use strict";
- const host=document.getElementById("errata-sections"),status=document.getElementById("errata-status");
- const review=document.getElementById("errata-review");
- if(!host||!status)return;
- const el=(tag,txt,parent,cls)=>{const n=document.createElement(tag);if(txt!==undefined&&txt!==null)n.textContent=String(txt);if(cls)n.className=cls;parent.append(n);return n};
- const severity=x=>({menor:"Menor",moderado:"Moderada",importante:"Importante"}[x]||x||"Sin clasificar");
- const table=(parent,headers)=>{const wrapper=el("div",null,parent,"errata-scroll"),t=el("table",null,wrapper),thead=el("thead",null,t),tr=el("tr",null,thead);for(const v of headers)el("th",v,tr);return el("tbody",null,t)};
- function load(d){
-  host.replaceChildren();let total=0;
-  for(const edition of d.editions||[]){
-   const sec=el("section",null,host,"ed-section");el("h2",edition.id,sec);
-   const entries=Array.isArray(edition.entries)?edition.entries:[];
-   total+=entries.length;
-   if(!entries.length){el("p","Sin erratas confirmadas e incorporadas a este registro; no equivale a certificar ausencia de errores.",sec);continue}
-   const body=table(sec,["Referencia","Gravedad / tipo","Lectura en el original","Lectura propuesta","Fundamento y fuente","Estado / fecha"]);
-   for(const item of entries){
-    const tr=el("tr",null,body);
-    el("td",item.locus_or_page||"—",tr);
-    el("td",severity(item.severity)+" · "+(item.kind||"—").replaceAll("_"," "),tr);
-    el("td",item.reading_printed||"—",tr);
-    el("td",item.reading_corrected||"—",tr);
-    const rationale=el("td",null,tr);el("p",item.rationale||"—",rationale);el("p",item.evidence||"Sin fuente",rationale,"method");
-    el("td",(item.amended_in_version||item.status||"No indicado")+" · "+(item.date||"sin fecha"),tr)
-   }
-  }
-  status.textContent=total+" erratas documentadas en originales. Sus PDF publicados no se modificaron por este registro.";
-  const digital=document.getElementById("errata-digital");
-  if(digital){
-   digital.replaceChildren();const rows=d.digital_corrections||[];
-   el("h2","Correcciones del sitio y de sus índices ("+rows.length+")",digital);
-   el("p","Estos registros documentan reparaciones digitales. No se suman como erratas de los libros impresos.",digital,"method");
-   for(const item of rows){
-    const article=el("article",null,digital,"errata-review-item");
-    el("h3",item.title,article);el("p",item.correction,article);
-    el("p","Estado: "+item.status+" · "+item.date+" · "+item.evidence,article,"method");
-   }
-  }
-  if(review){
-   review.replaceChildren();
-   const q=d.review_queue||[];
-   el("h2","Casos en revisión editorial ("+q.length+")",review);
-   el("p","Los casos siguientes NO cuentan como erratas confirmadas ni como lecturas paleográficas verificadas.",review,"method");
-   for(const item of q){
-    const card=el("article",null,review,"errata-review-item");
-    el("h3",item.version+" · "+item.locus+" · "+severity(item.severity),card);
-    el("p",item.finding||"",card);
-    el("p","Evidencia: "+(item.evidence||"pendiente"),card,"method");
-    el("p","Próximo control: "+(item.next_action||"revisión"),card,"method")
-   }
-  }
- }
- fetch("data/errata-editionum.json?v=20261201-geo-review-01").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()})
- .then(load).catch(e=>{status.textContent="No se pudo consultar el registro de erratas: "+e.message});
+const U={"es":["Biblioteca","Fe de erratas de las ediciones de Diego Kurilo, con pruebas documentales y separación explícita entre erratas del libro, defectos del índice digital y casos que exigen revisión crítica. Las correcciones locales no cambian retrospectivamente el PDF publicado ni convierten una variante manuscrita en error.","Norma de registro","Cada corrección consigna edición, locus, lectura impresa, lectura propuesta, grado, prueba documental y estado. Una errata leve se registra sin modificar el PDF. Un defecto del índice se corrige mediante referencia al DOCX. Una alteración grave de sentido requiere una edición nueva identificada, corrección del DOCX, prueba tipográfica del PDF y cotejo antes de sustituir el ejemplar; se conserva siempre la versión anterior.","El objetivo de menos de un 3 % de errores exige un denominador declarado y un control textual representativo; no basta la proporción de loci indexados ni la coincidencia del OCR.","Casos en revisión editorial","Correcciones del sitio y de sus índices","Ediciones de referencia","Cargando registros editoriales…","Sin erratas confirmadas incorporadas al registro; esto no certifica ausencia de errores.","erratas documentadas en originales. Este registro no modifica sus PDF publicados.","Estos casos NO cuentan como erratas confirmadas ni lecturas paleográficas verificadas.","Estos registros documentan reparaciones digitales, no erratas de los libros impresos.","Lectura en el original","Lectura propuesta","Fundamento","Prueba documental","Estado / fecha","Próximo control","Fuente de este registro:","Los libros originales conservan su redacción y documentación; una modificación de la ficha digital no altera retrospectivamente los ejemplares publicados.","Registro documental original (castellano)","Pendiente","No se pudo consultar el registro de erratas","Menor","Moderada","Importante","Derechos reservados.","Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.","Referencias bibliográficas","Citar · copiar referencia","Consultar edición original","Lector bilingüe","Cita copiada","Selecciona y copia la cita","Traducción editorial"],"en":["Library","Errata for Diego Kurilo’s editions, with documentary evidence and an explicit distinction between errors in the books, digital index defects and cases requiring critical review. Local corrections neither retrospectively alter a published PDF nor turn a manuscript variant into an error.","Recording policy","Each correction identifies the edition, locus, printed reading, proposed reading, severity, documentary evidence and status. Minor errata are recorded without altering the PDF. Index defects are corrected by reference to the DOCX. A serious alteration of meaning requires an identified new edition, DOCX correction, PDF proofs and collation before replacement; the previous version is always preserved.","The target of fewer than 3% errors requires a declared denominator and representative textual verification; the proportion of indexed loci or OCR agreement alone is insufficient.","Cases under editorial review","Corrections to the website and its indexes","Reference editions","Loading editorial records…","No confirmed errata entered in this register; this does not certify the absence of errors.","documented errata in the originals. This register does not alter their published PDFs.","These cases are NOT counted as confirmed errata or verified palaeographical readings.","These records document digital repairs, not errors in printed books.","Original reading","Proposed reading","Rationale","Documentary evidence","Status / date","Next review","Source of this register:","The original books retain their wording and documentation; amending a digital record does not retrospectively alter published copies.","Original documentary record (Spanish)","Pending","Could not load the errata register","Minor","Moderate","Major","All rights reserved.","Rights in original materials, design and editorial contributions belong to their respective holders. Ancient texts, facsimiles, images and third-party resources retain their own legal status and licences.","Bibliographic references","Cite · copy reference","Consult original edition","Bilingual reader","Citation copied","Select and copy the citation","Editorial translation"],"fr":["Bibliothèque","Errata des éditions de Diego Kurilo, accompagnés de preuves documentaires, distinguant explicitement les erreurs du livre, les défauts de l’index numérique et les cas nécessitant un examen critique. Les corrections locales ne modifient pas rétroactivement le PDF publié et ne transforment pas une variante manuscrite en erreur.","Règles de consignation","Chaque correction indique l’édition, le locus, la leçon imprimée, la leçon proposée, la gravité, la preuve documentaire et le statut. Une erreur mineure est consignée sans modifier le PDF. Un défaut d’index est corrigé en se référant au DOCX. Une altération grave du sens exige une nouvelle édition identifiée, la correction du DOCX, des épreuves PDF et une collation avant remplacement ; la version précédente est toujours conservée.","L’objectif de moins de 3 % d’erreurs exige un dénominateur déclaré et un contrôle textuel représentatif ; la proportion de loci indexés ou la concordance de l’OCR ne suffit pas.","Cas en cours de révision éditoriale","Corrections du site et de ses index","Éditions de référence","Chargement des notices éditoriales…","Aucun erratum confirmé inscrit dans ce registre ; cela ne certifie pas l’absence d’erreurs.","errata documentés dans les originaux. Ce registre ne modifie pas leurs PDF publiés.","Ces cas ne sont PAS comptabilisés comme errata confirmés ni comme leçons paléographiques vérifiées.","Ces notices documentent des corrections numériques, non des erreurs des livres imprimés.","Leçon originale","Leçon proposée","Justification","Preuve documentaire","Statut / date","Prochain contrôle","Source de ce registre :","Les livres originaux conservent leur rédaction et leur documentation ; modifier une notice numérique ne change pas rétroactivement les exemplaires publiés.","Notice documentaire originale (espagnol)","En attente","Impossible de charger le registre des errata","Mineure","Modérée","Importante","Tous droits réservés.","Les droits sur les matériaux originaux, la conception et les contributions éditoriales appartiennent à leurs titulaires respectifs. Les textes anciens, fac-similés, images et ressources de tiers conservent leur statut juridique et leurs licences.","Références bibliographiques","Citer · copier la référence","Consulter l’édition originale","Lecteur bilingue","Référence copiée","Sélectionner et copier la référence","Traduction éditoriale"]};
+const host=document.getElementById("errata-sections"),status=document.getElementById("errata-status"),review=document.getElementById("errata-review"),digital=document.getElementById("errata-digital");
+if(!host||!status)return;
+const q=s=>document.querySelector(s),valid=x=>Object.hasOwn(U,x);
+let lang=new URL(location.href).searchParams.get("lang");
+if(!valid(lang)){try{lang=localStorage.getItem("vitruvius-ui-lang")}catch{}}
+if(!valid(lang))lang="en";
+let data=null,translations={},failure=null;
+const el=(tag,txt,parent,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=String(txt);if(cls)n.className=cls;parent.append(n);return n};
+const t=i=>U[lang][i],sev=x=>({menor:t(24),moderado:t(25),importante:t(26)}[x]||x||t(22));
+const pair=(parent,label,value)=>{el("dt",label,parent);const n=el("dd",value||"—",parent);return n};
+const trans=(item,key)=>lang==="es"?item[key]:(translations[item.id]?.[lang]?.[key]||item[key]);
+const doc=(parent,item,fields)=>{if(lang==="es")return;const d=el("details",null,parent);el("summary",t(21),d);const dl=el("dl",null,d);dl.lang="es";for(const [label,key] of fields)if(item[key])pair(dl,label,item[key])};
+const labeled=(parent,label,value)=>{const p=el("p",null,parent,"method");el("strong",label+": ",p);p.append(document.createTextNode(value||t(22)));return p};
+const kinds={lapsus_grammatical:["Grammatical slip","Erreur grammaticale"],lapsus_numerico:["Numerical slip","Erreur numérique"],omision_de_nombre:["Omitted name","Omission d’un nom"],confusion_lexica_en_comentario:["Lexical confusion in commentary","Confusion lexicale dans le commentaire"],omision_de_clausula_y_confusion_de_construcciones:["Omitted clause and conflated constructions","Omission d’une proposition et confusion de constructions"]};
+function kind(x){return lang==="es"?String(x||"").replaceAll("_"," "):kinds[x]?.[lang==="en"?0:1]||x||"—"}
+function locale(){
+document.documentElement.lang=lang;
+q("main nav a").textContent=t(0);
+q("main header>p:last-child").textContent=t(1);
+const s=q("main>section");s.querySelector("h2").textContent=t(2);const ps=s.querySelectorAll("p");ps[0].textContent=t(3);ps[1].textContent=t(4);
+q("#errata-review").setAttribute("aria-label",t(5));q("#errata-digital").setAttribute("aria-label",t(6));
+q("#vdl-edition-references").parentElement.querySelector("h2").textContent=t(7);
+const source=q("main>p.method"),a=source.querySelector("a");source.replaceChildren(document.createTextNode(t(19)+" "),a,document.createTextNode(". "+t(20)));
+const footer=q("footer[data-vdl-legal-notice]");footer.querySelector("strong").textContent="© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. "+t(27);footer.querySelector("span").textContent=t(28);
+for(const b of document.querySelectorAll("[data-errata-lang]"))b.setAttribute("aria-pressed",String(b.dataset.errataLang===lang));
+for(const a of document.querySelectorAll("main nav a")){const u=new URL(a.href);u.searchParams.set("lang",lang);a.href=u.href}
+}
+function render(){
+locale();host.replaceChildren();review.replaceChildren();digital.replaceChildren();
+if(!data){status.textContent=failure?t(23)+": "+failure:t(8);el("h2",t(5),review);return}
+let total=0;
+for(const ed of data.editions||[]){
+const sec=el("section",null,host,"ed-section");el("h2",ed.id,sec);const entries=ed.entries||[];total+=entries.length;
+if(!entries.length){el("p",t(9),sec);continue}
+for(const item of entries){
+const card=el("article",null,sec,"errata-record");el("h3",trans(item,"locus_or_page"),card);el("p",sev(item.severity)+" · "+kind(item.kind),card,"method");
+const readings=el("dl",null,card,"errata-readings");
+for(const [i,k] of [[13,"reading_printed"],[14,"reading_corrected"]]){const n=el("div",null,readings);const val=pair(n,t(i),item[k]);val.setAttribute("translate","no");}
+const dl=el("dl",null,card);pair(dl,t(15),trans(item,"rationale"));pair(dl,t(16),trans(item,"evidence"));pair(dl,t(17),(trans(item,"amended_in_version")||trans(item,"status")||t(22))+" · "+(item.date||"—"));
+doc(card,item,[["Referencia","locus_or_page"],["Fundamento","rationale"],["Prueba documental","evidence"],["Estado","amended_in_version"]]);
+}}
+status.textContent=total+" "+t(10);
+const rows=data.digital_corrections||[];el("h2",t(6)+" ("+rows.length+")",digital);el("p",t(12),digital,"method");
+for(const item of rows){const c=el("article",null,digital,"errata-review-item");el("h3",trans(item,"title"),c);el("p",trans(item,"correction"),c);labeled(c,t(17),(lang==="en"?"Corrected in code":lang==="fr"?"Corrigé dans le code":item.status)+" · "+item.date);labeled(c,t(16),trans(item,"evidence"));doc(c,item,[["Título","title"],["Corrección","correction"],["Prueba documental","evidence"]])}
+const queue=data.review_queue||[];el("h2",t(5)+" ("+queue.length+")",review);el("p",t(11),review,"method");
+for(const item of queue){const c=el("article",null,review,"errata-review-item");el("h3",trans(item,"version")+" · "+trans(item,"locus")+" · "+sev(item.severity),c);el("p",trans(item,"finding"),c);labeled(c,t(16),trans(item,"evidence"));labeled(c,t(18),trans(item,"next_action"));doc(c,item,[["Caso","finding"],["Prueba documental","evidence"],["Próximo control","next_action"]])}
+}
+for(const b of document.querySelectorAll("[data-errata-lang]"))b.addEventListener("click",()=>{lang=b.dataset.errataLang;try{localStorage.setItem("vitruvius-ui-lang",lang)}catch{}const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);render();localizeRefs()});
+function localizeRefs(){const root=q("#vdl-edition-references");if(!root)return;const h=root.querySelector("h2");if(h)h.textContent="Editiones Kurilo · "+t(29);
+const note=root.querySelector(".vdl-preface");if(note)note.textContent=lang==="en"?"Each edition has its own DOI. The shared ISBN is a publisher declaration awaiting independent registration verification; it is not a verified assignment to each edition.":lang==="fr"?"Chaque édition possède son propre DOI. L’ISBN commun est une déclaration éditoriale en attente de vérification indépendante ; il ne constitue pas une attribution vérifiée à chaque édition.":"Cada versión tiene su DOI propio. El ISBN común es una declaración editorial pendiente de comprobación registral independiente; no constituye asignación verificada para cada edición.";
+for(const b of root.querySelectorAll(".vdl-cite-button")){b.textContent=t(30);b.setAttribute("aria-label",t(30));}
+for(const a of root.querySelectorAll(".vdl-edition-identifiers a"))a.textContent=t(31);
+for(const a of root.querySelectorAll(".vdl-linkrow a"))if(a.getAttribute("href")?.includes("lector-bilingue"))a.textContent=t(32);
+}
+const ref=q("#vdl-edition-references");if(ref){const obs=new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches("ol,.vdl-preface,.vdl-linkrow")))))localizeRefs()});obs.observe(ref,{childList:true});}
+render();localizeRefs();
+const fetchJSON=url=>fetch(url).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});
+Promise.all([fetchJSON("data/errata-editionum.json?v=20261216"),fetchJSON("data/errata-editionum-i18n.json?v=20261216").catch(()=>({}))]).then(([d,tr])=>{data=d;translations=tr;render()}).catch(e=>{failure=e.message;render()});
 })();
