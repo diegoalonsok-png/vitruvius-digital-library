@@ -16,7 +16,8 @@
  const ES=/\b(el|la|los|las|del|por|para|con|una|uno|como|más|pero|sus|este|esta|estos|desde|sobre|entre|también|según|hasta|donde|cuando|porque|sin|muy|edición|ediciones|libro|libros|página|páginas|fuente|fuentes|buscar|leer|consultar|traducción|obra|obras|siglo|destacado|biblioteca|documentación|carpeta|privacidad|borrar|sesión|búsqueda|dictar|explorar|universidades|investigación|fichas|secciones|lecturas|testimonios|imágenes|manuscrito|códice|códices|resultados|instalar|leer|ver|abrir|cerrar)\b/i;
  const ACC=/[áéíóúñ¿¡]/i;
  const looksSpanish=t=>{const s=t.trim();if(s.length<3||!/[a-záéíóúñ]/i.test(s))return false;const hits=(s.match(/\b(el|la|los|las|del|por|para|con|una|como|más|pero|sus|este|esta|desde|sobre|entre|también|según|sin|muy)\b/gi)||[]).length;return ES.test(s)&&(hits>=1||ACC.test(s)||s.split(/\s+/).length<=6)||(ACC.test(s)&&s.split(/\s+/).length<=4)};
- let translator=null,target='es',running=false,noted=false;
+ let translator=null,target='es',generation=0,loading=null,noted=false;
+ const rendered=new WeakMap();
  async function getTranslator(lang){
   if(!self.Translator)return null;
   try{const av=await self.Translator.availability({sourceLanguage:'es',targetLanguage:lang});if(av==='unavailable')return null;return await self.Translator.create({sourceLanguage:'es',targetLanguage:lang})}catch{return null}
@@ -27,25 +28,37 @@
  }
  async function translateScope(scope){
   if(target==='es'||!translator)return;
+  const epoch=generation,lang=target,engine=translator;
   for(const n of textNodes(scope)){
-   const src=n.nodeValue;const key=target+'|'+src;
+   if(epoch!==generation||lang!==target||engine!==translator)return;
+   if(!n.isConnected||mine.has(n)||n.parentElement?.closest(SKIP))continue;
+   const src=n.nodeValue;const key=lang+'|'+src;
    let out=cache.get(key);
-   if(out==null){try{out=await translator.translate(src.trim());cache.set(key,out)}catch{continue}}
-   if(target==='es')return;
+   if(out==null){try{out=await engine.translate(src.trim());if(typeof out!=='string'||!out.trim())continue;if(cache.size>2000)cache.clear();cache.set(key,out)}catch{continue}}
+   if(epoch!==generation||lang!==target||engine!==translator)return;
+   // A fixed editorial translation or dynamic component may have updated the
+   // node during the request. Never replace that newer content.
+   if(!n.isConnected||n.nodeValue!==src||mine.has(n)||n.parentElement?.closest(SKIP))continue;
    if(!originals.has(n))originals.set(n,src);
-   mine.add(n);n.nodeValue=src.replace(src.trim(),out);
+   const value=src.replace(src.trim(),out);
+   mine.add(n);rendered.set(n,value);n.nodeValue=value;
   }
  }
  function restore(){
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-  while((n=w.nextNode())){if(originals.has(n)){n.nodeValue=originals.get(n);originals.delete(n);mine.delete(n)}}
+  while((n=w.nextNode())){if(originals.has(n)){if(n.nodeValue===rendered.get(n))n.nodeValue=originals.get(n);originals.delete(n);rendered.delete(n);mine.delete(n)}}
  }
  async function sync(){
   const lang=(root.lang||'es').slice(0,2);
-  if(lang===target&&(lang==='es'||translator))return;
-  target=lang;
-  if(lang==='es'){translator=null;restore();return}
-  restore();translator=await getTranslator(lang);
+  if(!['es','en','fr'].includes(lang))return;
+  if(lang===target&&(lang==='es'||translator||loading))return;
+  const epoch=++generation;
+  target=lang;translator=null;loading=null;restore();
+  if(lang==='es')return;
+  const pending=getTranslator(lang);loading=pending;
+  const engine=await pending;
+  if(epoch!==generation||lang!==target){try{engine?.destroy?.()}catch{}return}
+  loading=null;translator=engine;
   if(!translator){if(!noted){noted=true;const p=document.createElement('p');p.id='auto-translate-note';p.style.cssText='position:fixed;left:12px;bottom:64px;z-index:50;max-width:320px;font:12px/1.4 Arial,sans-serif;background:#222;color:#eee;padding:8px 10px;border-radius:8px;opacity:.92';p.textContent=lang==='fr'?'Une partie du contenu reste en espagnol : ce navigateur n’a pas de traducteur intégré. Chrome récent le traduit automatiquement.':'Some content remains in Spanish: this browser has no built-in translator. Recent versions of Chrome translate it automatically.';document.body.append(p);setTimeout(()=>p.remove(),9000)}return}
   translateScope(document.body);
  }
