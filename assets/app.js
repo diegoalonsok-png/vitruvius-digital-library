@@ -14,7 +14,7 @@ let readerRevision=0;
 let catalog, records=[], category='recensio', worker, requestId=0, results=[], shown=0, lastQuery='', currentReader=null, currentPage=1;
 let searchKind='words',countSummary=null;
 let passageExportScope='all';
-function publishPassageExport(rows,pending=false,warnings=[]){document.dispatchEvent(new CustomEvent('vdl:passage-export',{detail:{source:'main',query:lastQuery,scope:passageExportScope,rows,pending,warnings}}));}
+function publishPassageExport(rows,pending=false,warnings=[]){const detail={source:'main',query:lastQuery,scope:passageExportScope,rows,pending,warnings};(window.__vdlPassageExportSnapshots??={}).main=detail;document.dispatchEvent(new CustomEvent('vdl:passage-export',{detail}));}
 const authorIds=['recensio-es','recensio-fr','theory-en'];
 function readerURL(id,locus='1.1.1'){const url=new URL('lector-bilingue.html',location.href);url.searchParams.set('edition',id);url.searchParams.set('locus',locus);if(lastQuery&&!parseLocus(lastQuery))url.searchParams.set('q',lastQuery);return url.href;}
 
