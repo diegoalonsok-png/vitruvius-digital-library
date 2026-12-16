@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated": "2026-11-15",
+  "generated": "2026-12-16",
   "scope": "Integridad del índice y trazabilidad editorial; no certifica cotejo filológico, calidad de traducción ni disponibilidad de servidores externos.",
   "sourceFingerprint": "77cfd3863018e634eaddb7f780ce1b6eb96154811670acad1d60a5e164cb104c",
   "sourceFingerprintMethod": "SHA-256 de JSON.stringify([recensio-es, recensio-fr, theory-en]); sin dependencia de espacios o saltos de línea.",
@@ -774,11 +774,11 @@
     "9.praef.9"
   ],
   "manuscripts": {
-    "records": 106,
-    "withRepositoryShelfmarkDateAndSource": 106,
-    "catalogueWorksWithLinkedWitness": 127,
-    "catalogueWorksWithoutLinkedWitness": 144,
-    "directOriginalWitnesses": 42,
+    "records": 107,
+    "withRepositoryShelfmarkDateAndSource": 107,
+    "catalogueWorksWithLinkedWitness": 128,
+    "catalogueWorksWithoutLinkedWitness": 788,
+    "directOriginalWitnesses": 43,
     "note": "Una signatura documentada no acredita por sí sola que el códice sea el más antiguo conservado ni el testigo crítico más importante."
   },
   "apparatus": {
@@ -808,12 +808,12 @@
     "caveat": "El estado público de lectura es un dato de catálogo; no equivale a verificar el texto completo contra una edición crítica."
   },
   "codicology": {
-    "registeredWitnessRecords": 106,
-    "uniquePhysicalObjects": 99,
+    "registeredWitnessRecords": 107,
+    "uniquePhysicalObjects": 100,
     "fieldsPerWitness": 22,
-    "fieldSlots": 2332,
-    "filledFieldSlots": 499,
-    "pendingFieldSlots": 1833,
+    "fieldSlots": 2354,
+    "filledFieldSlots": 505,
+    "pendingFieldSlots": 1849,
     "allFieldsFilled": 0,
     "caveat": "Pendiente no significa necesariamente aplicable; por ejemplo, la filigrana puede no corresponder al pergamino. Datos no comprobados no se infieren."
   },
