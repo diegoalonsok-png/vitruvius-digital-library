@@ -12,7 +12,7 @@ const el=(tag,txt,parent,cls)=>{const n=document.createElement(tag);if(txt!=null
 const t=i=>U[lang][i],sev=x=>({menor:t(24),moderado:t(25),importante:t(26)}[x]||x||t(22));
 const pair=(parent,label,value)=>{el("dt",label,parent);const n=el("dd",value||"—",parent);return n};
 const trans=(item,key)=>lang==="es"?item[key]:(translations[item.id]?.[lang]?.[key]||item[key]);
-const doc=(parent,item,fields)=>{if(lang==="es")return;const d=el("details",null,parent);el("summary",t(21),d);const dl=el("dl",null,d);dl.lang="es";for(const [label,key] of fields)if(item[key])pair(dl,label,item[key])};
+const doc=(parent,item,fields)=>{if(lang==="es")return;const d=el("details",null,parent);d.open=true;el("summary",t(21),d);const dl=el("dl",null,d);dl.lang="es";for(const [label,key] of fields)if(item[key])pair(dl,label,item[key])};
 const labeled=(parent,label,value)=>{const p=el("p",null,parent,"method");el("strong",label+": ",p);p.append(document.createTextNode(value||t(22)));return p};
 const kinds={lapsus_grammatical:["Grammatical slip","Erreur grammaticale"],lapsus_numerico:["Numerical slip","Erreur numérique"],omision_de_nombre:["Omitted name","Omission d’un nom"],confusion_lexica_en_comentario:["Lexical confusion in commentary","Confusion lexicale dans le commentaire"],omision_de_clausula_y_confusion_de_construcciones:["Omitted clause and conflated constructions","Omission d’une proposition et confusion de constructions"]};
 function kind(x){return lang==="es"?String(x||"").replaceAll("_"," "):kinds[x]?.[lang==="en"?0:1]||x||"—"}
@@ -40,13 +40,13 @@ const card=el("article",null,sec,"errata-record");el("h3",trans(item,"locus_or_p
 const readings=el("dl",null,card,"errata-readings");
 for(const [i,k] of [[13,"reading_printed"],[14,"reading_corrected"]]){const n=el("div",null,readings);const val=pair(n,t(i),item[k]);val.setAttribute("translate","no");}
 const dl=el("dl",null,card);pair(dl,t(15),trans(item,"rationale"));pair(dl,t(16),trans(item,"evidence"));pair(dl,t(17),(trans(item,"amended_in_version")||trans(item,"status")||t(22))+" · "+(item.date||"—"));
-doc(card,item,[["Referencia","locus_or_page"],["Fundamento","rationale"],["Prueba documental","evidence"],["Estado","amended_in_version"]]);
+doc(card,item,[["Referencia","locus_or_page"],["Gravedad","severity"],["Tipo","kind"],["Lectura impresa","reading_printed"],["Lectura propuesta","reading_corrected"],["Fundamento","rationale"],["Prueba documental","evidence"],["Estado","amended_in_version"],["Registro de estado","status"],["Fecha","date"]]);
 }}
 status.textContent=total+" "+t(10);
 const rows=data.digital_corrections||[];el("h2",t(6)+" ("+rows.length+")",digital);el("p",t(12),digital,"method");
-for(const item of rows){const c=el("article",null,digital,"errata-review-item");el("h3",trans(item,"title"),c);el("p",trans(item,"correction"),c);labeled(c,t(17),(lang==="en"?"Corrected in code":lang==="fr"?"Corrigé dans le code":item.status)+" · "+item.date);labeled(c,t(16),trans(item,"evidence"));doc(c,item,[["Título","title"],["Corrección","correction"],["Prueba documental","evidence"]])}
+for(const item of rows){const c=el("article",null,digital,"errata-review-item");el("h3",trans(item,"title"),c);el("p",trans(item,"correction"),c);labeled(c,t(17),(lang==="en"?"Corrected in code":lang==="fr"?"Corrigé dans le code":item.status)+" · "+item.date);labeled(c,t(16),trans(item,"evidence"));doc(c,item,[["Título","title"],["Corrección","correction"],["Prueba documental","evidence"],["Estado","status"],["Fecha","date"]])}
 const queue=data.review_queue||[];el("h2",t(5)+" ("+queue.length+")",review);el("p",t(11),review,"method");
-for(const item of queue){const c=el("article",null,review,"errata-review-item");el("h3",trans(item,"version")+" · "+trans(item,"locus")+" · "+sev(item.severity),c);el("p",trans(item,"finding"),c);labeled(c,t(16),trans(item,"evidence"));labeled(c,t(18),trans(item,"next_action"));doc(c,item,[["Caso","finding"],["Prueba documental","evidence"],["Próximo control","next_action"]])}
+for(const item of queue){const c=el("article",null,review,"errata-review-item");el("h3",trans(item,"version")+" · "+trans(item,"locus")+" · "+sev(item.severity),c);el("p",trans(item,"finding"),c);labeled(c,t(16),trans(item,"evidence"));labeled(c,t(18),trans(item,"next_action"));doc(c,item,[["Edición","version"],["Locus","locus"],["Gravedad","severity"],["Caso","finding"],["Prueba documental","evidence"],["Próximo control","next_action"]])}
 }
 for(const b of document.querySelectorAll("[data-errata-lang]"))b.addEventListener("click",()=>{lang=b.dataset.errataLang;try{localStorage.setItem("vitruvius-ui-lang",lang)}catch{}const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);render();localizeRefs()});
 function localizeRefs(){const root=q("#vdl-edition-references");if(!root)return;const h=root.querySelector("h2");if(h)h.textContent="Editiones Kurilo · "+t(29);
