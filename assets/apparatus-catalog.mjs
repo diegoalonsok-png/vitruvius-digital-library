@@ -71,11 +71,20 @@ async function load(){
    if(!Array.isArray(c.editions))throw Error('Sin ediciones verificables');
    editionMetadata=new Map(c.editions.filter(e=>ED.some(x=>x.id===e.id)).map(e=>[e.id,e]));
   }).catch(e=>{editionMetadata=new Map();warnings.push('Metadatos editoriales: '+e.message)});
+  // The English book has been repaginated. The original apparatus remains
+  // immutable; only full unique text matches receive a current PDF link.
+  const pagination=await fetch('data/apparatus/v297-pagination-audit-2026-12-16.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
+   if(d.schema!=='vdl-authorial-apparatus-v297-pagination-audit-v1'||d.edition!=='theory-en'||d.source?.currentPageIndex?.pages!==807||!Array.isArray(d.records))throw Error('Invalid pagination audit');
+   return new Map(d.records.map(r=>[r.id,r]));
+  }).catch(e=>{warnings.push('V297: paginación actual no comprobada');return new Map()});
+  await bibliography;
   try{
    const r=await fetch('data/apparatus-index.json?v=20261105-apparatus-v1');if(!r.ok)throw Error('HTTP '+r.status);
    const d=await r.json();
    for(const e of d.entries){const ed=ED.find(x=>x.id===e.edition)||{name:e.version,pdf:''};
-    entries.push({edition:e.edition,editionName:ed.name,pdf:ed.pdf,page:e.page,type:e.source==='nota'?'nota':e.kind,source:e.source,
+    const repaginated=e.edition==='theory-en'&&Number.isInteger(e.page),record=repaginated?pagination.get(e.id):null;
+    const current=record?.status==='unique_full_normalized_text'&&record.legacyPage===e.page&&editionMetadata.get(e.edition)?.pages===807&&Number.isInteger(record.currentPage)&&record.currentPage>=1&&record.currentPage<=807;
+    entries.push({edition:e.edition,editionName:ed.name,pdf:ed.pdf,page:repaginated?(current?record.currentPage:null):e.page,legacyPage:repaginated?e.page:null,paginationStatus:repaginated?(current?'unique_full_normalized_text':'pending_review'):null,type:e.source==='nota'?'nota':e.kind,source:e.source,
      title:e.source==='nota'?'Nota '+String(e.id).split('-n').pop():e.label+(e.locusMention?' — '+e.locusMention:''),
      text:e.text,anchor:e.anchor||'',locusMention:e.locusMention||(e.loci||[])[0]||null,
      locusCertified:e.source==='nota'?e.locusLink==='locus explícito':!!e.locusInHeading,pageLoci:e.loci||[],
@@ -144,10 +153,11 @@ function renderNext(){
   if(m)cuerpo='<p class="ac-ap"><i>'+excerpt(m[1],term)+'</i> <span class="ac-cor">]</span> '+excerpt(m[2],term)+'</p>';
   else cuerpo='<p>'+excerpt(e.text,term)+'</p>';
   const pagina=e.page?'<a href="'+esc(pdfURL(e,e.page))+'" target="_blank" rel="noopener noreferrer">'+esc(String(e.editionName).split(' ')[0])+' p. '+e.page+' ↗</a>':esc(e.source==='nota'?'nota '+String(e.title).replace('Nota ',''):'');
+  const paginationNote=e.legacyPage?(e.paginationStatus==='unique_full_normalized_text'?' · Página del índice actual por coincidencia textual íntegra; página anterior '+e.legacyPage+' (sin cotejo visual)':' · Página de la edición anterior '+e.legacyPage+'; enlace al PDF actual pendiente de verificación'):'';
   article.innerHTML='<header class="ac-cab"><span class="ac-chip ac-'+t+'">'+esc(info[0])+'</span>'+
    (readLocus?'<strong class="ac-locus">'+esc(vitr(readLocus))+'</strong>':'')+
    '<span class="ac-que">'+esc(info[2])+'</span></header>'+cuerpo+
-   '<p class="ac-meta">'+esc(e.editionName)+(LENG[e.edition]?' · '+LENG[e.edition]:'')+' · '+esc(anclaje)+' · '+pagina+'</p>'+
+   '<p class="ac-meta">'+esc(e.editionName)+(LENG[e.edition]?' · '+LENG[e.edition]:'')+' · '+esc(anclaje)+' · '+pagina+esc(paginationNote)+'</p>'+
    '<div class="actions">'+(readLocus?'<a href="lector-bilingue.html?edition='+esc(e.edition)+'&amp;locus='+esc(encodeURIComponent(readLocus))+'">Leer el pasaje →</a> '+
      '<a href="registro-ecdotico.html?locus='+esc(encodeURIComponent(readLocus))+'">Todo el aparato de este locus →</a>':'')+'</div>';
   // This citation belongs to the ACTUAL edition and PDF page of this record.
