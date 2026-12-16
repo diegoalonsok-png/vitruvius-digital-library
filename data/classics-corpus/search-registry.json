@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-16",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1460,
+ "count": 1464,
  "works": 1015,
  "entries": [
   {
@@ -9652,6 +9652,19 @@
    "workId": "cts-tlg0062-tlg044",
    "author": "Luciano de Samósata",
    "title": "Toxaris vel amicitia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg044-en-be8663b2d95666c0.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg044&lang=en&edition=be8663b2d95666c0",
+   "sourceDescription": "Traducción humana acreditada: Emily James Smith; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg044.perseus-eng5",
+   "sha256": "be8663b2d95666c09b9fedd6e820dd35caa7e28a77930bc23dd331d3c9e84cba",
+   "passages": 88
+  },
+  {
+   "workId": "cts-tlg0062-tlg044",
+   "author": "Luciano de Samósata",
+   "title": "Toxaris vel amicitia",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg044-grc-96dd19dcfbde4734.json",
@@ -9664,6 +9677,19 @@
    "workId": "cts-tlg0062-tlg045",
    "author": "Luciano de Samósata",
    "title": "De saltatione",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg045-en-f2ca646f26084b56.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg045&lang=en&edition=f2ca646f26084b56",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg045.perseus-eng4",
+   "sha256": "f2ca646f26084b561216b146ac84680e171e760369f67e3f7d8b6d80f42cb4fb",
+   "passages": 95
+  },
+  {
+   "workId": "cts-tlg0062-tlg045",
+   "author": "Luciano de Samósata",
+   "title": "De saltatione",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg045-grc-b21d1ff03ba735ab.json",
@@ -9671,6 +9697,19 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sha256": "b21d1ff03ba735abc74aab06de35ee6ade529c57d2b1289b5e9f08e69db49e87",
    "passages": 91
+  },
+  {
+   "workId": "cts-tlg0062-tlg046",
+   "author": "Luciano de Samósata",
+   "title": "Lexiphanes",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg046-en-c164ca5de763a370.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg046&lang=en&edition=c164ca5de763a370",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg046.perseus-eng4",
+   "sha256": "c164ca5de763a3707e188121e6aff7eb48e8a8a5e2d660b8b8e9b7b28860b470",
+   "passages": 48
   },
   {
    "workId": "cts-tlg0062-tlg046",
@@ -9723,6 +9762,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg049.perseus-grc2",
    "sha256": "d7554c7ed9688c6b5859dfa6faae71d9ac6a72a51646697fe29c33a43654094a",
    "passages": 41
+  },
+  {
+   "workId": "cts-tlg0062-tlg050",
+   "author": "Luciano de Samósata",
+   "title": "Deorum concilium",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg050-en-01d20023fae7ff63.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg050&lang=en&edition=01d20023fae7ff63",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg050.perseus-eng4",
+   "sha256": "01d20023fae7ff638264f516ffd640ac7bf7b5e1adf0eaa012c00d2d29ddf785",
+   "passages": 39
   },
   {
    "workId": "cts-tlg0062-tlg050",

@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-16T12:56:05.196014+00:00",
+ "generated": "2026-12-16T19:06:22.309279+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5289,6 +5289,101 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg044-en-726b4d86835403fa.json",
    "indexSha256": "726b4d86835403fa36af5b44aba3b1b6a30e26474e43018b689569ef8c1d345e"
+  },
+  {
+   "workId": "cts-tlg0062-tlg044",
+   "author": "Luciano de Samósata",
+   "title": "Toxaris vel amicitia",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg044-en-be8663b2d95666c0.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg044-en-be8663b2d95666c0.json",
+   "sha256": "be8663b2d95666c09b9fedd6e820dd35caa7e28a77930bc23dd331d3c9e84cba",
+   "passages": 88,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg044/tlg0062.tlg044.perseus-eng5.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg044.perseus-eng5",
+   "sourceSha256": "754065a0f95cd8902b7ce160a60426bca3efd32871927c65464ffc0599b21c8a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/754065a0f95cd8902b7ce160a60426bca3efd32871927c65464ffc0599b21c8a.xml",
+   "translators": [
+    "Emily James Smith"
+   ],
+   "publicationYear": 1892,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg044-en-f680219009a6495e.json",
+   "indexSha256": "f680219009a6495ea9b77a9d29cba77de16ac18a0b6039202902669fed29c076"
+  },
+  {
+   "workId": "cts-tlg0062-tlg045",
+   "author": "Luciano de Samósata",
+   "title": "De saltatione",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg045-en-f2ca646f26084b56.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg045-en-f2ca646f26084b56.json",
+   "sha256": "f2ca646f26084b561216b146ac84680e171e760369f67e3f7d8b6d80f42cb4fb",
+   "passages": 95,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg045/tlg0062.tlg045.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg045.perseus-eng4",
+   "sourceSha256": "307870bb01d07f304439ff776ef1d2b5bf8aeb0e444d5a970a265bd706e1d2b2",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/307870bb01d07f304439ff776ef1d2b5bf8aeb0e444d5a970a265bd706e1d2b2.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg045-en-aff59640e73a69fe.json",
+   "indexSha256": "aff59640e73a69fe182307bcbf8e6513d205d0344df6d9328ddd2d30f554b2c8"
+  },
+  {
+   "workId": "cts-tlg0062-tlg046",
+   "author": "Luciano de Samósata",
+   "title": "Lexiphanes",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg046-en-c164ca5de763a370.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg046-en-c164ca5de763a370.json",
+   "sha256": "c164ca5de763a3707e188121e6aff7eb48e8a8a5e2d660b8b8e9b7b28860b470",
+   "passages": 48,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg046/tlg0062.tlg046.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg046.perseus-eng4",
+   "sourceSha256": "ae18d6ab42beadc8ef7ee45cb7326a4705282e70afb6d1fc6a11331144b5404b",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ae18d6ab42beadc8ef7ee45cb7326a4705282e70afb6d1fc6a11331144b5404b.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg046-en-a8ca65f3ce88f2d2.json",
+   "indexSha256": "a8ca65f3ce88f2d291516fbaedfa4d0a3e952fd0de6959b7846daa10b0d64bd1"
+  },
+  {
+   "workId": "cts-tlg0062-tlg050",
+   "author": "Luciano de Samósata",
+   "title": "Deorum concilium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg050-en-01d20023fae7ff63.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg050-en-01d20023fae7ff63.json",
+   "sha256": "01d20023fae7ff638264f516ffd640ac7bf7b5e1adf0eaa012c00d2d29ddf785",
+   "passages": 39,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg050/tlg0062.tlg050.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg050.perseus-eng4",
+   "sourceSha256": "2821e85b6195fb5666b905c7913226c90952de127b04ea3d06a38bf23c7bb9ba",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2821e85b6195fb5666b905c7913226c90952de127b04ea3d06a38bf23c7bb9ba.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg050-en-4a12ac1878c66386.json",
+   "indexSha256": "4a12ac1878c663865d1ce132dbe94710b2e32a3be2e03b0e44ceacfe43c126af"
   }
  ],
  "lastDeferred": [
@@ -6327,6 +6422,26 @@
   {
    "workId": "cts-tlg0062-tlg015",
    "reason": "Sin traducción publicable: tlg0062.tlg015.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg042",
+   "reason": "Sin traducción publicable: tlg0062.tlg042.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg043",
+   "reason": "Sin traducción publicable: tlg0062.tlg043.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg047",
+   "reason": "Sin traducción publicable: tlg0062.tlg047.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg048",
+   "reason": "Sin traducción publicable: tlg0062.tlg048.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg049",
+   "reason": "Sin traducción publicable: tlg0062.tlg049.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"
