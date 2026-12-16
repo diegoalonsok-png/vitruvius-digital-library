@@ -8,6 +8,7 @@ const terms={"Inicio":["Home","Accueil"],"Volver al inicio":["Back to home","Ret
 const protectedNodes='script,style,noscript,template,textarea,code,pre,svg,iframe,blockquote,cite,dfn,abbr,[contenteditable],[data-no-ui-i18n],[data-original-language],[data-author],[data-editor],[data-title],[data-citation],[lang="la"],[lang="grc"],[lang="el"],[lang="he"],[lang="arc"],.reader-transcript,.scholarly-text,.passage-text,.latin,.greek,.source-text,.corpus-text';
 const originals=new WeakMap(),translated=new WeakMap(),attrs=new WeakMap();
 let pageDictionary={};
+const scriptURL=document.currentScript?.src||document.querySelector('script[src*="site-language-coverage.js"]')?.src||'';
 const normalize=value=>String(value||'').replace(/\s+/g,' ').trim();
 function dictionary(){return {...terms,...pageDictionary}}
 
@@ -16,7 +17,7 @@ function canonical(value){
  const key=normalize(value);
  const active=dictionary();
  if(Object.hasOwn(active,key))return key;
- for(const [es,pair] of Object.entries(terms))if(pair.includes(key))return es;
+ for(const [es,pair] of Object.entries(active))if(Array.isArray(pair)&&pair.includes(key))return es;
  return null;
 }
 function apply(root=document.body){
@@ -71,14 +72,17 @@ async function loadPageTranslations(){
  const rawName=(location.pathname.split('/').pop()||'index.html').replace(/[^a-zA-Z0-9_.-]/g,'');
  const name=rawName.endsWith('.html')?rawName:rawName+'.html'; // Cloudflare supports extensionless page routes.
  if(!/^[-a-zA-Z0-9_.]+\.html$/.test(name))return;
- const dir=(document.currentScript?.src||document.querySelector('script[src*="site-language-coverage.js"]')?.src||'').split('/assets/')[0];
+ const dir=scriptURL.split('/assets/')[0];
  if(!dir)return;
  try{
   const response=await fetch(dir+'/data/i18n-pages/'+name+'.json',{cache:'no-cache'});
   if(!response.ok)return;
   const doc=await response.json();
-  if(doc.schema!=='vdl-static-page-translations-v1'||doc.source!==name||!doc.translations||doc.complete!==true||doc.translatedSourcePhrases!==doc.eligibleSourcePhrases)return;
-  pageDictionary=doc.translations;
+  if(doc.schema!=='vdl-static-page-translations-v1'||doc.source!==name||!doc.translations||typeof doc.translations!=='object')return;
+  // Verified individual entries are useful even when the page is incomplete.
+  // Never label a partial dictionary as complete or drop untranslated source text.
+  pageDictionary=Object.fromEntries(Object.entries(doc.translations).filter(([key,pair])=>key.trim()&&Array.isArray(pair)&&pair.length===2&&pair.every(v=>typeof v==='string'&&v.trim())));
+  document.documentElement.dataset.vdlLocaleCoverage=doc.complete===true&&doc.translatedSourcePhrases===doc.eligibleSourcePhrases?'declared-complete':'partial';
   apply();
  }catch{/* Missing or offline dictionaries must not damage source content. */}
 }
