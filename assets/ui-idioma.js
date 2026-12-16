@@ -14,6 +14,8 @@ const cargar=(archivo,marca)=>{if(document.querySelector('script[src*="'+marca+'
 const KEY="vitruvius-ui-lang";
 const valid=l=>["en","es","fr"].includes(l);
 const readLanguage=()=>{try{const saved=localStorage.getItem(KEY);return valid(saved)?saved:"en"}catch{return "en"}};
+// ui-lang is deliberately separate from lang, which many readers use for source texts.
+try{const requested=new URL(location.href).searchParams.get("ui-lang");if(valid(requested))localStorage.setItem(KEY,requested)}catch{}
 let lang=readLanguage();
 function iniciar(){
  // Un selector propio de la página (aunque sus opciones se llenen después) evita
@@ -32,8 +34,8 @@ function iniciar(){
   if(!tieneSelector()&&!document.getElementById("vitruvius-secondary-toolbar"))cargar("secondary-reader-controls.js?v=20261112-pastilla","secondary-reader-controls.js");
  };
  if(document.readyState==="complete")setTimeout(decidir,600);else window.addEventListener("load",()=>setTimeout(decidir,600),{once:true});
- cargar("site-language-coverage.js?v=20261117-route-unified-v3","site-language-coverage.js");
- cargar("page-autotranslate.js?v=20261121-reading-language-v4","page-autotranslate.js");
+ cargar("site-language-coverage.js?v=20261216-fixed-glossary-v4","site-language-coverage.js");
+ cargar("page-autotranslate.js?v=20261216-race-guard-v5","page-autotranslate.js");
  // Cualquier selector de idioma del sitio deja el idioma en <html lang>, que es lo que sigue el traductor.
  document.addEventListener("vitruvius:language-changed",e=>{const l=e.detail?.language;if(["es","en","fr"].includes(l)){lang=l;document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch{}}});
  // Selectores propios de una página (atlas, iconografía…): avisan al resto del sitio.
@@ -42,8 +44,8 @@ function iniciar(){
   const v=[...s.options].map(o=>o.value.toLowerCase());if(!(v.includes("en")&&v.includes("fr")&&v.includes("es")))return;
   const l=s.value.toLowerCase().slice(0,2);
   if(["es","en","fr"].includes(l)&&lang!==l)document.dispatchEvent(new CustomEvent("vitruvius:language-changed",{detail:{language:l,origin:"ui-idioma"}}));
-  // El traductor integrado puede necesitar descargar su modelo: se pide durante el gesto del usuario.
-  if(l!=="es"&&self.Translator)try{Translator.create({sourceLanguage:"es",targetLanguage:l}).catch(()=>{})}catch{}
+  // The fallback owns its translator; do not create duplicate engines here.
+  if(l!=="es")window.PageAutoTranslate?.sync?.();
  },true);
  /* Una sola pastilla: si está la de Lexicon (idioma + color), los selectores de
     idioma propios de la página se ocultan pero siguen funcionando: la pastilla
@@ -56,8 +58,8 @@ function iniciar(){
  const unificar=()=>{
   if(!document.getElementById("vitruvius-secondary-toolbar"))return;
   for(const s of ajenos()){
-   const caja=s.closest("label,.site-global-language,.header-languages")||(s.parentElement&&s.parentElement.childElementCount<=2?s.parentElement:s);
-   if(!caja.hidden){caja.hidden=true;caja.dataset.idiomaUnificado="1"}
+   // Never hide a parent that can contain theme controls, buttons or text.
+   if(!s.hidden){s.hidden=true;s.dataset.idiomaUnificado="1"}
   }
  };
  new MutationObserver(unificar).observe(document.body,{childList:true,subtree:true});
