@@ -70,6 +70,11 @@ function schedule(){
  requestAnimationFrame(()=>{scheduled=false;apply()});
 }
 async function loadPageTranslations(){
+ // Pages with complete, embedded editorial translations do not need a second
+ // missing dictionary request. The common glossary still translates shared UI.
+ if(document.querySelector('script#roman-teaching-locale,script#classroom-fixed-locale,script#methodology-fixed-locale,script#research-fixed-locale')){
+  document.documentElement.dataset.vdlLocaleCoverage='embedded-main';return;
+ }
  // Static, generated JSON. A missing file means the page still needs human or
  // automated translation; never claim it was fully translated.
  const rawName=(location.pathname.split('/').pop()||'index.html').replace(/[^a-zA-Z0-9_.-]/g,'');
