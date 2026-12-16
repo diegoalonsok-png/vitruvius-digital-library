@@ -6,7 +6,7 @@
    - Datos del Lexicon con huella (?v=): caché primero (inmutables hasta que cambia la huella).
    - JS/CSS versionados (?v=): caché primero. Imágenes y PDF: caché primero con límite.
    - Recursos de otros dominios: no se interceptan. */
-const VERSION="vdl-20261115-apparatus-refresh-r53";
+const VERSION="vdl-20261216-language-refresh-r54";
 const SHELL="shell-"+VERSION,PAGES="pages-"+VERSION,DATA="data-"+VERSION,LEXDATA="lexdata-"+VERSION,STATIC="static-"+VERSION,MEDIA="media-"+VERSION;
 const CORE=["./","index.html","offline.html","vitruvia.html","lector-bilingue.html","bibliotheca-graeca-latina.html","classics-text-reader.html","termino.html","laboratorio-humanidades.html","mapa-general.html",
  "manifest.webmanifest","vitruvia.webmanifest","instalar-apps.html","assets/app-icons/vitruvia-192.png","assets/app-icons/vitruvia-512.png","assets/app-icons/vitruvia-apple-touch-icon.png","assets/favicon.svg","assets/app-icons/icon-192.png","assets/app-icons/icon-512.png","assets/pwa.js"];
@@ -120,6 +120,9 @@ self.addEventListener("fetch",e=>{
  if(req.headers.has("range"))return; // lectura parcial de PDF: la gestiona el navegador
  if(req.mode==="navigate"||req.destination==="document"||/\.html$/i.test(url.pathname)){e.respondWith(pageResponse(e));return}
  const p=url.pathname;
+ // Shared locale code changes independently of hundreds of existing HTML references.
+ // Prefer current network code while retaining an offline fallback.
+ if(/\/assets\/(?:ui-idioma|site-language-coverage|page-autotranslate|secondary-reader-controls|global-language)\.js$/i.test(p)){e.respondWith(networkFirst(new Request(req,{cache:"no-store"}),STATIC));return;}
  // Datos del Lexicon con huella de versión (?v=): inmutables, se sirven desde la caché del dispositivo.
  if(/\/data\/lexicon\/[^/]+\.json$/i.test(p)&&url.searchParams.has("v")){e.respondWith(cacheFirst(req,LEXDATA,30));return}
  if(/\.json$/i.test(p)){e.respondWith(dataResponse(e));return}
