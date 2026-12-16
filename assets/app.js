@@ -13,6 +13,8 @@ const documentCache = new Map();
 let readerRevision=0;
 let catalog, records=[], category='recensio', worker, requestId=0, results=[], shown=0, lastQuery='', currentReader=null, currentPage=1;
 let searchKind='words',countSummary=null;
+let passageExportScope='all';
+function publishPassageExport(rows,pending=false,warnings=[]){document.dispatchEvent(new CustomEvent('vdl:passage-export',{detail:{source:'main',query:lastQuery,scope:passageExportScope,rows,pending,warnings}}));}
 const authorIds=['recensio-es','recensio-fr','theory-en'];
 function readerURL(id,locus='1.1.1'){const url=new URL('lector-bilingue.html',location.href);url.searchParams.set('edition',id);url.searchParams.set('locus',locus);if(lastQuery&&!parseLocus(lastQuery))url.searchParams.set('q',lastQuery);return url.href;}
 
@@ -291,9 +293,9 @@ function ensureWorker(){
   const data=event.data;if(data.requestId!==requestId)return;
   if(data.type==='progress'){$('#search-status').textContent=data.message;return;}
   $('#search-button').disabled=false;$('#search-button').textContent='Buscar →';
-  if(data.type==='error'){$('#search-status').textContent=data.message;if(lastQuery&&window.__vdlHomeSearchRescue)void window.__vdlHomeSearchRescue(lastQuery);return;}
+  if(data.type==='error'){publishPassageExport([],false,[data.message]);$('#search-status').textContent=data.message;if(lastQuery&&window.__vdlHomeSearchRescue)void window.__vdlHomeSearchRescue(lastQuery);return;}
   if(data.type==='results'){
-   results=data.results;alignedGroups=groupMatchesByLocus(results);countSummary=data.countSummary||null;shown=0;translationRevision++;$('#search-results').replaceChildren();renderCountSummary(countSummary);
+   results=data.results;publishPassageExport(results,false,data.warnings||[]);alignedGroups=groupMatchesByLocus(results);countSummary=data.countSummary||null;shown=0;translationRevision++;$('#search-results').replaceChildren();renderCountSummary(countSummary);
    $('#search-status').textContent=(countSummary?countSummary.total.toLocaleString('es-AR')+' apariciones en '+countSummary.passages+' pasajes de las ediciones seleccionadas.':results.length?results.length.toLocaleString('es-AR')+(results.length===1?' coincidencia':' coincidencias')+' con libro, capítulo y sección para «'+lastQuery+'».':'Palabra, frase o locus no encontrado: «'+lastQuery+'» en esta selección. Revisa los filtros o la grafía. Algunas secciones inglesas se conservan agrupadas como en el original.')+(data.warnings?.length?' '+data.warnings.join('. '):'');
    if(results.length){
     const uniqueLoci=new Set(alignedGroups.map(g=>g.locus)).size;
@@ -302,7 +304,7 @@ function ensureWorker(){
    }renderMore();$('#export-tools').hidden=!results.length;
   }
  };
- worker.onerror=()=>{$('#search-status').textContent='No se pudo iniciar el buscador principal. Consultando el índice de respaldo…';$('#search-button').disabled=false;$('#search-button').textContent='Buscar →';worker.terminate();worker=null;if(lastQuery&&window.__vdlHomeSearchRescue)void window.__vdlHomeSearchRescue(lastQuery);};
+ worker.onerror=()=>{publishPassageExport([],false,['Main search index unavailable']);$('#search-status').textContent='No se pudo iniciar el buscador principal. Consultando el índice de respaldo…';$('#search-button').disabled=false;$('#search-button').textContent='Buscar →';worker.terminate();worker=null;if(lastQuery&&window.__vdlHomeSearchRescue)void window.__vdlHomeSearchRescue(lastQuery);};
  return worker;
 }
 function startSearch(){
@@ -311,7 +313,7 @@ function startSearch(){
  if(!query&&kind!=='locus'){$('#search-status').textContent='Escribe una palabra o frase.';$('#query').focus();return;}
  if(kind==='internet'){searchInternet(query,$('#internet-provider-main').value,true);$('#search-status').textContent='Consulta abierta en el buscador externo en otra pestaña.';return;}
  syncTranslationWithSearchSelection();
- lastQuery=query||(roman(Number($('#filter-book').value))+( $('#filter-chapter').value?'.'+$('#filter-chapter').value:''));searchKind=kind;results=[];alignedGroups=[];translationRevision++;countSummary=null;renderCountSummary(null);shown=0;requestId++;
+ lastQuery=query||(roman(Number($('#filter-book').value))+( $('#filter-chapter').value?'.'+$('#filter-chapter').value:''));searchKind=kind;results=[];alignedGroups=[];translationRevision++;countSummary=null;renderCountSummary(null);shown=0;requestId++;passageExportScope=$('#scope').value;publishPassageExport([],true);
  $('#export-tools').hidden=true;$('#more-results').hidden=true;$('#search-results').replaceChildren();$('#search-status').textContent='Consultando el índice de los DOCX…';$('#search-button').disabled=true;$('#search-button').textContent='Buscando…';
  const parsedReference=parseLocus(query);
  const canonicalQuery=parsedReference?roman(parsedReference.book)+(parsedReference.chapter!=null?'.'+parsedReference.chapter+(parsedReference.section!=null?'.'+parsedReference.section:''):''):query||lastQuery;
@@ -322,10 +324,11 @@ function startSearch(){
   if(privateQuery){const clean=new URL(location.href);clean.search='';clean.hash='buscar';history.replaceState(null,'',clean.href);}
   else history.replaceState(null,'',shared.href);
  }catch{}
- try{ensureWorker().postMessage({type:'search',requestId,query:canonicalQuery,kind:parsedReference?'locus':kind,mode:$('#search-mode').value,countMode:$('#count-mode').value,scope:$('#scope').value,book:$('#filter-book').value,chapter:$('#filter-chapter').value,language:$('#text-language').value,baseURL:new URL('./',location.href).href,editions:records.filter(e=>authorIds.includes(e.id)&&e.searchable)});}catch(error){$('#search-button').disabled=false;$('#search-button').textContent='Buscar →';$('#search-status').textContent=error.message;if(lastQuery&&window.__vdlHomeSearchRescue)void window.__vdlHomeSearchRescue(lastQuery);}
+ try{ensureWorker().postMessage({type:'search',requestId,query:canonicalQuery,kind:parsedReference?'locus':kind,mode:$('#search-mode').value,countMode:$('#count-mode').value,scope:$('#scope').value,book:$('#filter-book').value,chapter:$('#filter-chapter').value,language:$('#text-language').value,baseURL:new URL('./',location.href).href,editions:records.filter(e=>authorIds.includes(e.id)&&e.searchable)});}catch(error){publishPassageExport([],false,[error.message]);$('#search-button').disabled=false;$('#search-button').textContent='Buscar →';$('#search-status').textContent=error.message;if(lastQuery&&window.__vdlHomeSearchRescue)void window.__vdlHomeSearchRescue(lastQuery);}
  const awaited=requestId;
  setTimeout(()=>{
   if(awaited!==requestId||!$('#search-button')?.disabled)return;
+  publishPassageExport([],false,['Main index timeout; fallback results may be incomplete']);
   $('#search-button').disabled=false;
   $('#search-button').textContent='Buscar →';
   $('#search-status').textContent='El índice completo no respondió; activando recuperación V514…';
