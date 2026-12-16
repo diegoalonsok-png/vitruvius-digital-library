@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="es" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Errata editionum · Vitruvius Digital Library</title>
 <meta name="description" content="Registro de erratas y correcciones documentadas de las ediciones académicas V514, V554 y V297 de Diego Kurilo.">
 <link rel="canonical" href="https://vitruvius-digital-library.org/errata-editionum.html">
@@ -9,10 +9,37 @@ h1{font:400 clamp(30px,4vw,43px) Georgia,serif;margin:20px 0}
 h2{font:400 23px Georgia,serif;border-bottom:1px solid #c5bbab;padding-bottom:8px}
 p,li{line-height:1.75}section{margin:28px 0}table{width:100%;border-collapse:collapse;font:13px/1.65 Georgia,serif}th,td{border-bottom:1px solid #c5bbab;text-align:left;padding:9px;vertical-align:top}
 small,.method{font:12px/1.7 system-ui;color:#635b4f}
-a{overflow-wrap:anywhere}.ed-section{padding:6px 0 16px}.errata-scroll{width:100%;overflow-x:auto}.errata-scroll table{min-width:875px}.errata-review-item{border-left:3px solid #ab9777;padding:12px 18px;margin:15px 0;background:rgba(130,110,84,.06)}.errata-review-item h3{font:600 15px/1.5 system-ui;margin:0}.errata-review-item p{margin:8px 0}</style>  <script src="assets/analytics-config.js" defer></script>
+a{overflow-wrap:anywhere}.ed-section{padding:6px 0 16px}.errata-scroll{width:100%;overflow-x:auto}.errata-scroll table{min-width:875px}.errata-review-item{border-left:3px solid #ab9777;padding:12px 18px;margin:15px 0;background:rgba(130,110,84,.06)}.errata-review-item h3{font:600 15px/1.5 system-ui;margin:0}.errata-review-item p{margin:8px 0}
+/* Errata: readable at narrow widths and high zoom. */
+main.errata-page{width:100%;max-width:1020px;min-width:0;overflow:visible}
+.errata-page :where(section,article,div,dl,dd,dt,p,h1,h2,h3,nav,li){min-width:0;max-width:100%;height:auto;max-height:none;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-overflow:clip;overflow:visible}
+.errata-page h2{line-height:1.35;letter-spacing:normal}
+.errata-page .method,.errata-page small{font-size:14px;line-height:1.65}
+.errata-page .errata-review-item{padding:16px clamp(12px,3vw,24px);margin:18px 0}
+.errata-page .errata-review-item h3{font-size:17px;line-height:1.5}
+.errata-page .errata-record{border:1px solid #c5bbab;background:#fcfaf5;padding:clamp(14px,3vw,24px);margin:16px 0;border-radius:4px;break-inside:auto}
+.errata-page .errata-record h3{font:600 16px/1.5 system-ui,sans-serif;margin:0 0 12px}
+.errata-page .errata-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.errata-page .errata-readings>div{padding:12px;background:#f0ece2;border-left:2px solid #ab9777}
+.errata-page dt{font:600 13px/1.5 system-ui,sans-serif;color:#635b4f;margin:12px 0 5px}
+.errata-page dd{margin:0 0 12px;font:16px/1.75 Georgia,serif}
+.errata-page .errata-readings dt{margin-top:0}
+.errata-page .errata-readings dd{margin-bottom:0;white-space:pre-wrap}
+.errata-page .errata-languages{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.errata-page .errata-languages button{border:1px solid #a99b85;padding:8px 13px;min-height:40px;border-radius:4px}
+.errata-page .errata-languages button[aria-pressed="true"]{background:#403a30;color:#fff}
+.errata-page details{margin:12px 0;font-size:14px;line-height:1.7}
+.errata-page summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.errata-page .vdl-editions textarea{box-sizing:border-box;max-width:100%}
+.errata-page .vdl-editions .vdl-linkrow{display:flex;gap:10px 14px;flex-wrap:wrap}
+.errata-page .vdl-editions .vdl-linkrow a+a{margin-left:0}
+@media(max-width:650px){.errata-page .errata-readings{grid-template-columns:minmax(0,1fr)}.errata-page .vdl-editions{padding:12px}}
+@media print{.errata-languages{display:none!important}.errata-page .errata-readings{grid-template-columns:minmax(0,1fr)}}
+</style>  <script src="assets/analytics-config.js" defer></script>
   <script src="assets/analytics.js" defer></script>
-</head><body><main>
+</head><body><main class="errata-page">
 <nav><a href="index.html">Biblioteca</a><a href="conspectus-testimoniorum.html">Conspectus</a><a href="apparatus-bude.html">Apparatus criticus</a><a href="commentarius-perpetuus.html">Commentarius perpetuus</a><a href="indice-commentariorum.html">Index commentariorum</a></nav>
+<div class="errata-languages" role="group" aria-label="Language"><button type="button" data-errata-lang="en" lang="en">English</button><button type="button" data-errata-lang="fr" lang="fr">Français</button><button type="button" data-errata-lang="es" lang="es">Español</button></div>
 <header><p class="method">VITRVVIVS · DE ARCHITECTVRA · INSTRVMENTA EDITORIALIA</p>
 <h1>Errata editionum</h1>
 <p>Fe de erratas de las ediciones de Diego Kurilo, con pruebas documentales y separación explícita entre <strong>erratas del libro</strong>, <strong>defectos del índice digital</strong> y <strong>casos que exigen revisión crítica</strong>. Las correcciones locales no cambian retrospectivamente el texto del PDF publicado ni convierten una variante manuscrita en error.</p></header>
@@ -24,7 +51,7 @@ a{overflow-wrap:anywhere}.ed-section{padding:6px 0 16px}.errata-scroll{width:100
 <section><h2>Ediciones de referencia</h2><div id="vdl-edition-references"></div></section>
 <p class="method">Fuente de este registro: <a href="data/errata-editionum.json">data/errata-editionum.json</a>. Los libros originales conservan su redacción y documentación; una modificación de la ficha digital no altera retrospectivamente los ejemplares publicados.</p>
 </main><script defer src="assets/edition-references.js?v=20261114-1"></script>
-<script defer src="assets/errata-editionum.js?v=20261201-geo-review-01"></script>
+<script defer src="assets/errata-editionum.js?v=20261216-readable-01"></script>
 <footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
 <strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
 <span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
