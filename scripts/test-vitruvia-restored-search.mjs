@@ -29,7 +29,7 @@ const window={
 const sandbox={window,S,$,AbortController,URLSearchParams,setTimeout,clearTimeout,
  performance:{now:()=>0},history:{replaceState(){}},
  CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail}},
- document:{body:{classList:{add(){}}}},
+ document:{body:{classList:{add(){},remove(){}}}},
  currentAuthorityFor:()=>null,identifyHistoricalPerson:()=>null,topicQuery:q=>q,
  T:()=>({heading:'Resultados',waiting:'Buscando',searching:'Buscando'}),node:()=>({}),
  restoreFeature(){},promotePrimaryManuscript(){},sourceLinks(){},applyFeatured(){},considerFeatured(){},
