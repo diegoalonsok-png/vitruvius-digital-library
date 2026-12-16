@@ -212,5 +212,63 @@
       "title": "Onomasticon plenum · synchronisation des fiches et Alexandriam",
       "correction": "Duplicate entries in the expanded index are synchronised with the main index. Rhodanus refers to the Rhône, not Rhodes; Corinthium (IV.1.8) has no geographical entry; Alexandriam refers to Alexandria, not Alexander the Great. Attestation fields are updated, preserving the lexical repertoire."
     }
+  },
+  "V297-9.2.1-duplicacion": {
+    "en": {
+      "finding": "PDF p. 810 (printed p. 798) contains two successive English versions; the second uses ‘I rebuked it’ for the Latin ‘eam ... corripi’, incorrectly turning a passive construction into the first person.",
+      "next_action": "Review a single complete translation faithful to the Latin and prepare an identified, collated new edition before replacing DOCX/PDF. Do not use blind replacement."
+    },
+    "fr": {
+      "finding": "Le PDF p. 810 (p. imprimée 798) contient deux versions anglaises successives ; la seconde emploie « I rebuked it » pour « eam ... corripi », transformant indûment une construction passive en première personne.",
+      "next_action": "Réviser une traduction intégrale fidèle au latin et préparer une nouvelle édition identifiée et collationnée avant de remplacer DOCX/PDF. Éviter tout remplacement aveugle."
+    }
+  },
+  "V554-8.1.6-comprobacion": {
+    "en": {
+      "finding": "The structured French index already contains quae; the original V554 DOCX was unavailable during this check, so the printed reading qua cannot be established.",
+      "next_action": "Collate the published version before attributing an erratum to V554."
+    },
+    "fr": {
+      "finding": "L’index structuré français contient déjà quae ; le DOCX V554 original n’était pas disponible lors de ce contrôle, de sorte que la leçon imprimée qua ne peut être établie.",
+      "next_action": "Collationner la version publiée avant d’attribuer un erratum à V554."
+    }
+  },
+  "AUTO-CLEMENT2-1.2": {
+    "en": {
+      "finding": "The observed output changed the subject in the clause about what Jesus Christ endured. Notes are now separated; each automatic translation still needs semantic collation.",
+      "next_action": "Prefer published translations where available and review output before academic use; do not present automatic translations as collated.",
+      "version": "Automatic translation of classics",
+      "locus": "2 Clement 1.2"
+    },
+    "fr": {
+      "finding": "La sortie observée a changé le sujet de la proposition sur ce que Jésus-Christ a enduré. Les notes sont désormais séparées ; chaque traduction automatique exige encore une collation sémantique.",
+      "next_action": "Privilégier les traductions publiées lorsqu’elles existent et contrôler la sortie avant usage académique ; ne pas présenter une traduction automatique comme collationnée.",
+      "version": "Traduction automatique des classiques",
+      "locus": "2 Clément 1.2"
+    }
+  },
+  "V297-traducciones-dobles-125-loci": {
+    "en": {
+      "finding": "Collation of all 731 loci of the revised issue (2026-12-03) against Krohn 1912 and Morgan 1914 found the Latin intact throughout, but 125 loci contain two successive English translations. In 33 the second repeats the first verbatim; in 92 it is an earlier, more literal version, sometimes erroneous (e.g. 9.praef.4, ‘195 feet’). The complete lists follow in the original documentary record.\n\n33: (2.6.1, 2.6.2, 2.6.6, 2.7.1, 2.7.2, 2.7.4, 2.8.4, 2.8.5, 2.8.6, 2.8.7, 2.8.9, 2.8.10, 2.8.11, 2.8.12, 2.8.13, 2.8.14, 2.8.15, 2.8.17, 2.8.18, 2.8.19, 2.8.20, 2.9.1, 2.9.3, 2.9.4, 2.9.7, 2.9.9, 2.9.10, 2.9.13, 2.9.14, 2.9.15, 2.9.16, 2.10.1, 2.10.2).\n\n92: 2.3.3, 2.3.4, 2.4.3, 2.5.2, 2.6.3, 2.6.4, 2.6.5, 2.7.3, 2.7.5, 2.8.2, 2.8.3, 2.8.8, 2.8.16, 2.9.2, 2.9.5, 2.9.6, 2.9.11, 2.9.12, 2.9.17, 2.10.3, 3.praef.4, 3.1.3, 3.2.2, 3.2.3, 3.2.4, 3.3.1, 3.3.5, 3.3.10, 3.3.12, 3.3.13, 3.4.1, 3.4.2, 3.4.3, 3.4.4, 3.5.1, 3.5.2, 3.5.3, 3.5.4, 3.5.5, 3.5.6, 3.5.14, 3.5.15, 4.3.10, 4.6.1, 5.praef.1, 5.6.5, 5.6.6, 5.7.1, 5.11.1, 8.6.15, 9.praef.2, 9.praef.3, 9.praef.4, 9.praef.5, 9.praef.7, 9.praef.8, 9.praef.9, 9.praef.10, 9.praef.11, 9.praef.12, 9.praef.13, 9.praef.14, 9.praef.15, 9.praef.16, 9.praef.17, 9.praef.18, 9.1.1, 9.1.2, 9.1.3, 9.1.4, 9.1.6, 9.1.7, 9.1.8, 9.1.9, 9.1.11, 9.1.12, 9.1.13, 9.1.14, 9.1.15, 9.2.2, 9.2.3, 9.2.4, 9.3.3, 9.4.6, 9.8.5, 9.8.6, 9.8.7, 10.praef.2, 10.2.10, 10.9.7, 10.10.1, 10.11.9.",
+      "next_action": "Author’s decision: retain a single translation per locus in a new issue or label the second as literal. In some loci of books II–III the unindented paragraph is commentary and the indented paragraph the sole translation: review individually before removing anything.",
+      "locus": "125 loci in books II–V and VIII–X"
+    },
+    "fr": {
+      "finding": "La collation des 731 loci de la réédition (2026-12-03) avec Krohn 1912 et Morgan 1914 montre que le latin est intégral, mais que 125 loci contiennent deux traductions anglaises successives. Dans 33 cas la seconde répète la première mot pour mot ; dans 92 cas elle est une version antérieure, plus littérale, parfois erronée (p. ex. 9.praef.4, « 195 feet »). Les listes complètes figurent dans la notice originale.\n\n33: (2.6.1, 2.6.2, 2.6.6, 2.7.1, 2.7.2, 2.7.4, 2.8.4, 2.8.5, 2.8.6, 2.8.7, 2.8.9, 2.8.10, 2.8.11, 2.8.12, 2.8.13, 2.8.14, 2.8.15, 2.8.17, 2.8.18, 2.8.19, 2.8.20, 2.9.1, 2.9.3, 2.9.4, 2.9.7, 2.9.9, 2.9.10, 2.9.13, 2.9.14, 2.9.15, 2.9.16, 2.10.1, 2.10.2).\n\n92: 2.3.3, 2.3.4, 2.4.3, 2.5.2, 2.6.3, 2.6.4, 2.6.5, 2.7.3, 2.7.5, 2.8.2, 2.8.3, 2.8.8, 2.8.16, 2.9.2, 2.9.5, 2.9.6, 2.9.11, 2.9.12, 2.9.17, 2.10.3, 3.praef.4, 3.1.3, 3.2.2, 3.2.3, 3.2.4, 3.3.1, 3.3.5, 3.3.10, 3.3.12, 3.3.13, 3.4.1, 3.4.2, 3.4.3, 3.4.4, 3.5.1, 3.5.2, 3.5.3, 3.5.4, 3.5.5, 3.5.6, 3.5.14, 3.5.15, 4.3.10, 4.6.1, 5.praef.1, 5.6.5, 5.6.6, 5.7.1, 5.11.1, 8.6.15, 9.praef.2, 9.praef.3, 9.praef.4, 9.praef.5, 9.praef.7, 9.praef.8, 9.praef.9, 9.praef.10, 9.praef.11, 9.praef.12, 9.praef.13, 9.praef.14, 9.praef.15, 9.praef.16, 9.praef.17, 9.praef.18, 9.1.1, 9.1.2, 9.1.3, 9.1.4, 9.1.6, 9.1.7, 9.1.8, 9.1.9, 9.1.11, 9.1.12, 9.1.13, 9.1.14, 9.1.15, 9.2.2, 9.2.3, 9.2.4, 9.3.3, 9.4.6, 9.8.5, 9.8.6, 9.8.7, 10.praef.2, 10.2.10, 10.9.7, 10.10.1, 10.11.9.",
+      "next_action": "Décision de l’auteur : conserver une seule traduction par locus dans une nouvelle édition ou qualifier la seconde de traduction littérale. Dans certains loci des livres II–III, le paragraphe non indenté est un commentaire et celui en retrait la seule traduction : examiner chaque cas avant toute suppression.",
+      "locus": "125 loci des livres II–V et VIII–X"
+    }
+  },
+  "V297-tabla4-contractura": {
+    "en": {
+      "finding": "The table assigns shaft contraction by order (Doric ⅙, Ionic ⅙–⅛, Corinthian ⅛). In De architectura 3.3.12 contraction depends on column height, not order: ⅙ of the lower diameter up to 15 feet; 1/6½ from 15 to 20; 1/7 from 20 to 30; 1/7½ from 30 to 40; ⅛ from 40 to 50.",
+      "next_action": "Replace the row with the height-based scale in the next issue, or identify it as a simplification.",
+      "locus": "Table 4 (Proportions of the orders), ‘Shaft contraction’ row; physical PDF p. 744, printed p. 733"
+    },
+    "fr": {
+      "finding": "Le tableau attribue la diminution du fût selon l’ordre (dorique ⅙, ionique ⅙–⅛, corinthien ⅛). Dans De architectura 3.3.12 elle dépend de la hauteur de la colonne : ⅙ du diamètre inférieur jusqu’à 15 pieds ; 1/6½ de 15 à 20 ; 1/7 de 20 à 30 ; 1/7½ de 30 à 40 ; ⅛ de 40 à 50.",
+      "next_action": "Remplacer la ligne par l’échelle selon la hauteur dans la prochaine édition, ou la signaler comme simplification.",
+      "locus": "Tableau 4 (Proportions of the orders), ligne « Shaft contraction » ; PDF physique p. 744, imprimée 733"
+    }
   }
 }
