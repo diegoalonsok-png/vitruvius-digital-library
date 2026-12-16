@@ -53,10 +53,7 @@ html[data-theme="dark"] .classroom .subject,html[data-theme="dark"] .classroom .
 <footer aria-label="Autoría académica e identificadores persistentes"><p><strong>Estudios de filología latina y griega, léxico técnico y tradición textual de Vitruvio.</strong> Dirección académica y edición: <strong>arquitecto Diego A. Kurilo</strong> · <em>Vitruvius Digital Library</em>, plataforma digital de investigación independiente y de acceso gratuito.</p><p><strong>DOI del proyecto:</strong> <a href="https://doi.org/10.5281/zenodo.23868911">10.5281/zenodo.23868911</a> · <strong>Publicaciones y ediciones:</strong> <a href="https://doi.org/10.5281/zenodo.23884757">V514 · latín/castellano</a> · <a href="https://doi.org/10.5281/zenodo.23885110">V554 · latín/francés</a> · <a href="https://doi.org/10.5281/zenodo.23885404">V297 · latín/inglés</a>.</p><p><a href="metodologia.html">Política editorial y límites documentales</a> · <a href="auditoria-tecnica.html">Pruebas técnicas</a> · <a href="como-citar.html">Criterios de cita</a>.</p></footer>
 </main>
 <script defer src="assets/ui-idioma.js?v=20261112-sitio3"></script>
-<footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
-<strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
-<span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
-</footer>
+
 <script id="classroom-fixed-locale">
 (()=>{"use strict";
 const root=document.querySelector("main.classroom"),key="vitruvius-ui-lang",valid=l=>["es","en","fr"].includes(l);
@@ -72,4 +69,8 @@ document.addEventListener("change",e=>{if(e.target?.id==="secondary-language")ap
 fetch("data/bibliotheca-graeca-latina-I-bce-I-ce.json").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const w=j.works||[];counts={total:w.length,complete:w.filter(x=>x.publicStatus==="lectura-local-completa").length,partial:w.filter(x=>x.publicStatus==="lectura-local-parcial").length};status()}).catch(()=>{});
 })();
 </script>
+<footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
+<strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
+<span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
+</footer>
 </body></html>
