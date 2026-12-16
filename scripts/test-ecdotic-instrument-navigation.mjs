@@ -62,7 +62,7 @@ for(const count of [A,B,C]){
 }
 assert(guide.includes("No se")||guide.includes("no contiene"),
  "The guide must explain certification limits");
-assert(read("sitemap.xml").includes("<loc>https://vitruvius-digital-library.org/guia-aparato-digital.html</loc>"),
+assert(read("sitemap.xml").includes("<loc>https://vitruvius-digital-library.org/guia-aparato-digital</loc>"),
  "The methodological guide needs a discoverable sitemap URL");
 // Review UI contract: manual workflow only, never a change to editorial proof.
 const reviewPage=read("revision-anclajes-ecdoticos.html");
@@ -70,7 +70,7 @@ const reviewClient=read("assets/ecdotic-review-queue.js");
 const teiNotes=read("data/tei/notae-auctoris-locis-explicitis-2026-11-14.xml");
 for(const page of ["guia-aparato-digital.html","registro-ecdotico.html","aparato-critico.html","cobertura-aparato-critico.html"])
  assert(read(page).includes("revision-anclajes-ecdoticos.html"),"Worklist not linked from "+page);
-assert(read("sitemap.xml").includes("revision-anclajes-ecdoticos.html</loc>"),"Review worklist missing sitemap");
+assert(read("sitemap.xml").includes("revision-anclajes-ecdoticos</loc>"),"Review worklist missing sitemap");
 assert(reviewPage.includes("data/ecdotic-note-review-queue-2026-11-14.json")
  &&reviewPage.includes("data/tei/notae-auctoris-locis-explicitis-2026-11-14.xml"),
  "Review UI must identify original reviewed and unreviewed note sources");

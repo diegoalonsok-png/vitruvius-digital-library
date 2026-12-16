@@ -43,7 +43,7 @@ const flagshipPages=[
  ["bibliotheca-graeca-latina.html",base+"bibliotheca-graeca-latina"],
  ["vitruvia.html",base+"vitruvia"],
  ["vitruvia-lexicon.html",base+"vitruvia-lexicon"],
- ["index-auctorum-operum.html",base+"index-auctorum-operum.html"],
+ ["index-auctorum-operum.html",base+"index-auctorum-operum"],
  ["classics-manuscript-coverage.html",base+"classics-manuscript-coverage"]
 ];
 for(const [path,canonicalUrl] of flagshipPages){
