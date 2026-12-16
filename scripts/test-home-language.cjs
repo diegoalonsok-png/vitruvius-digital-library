@@ -7,7 +7,7 @@ const path=require("node:path");
 const base=path.resolve(__dirname,"..");
 const js=fs.readFileSync(path.join(base,"assets/i18n.js"),"utf8");
 const html=fs.readFileSync(path.join(base,"index.html"),"utf8");
-assert.match(html,/assets\/i18n\.js\?v=20261117-home-complete-v4/);
+assert.match(html,/assets\/i18n\.js\?v=[A-Za-z0-9._-]+/,"The homepage must load a versioned language dictionary");
 const source=[
  "Textos clásicos indexados",
  "Manuscritos, ediciones históricas, traducciones y estudios para leer, investigar y comparar los diez libros de Vitruvio.",
