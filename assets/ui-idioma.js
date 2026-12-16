@@ -17,14 +17,21 @@ const readLanguage=()=>{try{const saved=localStorage.getItem(KEY);return valid(s
 // ui-lang is deliberately separate from lang, which many readers use for source texts.
 try{const requested=new URL(location.href).searchParams.get("ui-lang");if(valid(requested))localStorage.setItem(KEY,requested)}catch{}
 let lang=readLanguage();
+// Interface choices are not reading languages, corpus filters, or translation targets.
+const contentSelector='[data-content-language],#lang,#language,#text-language,#reader-top-text-lang,#edition-version,#translation-language,#source-language,#target-language,.cl-translation-tools select,.script-triple-pane select';
+const uiSelector='[data-ui-language],.header-languages select,.site-global-language select,#language-toggle,#classic-ui-language,#atlas-language-select,#secondary-language,#ui-language,#reader-ui-language';
+function isInterfaceSelector(s){
+ if(!s?.matches||s.matches(contentSelector)||s.closest('[data-content-language],.cl-translation-tools,.academic-inline-translation-output'))return false;
+ const values=[...s.options].map(o=>o.value.toLowerCase()).filter(Boolean);
+ if(!['en','es','fr'].every(l=>values.includes(l)))return false;
+ if(s.matches(uiSelector))return true;
+ // Legacy controls must explicitly identify the interface and offer only UI locales.
+ return values.every(valid)&&/(?:interface|interfaz|interface utilisateur|ui[-_ ]?lang|idioma[-_ ]?ui)/i.test(s.id+' '+(s.getAttribute('aria-label')||''));
+}
 function iniciar(){
  // Un selector propio de la página (aunque sus opciones se llenen después) evita
  // montar una segunda pastilla: se comprueba tras la carga, por opciones o por nombre.
- const tieneSelector=()=>[...document.querySelectorAll("select")].some(s=>{
-  if(s.hasAttribute("data-content-language")||s.id==="lang"||s.closest("#vitruvius-secondary-toolbar"))return false;
-  const v=[...s.options].map(o=>o.value.toLowerCase());
-  return (v.includes("en")&&v.includes("fr")&&v.includes("es"))||/idioma|language|langue|ui-lang|-language$/i.test(s.id+" "+(s.getAttribute("aria-label")||""));
- });
+ const tieneSelector=()=>[...document.querySelectorAll("select")].some(isInterfaceSelector);
  const decidir=()=>{
   const raw=(location.pathname.split("/").pop()||"index.html").toLowerCase();
   const page=raw.endsWith(".html")?raw:raw+".html";
@@ -40,8 +47,7 @@ function iniciar(){
  document.addEventListener("vitruvius:language-changed",e=>{const l=e.detail?.language;if(["es","en","fr"].includes(l)){lang=l;document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch{}}});
  // Selectores propios de una página (atlas, iconografía…): avisan al resto del sitio.
  document.addEventListener("change",e=>{
-  const s=e.target;if(!(s instanceof HTMLSelectElement)||s.hasAttribute("data-content-language")||s.closest("#lang"))return;
-  const v=[...s.options].map(o=>o.value.toLowerCase());if(!(v.includes("en")&&v.includes("fr")&&v.includes("es")))return;
+  const s=e.target;if(!(s instanceof HTMLSelectElement)||!isInterfaceSelector(s))return;
   const l=s.value.toLowerCase().slice(0,2);
   if(["es","en","fr"].includes(l)&&lang!==l)document.dispatchEvent(new CustomEvent("vitruvius:language-changed",{detail:{language:l,origin:"ui-idioma"}}));
   // The fallback owns its translator; do not create duplicate engines here.
@@ -50,11 +56,7 @@ function iniciar(){
  /* Una sola pastilla: si está la de Lexicon (idioma + color), los selectores de
     idioma propios de la página se ocultan pero siguen funcionando: la pastilla
     los mueve a la vez, y su traductor propio hace el trabajo de siempre. */
- const ajenos=()=>[...document.querySelectorAll("select")].filter(s=>{
-  if(s.hasAttribute("data-content-language")||s.id==="lang"||s.id==="secondary-language"||s.closest("#vitruvius-secondary-toolbar,form,.script-triple-pane"))return false;
-  const v=[...s.options].map(o=>o.value.toLowerCase());
-  return v.includes("en")&&v.includes("fr")&&v.includes("es");
- });
+ const ajenos=()=>[...document.querySelectorAll("select")].filter(s=>s.id!=="secondary-language"&&!s.closest("#vitruvius-secondary-toolbar")&&isInterfaceSelector(s));
  const unificar=()=>{
   if(!document.getElementById("vitruvius-secondary-toolbar"))return;
   for(const s of ajenos()){
@@ -75,8 +77,8 @@ function iniciar(){
   if(!["es","en","fr"].includes(next))return;
   lang=next;
   if(document.documentElement.lang!==next)document.documentElement.lang=next;
-  document.querySelectorAll('.header-languages select,.site-global-language select,#language-toggle,#classic-ui-language,#atlas-language-select,#secondary-language,#ui-language').forEach(s=>{
-   if(s.hasAttribute("data-content-language")||![...s.options].some(o=>o.value===next)||s.value===next)return;
+  document.querySelectorAll('select').forEach(s=>{
+   if(!isInterfaceSelector(s)||![...s.options].some(o=>o.value===next)||s.value===next)return;
    s.value=next;
    s.dispatchEvent(new Event("change",{bubbles:true}));
   });
