@@ -83,6 +83,14 @@ async function loadPageTranslations(){
  const dir=scriptURL.split('/assets/')[0];
  if(!dir)return;
  try{
+  const inventoryResponse=await fetch(dir+'/data/i18n-pages/manifest.json',{cache:'no-cache'});
+  if(!inventoryResponse.ok)return;
+  const inventory=await inventoryResponse.json();
+  if(inventory.schema!=='vdl-page-dictionary-manifest-v1'||!Array.isArray(inventory.pages))return;
+  if(!inventory.pages.includes(name)){
+   document.documentElement.dataset.vdlLocaleCoverage='shared-glossary';
+   return;
+  }
   const response=await fetch(dir+'/data/i18n-pages/'+name+'.json',{cache:'no-cache'});
   if(!response.ok)return;
   const doc=await response.json();
