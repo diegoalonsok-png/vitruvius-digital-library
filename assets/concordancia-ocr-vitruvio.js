@@ -43,8 +43,9 @@ function render(e,result,term){
  if(!pages.length){card.append(el("p","Sin coincidencias en este OCR; no demuestra ausencia en el impreso."));return card;}
  const nav=el("nav",undefined,"ocr-pages");nav.setAttribute("aria-label","Páginas OCR de "+e.name);
  for(const p of pages.slice(0,24)){
-  const url="concordancia-historica.html?ed="+encodeURIComponent(e.id)+
-   "&q="+encodeURIComponent(term)+"&page="+p.page;
+  // The historical concordance now resolves textual loci, not PDF pages.
+  // Open the actual edition facsimile on the matching digital page.
+  const url=e.id+".html?image="+encodeURIComponent(p.page)+"&q="+encodeURIComponent(term)+(e.id==="perrault-1673"?"&year=1673":"&match=phrase");
   const a=el("a","p. "+p.page+" ("+p.count+")");
   a.href=url;a.title="Abrir página OCR "+p.page+" del facsímil "+e.name;
   nav.append(a);
