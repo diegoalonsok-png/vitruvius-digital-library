@@ -155,7 +155,7 @@ const UI_TRANSLATIONS={
 "Palabra en párrafos y loci":["Word in paragraphs and loci","Mot dans les paragraphes et les loci"],
 "Restringir por locus (opcional)":["Restrict by locus (optional)","Restreindre par locus (facultatif)"],
 "Filtrar por autor en cualquier idioma":["Filter by author in any language","Filtrer par auteur dans toute langue"],
-"Buscá por nombre original, castellano o transliteración":["Search by original name, Spanish or transliteration","Rechercher par nom original, espagnol ou translittération"],
+"Busca por nombre original, castellano o transliteración":["Search by original name, Spanish or transliteration","Rechercher par nom original, espagnol ou translittération"],
 "Filtros avanzados · AUTOR, género, siglo, período, idioma y alfabeto":["Advanced filters · AUTHOR, genre, century, period, language and alphabet","Filtres avancés · AUTEUR, genre, siècle, période, langue et alphabet"],
 "FILTROS AVANZADOS":["ADVANCED FILTERS","FILTRES AVANCÉS"],
 "AUTOR":["AUTHOR","AUTEUR"],
@@ -232,7 +232,7 @@ Object.assign(UI_TRANSLATIONS,{
     "Search for an author or classical work",
     "Rechercher un auteur ou une œuvre classique"
   ],
-  "Buscá una obra o autor: Julio César · De bello Gallico · Homero · Platón": [
+  "Busca una obra o autor: Julio César · De bello Gallico · Homero · Platón": [
     "Search a work or author: Julius Caesar · De bello Gallico · Homer · Plato",
     "Rechercher une œuvre ou un auteur : Jules César · De bello Gallico · Homère · Platon"
   ],
