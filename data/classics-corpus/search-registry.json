@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-17",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1476,
+ "count": 1480,
  "works": 1015,
  "entries": [
   {
@@ -10105,6 +10105,19 @@
    "workId": "cts-tlg0062-tlg063",
    "author": "Luciano de Samósata",
    "title": "Hermotimus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg063-en-cc59bbd83844ff2d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg063&lang=en&edition=cc59bbd83844ff2d",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg063.perseus-eng4",
+   "sha256": "cc59bbd83844ff2dd0d5f9deb5d7fb803bc084f1f23bc15f9560b6f075e67d99",
+   "passages": 312
+  },
+  {
+   "workId": "cts-tlg0062-tlg063",
+   "author": "Luciano de Samósata",
+   "title": "Hermotimus",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg063-grc-ee3537463dd50a13.json",
@@ -10113,6 +10126,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg063.perseus-grc3",
    "sha256": "ee3537463dd50a13f9dae07478da015017fd2135e79add301a4d4bdfccb90a2e",
    "passages": 306
+  },
+  {
+   "workId": "cts-tlg0062-tlg064",
+   "author": "Luciano de Samósata",
+   "title": "Prometheus es in verbis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg064-en-b6396bf66adec6b0.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg064&lang=en&edition=b6396bf66adec6b0",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg064.perseus-eng4",
+   "sha256": "b6396bf66adec6b0ea46e3ee70c8aac3059b7be750c75e325d42a7751d632d59",
+   "passages": 9
   },
   {
    "workId": "cts-tlg0062-tlg064",
@@ -10131,6 +10157,19 @@
    "workId": "cts-tlg0062-tlg065",
    "author": "Luciano de Samósata",
    "title": "Navigium",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg065-en-70dea5047c8ace38.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg065&lang=en&edition=70dea5047c8ace38",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg065.perseus-eng4",
+   "sha256": "70dea5047c8ace3873f1e25847d532ff80eed5a22dfae92a8cd8b23bb259a497",
+   "passages": 111
+  },
+  {
+   "workId": "cts-tlg0062-tlg065",
+   "author": "Luciano de Samósata",
+   "title": "Navigium",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg065-grc-27befbf8c910d3ce.json",
@@ -10139,6 +10178,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg065.perseus-grc3",
    "sha256": "27befbf8c910d3ce9e1dcdae897d5cf2a27d0e9c471d29f3f8f14bb7fe09ae6e",
    "passages": 107
+  },
+  {
+   "workId": "cts-tlg0062-tlg067",
+   "author": "Luciano de Samósata",
+   "title": "Dialogi Marini",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg067-en-1b2655ad5e4b6c7c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg067&lang=en&edition=1b2655ad5e4b6c7c",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg067.perseus-eng4",
+   "sha256": "1b2655ad5e4b6c7c4152def35eee74e7f192d9e0794e26b1b7dba049bc219ab8",
+   "passages": 189
   },
   {
    "workId": "cts-tlg0062-tlg067",

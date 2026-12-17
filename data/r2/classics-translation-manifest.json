@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-17T02:54:24.625719+00:00",
+ "generated": "2026-12-17T11:18:51.803258+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5672,6 +5672,102 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg062-en-30529b89aa68952b.json",
    "indexSha256": "30529b89aa68952bd6f4942984b28d4e8a6e78cdda8d420d2efcc5719eb13bdd"
+  },
+  {
+   "workId": "cts-tlg0062-tlg063",
+   "author": "Luciano de Samósata",
+   "title": "Hermotimus",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg063-en-cc59bbd83844ff2d.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg063-en-cc59bbd83844ff2d.json",
+   "sha256": "cc59bbd83844ff2dd0d5f9deb5d7fb803bc084f1f23bc15f9560b6f075e67d99",
+   "passages": 312,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg063/tlg0062.tlg063.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg063.perseus-eng4",
+   "sourceSha256": "2acb818378797bbb921bfafb58c4edca291b4bfcb6a329e1b87c66180ec71089",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/2acb818378797bbb921bfafb58c4edca291b4bfcb6a329e1b87c66180ec71089.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg063-en-d758b1fe3bb3e01d.json",
+   "indexSha256": "d758b1fe3bb3e01d26f70a00ff1c0da11d137c4b8a825b682ce73846c7d547f8"
+  },
+  {
+   "workId": "cts-tlg0062-tlg064",
+   "author": "Luciano de Samósata",
+   "title": "Prometheus es in verbis",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg064-en-b6396bf66adec6b0.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg064-en-b6396bf66adec6b0.json",
+   "sha256": "b6396bf66adec6b0ea46e3ee70c8aac3059b7be750c75e325d42a7751d632d59",
+   "passages": 9,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg064/tlg0062.tlg064.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg064.perseus-eng4",
+   "sourceSha256": "6609a00721aac6a53f6a500b85392b0ffeca78efdf2c34d7c9ff5b99d7a15a52",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6609a00721aac6a53f6a500b85392b0ffeca78efdf2c34d7c9ff5b99d7a15a52.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg064-en-e03b36dee3593244.json",
+   "indexSha256": "e03b36dee3593244979787565cb535068166a7eaa9af1e2db4237086af936147"
+  },
+  {
+   "workId": "cts-tlg0062-tlg065",
+   "author": "Luciano de Samósata",
+   "title": "Navigium",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg065-en-70dea5047c8ace38.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg065-en-70dea5047c8ace38.json",
+   "sha256": "70dea5047c8ace3873f1e25847d532ff80eed5a22dfae92a8cd8b23bb259a497",
+   "passages": 111,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg065/tlg0062.tlg065.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg065.perseus-eng4",
+   "sourceSha256": "58a16944700a5ba0753371525e741154bd396dd5fdd0243bf076e2c9f5a97590",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/58a16944700a5ba0753371525e741154bd396dd5fdd0243bf076e2c9f5a97590.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg065-en-22b9bd8095a4269c.json",
+   "indexSha256": "22b9bd8095a4269c78f64345f0ad31c2917be05ffc7d90576d4f32746b2a6614"
+  },
+  {
+   "workId": "cts-tlg0062-tlg067",
+   "author": "Luciano de Samósata",
+   "title": "Dialogi Marini",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg067-en-1b2655ad5e4b6c7c.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg067-en-1b2655ad5e4b6c7c.json",
+   "sha256": "1b2655ad5e4b6c7c4152def35eee74e7f192d9e0794e26b1b7dba049bc219ab8",
+   "passages": 189,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg067/tlg0062.tlg067.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg067.perseus-eng4",
+   "sourceSha256": "4e95a1a961f46849de1bf2cc12fdf480c0258b15d6b7b65473496374f248e517",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4e95a1a961f46849de1bf2cc12fdf480c0258b15d6b7b65473496374f248e517.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg067-en-b29ec8489a91409d.json",
+   "indexSha256": "b29ec8489a91409d4eb7a8269e0fc6c790725c2ca9c0336fe58f0d8ec0cd7327"
   }
  ],
  "lastDeferred": [
@@ -6778,6 +6874,22 @@
   {
    "workId": "cts-tlg0062-tlg058",
    "reason": "Sin traducción publicable: tlg0062.tlg058.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg059",
+   "reason": "Sin traducción publicable: tlg0062.tlg059.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg060",
+   "reason": "Sin traducción publicable: tlg0062.tlg060.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg061",
+   "reason": "Sin traducción publicable: tlg0062.tlg061.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg062",
+   "reason": "Sin traducción publicable: tlg0062.tlg062.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"
