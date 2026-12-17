@@ -95,6 +95,19 @@ def main():
         cifras["fichasSinVersionTextualPropia"] = len(catalog_ids - registered_ids)
         cifras["versionesAuxiliaresFueraDelCatalogo"] = sum(e.get("workId") not in catalog_ids for e in entradas)
         cifras["notaRegistroTextual"] = ("Registro textual por ficha; no equivale a integridad filológica ni a índice léxico comprobado.")
+        # An edition can reuse a documented digital index without creating
+        # another registry entry or counting a new ancient composition.
+        inventario = leer(ROOT / "data/r2/bibliotheca-inventario-unificado.json") or {}
+        registry_keys = {(e.get("workId"), e.get("language"), e.get("path")) for e in entradas}
+        associated = {w["id"] for w in inventario.get("works", [])
+                      if w["id"] in catalog_ids - registered_ids
+                      and any(e.get("sourceType") == "digital-index-no-ocr"
+                              and (e.get("sourceWorkId"), e.get("language"), e.get("path")) in registry_keys
+                              for e in w.get("locallyIndexedText", []))}
+        cifras["fichasConIndiceAsociado"] = len(associated)
+        cifras["fichasConTextoPropioOAsociado"] = len(registered_ids | associated)
+        cifras["fichasSinTextoPropioNiAsociado"] = len(catalog_ids - registered_ids - associated)
+        cifras["notaIndicesAsociados"] = "Ediciones con índice digital asociado por identidad de fuente, idioma y ruta; no se suman a versiones textuales ni acreditan OCR o disponibilidad HTTP."
 
     # No llamar "indexado" a un texto solamente registrado. El índice local
     # y el de R2 son sistemas distintos; contabilizar originales por ID único
