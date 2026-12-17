@@ -11,15 +11,26 @@ const scripts=[...parallel.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)
 assert.equal(scripts.length,1,"Debe haber un controlador único para el lector enfrentado");
 new Script(scripts[0],{filename:"classics-parallel-reader.html:inline.js"});
 new Script(js,{filename:"assets/classics-text-reader.js"});
-assert.match(parallel,/id="left-query"/);
-assert.match(parallel,/id="right-query"/);
-assert.match(parallel,/id="parallel-find"/);
-assert.match(parallel,/id="parallel-clear"/);
-assert.match(parallel,/structured-bilingual/);
-assert.match(parallel,/qLeft/);
-assert.match(parallel,/qRight/);
-assert.match(parallel,/locusKey/);
-assert.match(parallel,/equivalencia semántica/);
+// The legacy address is a redirect; execute it rather than requiring retired iframes.
+const location={href:"https://vitruvius-digital-library.org/classics-parallel-reader.html?work=homer-iliad&left=grc&right=en&locus=1.1&q=λόγος&literal=1&edition=data%2Fclassics-corpus%2Fhomer-iliad-grc.json#passages",hash:"#passages",replace(value){this.destination=value}};
+location.search=new URL(location.href).search;
+scripts.length && new Script(scripts[0]).runInNewContext({URL,URLSearchParams,location});
+const dest=new URL(location.destination);
+assert.equal(dest.pathname,"/classics-text-reader.html");
+for(const [key,value] of Object.entries({work:"homer-iliad",lang:"grc",to:"en",locus:"1.1",q:"λόγος",literal:"1",edition:"data/classics-corpus/homer-iliad-grc.json"}))assert.equal(dest.searchParams.get(key),value,key);
+assert.equal(dest.hash,"#passages");
+const inline=read("assets/classics-inline-parallel.js");
+new Script(inline,{filename:"assets/classics-inline-parallel.js"});
+assert.match(reader,/assets\/classics-inline-parallel\.js/);
+assert.match(inline,/cl-source-column/);
+assert.match(inline,/cl-translation-column/);
+assert.match(inline,/structured-bilingual/);
+assert.match(inline,/presentIndexed/);
+const simple=read("classics-simple-parallel.html");
+for(const id of ["original-lang","translation-lang","go-locus","book-search-input","book-search-mode","book-search-scope","book-search-results"])assert.ok(simple.includes('id="'+id+'"'),id);
+assert.match(simple,/function searchMatches\(/);
+assert.match(simple,/function findLocusIndex\(/);
+assert.match(simple,/equivalencia filológica no certificada/);
 assert.match(js,/vitruvia-parallel-find/);
 assert.match(js,/vitruvia-parallel-search-result/);
 assert.match(reader,/cl-parallel-hit/);
@@ -44,5 +55,5 @@ for(const [id,wanted] of Object.entries(expect)){
 }
 const comparable=[...langs].filter(([,languages])=>languages.size>=2).length;
 assert(comparable>=16,"Cobertura insuficiente para el lector enfrentado");
-assert.equal([...read("classics-parallel-reader.html").matchAll(/<iframe\b/g)].length,2);
+assert.match(inline,/root.append\(original,separator,translation\)/);
 console.log(JSON.stringify({ok:true,worksWithAtLeastTwoEditions:comparable,checked:Object.keys(expect)}));
