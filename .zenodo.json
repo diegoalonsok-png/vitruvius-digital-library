@@ -1,0 +1,10 @@
+{
+  "title": "Vitruvius Digital Library",
+  "upload_type": "software",
+  "description": "Open-access digital research library for Vitruvius, De architectura: critical text, apparatus, manuscript and editorial history, lexicon and multilingual consultation tools. The MIT licence covers the website source code only; third-party materials (codex and manuscript images, facsimiles, editions, translations) keep their own licences, and Editorial Sophia Lux publications keep the rights stated in each publication (see LICENSES.md).",
+  "creators": [{"name": "Kurilo, Diego A.", "affiliation": "Independent researcher, Buenos Aires, Argentina", "orcid": "0009-0004-3527-1588"}],
+  "license": "MIT",
+  "keywords": ["Vitruvius", "De architectura", "digital philology", "critical edition", "manuscripts", "CTS URN", "TEI"],
+  "related_identifiers": [{"identifier": "https://vitruvius-digital-library.org/", "relation": "isSupplementTo", "scheme": "url"}],
+  "language": "spa"
+}

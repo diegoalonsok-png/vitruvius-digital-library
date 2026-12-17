@@ -1,0 +1,16 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Vitruvius Digital Library",
+  "description": "Open-access digital research library for Vitruvius, De architectura: critical text, apparatus, manuscript and editorial history, lexicon and multilingual consultation tools.",
+  "identifier": "https://doi.org/10.5281/zenodo.23868911",
+  "url": "https://vitruvius-digital-library.org/",
+  "codeRepository": "https://github.com/diegoalonsok-png/vitruvius-digital-library",
+  "license": "https://spdx.org/licenses/MIT",
+  "programmingLanguage": ["JavaScript", "HTML", "Python"],
+  "inLanguage": ["la", "grc", "es", "en", "fr"],
+  "keywords": ["Vitruvius", "De architectura", "digital philology", "critical edition", "manuscripts", "CTS URN", "TEI", "Latin"],
+  "author": [{"@type": "Person", "givenName": "Diego A.", "familyName": "Kurilo", "@id": "https://orcid.org/0009-0004-3527-1588", "affiliation": {"@type": "Organization", "name": "Independent researcher, Buenos Aires, Argentina"}}],
+  "publisher": {"@type": "Organization", "name": "Editorial Sophia Lux"},
+  "dateModified": "2026-12-17"
+}
