@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API DTS 1.0 · De architectura por URN CTS | Vitruvius Digital Library</title><meta name="description" content="Interfaz Distributed Text Services (DTS 1.0) de Vitruvius Digital Library: el texto latino y las traducciones de las ediciones V514, V554 y V297 de De architectura, citables por URN CTS y por libro, capítulo y sección, en TEI XML, texto plano o JSON.">
+<meta name="robots" content="index,follow,max-snippet:-1"><link rel="canonical" href="https://vitruvius-digital-library.org/api-dts">
+<meta property="og:type" content="article"><meta property="og:title" content="API DTS 1.0 · De architectura por URN CTS"><meta property="og:url" content="https://vitruvius-digital-library.org/api-dts">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebAPI","name":"Vitruvius Digital Library DTS API","url":"https://vitruvius-digital-library.org/api/dts","documentation":"https://vitruvius-digital-library.org/api-dts","description":"Distributed Text Services 1.0 endpoint for Vitruvius, De architectura (V514, V554, V297), addressable by CTS URN.","provider":{"@type":"Person","name":"Diego A. Kurilo","sameAs":"https://orcid.org/0009-0004-3527-1588"},"isAccessibleForFree":true,"inLanguage":["la","es","fr","en"]}</script>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101114;color:#f1f0ed;font:15px/1.74 system-ui,Arial,sans-serif}a{color:#f1dba8;text-underline-offset:3px}a:hover{color:#fff}a:focus-visible,button:focus-visible{outline:3px solid #ffdf75;outline-offset:3px}.skip{position:absolute;left:-9999px;top:5px;padding:10px;background:#fff;color:#111;z-index:10}.skip:focus{left:12px}header{border-bottom:1px solid #494b50;padding:14px max(20px,calc((100vw - 1020px)/2))}header nav{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px}main{max-width:1020px;margin:auto;padding:28px 20px 75px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.25}h1{font-size:clamp(33px,5vw,49px);margin:11px 0}h2{font-size:25px;margin:3px 0 12px}.eyebrow{font-size:11px;letter-spacing:.14em;color:#d2c49d}.lead{font:18px/1.65 Georgia,serif;max-width:76ch;color:#e5e3df}.panel{background:#1a1c20;border:1px solid #505158;border-radius:7px;margin:19px 0;padding:20px 23px}.panel p{max-width:87ch}.source{font:20px/1.65 Georgia,serif;margin:15px 0;color:#faf4e8}.note{color:#c8cbd0;font-size:13px}.links{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:15px}.links a{display:inline-block}.reference{border-left:3px solid #c9a46a;padding-left:15px}.related{padding-left:20px}.related li{margin:7px 0}pre,code{font:13px/1.55 ui-monospace,Consolas,monospace}pre{background:#0c0d10;border:1px solid #3d3f45;border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:pre}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #3d3f45;padding:8px 10px;text-align:left;vertical-align:top}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d2c49d}.scroll{overflow-x:auto}footer{max-width:1020px;margin:auto;padding:24px 20px 45px;border-top:1px solid #444;color:#c8cbd0;font-size:12px}@media print{:root{color-scheme:light}body{background:#fff;color:#161616}.panel{background:#fff;border-color:#777}a{color:#15263b}}</style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido principal</a>
+<header><nav aria-label="Navegación académica"><a href="index.html"><strong>VITRVVIVS</strong> Digital Library</a><a href="indice-busquedas-academicas.html">Índice de términos</a><a href="vitruvia-lexicon.html">Lexicon</a><a href="aparato-critico.html">Aparato crítico</a><a href="como-citar.html">Cómo citar</a></nav></header>
+<main id="contenido"><p class="eyebrow">INTEROPERABILIDAD · DISTRIBVTED TEXT SERVICES 1.0 · CTS</p><h1>API DTS de <i>De architectura</i></h1><p class="lead">El texto latino y las traducciones de las tres ediciones de Vitruvio publicadas en esta biblioteca pueden pedirse por máquina, pasaje por pasaje, con el mismo protocolo que usan las grandes bibliotecas de textos clásicos: <a href="https://dtsapi.org/specifications/" rel="noopener">Distributed Text Services 1.0</a> y los identificadores <abbr title="Canonical Text Services">CTS</abbr> del Perseus Catalog.</p>
+
+<section class="panel" aria-labelledby="puntos"><h2 id="puntos">Punto de entrada</h2>
+<p><a href="https://vitruvius-digital-library.org/api/dts"><code>https://vitruvius-digital-library.org/api/dts</code></a> devuelve los tres servicios del estándar: <strong>Collection</strong> (qué textos hay), <strong>Navigation</strong> (cómo se citan) y <strong>Document</strong> (el texto). Las respuestas son JSON-LD; los documentos se entregan en TEI XML y, como extensión, en texto plano y JSON. La interfaz es de solo lectura y admite consultas desde otros dominios (CORS).</p></section>
+
+<section class="panel" aria-labelledby="recursos"><h2 id="recursos">Recursos disponibles</h2>
+<p>Obra: <code>urn:cts:latinLit:phi1056.phi001</code> (Vitruvio, <i>De architectura</i>, numeración del Perseus Catalog). Cada edición se publica en dos capas, el latín establecido en ella y su traducción, porque las ediciones difieren en su texto latino:</p>
+<div class="scroll"><table><thead><tr><th>URN CTS</th><th>Contenido</th><th>DOI de la edición</th></tr></thead><tbody>
+<tr><td><code>urn:cts:latinLit:phi1056.phi001.vdl-v514-lat</code></td><td>Latín de la recensio V514</td><td rowspan="2"><a href="https://doi.org/10.5281/zenodo.23884757">10.5281/zenodo.23884757</a></td></tr>
+<tr><td><code>urn:cts:latinLit:phi1056.phi001.vdl-v514-spa</code></td><td>Traducción castellana V514</td></tr>
+<tr><td><code>urn:cts:latinLit:phi1056.phi001.vdl-v554-lat</code></td><td>Latín de la recensio V554</td><td rowspan="2"><a href="https://doi.org/10.5281/zenodo.23885110">10.5281/zenodo.23885110</a></td></tr>
+<tr><td><code>urn:cts:latinLit:phi1056.phi001.vdl-v554-fre</code></td><td>Traducción francesa V554</td></tr>
+<tr><td><code>urn:cts:latinLit:phi1056.phi001.vdl-v297-lat</code></td><td>Latín de <i>The Architect of Theory</i> V297</td><td rowspan="2"><a href="https://doi.org/10.5281/zenodo.23885404">10.5281/zenodo.23885404</a></td></tr>
+<tr><td><code>urn:cts:latinLit:phi1056.phi001.vdl-v297-eng</code></td><td>Traducción inglesa V297</td></tr>
+</tbody></table></div>
+<p class="note">Árbol de citación: libro · capítulo · sección (<code>9.6.3</code>); los prefacios se citan como capítulo <code>praef</code> (<code>9.praef.1</code>). Los signos editoriales del texto latino, como ⟨ ⟩ para los suplementos, se conservan tal como figuran en cada edición.</p></section>
+
+<section class="panel" aria-labelledby="ejemplos"><h2 id="ejemplos">Ejemplos</h2>
+<h3>Catálogo de recursos</h3>
+<pre><a href="https://vitruvius-digital-library.org/api/dts/collection">/api/dts/collection</a></pre>
+<h3>Capítulos del libro IX</h3>
+<pre><a href="https://vitruvius-digital-library.org/api/dts/navigation?resource=urn:cts:latinLit:phi1056.phi001.vdl-v514-lat&amp;ref=9&amp;down=1">/api/dts/navigation?resource=urn:cts:latinLit:phi1056.phi001.vdl-v514-lat&amp;ref=9&amp;down=1</a></pre>
+<h3>Un pasaje en TEI: IX.6.3, los parapegmas</h3>
+<pre><a href="https://vitruvius-digital-library.org/api/dts/document?resource=urn:cts:latinLit:phi1056.phi001.vdl-v514-lat&amp;ref=9.6.3">/api/dts/document?resource=urn:cts:latinLit:phi1056.phi001.vdl-v514-lat&amp;ref=9.6.3</a></pre>
+<h3>Un intervalo en JSON: del analema a los relojes (IX.7–IX.8)</h3>
+<pre><a href="https://vitruvius-digital-library.org/api/dts/document?resource=urn:cts:latinLit:phi1056.phi001.vdl-v514-lat&amp;start=9.7&amp;end=9.8&amp;mediaType=application/json">/api/dts/document?resource=urn:cts:latinLit:phi1056.phi001.vdl-v514-lat&amp;start=9.7&amp;end=9.8&amp;mediaType=application/json</a></pre>
+<h3>Traducción en texto plano</h3>
+<pre><a href="https://vitruvius-digital-library.org/api/dts/document?resource=urn:cts:latinLit:phi1056.phi001.vdl-v554-fre&amp;ref=1.1.3&amp;mediaType=text/plain">/api/dts/document?resource=urn:cts:latinLit:phi1056.phi001.vdl-v554-fre&amp;ref=1.1.3&amp;mediaType=text/plain</a></pre>
+<h3>Desde código (Python)</h3>
+<pre>import requests
+r = requests.get("https://vitruvius-digital-library.org/api/dts/document",
+                 params={"resource": "urn:cts:latinLit:phi1056.phi001.vdl-v514-lat", "ref": "9.1.1",
+                         "mediaType": "application/json"})
+print(r.json()["passages"][0]["text"])</pre></section>
+
+<section class="panel" aria-labelledby="metodo"><h2 id="metodo">Método, procedencia y límites</h2>
+<p>La API no contiene textos propios: lee en el momento los archivos estructurados ya publicados en el repositorio (<code>data/structured/recensio-es.json</code>, <code>recensio-fr.json</code> y <code>theory-en.json</code>), extraídos de los originales de imprenta cuyo SHA-256 consta en cada archivo. No copia, mueve ni modifica ningún objeto del sitio ni del almacenamiento R2.</p>
+<p>La segmentación por secciones sigue la de cada edición; la edición V297 tiene 728 secciones frente a 731 de V514 y V554. Para las diferencias entre ediciones véanse el <a href="aparato-critico.html">Aparato crítico</a> y el <a href="status-textus.html">Status textus</a>. Las paginaciones de los volúmenes impresos no se exponen por la API.</p>
+<p class="reference">Derechos: el código de la API se publica bajo licencia MIT; los textos y traducciones conservan los derechos indicados en cada edición y en su registro DOI. Véase <a href="LICENSES.md">LICENSES.md</a>. Para citar un pasaje obtenido por la API, cite la edición (autor, título, versión, DOI) y el locus, y opcionalmente el URN: <code>urn:cts:latinLit:phi1056.phi001.vdl-v514-lat:9.6.3</code>.</p>
+<p class="note">Implementación conforme a la especificación DTS 1.0 (EntryPoint, Collection, Navigation, Document; parámetros <code>ref</code>, <code>start</code>, <code>end</code>, <code>down</code> y <code>mediaType</code>). Revisión: <time datetime="2026-12-17">17 de diciembre de 2026</time>.</p></section>
+<section class="panel" aria-labelledby="relacionados"><h2 id="relacionados">Páginas relacionadas</h2><ul class="related"><li><a href="como-citar.html">Cómo citar</a></li><li><a href="corpus-tei.html">Corpus TEI</a></li><li><a href="for-researchers.html">For researchers</a></li></ul></section>
+</main><footer>Vitruvius Digital Library · Consulta abierta de fuentes, ediciones y herramientas filológicas. <a href="for-researchers.html">For Researchers</a> · <a href="metodologia.html">Método editorial</a></footer>
+<script defer src="assets/analytics-config.js"></script><script defer src="assets/analytics.js"></script>
+<footer data-vdl-legal-notice="2026" role="contentinfo" aria-label="Derechos editoriales" style="box-sizing:border-box;display:block;clear:both;grid-column:1/-1;width:100%;margin:28px 0 0;padding:16px 18px;border-top:1px solid currentColor;text-align:center;font:12px/1.65 system-ui,sans-serif;color:inherit;background:transparent">
+<strong>© 2026 Editorial Sophia Lux · Arq. Diego Kurilo. Derechos reservados.</strong>
+<span style="opacity:.8">Los derechos sobre los materiales originales, el diseño y los aportes editoriales pertenecen a sus respectivos titulares. Los textos antiguos, facsímiles, imágenes y recursos de terceros conservan su situación jurídica y licencias propias.</span>
+</footer>
+</body></html>
