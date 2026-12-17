@@ -183,7 +183,7 @@ async function presentIndexed(entry,target,stamp){
    " · Lectura independiente completa; numeración propia, sin alineación griego–traducción certificada.";
  }else{
   output.append(el("p",null,"La edición está registrada, pero no se encontraron pasajes recuperables."));
-  note.textContent="Verificá la disponibilidad del texto indexado.";
+  note.textContent="Verifica la disponibilidad del texto indexado.";
  }
  const a=el("a",null,"Consultar traducción indexada · "+target.toUpperCase()+" ↗");
  a.href=versionLink(e,matched?matched.locus:null);a.style.cssText="display:inline-block;margin:9px 0;color:#d5dde4;text-decoration:underline";
@@ -232,7 +232,7 @@ function showState(){
   presentIndexed(current,select.value,stamp);
   return;
  }
- if(!enabled){output.textContent="No hay traducción indexada en "+({es:"castellano",en:"inglés",fr:"francés"}[select.value]||select.value)+". Podés activar una traducción automática orientativa; en griego antiguo puede ser imprecisa.";return}
+ if(!enabled){output.textContent="No hay traducción indexada en "+({es:"castellano",en:"inglés",fr:"francés"}[select.value]||select.value)+". Puedes activar una traducción automática orientativa; en griego antiguo puede ser imprecisa.";return}
  if(!current?.text){output.textContent="El pasaje todavía no está disponible.";return}
  runTranslation();
 }
@@ -270,7 +270,7 @@ async function runTranslation(){
   link.href=google.href;link.target="_blank";link.rel="noopener noreferrer";
   link.style.cssText="display:inline-block;margin-top:12px;color:#d5dde4;text-decoration:underline";
   output.append(link);
-  note.textContent="Servicio externo no disponible ("+(error?.message||"error de acceso")+"). Podés usar el enlace externo sin alterar el original."; translate.hidden=false;translate.textContent="Reintentar traducción";
+  note.textContent="Servicio externo no disponible ("+(error?.message||"error de acceso")+"). Puedes usar el enlace externo sin alterar el original."; translate.hidden=false;translate.textContent="Reintentar traducción";
  }finally{if(stamp===sequence)output.removeAttribute("aria-busy")}
 }
 function activate(){if(indexedVersions.has(select.value)){showState();return}enabled=true;translate.hidden=true;stop.hidden=false;showState()}
