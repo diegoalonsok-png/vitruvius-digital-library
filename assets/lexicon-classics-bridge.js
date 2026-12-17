@@ -804,7 +804,7 @@ button.addEventListener("click",()=>{const full=window.VitruviaFullConcordance;i
 semantic.addEventListener("click",()=>execute("semantic"));
 // Corpus complementario explícitamente bajo demanda: el buscador principal
 // no debe lanzar una segunda búsqueda exhaustiva de todas las ediciones.
-input.addEventListener("input",()=>{serial++;inlineRevision++;selectedWorkId="";currentLiteralRows=[];selectedLiteralRows=[];translationContext=null;currentQuery="";button.disabled=false;semantic.disabled=false;list.replaceChildren();workSummary.replaceChildren();workSummary.hidden=true;status.textContent="Escribe una palabra y pulsá Buscar para listar libros, cantidades y párrafos.";});
+input.addEventListener("input",()=>{serial++;inlineRevision++;selectedWorkId="";currentLiteralRows=[];selectedLiteralRows=[];translationContext=null;currentQuery="";button.disabled=false;semantic.disabled=false;list.replaceChildren();workSummary.replaceChildren();workSummary.hidden=true;status.textContent="Escribe una palabra y pulsa Buscar para listar libros, cantidades y párrafos.";});
 status.textContent="Consulta bajo demanda: no se cargan todas las ediciones al abrir Lexicon.";
 // Deep links with an actual term should produce attested corpus results automatically.
 // Delay until the parent Lexicon has populated its search control.
