@@ -76,9 +76,17 @@ for(const title of ["augustine-confessiones","augustine-civitate-dei"]){
  assert(v.links.some(e=>e.language==="la"),"Augustine Latin reader must be available");
 }
 assert(withPair>=35,"Too few available paired readers: "+withPair);
-assert.match(reader,/class="panes"/);
-assert.match(reader,/id="pane-left"/);
-assert.match(reader,/id="pane-right"/);
+// Legacy links now open the academic dual reader. Verify its actual
+// redirect and current two-column implementation, not retired markup.
+assert.match(reader,/new URL\("classics-text-reader\.html",location\.href\)/);
+assert.match(reader,/location\.replace\(u\.href\)/);
+const currentReader=read("classics-text-reader.html");
+const inlineParallel=read("assets/classics-inline-parallel.js");
+assert.match(currentReader,/src="assets\/classics-inline-parallel\.js\?v=/);
+assert.match(inlineParallel,/el\("section","cl-source-column"\)/);
+assert.match(inlineParallel,/el\("section","cl-translation-column"\)/);
+assert.match(inlineParallel,/root\.append\(original,separator,translation\)/);
+assert.match(inlineParallel,/presentIndexed/);
 assert.match(genre,/classics-parallel-reader\.html\?work=/);
 assert.match(read("assets/bibliotheca-simple.css"),/\.genre-work-editions/);
 const countLinks=versions.detailGroup(0,data).filter(w=>w.versions?.links.length).length;
