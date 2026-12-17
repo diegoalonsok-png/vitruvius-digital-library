@@ -43,7 +43,10 @@ for(const name of ['wiki','wikidata','openLibrary','crossref'])sandbox[name]=asy
  calls.push(name);
  return name==='openLibrary'?[{type:'openlibrary',title:'Ficciones',author:'Jorge Luis Borges'}]:[];
 };
-vm.runInNewContext(code+';globalThis.runSearch=search',sandbox);
+// Include the actual academic-priority helper; the fixture supplies its catalogues.
+const primary=source.slice(source.indexOf('function primaryAcademicSubject('),source.indexOf('function rankedTitle('));
+assert(primary.includes('classicalSubjectRows(query)'));
+vm.runInNewContext(primary+code+';globalThis.runSearch=search',sandbox);
 $('query').value='Jorge Luis Borges';
 const running=sandbox.runSearch();
 await new Promise(resolve=>setTimeout(resolve,0));
