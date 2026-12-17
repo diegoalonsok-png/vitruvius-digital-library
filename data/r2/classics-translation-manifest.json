@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-17T18:43:35.135351+00:00",
+ "generated": "2026-12-17T23:09:17.836366+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5863,6 +5863,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0094-tlg002-en-b47bd9c690213b06.json",
    "indexSha256": "b47bd9c690213b064c97835a73c439be349df17e0ec823bf2a6574bcfdc261a4"
+  },
+  {
+   "workId": "cts-tlg0094-tlg003",
+   "author": "Pseudo-Plutarco",
+   "title": "Placita Philosophorum",
+   "language": "en",
+   "filename": "cts-tlg0094-tlg003-en-f6a3e8d729454c31.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg003-en-f6a3e8d729454c31.json",
+   "sha256": "f6a3e8d729454c315dff3253e0bb67f93045b10c1e292180e874beb1c6b9b001",
+   "passages": 342,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0094/tlg003/tlg0094.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0094.tlg003.perseus-eng2",
+   "sourceSha256": "80be19e1e2227f5026d320d11165cd42c94c8c05ad58fadb2644435bc5b71107",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/80be19e1e2227f5026d320d11165cd42c94c8c05ad58fadb2644435bc5b71107.xml",
+   "translators": [
+    "John Dowell"
+   ],
+   "publicationYear": 1874,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0094-tlg003-en-a78de92ce906583f.json",
+   "indexSha256": "a78de92ce906583ffd76795345b9845775c7403367613754355a9f28b170d978"
+  },
+  {
+   "workId": "cts-tlg0627-tlg001",
+   "author": "Corpus hipocrático",
+   "title": "De prisca medicina",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg001-en-864d8bf9e6305af6.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg001-en-864d8bf9e6305af6.json",
+   "sha256": "864d8bf9e6305af6bebc6b981fe7b9b6b9a7006d649a768ce6a59728fc94dec7",
+   "passages": 24,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg001/tlg0627.tlg001.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg001.perseus-eng3",
+   "sourceSha256": "0d9d9bb0a452b98cea28d94eb49360f86c89ff72c8b6b8c985e6e7c566407998",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0d9d9bb0a452b98cea28d94eb49360f86c89ff72c8b6b8c985e6e7c566407998.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg001-en-1c4a6873e4921ee9.json",
+   "indexSha256": "1c4a6873e4921ee937c420caec42beeeb3709476c7f61de5cc60e9f4e9dc50e7"
+  },
+  {
+   "workId": "cts-tlg0627-tlg001",
+   "author": "Corpus hipocrático",
+   "title": "De prisca medicina",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg001-en-a537539c5cd5ceff.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg001-en-a537539c5cd5ceff.json",
+   "sha256": "a537539c5cd5cefffbb4868c61d082b179da0c6222dde40de16935d4b64e2175",
+   "passages": 32,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg001/tlg0627.tlg001.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg001.perseus-eng4",
+   "sourceSha256": "98da7f5aa9ed31a18ea9917f561ecf362292ae774158cd95aa5fde900c3933aa",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/98da7f5aa9ed31a18ea9917f561ecf362292ae774158cd95aa5fde900c3933aa.xml",
+   "translators": [
+    "William Henry Samuel Jones"
+   ],
+   "publicationYear": 1923,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg001-en-ac0b355d403b7f0f.json",
+   "indexSha256": "ac0b355d403b7f0ff9fbaef027e3493ef3ccd3be0ce0b4a837e169f4c97fcc93"
+  },
+  {
+   "workId": "cts-tlg0627-tlg002",
+   "author": "Corpus hipocrático",
+   "title": "De aere, aquis, locis",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg002-en-cc669adc4a373f57.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg002-en-cc669adc4a373f57.json",
+   "sha256": "cc669adc4a373f57a052db84deaa4f31478b6952a230a3073c5016e614f760e3",
+   "passages": 25,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg002/tlg0627.tlg002.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg002.perseus-eng3",
+   "sourceSha256": "978b54bf724823c27b3184b22467429741cf223cbc6f0bbb563a5d4b4ced76cf",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/978b54bf724823c27b3184b22467429741cf223cbc6f0bbb563a5d4b4ced76cf.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg002-en-3de4070a6ded18ed.json",
+   "indexSha256": "3de4070a6ded18ed6319b3d26808d1d6181c1684f1d900634656d854045a026f"
   }
  ],
  "lastDeferred": [
@@ -7003,6 +7095,14 @@
    "reason": "Sin traducción publicable: tlg0062.tlg067.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
   },
   {
+   "workId": "cts-tlg0062-tlg068",
+   "reason": "Sin traducción publicable: tlg0062.tlg068.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg069",
+   "reason": "Sin traducción publicable: tlg0062.tlg069.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
    "workId": "cts-tlg0062-tlg071",
    "reason": "No hay traducción TEI descargable en Perseus"
   },
@@ -7252,6 +7352,146 @@
   },
   {
    "workId": "cts-tlg0094-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0099-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0363-tlg007",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0363-tlg011",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0530-tlg005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0530-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0530-tlg012",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0530-tlg029",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0530-tlg032",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0530-tlg043",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg007",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg009",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg015",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg016",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg017",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg018",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg019",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0533-tlg020",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg007",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg009",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg010",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg011",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg012",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0552-tlg013",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0557-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0557-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0557-tlg005",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],

@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-17",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1484,
+ "count": 1488,
  "works": 1015,
  "entries": [
   {
@@ -11132,6 +11132,19 @@
    "workId": "cts-tlg0094-tlg003",
    "author": "Pseudo-Plutarco",
    "title": "Placita Philosophorum",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg003-en-f6a3e8d729454c31.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0094-tlg003&lang=en&edition=f6a3e8d729454c31",
+   "sourceDescription": "Traducción humana acreditada: John Dowell; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0094.tlg003.perseus-eng2",
+   "sha256": "f6a3e8d729454c315dff3253e0bb67f93045b10c1e292180e874beb1c6b9b001",
+   "passages": 342
+  },
+  {
+   "workId": "cts-tlg0094-tlg003",
+   "author": "Pseudo-Plutarco",
+   "title": "Placita Philosophorum",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg003-grc-8c67fde5396202cf.json",
@@ -11600,6 +11613,32 @@
    "workId": "cts-tlg0627-tlg001",
    "author": "Corpus hipocrático",
    "title": "De prisca medicina",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg001-en-864d8bf9e6305af6.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg001&lang=en&edition=864d8bf9e6305af6",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg001.perseus-eng3",
+   "sha256": "864d8bf9e6305af6bebc6b981fe7b9b6b9a7006d649a768ce6a59728fc94dec7",
+   "passages": 24
+  },
+  {
+   "workId": "cts-tlg0627-tlg001",
+   "author": "Corpus hipocrático",
+   "title": "De prisca medicina",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg001-en-a537539c5cd5ceff.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg001&lang=en&edition=a537539c5cd5ceff",
+   "sourceDescription": "Traducción humana acreditada: William Henry Samuel Jones; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg001.perseus-eng4",
+   "sha256": "a537539c5cd5cefffbb4868c61d082b179da0c6222dde40de16935d4b64e2175",
+   "passages": 32
+  },
+  {
+   "workId": "cts-tlg0627-tlg001",
+   "author": "Corpus hipocrático",
+   "title": "De prisca medicina",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg001-grc-9c580377bed1cb73.json",
@@ -11608,6 +11647,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg001.perseus-grc2",
    "sha256": "9c580377bed1cb7303b76b1ead4d79387b32bbaa4016beeae09a619fd5f67aa3",
    "passages": 26
+  },
+  {
+   "workId": "cts-tlg0627-tlg002",
+   "author": "Corpus hipocrático",
+   "title": "De aere, aquis, locis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg002-en-cc669adc4a373f57.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg002&lang=en&edition=cc669adc4a373f57",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg002.perseus-eng3",
+   "sha256": "cc669adc4a373f57a052db84deaa4f31478b6952a230a3073c5016e614f760e3",
+   "passages": 25
   },
   {
    "workId": "cts-tlg0627-tlg002",
