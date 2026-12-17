@@ -47,6 +47,25 @@ const supplement=JSON.parse(read("data/bibliotheca-expansion-publicada-2026-11-1
 const catalogIds=new Set([...master,...supplement].map(w=>w.id));
 assert.equal(catalogIds.size,master.length+supplement.length,"Duplicate catalogue IDs across collections");
 assert(manifest.items.every(w=>catalogIds.has(w.id)),"Historical matrix contains uncatalogued IDs");
+// Execute the actual dossier CTS extractor against catalogue and negative fixtures.
+const dossier=read("assets/classics-work-dossier.js");
+const extractor=dossier.slice(dossier.indexOf("function ctsWorkCodes("),dossier.indexOf("function renderEquivalentRecords("));
+assert(extractor.includes("return codes"));
+const getCodes=new Function(extractor+";return ctsWorkCodes;")();
+const allWorks=new Map([...master,...supplement].map(w=>[w.id,w]));
+const codesFor=id=>getCodes(allWorks.get(id),registry.entries.filter(e=>e.workId===id));
+for(const [first,second,code] of [
+ ["euripides-cyclops","cts-tlg0006-tlg001","tlg0006.tlg001"],
+ ["aristophanes-ecclesiazusae","cts-tlg0019-tlg010","tlg0019.tlg010"],
+ ["xenophon-symposium","cts-tlg0032-tlg004","tlg0032.tlg004"]
+]){
+ assert(allWorks.has(first)&&allWorks.has(second),"Missing documented pair");
+ assert(codesFor(first).has(code)&&codesFor(second).has(code),"CTS correspondence lost: "+code);
+}
+assert.equal(getCodes({aliases:["urn:cts:greekLit:tlg0006.tlg001.fake"],sourceUrl:"https://example.org/data/tlg0006/tlg001/"},[]).size,0,"Unverified alias or arbitrary URL must not establish a relation");
+assert(!codesFor("euripides-cyclops").has("tlg0019.tlg010"),"Unrelated works must not be linked");
+assert(dossier.includes("renderEquivalentRecords(target,w,d)"),"CTS relations must be mounted in dossier");
+assert(dossier.includes('addA(edition,"Leer "+(langLabel[e.language]||e.language)+" ↗",e.reader)'),"Related editions must preserve their own reader links");
 const auxiliary=new Map([
  ["krohn-1912-indexed","data/critical-editions/krohn-1912-tei-loci.json"],
  ["rose-1899-indexed","data/critical-editions/rose-1899-transcribed-loci.json"]
