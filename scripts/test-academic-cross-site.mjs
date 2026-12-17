@@ -41,8 +41,22 @@ for(const path of ["assets/bibliotheca-simple.js","assets/bibliotheca-corpus-sea
   path+" todavía oculta ediciones traducidas ya catalogadas");
 }
 assert.equal(new Set(registry.entries.map(x=>x.workId)).size,registry.works);
+// The historical roadmap is a scoped coverage matrix, not the entire library.
+const master=JSON.parse(read("data/bibliotheca-graeca-latina-I-bce-I-ce.json")).works;
+const supplement=JSON.parse(read("data/bibliotheca-expansion-publicada-2026-11-16.json")).works;
+const catalogIds=new Set([...master,...supplement].map(w=>w.id));
+assert.equal(catalogIds.size,master.length+supplement.length,"Duplicate catalogue IDs across collections");
+assert(manifest.items.every(w=>catalogIds.has(w.id)),"Historical matrix contains uncatalogued IDs");
+const auxiliary=new Map([
+ ["krohn-1912-indexed","data/critical-editions/krohn-1912-tei-loci.json"],
+ ["rose-1899-indexed","data/critical-editions/rose-1899-transcribed-loci.json"]
+]);
+const versionKeys=new Set();
 for(const item of registry.entries){
- assert(manifest.items.some(x=>x.id===item.workId),item.workId+" registry entry not in catalog");
+ const key=JSON.stringify([item.workId,item.language,item.path]);
+ assert(!versionKeys.has(key),"Duplicate indexed edition: "+key);
+ versionKeys.add(key);
+ assert(catalogIds.has(item.workId)||(item.format==="critical-indexed-latin"&&auxiliary.get(item.workId)===item.path),item.workId+" registry entry not in federated catalog");
  if(item.path&&!/^https?:/.test(item.path)){
   assert(existsSync(item.path),item.path+" missing source file");
  }
