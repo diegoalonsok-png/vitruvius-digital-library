@@ -14,7 +14,7 @@ const latin=field("Forma latina"),greek=field("Forma griega");
 const translationNames={en:"Inglés",es:"Castellano",fr:"Francés",de:"Alemán",it:"Italiano",pt:"Portugués","":"Sin traducción"};const translationLabel=el("label","Traducción documentada ");const language=el("select");language.setAttribute("data-content-language","");for(const [v,t] of Object.entries(translationNames)){const o=el("option",t);o.value=v;language.append(o)}language.value="en";translationLabel.append(language);fields.append(translationLabel);
 panel.append(fields);
 const actions=el("div");actions.className="lx-full-actions";
-const status=el("p","Abre el desplegable y pulsá Iniciar. No se descarga todo el corpus durante la búsqueda rápida.");status.setAttribute("role","status");
+const status=el("p","Abre el desplegable y pulsa Iniciar. No se descarga todo el corpus durante la búsqueda rápida.");status.setAttribute("role","status");
 const progress=el("progress");progress.max=1;progress.value=0;
 let run=null,records=[],catalogue=[],report=null,page=0,selected="",registrySource="",lastPaint=0;
 const start=makeButton("Iniciar búsqueda completa",()=>void launch());
