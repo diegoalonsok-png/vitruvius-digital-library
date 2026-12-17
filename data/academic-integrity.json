@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "scope": "Integridad del índice y trazabilidad editorial; no certifica cotejo filológico, calidad de traducción ni disponibilidad de servidores externos.",
   "sourceFingerprint": "77cfd3863018e634eaddb7f780ce1b6eb96154811670acad1d60a5e164cb104c",
   "sourceFingerprintMethod": "SHA-256 de JSON.stringify([recensio-es, recensio-fr, theory-en]); sin dependencia de espacios o saltos de línea.",
@@ -799,12 +799,12 @@
     "method": "Bloques del aparato localizados por encabezado en el texto de los PDF y notas DOCX del autor. El vínculo con el locus es el de la página impresa; no equivale a una collatio verificada. Vocabulario de rótulos ampliado el 2026-11-11 por unión: además de los rótulos de la lista original se reconocen los rótulos en versales de cualquier especialidad (metrológica, hermenéutica, constructiva…), las bibliografías críticas por locus y las entradas del diccionario vitruviano del autor."
   },
   "catalogue": {
-    "records": 271,
-    "declaredLocalReadings": 196,
-    "declaredCompleteLocalReadings": 31,
-    "declaredPartialLocalReadings": 165,
+    "records": 916,
+    "declaredLocalReadings": 852,
+    "declaredCompleteLocalReadings": 22,
+    "declaredPartialLocalReadings": 830,
     "withLocalTranslation": 53,
-    "withExplicitEditionCitation": 23,
+    "withExplicitEditionCitation": 24,
     "caveat": "El estado público de lectura es un dato de catálogo; no equivale a verificar el texto completo contra una edición crítica."
   },
   "codicology": {
