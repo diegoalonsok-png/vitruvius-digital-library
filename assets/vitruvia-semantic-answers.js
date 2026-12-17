@@ -199,7 +199,7 @@ function receive(snapshot){
  if(a.kind==="lexical"){
   const r=rows.find(x=>x.lexicalEvidence);
   if(r){show(L("Significado documentado","Documented meaning","Sens documenté"),r.excerpt,r.link,r.source);lastId=r.link}
-  else if(snapshot.complete){const link="vitruvia-lexicon.html?q="+encodeURIComponent(a.subject);show(L("Consulta léxica","Lexical query","Recherche lexicale"),L("No encontré una entrada local para este término. Consultá el Lexicon para ampliar la búsqueda.","No local entry was found. Consult the Lexicon for further research.","Aucune entrée locale trouvée. Consultez le Lexicon."),link,"Lexicon")}
+  else if(snapshot.complete){const link="vitruvia-lexicon.html?q="+encodeURIComponent(a.subject);show(L("Consulta léxica","Lexical query","Recherche lexicale"),L("No encontré una entrada local para este término. Consulta el Lexicon para ampliar la búsqueda.","No local entry was found. Consult the Lexicon for further research.","Aucune entrée locale trouvée. Consultez le Lexicon."),link,"Lexicon")}
   return;
  }
  const evidence=selectEvidence(rows,a.subject,a.kind);
@@ -209,9 +209,9 @@ function receive(snapshot){
   const complex=a.kind==="topic"&&/^(?:por que|como|why|how|pourquoi|comment|cual es la diferencia|que diferencias|diferencias|compara|compare|que relacion|what is the difference)\b/.test(norm(a.question||a.query));
   const hit=identity&&safeLink(identity.link)&&excerptOf(identity).length>=25?{row:identity,strong:!complex}:evidence[0];
   if(hit){const r=hit.row;show(hit.strong&&!complex?L("Respuesta de Vitruvia","Vitruvia answer","Réponse de Vitruvia"):L("Información relacionada · respuesta parcial","Related information · partial answer","Informations liées · réponse partielle"),concise(r),r.link,r.source||r.author||r.title,evidence.slice(0,3));lastId=r.wikidataId||r.link;return}
-  if(snapshot.complete&&!lastId)show(L("Sin evidencia suficiente","Insufficient evidence","Preuves insuffisantes"),L("No encontré una respuesta verificable para esta consulta. Podés revisar los resultados disponibles o reformular la pregunta.","No verified answer found. Review available results or rephrase the question.","Aucune réponse vérifiable. Consultez les résultats ou reformulez la question."));return
+  if(snapshot.complete&&!lastId)show(L("Sin evidencia suficiente","Insufficient evidence","Preuves insuffisantes"),L("No encontré una respuesta verificable para esta consulta. Puedes revisar los resultados disponibles o reformular la pregunta.","No verified answer found. Review available results or rephrase the question.","Aucune réponse vérifiable. Consultez les résultats ou reformulez la question."));return
  }
- if(!identity){if(snapshot.complete&&!lastId)show(L("Evidencia insuficiente","Insufficient evidence","Preuves insuffisantes"),L("No se recuperó una identidad verificable. Consultá las fuentes que siguen.","No verified identity was retrieved. See the sources below.","Aucune identité vérifiable retrouvée."));return}
+ if(!identity){if(snapshot.complete&&!lastId)show(L("Evidencia insuficiente","Insufficient evidence","Preuves insuffisantes"),L("No se recuperó una identidad verificable. Consulta las fuentes que siguen.","No verified identity was retrieved. See the sources below.","Aucune identité vérifiable retrouvée."));return}
  if(lastId===identity.wikidataId)return;lastId=identity.wikidataId;
  const token=a.token,requestedId=identity.wikidataId,label=identity.entityCanonical||identity.title,source="https://www.wikidata.org/wiki/"+identity.wikidataId;
  if(document.getElementById("search-privacy")?.getAttribute("aria-pressed")==="true"){show(L("Consulta privada","Private search","Recherche privée"),L("No se realiza una consulta adicional de datos.","No additional fact lookup.","Aucune recherche factuelle supplémentaire."));return}
