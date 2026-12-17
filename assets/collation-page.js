@@ -40,6 +40,9 @@ function marked(text,toks,flag){
 
 /* Herramientas de lectura independientes: preferencias y anotaciones en el navegador. */
 const COLORS={paper:"#19191b",ink:"#e7e7e5",underline:"#bf9a52"};
+/* Colores por defecto según el tema del sitio; solo se guardan los que el lector elige. */
+const THEME_COLORS={dark:{paper:"#19191b",ink:"#e7e7e5"},light:{paper:"#fffdf8",ink:"#1f1f22"}};
+function themeColors(){return THEME_COLORS[document.documentElement.dataset.theme==="dark"?"dark":"light"]}
 function storeGet(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function storePut(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
 function annotationKey(locus,id){return "vitruvius:subrayados:v1:"+locus+":"+id}
@@ -74,14 +77,16 @@ function applyUnderline(root,start,end){
 function addReadTools(card,readable,locus,id){
  readable.classList.add("coll-readable");
  const key="vitruvius:card:v1:"+id;
- const pref=Object.assign({font:"Georgia,serif",size:17,paper:COLORS.paper,ink:COLORS.ink,lupa:false},storeGet(key,{}));
+ const pref=Object.assign({font:"Georgia,serif",size:17,paper:null,ink:null,lupa:false},storeGet(key,{}));
+ /* Versiones anteriores guardaban siempre el fondo oscuro por defecto: se trata como «sin elegir». */
+ if(pref.paper===COLORS.paper)pref.paper=null;if(pref.ink===COLORS.ink)pref.ink=null;
  const bar=el("div","coll-cardtools");bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","Lectura independiente "+id);
  const persist=()=>storePut(key,pref);
- function apply(){card.style.setProperty("--card-font",pref.font);card.style.setProperty("--card-size",pref.size+"px");card.style.setProperty("--card-paper",pref.paper);card.style.setProperty("--card-ink",pref.ink);card.classList.toggle("coll-read-lupa",pref.lupa);persist()}
+ function apply(){card.style.setProperty("--card-font",pref.font);card.style.setProperty("--card-size",pref.size+"px");if(pref.paper)card.style.setProperty("--card-paper",pref.paper);else card.style.removeProperty("--card-paper");if(pref.ink)card.style.setProperty("--card-ink",pref.ink);else card.style.removeProperty("--card-ink");card.classList.toggle("coll-read-lupa",pref.lupa);persist()}
  const font=el("select");font.setAttribute("aria-label","Tipografía");
  for(const [name,value] of [["Serif","Georgia,serif"],["Clásica","Garamond,Georgia,serif"],["Sans","Arial,sans-serif"],["Monoespaciada","monospace"]]){const op=el("option",null,name);op.value=value;font.append(op)}
  font.value=pref.font;font.addEventListener("change",()=>{pref.font=font.value;apply()});
- const pick=(name,val,onChange)=>{const lbl=el("label",null,name);const input=document.createElement("input");input.type="color";input.value=val;input.setAttribute("aria-label",name);input.addEventListener("input",()=>{onChange(input.value);apply()});lbl.append(input);return lbl};
+ const pick=(name,val,onChange)=>{const lbl=el("label",null,name);const input=document.createElement("input");input.type="color";input.value=val||themeColors()[name==="Fondo"?"paper":"ink"];input.dataset.role=name==="Fondo"?"paper":"ink";input.setAttribute("aria-label",name);input.addEventListener("input",()=>{onChange(input.value);apply()});lbl.append(input);return lbl};
  const smaller=el("button",null,"A−");smaller.type="button";smaller.title="Reducir letra";smaller.addEventListener("click",()=>{pref.size=Math.max(12,pref.size-1);apply()});
  const bigger=el("button",null,"A+");bigger.type="button";bigger.title="Agrandar letra";bigger.addEventListener("click",()=>{pref.size=Math.min(34,pref.size+1);apply()});
  const lupa=el("button",null,"🔍 Lupa");lupa.type="button";lupa.setAttribute("aria-pressed",String(pref.lupa));lupa.addEventListener("click",()=>{pref.lupa=!pref.lupa;lupa.setAttribute("aria-pressed",String(pref.lupa));apply()});
@@ -104,6 +109,7 @@ function addReadTools(card,readable,locus,id){
   for(const mark of marks){mark.replaceWith(...mark.childNodes)}readable.normalize();
  });
  bar.append(font,smaller,bigger,lupa,pick("Fondo",pref.paper,v=>pref.paper=v),pick("Texto",pref.ink,v=>pref.ink=v),underline,clear);
+ new MutationObserver(()=>{for(const input of bar.querySelectorAll("input[type=color][data-role]")){if(!pref[input.dataset.role])input.value=themeColors()[input.dataset.role]}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
  const help=el("span","coll-help","Selecciona una frase y pulsa Subrayar");bar.append(help);
  const heading=card.querySelector("h3");if(heading)heading.after(bar);else card.prepend(bar);
  apply();
