@@ -1,33 +1,33 @@
 {
   "schema": "vitruvius-classics-indexation-roadmap-v1",
-  "updated": "2026-11-18",
-  "method": "Counts from hosted edition paths only. A catalogue entry or external Perseus mapping never counts as indexed text or a hosted translation. No AI-supplied passages, unverified OCR, or assumed cross-language alignment. Offsite JSON indexes are counted separately from hosted texts using an evidence snapshot. Registered R2 originals are separate declarations; HTTP availability is not verified here.",
+  "updated": "2026-12-17",
+  "method": "Counts from hosted edition paths only. A catalogue entry or external Perseus mapping never counts as indexed text or a hosted translation. No AI-supplied passages, unverified OCR, or assumed cross-language alignment. Offsite JSON indexes are counted separately from hosted texts using an evidence snapshot. Registered R2 originals are separate declarations; HTTP availability is not verified here. The Krohn 1912 PDF catalogue record is linked explicitly to its documented local critical-edition text index (731 loci); this is an associated edition record, not a distinct ancient work or a verified facsimile collation.",
   "targetWorks": 271,
   "counts": {
-    "originalsIndexed": 182,
-    "originalsMissing": 89,
+    "originalsIndexed": 183,
+    "originalsMissing": 88,
     "worksWithHostedTranslation": 71,
     "worksMissingTranslation": 200,
-    "textVersions": 253,
-    "registeredTextVersions": 297,
+    "textVersions": 254,
+    "registeredTextVersions": 298,
     "declaredR2OriginalWorks": 44,
-    "registeredProjectOriginalWorks": 226,
-    "registeredOriginalsWithExternal": 241,
+    "registeredProjectOriginalWorks": 227,
+    "registeredOriginalsWithExternal": 242,
     "offsiteOriginalsIndexed": 27,
-    "effectiveOriginalsIndexed": 209,
-    "effectiveOriginalsMissing": 62,
+    "effectiveOriginalsIndexed": 210,
+    "effectiveOriginalsMissing": 61,
     "unindexedEditionRecordsOfExistingVitruviusWork": 3,
-    "distinctAncientWorksStillMissingOriginalIndex": 59,
+    "distinctAncientWorksStillMissingOriginalIndex": 58,
     "offsiteTextVersionsOutsidePages": 28,
     "states": {
-      "original_pendiente": 89,
-      "original_sin_traduccion_local": 111,
+      "original_pendiente": 88,
+      "original_sin_traduccion_local": 112,
       "original_y_traduccion_local": 71
     },
     "sourceReadinessForMissingOriginals": {
       "correspondencia_bibliografica_ambigua": 3,
       "requiere_fuente_no_canonica_o_edicion_especifica": 6,
-      "sin_fuente_en_mapa_perseus": 65,
+      "sin_fuente_en_mapa_perseus": 64,
       "tei_perseus_candidato_por_verificar": 15
     }
   },
@@ -1419,17 +1419,27 @@
       "title": "Vitruvii De architectura libri decem · Krohn 1912",
       "originalLanguage": "la",
       "dating": "Edición crítica impresa, 1912",
-      "indexedLanguages": [],
-      "originalIndexed": false,
+      "indexedLanguages": [
+        "la"
+      ],
+      "originalIndexed": true,
       "translationHosted": false,
-      "state": "original_pendiente",
-      "sourceReadiness": "sin_fuente_en_mapa_perseus",
+      "state": "original_sin_traduccion_local",
+      "sourceReadiness": "original_local_documentado",
       "bibliographyCandidateUrns": [],
       "translationSourceClaim": false,
       "originalR2Registered": false,
-      "registeredOriginalIndexed": false,
+      "registeredOriginalIndexed": true,
       "offsiteOriginalIndexed": false,
-      "effectiveOriginalIndexed": false
+      "effectiveOriginalIndexed": true,
+      "associatedEditionIndex": {
+        "workId": "krohn-1912-indexed",
+        "path": "data/critical-editions/krohn-1912-tei-loci.json",
+        "format": "critical-indexed-latin",
+        "loci": 731,
+        "source": "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi1056/phi001/phi1056.phi001.perseus-lat2.xml",
+        "note": "Índice textual asociado a la misma edición de Krohn 1912, no obra antigua independiente ni OCR del facsímil. Aparato crítico no verificado."
+      }
     },
     {
       "id": "plautus-amphitruo",

@@ -29,7 +29,12 @@ assert.match(vitruvia,/work:d\.workId/);
 
 for(const file of ["assets/classics-corpus-search.js","assets/bibliotheca-corpus-search.js"]){
  const src=read(file);
- assert.match(src,/\["json-passages","structured-bilingual","remote-json-passages"\]\.includes\(e\.format\)/,
-  "Remote semantic matches must link to a verified locus in "+file);
+ const semantic=src.slice(src.indexOf("async function semanticSearch("));
+ const locusBranch=semantic.match(/else if\(\[([^\]]+)\]\.includes\(e\.format\)\)link\+="&locus="\+encodeURIComponent\(first\.passage\.locus\);/);
+ assert.ok(locusBranch,"Semantic matches must link to the matched passage locus in "+file);
+ const formats=JSON.parse("["+locusBranch[1]+"]");
+ for(const format of ["json-passages","structured-bilingual","remote-json-passages","critical-indexed-latin"]){
+  assert.ok(formats.includes(format),"Missing locus-preserving format "+format+" in "+file);
+ }
 }
 console.log("PASS: Bibliotheca, Lexicon and Vitruvia are mutually linked with work IDs and search terms; remote Greek loci preserved.");
