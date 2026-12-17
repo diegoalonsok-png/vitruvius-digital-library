@@ -18,7 +18,7 @@ assert.match(load,/S\.supplementalReady=true/);
 assert.match(load,/vitruvia:catalogue-supplemental/);
 assert.match(search,/if\(earlyIdentity\)/);
 assert.match(search,/applyFeatured\(row,identity\.wikidataId\?10000:700,q,q\)/);
-const setup=search.indexOf('window.dispatchEvent(new CustomEvent("vitruvia:search"');
+const setup=search.indexOf('window.dispatchEvent(new CustomEvent("vitruvia:search"', search.indexOf("// Mostrar la ficha inicial"));
 const preview=search.indexOf("applyFeatured(row,identity.wikidataId?");
 const core=search.indexOf("function integrateCore(){");
 const coreListener=search.indexOf('window.addEventListener("vitruvia:catalogue-core"');
@@ -26,8 +26,9 @@ assert.ok(setup>=0&&preview>setup&&core>preview&&coreListener>core,
  "The sourced identity must be scheduled before asynchronous core catalogue integration");
 assert.ok(!search.includes("await cataloguePromise"),
  "The search must not block while waiting for the full catalogue");
-assert.equal((search.match(/window\.dispatchEvent\(new CustomEvent\("vitruvia:search"/g)||[]).length,1,
- "No second search event may erase the early image");
+assert.equal((search.slice(setup).match(/window\.dispatchEvent\(new CustomEvent\("vitruvia:search"/g)||[]).length,1,
+ "No second ordinary-search event may erase the early image after the initial identity is scheduled");
+assert.ok(!search.slice(preview).includes('new CustomEvent("vitruvia:search"'),"Progressive integrations must not restart the search");
 assert.match(search,/integrateSupplement\(\)/);
 assert.match(search,/searchSignal\.addEventListener\("abort"/,
  "A superseded query must detach its pending supplement update");
