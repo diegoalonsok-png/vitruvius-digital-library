@@ -815,7 +815,7 @@ function mount(parent,data){
  const section=make("section",null,"bws");section.id="bibliotheca-work-search";
  section.setAttribute("aria-labelledby","bws-title");
  const title=make("h3","Catálogo de obras");title.id="bws-title";
- const subtitle=make("p","Buscá autores, títulos, materias y equivalencias terminológicas; las aproximaciones temáticas no sustituyen un análisis filológico de los textos. Los filtros históricos son opcionales.","bws-intro");
+ const subtitle=make("p","Busca autores, títulos, materias y equivalencias terminológicas; las aproximaciones temáticas no sustituyen un análisis filológico de los textos. Los filtros históricos son opcionales.","bws-intro");
  const form=make("form");form.setAttribute("role","search");form.setAttribute("aria-label","Búsqueda de obras clásicas");
  const label=make("label","Obra o autor");label.htmlFor="bws-query";
  const row=make("div",null,"bws-row");
@@ -837,7 +837,7 @@ function mount(parent,data){
  const filters=make("div",null,"bws-library-filters");
  const authorLabel=make("label",null,"bws-author-primary");authorLabel.htmlFor="bws-author-filter";
  const authorHeading=make("strong","AUTOR",authorLabel,"bws-author-heading");
- make("span","Buscá por nombre original, castellano o transliteración",authorLabel,"bws-author-caption");
+ make("span","Busca por nombre original, castellano o transliteración",authorLabel,"bws-author-caption");
  const authorFilter=make("input");authorFilter.id="bws-author-filter";authorFilter.type="search";authorFilter.placeholder="Homero · Ὅμηρος · Homer · Vitruvio · Platón";authorFilter.setAttribute("aria-label","AUTOR · filtrar obras por autor en cualquier idioma");
  const genreFilter=make("select");genreFilter.setAttribute("aria-label","Tipo de obra");genreFilter.append(new Option("Todos los tipos de obras",""));
  const presentGenres=new Set([...index.values()].map(w=>ancientGenre(w.genre)).filter(Boolean));
@@ -865,7 +865,7 @@ function mount(parent,data){
  authorLabel.append(authorFilter);
  filters.append(authorLabel,genreFilter,subjectFilter,centuryFilter,periodFilter,languageFilter,sortFilter);
  const alphabet=make("nav",null,"bws-alphabet");alphabet.setAttribute("aria-label","Índice latino, griego y grafías históricas");
- const alphabetHint=make("p","Escribí una letra en el buscador (a, Α, ἀ…) para listar obras por inicial. El ático, el koiné y la escritura politónica comparten el alfabeto básico; las variantes gráficas y los signos arcaicos se muestran aparte.","bws-help");
+ const alphabetHint=make("p","Escribe una letra en el buscador (a, Α, ἀ…) para listar obras por inicial. El ático, el koiné y la escritura politónica comparten el alfabeto básico; las variantes gráficas y los signos arcaicos se muestran aparte.","bws-help");
  alphabet.append(alphabetHint);
  const rows=[
   ["Latín · mayúsculas y minúsculas",[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(x=>[x+" "+x.toLowerCase(),x])],
@@ -1144,7 +1144,7 @@ async function bootstrap(){
   // Never leave a blank, apparently successful catalogue when its data failed.
   const area=parent||document.querySelector(".searcharea");
   if(area&&!document.getElementById("bws-load-error")){
-   const warning=make("p","No se pudo cargar el listado interactivo. Podés consultar el índice alfabético permanente.","bws-load-error");
+   const warning=make("p","No se pudo cargar el listado interactivo. Puedes consultar el índice alfabético permanente.","bws-load-error");
    warning.id="bws-load-error";warning.setAttribute("role","alert");
    const link=make("a"," Abrir índice de autores y obras","bws-fallback-index");
    link.href="index-auctorum-operum.html";warning.append(link);
