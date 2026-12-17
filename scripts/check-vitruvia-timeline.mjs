@@ -71,7 +71,7 @@ const emit=(name,detail)=>callbacks[name]({detail});
 emit("vitruvia:search",{query:"Pink Floyd"});
 emit("vitruvia:cultural-works",{wikidataId:"Q1",works:[{id:"Q3",year:1973,title:"An attributed work",dateKind:"publication",dateProperty:"P577"}]});
 emit("vitruvia:albums",{query:"the Pink Floyd",albums:[{title:"An edition 1980",releaseDate:"1980-01-01",url:"https://example.org/catalogue"}]});
-for(let i=0;i<4;i++)await Promise.resolve();
+await new Promise(resolve=>setImmediate(resolve));
 const events=win.VitruviaAcademicTimeline.collect();
 assert.deepEqual([...events.map(x=>x.year)].sort((a,b)=>a-b),[1965,1973,1980]);
 assert.ok(events.some(x=>x.lane==="works"&&x.year===1973));
@@ -109,7 +109,7 @@ assert.equal(find("vat-detail")[0].hidden,false);
 // Regression: common Greek conceptual terms must not acquire unrelated
 // albums, similarly named modern books or spurious Wikidata entity dates.
 emit("vitruvia:search",{query:"logos"});
-for(let i=0;i<4;i++)await Promise.resolve();
+await new Promise(resolve=>setImmediate(resolve));
 emit("vitruvia:results",{query:"logos",rows:[{type:"book",title:"Logos",year:2011,link:"https://example.org/unrelated",source:"Catalogue"}]});
 emit("vitruvia:albums",{query:"logos",albums:[{title:"Logos (album)",releaseDate:"1999-01-01",url:"https://example.org/album"}]});
 emit("vitruvia:cultural-works",{wikidataId:"Q2",works:[{id:"Q44",year:1980,title:"Logos",dateKind:"publication",dateProperty:"P577"}]});
@@ -118,11 +118,11 @@ assert.equal(find("vat-event").length,0,"Abstract term timeline must not show sp
 emit("vitruvia:search",{query:"λόγος"});
 assert.equal(win.VitruviaAcademicTimeline.collect().length,0,"Greek accented λόγος has the same protection");
 emit("vitruvia:search",{query:"Ramses II"});
-for(let i=0;i<4;i++)await Promise.resolve();
+await new Promise(resolve=>setImmediate(resolve));
 assert.deepEqual([...win.VitruviaAcademicTimeline.collect().map(x=>x.year)],[-1303]);
 // The lifetime chart must never stretch to posthumous scholarly publications.
 emit("vitruvia:search",{query:"Mozart"});
-for(let i=0;i<4;i++)await Promise.resolve();
+await new Promise(resolve=>setImmediate(resolve));
 emit("vitruvia:results",{query:"Mozart",rows:[{type:"book",title:"Mozart",year:1900,link:"https://example.org/edition",source:"Catalogue"}]});
 const extra=find("vat-outside")[0];
 assert(extra,"Posthumous editions need a separate sourced list");
