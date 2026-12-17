@@ -66,7 +66,7 @@ const callbacks={}, observers=[],win={
 };
 const doc={documentElement:{lang:"es"},getElementById:id=>ids[id]||null,
  querySelector:q=>q==="#results .results-grid"?resultsGrid:null,createElement:tag=>new E(tag)};
-runInNewContext(source,{window:win,document:doc,MutationObserver:class{constructor(callback){this.callback=callback;observers.push(this)}observe(target){this.target=target}},queueMicrotask},{filename:"vitruvia-academic-timeline.js"});
+runInNewContext(source,{window:win,document:doc,URL,location:new URL("https://vitruvius-digital-library.org/vitruvia.html"),MutationObserver:class{constructor(callback){this.callback=callback;observers.push(this)}observe(target){this.target=target}},queueMicrotask},{filename:"vitruvia-academic-timeline.js"});
 const emit=(name,detail)=>callbacks[name]({detail});
 emit("vitruvia:search",{query:"Pink Floyd"});
 emit("vitruvia:cultural-works",{wikidataId:"Q1",works:[{id:"Q3",year:1973,title:"An attributed work",dateKind:"publication",dateProperty:"P577"}]});
