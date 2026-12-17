@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1468,
+ "count": 1472,
  "works": 1015,
  "entries": [
   {
@@ -9897,6 +9897,19 @@
    "workId": "cts-tlg0062-tlg055",
    "author": "Luciano de Samósata",
    "title": "Saturnalia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg055-en-b239f89ddb732ec5.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg055&lang=en&edition=b239f89ddb732ec5",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg055.perseus-eng4",
+   "sha256": "b239f89ddb732ec5920e8b069ce9017260452cb40f76ebceddb866a4a42ac225",
+   "passages": 97
+  },
+  {
+   "workId": "cts-tlg0062-tlg055",
+   "author": "Luciano de Samósata",
+   "title": "Saturnalia",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg055-grc-6ecef8adc5285474.json",
@@ -9905,6 +9918,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg055.perseus-grc3",
    "sha256": "6ecef8adc5285474a88ef1547798479a592c492c8680890f568561e1d40d3cc4",
    "passages": 91
+  },
+  {
+   "workId": "cts-tlg0062-tlg056",
+   "author": "Luciano de Samósata",
+   "title": "Herodotus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg056-en-4ed307c7fc177897.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg056&lang=en&edition=4ed307c7fc177897",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg056.perseus-eng4",
+   "sha256": "4ed307c7fc177897c150fad6646ff9d66f85898a928e83d194e16c0c63e8c670",
+   "passages": 10
   },
   {
    "workId": "cts-tlg0062-tlg056",
@@ -9923,6 +9949,19 @@
    "workId": "cts-tlg0062-tlg057",
    "author": "Luciano de Samósata",
    "title": "Zeuxis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg057-en-62b5ef4c9225b26c.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg057&lang=en&edition=62b5ef4c9225b26c",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg057.perseus-eng4",
+   "sha256": "62b5ef4c9225b26c4929df3be906525e08481c9ae11b928a69b3542f1716931d",
+   "passages": 14
+  },
+  {
+   "workId": "cts-tlg0062-tlg057",
+   "author": "Luciano de Samósata",
+   "title": "Zeuxis",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg057-grc-d990b6e6e4467172.json",
@@ -9931,6 +9970,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg057.perseus-grc3",
    "sha256": "d990b6e6e44671721dbbf5ab16cf323c23fe236c8901b703e18b078464820365",
    "passages": 13
+  },
+  {
+   "workId": "cts-tlg0062-tlg058",
+   "author": "Luciano de Samósata",
+   "title": "Pro lapsu inter salutandum",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg058-en-852b07a8f3984f20.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg058&lang=en&edition=852b07a8f3984f20",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg058.perseus-eng4",
+   "sha256": "852b07a8f3984f208d6573eb38c1c08927e1a0c103bfefe0ce0690fab011e60a",
+   "passages": 21
   },
   {
    "workId": "cts-tlg0062-tlg058",
