@@ -46934,7 +46934,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-grc-0b1360ea59e036e0.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-grc-0b1360ea59e036e0.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-en-e37906b92bf0afcb.json"
    },
    "localVersions": [
     {
@@ -46946,6 +46947,14 @@
       "urn:cts:greekLit:tlg0062.tlg068.perseus-grc3"
      ],
      "sha256": "0b1360ea59e036e0abb0bc3958052f7d05294a8c723bb9f7d1270906972283bf"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-en-e37906b92bf0afcb.json",
+     "label": "Traducción humana: Henry Watson Fowler, Francis George Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg068&lang=en&edition=e37906b92bf0afcb",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg068.perseus-eng4",
+     "sha256": "e37906b92bf0afcb6a8699dd7996ebdeedade1affdbd3d07fb480e0e03154302"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -46983,7 +46992,23 @@
     "characters": 46887,
     "bytes": 143294,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-grc-0b1360ea59e036e0.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Henry Watson Fowler",
+      "Francis George Fowler"
+     ],
+     "publicationYear": 1905,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg068.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-en-e37906b92bf0afcb.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg068-en-b192e568f1d9f8dc.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0086-tlg019",
@@ -47095,7 +47120,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-grc-acc2fd60263be6d3.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-grc-acc2fd60263be6d3.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-en-ba5b064063b57ffd.json"
    },
    "localVersions": [
     {
@@ -47107,6 +47133,14 @@
       "urn:cts:greekLit:tlg0062.tlg070.perseus-grc2"
      ],
      "sha256": "acc2fd60263be6d3493ba77211c7ba9e15bfe6997ac32520335a571843c62345"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-en-ba5b064063b57ffd.json",
+     "label": "Traducción humana: Henry Watson Fowler, Francis George Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg070&lang=en&edition=ba5b064063b57ffd",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg070.perseus-eng4",
+     "sha256": "ba5b064063b57ffd550ef6f5908b1a73cf4f6991492ff4c7bc8a7981ebf86f13"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -47143,7 +47177,23 @@
     "characters": 11200,
     "bytes": 40183,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-grc-acc2fd60263be6d3.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Henry Watson Fowler",
+      "Francis George Fowler"
+     ],
+     "publicationYear": 1905,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg070.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-en-ba5b064063b57ffd.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg070-en-e4664841c6dba592.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0062-tlg069",
@@ -47175,7 +47225,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-grc-40c76ecb104df9f1.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-grc-40c76ecb104df9f1.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-en-7cf1fd3238985c01.json"
    },
    "localVersions": [
     {
@@ -47187,6 +47238,14 @@
       "urn:cts:greekLit:tlg0062.tlg069.perseus-grc3"
      ],
      "sha256": "40c76ecb104df9f1c4c2606f358b1f5e4388e6ed46f95c068e554733c898cb51"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-en-7cf1fd3238985c01.json",
+     "label": "Traducción humana: Henry Watson Fowler, Francis George Fowler",
+     "reader": "classics-text-reader.html?work=cts-tlg0062-tlg069&lang=en&edition=7cf1fd3238985c01",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg069.perseus-eng4",
+     "sha256": "7cf1fd3238985c01b54062160342c65365a7eb1a9c5246045c633d9ea5aca9bb"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -47224,7 +47283,23 @@
     "characters": 50380,
     "bytes": 143861,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-grc-40c76ecb104df9f1.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Henry Watson Fowler",
+      "Francis George Fowler"
+     ],
+     "publicationYear": 1905,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg069.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-en-7cf1fd3238985c01.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg069-en-e4e2bd3146e4d772.json"
+    }
+   ]
   },
   {
    "id": "cts-ogl0001-ogl001",
@@ -75398,7 +75473,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-grc-f0e9df4822c7dea3.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-grc-f0e9df4822c7dea3.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-en-2a3e348204290824.json"
    },
    "localVersions": [
     {
@@ -75410,6 +75486,14 @@
       "urn:cts:greekLit:tlg0094.tlg002.perseus-grc2"
      ],
      "sha256": "f0e9df4822c7dea317598537d7c8a245b94dfa5154ac7e8ea4ab268b5177cdf8"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-en-2a3e348204290824.json",
+     "label": "Traducción humana: John Philips",
+     "reader": "classics-text-reader.html?work=cts-tlg0094-tlg002&lang=en&edition=2a3e348204290824",
+     "sourceUrn": "urn:cts:greekLit:tlg0094.tlg002.perseus-eng2",
+     "sha256": "2a3e34820429082497d54e6e14981e050248d349d22d1af05940903df360b746"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -75446,7 +75530,22 @@
     "characters": 49910,
     "bytes": 106558,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-grc-f0e9df4822c7dea3.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "John Philips"
+     ],
+     "publicationYear": 1874,
+     "sourceUrn": "urn:cts:greekLit:tlg0094.tlg002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-en-2a3e348204290824.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0094-tlg002-en-b47bd9c690213b06.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0094-tlg003",

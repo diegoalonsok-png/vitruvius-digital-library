@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-17T11:18:51.803258+00:00",
+ "generated": "2026-12-17T18:43:35.135351+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5768,6 +5768,101 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg067-en-b29ec8489a91409d.json",
    "indexSha256": "b29ec8489a91409d4eb7a8269e0fc6c790725c2ca9c0336fe58f0d8ec0cd7327"
+  },
+  {
+   "workId": "cts-tlg0062-tlg068",
+   "author": "Luciano de Samósata",
+   "title": "Dialogi deorum",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg068-en-e37906b92bf0afcb.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-en-e37906b92bf0afcb.json",
+   "sha256": "e37906b92bf0afcb6a8699dd7996ebdeedade1affdbd3d07fb480e0e03154302",
+   "passages": 303,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg068/tlg0062.tlg068.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg068.perseus-eng4",
+   "sourceSha256": "f538fbb11d232db25d27323a918f5195b219e4e250178f6e8a28760d2ab04175",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f538fbb11d232db25d27323a918f5195b219e4e250178f6e8a28760d2ab04175.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg068-en-b192e568f1d9f8dc.json",
+   "indexSha256": "b192e568f1d9f8dcdac09f33beced235050a0fe4b3f103eb8fb2554e067f63ec"
+  },
+  {
+   "workId": "cts-tlg0062-tlg069",
+   "author": "Luciano de Samósata",
+   "title": "Dialogi meretricii",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg069-en-7cf1fd3238985c01.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-en-7cf1fd3238985c01.json",
+   "sha256": "7cf1fd3238985c01b54062160342c65365a7eb1a9c5246045c633d9ea5aca9bb",
+   "passages": 225,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg069/tlg0062.tlg069.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg069.perseus-eng4",
+   "sourceSha256": "f02ec929c968b6371ec72d8d1da722e61f26f4e7ff809699fb4e6099e1b2eca4",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f02ec929c968b6371ec72d8d1da722e61f26f4e7ff809699fb4e6099e1b2eca4.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg069-en-e4e2bd3146e4d772.json",
+   "indexSha256": "e4e2bd3146e4d772f58bbb87b88642b8bdf2e7eeb48b16b87d30700e14be7398"
+  },
+  {
+   "workId": "cts-tlg0062-tlg070",
+   "author": "Luciano de Samósata",
+   "title": "Soleocista",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg070-en-ba5b064063b57ffd.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-en-ba5b064063b57ffd.json",
+   "sha256": "ba5b064063b57ffd550ef6f5908b1a73cf4f6991492ff4c7bc8a7981ebf86f13",
+   "passages": 108,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg070/tlg0062.tlg070.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg070.perseus-eng4",
+   "sourceSha256": "c7569ae12ed91b75b88dc283e214e03cb21e62e6a2d8383619e6e8abc93d3686",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c7569ae12ed91b75b88dc283e214e03cb21e62e6a2d8383619e6e8abc93d3686.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg070-en-e4664841c6dba592.json",
+   "indexSha256": "e4664841c6dba592a2f734576b06320e20a6f13ead74d6e80c6770bd899e82ac"
+  },
+  {
+   "workId": "cts-tlg0094-tlg002",
+   "author": "Pseudo-Plutarco",
+   "title": "De musica",
+   "language": "en",
+   "filename": "cts-tlg0094-tlg002-en-2a3e348204290824.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-en-2a3e348204290824.json",
+   "sha256": "2a3e34820429082497d54e6e14981e050248d349d22d1af05940903df360b746",
+   "passages": 51,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0094/tlg002/tlg0094.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0094.tlg002.perseus-eng2",
+   "sourceSha256": "aca2d2167791e6345925d556014ad8c70c80daea90cf3e866b52570b2bab223d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/aca2d2167791e6345925d556014ad8c70c80daea90cf3e866b52570b2bab223d.xml",
+   "translators": [
+    "John Philips"
+   ],
+   "publicationYear": 1874,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0094-tlg002-en-b47bd9c690213b06.json",
+   "indexSha256": "b47bd9c690213b064c97835a73c439be349df17e0ec823bf2a6574bcfdc261a4"
   }
  ],
  "lastDeferred": [
@@ -6890,6 +6985,274 @@
   {
    "workId": "cts-tlg0062-tlg062",
    "reason": "Sin traducción publicable: tlg0062.tlg062.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg063",
+   "reason": "Sin traducción publicable: tlg0062.tlg063.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg064",
+   "reason": "Sin traducción publicable: tlg0062.tlg064.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg065",
+   "reason": "Sin traducción publicable: tlg0062.tlg065.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg067",
+   "reason": "Sin traducción publicable: tlg0062.tlg067.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg071",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0067-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0068-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0069-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0074-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0074-tlg008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0075-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0082-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0082-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0082-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0082-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg007",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg008",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg009",
+   "reason": "Sin traducción publicable: tlg0086.tlg009.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0086-tlg011",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg012",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg013",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg015",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg016",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg017",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg018",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg019",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg020",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg021",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg022",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg024",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg027",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg029",
+   "reason": "Sin traducción publicable: tlg0086.tlg029.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0086-tlg030",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg032",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg036",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg037",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg039",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg040",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg041",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg042",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg043",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg044",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg045",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg046",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg047",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg048",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg052",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0086-tlg054",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-ogl001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-ogl002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg002",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg003",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg004",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg006",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x02",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x04",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x05",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x06",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x07",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x08",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0093-tlg010x09",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0094-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"

@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-17",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1480,
+ "count": 1484,
  "works": 1015,
  "entries": [
   {
@@ -10209,6 +10209,19 @@
    "workId": "cts-tlg0062-tlg068",
    "author": "Luciano de Samósata",
    "title": "Dialogi deorum",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-en-e37906b92bf0afcb.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg068&lang=en&edition=e37906b92bf0afcb",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg068.perseus-eng4",
+   "sha256": "e37906b92bf0afcb6a8699dd7996ebdeedade1affdbd3d07fb480e0e03154302",
+   "passages": 303
+  },
+  {
+   "workId": "cts-tlg0062-tlg068",
+   "author": "Luciano de Samósata",
+   "title": "Dialogi deorum",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg068-grc-0b1360ea59e036e0.json",
@@ -10222,6 +10235,19 @@
    "workId": "cts-tlg0062-tlg069",
    "author": "Luciano de Samósata",
    "title": "Dialogi meretricii",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-en-7cf1fd3238985c01.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg069&lang=en&edition=7cf1fd3238985c01",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg069.perseus-eng4",
+   "sha256": "7cf1fd3238985c01b54062160342c65365a7eb1a9c5246045c633d9ea5aca9bb",
+   "passages": 225
+  },
+  {
+   "workId": "cts-tlg0062-tlg069",
+   "author": "Luciano de Samósata",
+   "title": "Dialogi meretricii",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg069-grc-40c76ecb104df9f1.json",
@@ -10230,6 +10256,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg069.perseus-grc3",
    "sha256": "40c76ecb104df9f1c4c2606f358b1f5e4388e6ed46f95c068e554733c898cb51",
    "passages": 275
+  },
+  {
+   "workId": "cts-tlg0062-tlg070",
+   "author": "Luciano de Samósata",
+   "title": "Soleocista",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg070-en-ba5b064063b57ffd.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg070&lang=en&edition=ba5b064063b57ffd",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg070.perseus-eng4",
+   "sha256": "ba5b064063b57ffd550ef6f5908b1a73cf4f6991492ff4c7bc8a7981ebf86f13",
+   "passages": 108
   },
   {
    "workId": "cts-tlg0062-tlg070",
@@ -11062,6 +11101,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0094.tlg001.1st1K-grc1",
    "sha256": "3fa67cf731437e4dfb79072b31720f369b0a476144a4ffc8118e5d3d80d02efa",
    "passages": 140
+  },
+  {
+   "workId": "cts-tlg0094-tlg002",
+   "author": "Pseudo-Plutarco",
+   "title": "De musica",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0094-tlg002-en-2a3e348204290824.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0094-tlg002&lang=en&edition=2a3e348204290824",
+   "sourceDescription": "Traducción humana acreditada: John Philips; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0094.tlg002.perseus-eng2",
+   "sha256": "2a3e34820429082497d54e6e14981e050248d349d22d1af05940903df360b746",
+   "passages": 51
   },
   {
    "workId": "cts-tlg0094-tlg002",
