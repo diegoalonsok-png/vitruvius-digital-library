@@ -49,7 +49,7 @@ function hostedVersions(w){
   ["json-passages","structured-bilingual"].includes(r.format)&&
   ["la","grc","es","en","fr","it","de","pt"].includes(r.language)&&
   typeof r.reader==="string"&&(r.reader.startsWith("classics-text-reader.html?")||r.workId==="vitruvius"&&r.reader.startsWith("lector-bilingue.html?")));
- const versions=[...new Map(hosted.map(r=>[r.language,r])).values()];
+ const versions=[...new Map(hosted.map(r=>[JSON.stringify([r.language,r.path,r.reader]),r])).values()];
  const original=versions.find(r=>["la","grc"].includes(r.language));
  const translated=versions.filter(r=>!["la","grc"].includes(r.language));
  return {original,translated,versions};
@@ -100,9 +100,12 @@ function render(){
   const labels=({es:{original:"Original",translation:"Traducción",parallel:"Dos visores"},en:{original:"Original",translation:"Translation",parallel:"Two viewers"},fr:{original:"Original",translation:"Traduction",parallel:"Deux lecteurs"}})[language]||({original:"Original",translation:"Traducción",parallel:"Dos visores"});
   if(versions.versions.length){
    const editions=document.createElement("div");editions.className="genre-work-editions";
-   for(const rec of [versions.original,...versions.translated].filter(Boolean)){
+   for(const rec of versions.versions){
     const a=document.createElement("a");a.className="genre-work-version";a.href=safeLocal(rec.reader);
-    a.textContent=(rec===versions.original?labels.original:labels.translation)+" · "+(languageTitles[rec.language]||rec.language);editions.append(a);
+    const sameLanguage=versions.versions.filter(v=>v.language===rec.language);
+    const number=sameLanguage.indexOf(rec)+1;
+    a.textContent=(["la","grc"].includes(rec.language)?labels.original:labels.translation)+" · "+(languageTitles[rec.language]||rec.language)+(sameLanguage.length>1?" · "+number:"");
+    a.title=rec.sourceDescription||rec.sourceUrn||rec.path;editions.append(a);
    }
    if(versions.original&&versions.translated.length){
     const original=versions.original,first=versions.translated[0];
