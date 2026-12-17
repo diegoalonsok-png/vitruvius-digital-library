@@ -77,7 +77,7 @@ function updateScholarly(){
  const l=String(locus.value||"").trim(),valid=/^(?:[1-9]|10)\.\d+\.\d+$/.test(l);
  apparatus.href=valid?"apparatus-bude.html?locus="+encodeURIComponent(l)+"&edition=v514&translation=es":"apparatus-bude.html";
  collation.href=valid?"colacion.html?locus="+encodeURIComponent(l):"colacion.html";
- locusHint.textContent=valid?"Locus "+l+" · cotejar lecturas y fuentes; no atribuir variantes sin comprobación.":"Escribí un locus como 1.1.1; la colación automática no acredita un manuscrito.";
+ locusHint.textContent=valid?"Locus "+l+" · cotejar lecturas y fuentes; no atribuir variantes sin comprobación.":"Escribe un locus como 1.1.1; la colación automática no acredita un manuscrito.";
 }
 input.addEventListener("input",updateScholarly);locus.addEventListener("input",updateScholarly);
 toolsRow.append(lemmaLink,formLink,locus,apparatus,collation);
@@ -97,7 +97,7 @@ function render(keepTerm=false){
  results.replaceChildren();status.textContent="";
  const grc=lang==="attic"||lang==="koine";
  termNote.textContent=grc?"El politónico indica grafía, no dialecto. Ático y koiné se distinguen por corpus, autor y fecha; las acepciones deben verificarse en sus loci.":lang==="arc"?"Arameo bíblico, targúmico, rabínico y siríaco requieren distinguir dialecto y escritura; semejanza gráfica ≠ misma lectura.":"Coincidencia de forma ≠ lema inequívoco; ninguna fuente externa altera la lectura del texto.";
- if(!term){status.textContent="Ingresá un lema o forma para consultar repertorios.";return}
+ if(!term){status.textContent="Ingresa un lema o forma para consultar repertorios.";return}
  const list=el("ul");list.style.cssText="list-style:none;padding:0;display:grid;gap:9px";
  for(const ref of sources[lang]){
   const li=el("li");li.style.cssText="padding:9px 12px;border:1px solid #7775;border-radius:6px";
@@ -119,7 +119,7 @@ function render(keepTerm=false){
     const entries=Array.isArray(body)?body:Array.isArray(body?.results)?body.results:[];
     const filtered=entries.filter(e=>e&&typeof e==="object"&&
       (lang==="he"?!/aramaic|jastrow/i.test(String(e.parent_lexicon||"")):/aramaic|jastrow/i.test(String(e.parent_lexicon||""))));
-    if(!filtered.length){status.textContent="Sefaria no devolvió una entrada identificable de "+labels[lang]+" para esta forma. Comprobá variantes en el diccionario externo.";return}
+    if(!filtered.length){status.textContent="Sefaria no devolvió una entrada identificable de "+labels[lang]+" para esta forma. Comprueba variantes en el diccionario externo.";return}
     const ul=el("ul");ul.style.cssText="padding-left:20px";
     for(const entry of filtered.slice(0,12)){
      const li=el("li");
