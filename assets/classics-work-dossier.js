@@ -343,6 +343,44 @@ function renderCriticalAuthority(dest,w,d){
  row(dest,"Norma de referencia",X.bibliographyStandard);
  dest.append(html("p","cwd-muted","Fuente, testigo material, versión, recensión y lectura conjetural se documentan por separado. Un enlace externo no acredita aval institucional ni derechos de reproducción."));
 }
+// Only edition-level CTS evidence or a source repository work path can
+// establish a candidate link. Bibliographic guesses do not merge dossiers.
+function ctsWorkCodes(w,editions){
+ const codes=new Set();
+ const add=value=>{const m=/urn:cts:(?:latinLit|greekLit):([a-z0-9_-]+\.[a-z0-9_-]+)(?:\.|\/|$)/i.exec(value||"");if(m)codes.add(m[1].toLowerCase())};
+ for(const source of w.indexedEdition?.sources||[])add(source.editionUrn);
+ for(const edition of editions||[])add(edition.sourceUrn);
+ const path=/^https:\/\/(?:github\.com|raw\.githubusercontent\.com)\/(?:PerseusDL\/canonical-(?:greek|latin)Lit|OpenGreekAndLatin\/First1KGreek)\/.*\/data\/([a-z0-9_-]+)\/([a-z0-9_-]+)(?:\/|$)/i.exec(w.sourceUrl||"");
+ if(path)codes.add((path[1]+"."+path[2]).toLowerCase());
+ return codes;
+}
+function renderEquivalentRecords(dest,w,d){
+ const codes=ctsWorkCodes(w,d.texts.get(w.id));
+ if(!codes.size)return;
+ const matches=[];
+ for(const other of d.docs.values()){
+  if(other.id===w.id)continue;
+  const shared=[...ctsWorkCodes(other,d.texts.get(other.id))].filter(code=>codes.has(code));
+  if(shared.length)matches.push({other,shared});
+ }
+ if(!matches.length)return;
+ section(dest,"Fichas relacionadas por identificador CTS");
+ dest.append(html("p","cwd-muted","Correspondencias de obra según la procedencia textual registrada. No certifican identidad de edición, extensión ni alineación de loci; se mantienen las fichas y versiones independientes."));
+ for(const {other,shared} of matches){
+  const box=html("div","cwd-ms");
+  row(box,"Identificador de obra",shared.join(" · "));
+  const links=html("p","cwd-links");
+  addA(links,other.title+" · "+other.author+" ↗","classics-work-record.html?work="+encodeURIComponent(other.id));
+  box.append(links);
+  for(const e of d.texts.get(other.id)||[]){
+   const edition=html("p","cwd-links");
+   addA(edition,"Leer "+(langLabel[e.language]||e.language)+" ↗",e.reader);
+   edition.append(html("small",null," "+N(e.sourceDescription||e.sourceUrn||e.path)));
+   box.append(edition);
+  }
+  dest.append(box);
+ }
+}
 function renderEditions(dest,w,d){
  const readingHeading=section(dest,"Versiones, ediciones y acceso a la lectura");readingHeading.id="cwd-reading-sources";
  const editions=d.texts.get(w.id)||[];
@@ -767,6 +805,7 @@ function renderInto(target,id,opts={}){
   renderIndexedEdition(target,w);
   renderWitness(target,w,d);
   renderEditions(target,w,d);
+  renderEquivalentRecords(target,w,d);
   renderBibliography(target,w);
   renderCitationTools(target,w);
   const verification=html("details","cwd-verification-details");
