@@ -500,7 +500,7 @@ function showIndexedWorks(rows,registry=[]){
  const cell=v=>{let x=String(v??"");if(/^[\s]*[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function report(){return '<!doctype html><html lang="es"><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:14px/1.5 Arial;margin:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #aaa;padding:6px;text-align:left;overflow-wrap:anywhere}thead{display:table-header-group}tr{break-inside:avoid}</style><h1>'+esc(title)+'</h1><p>Recuentos del índice por edición; no son coincidencias literales verificadas. No se suman ediciones. Para pasajes y traducciones, ejecutar la concordancia completa.</p><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+lines().map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></html>'}
- action("Excel · listado XLSX",()=>{try{window.VitruviaXlsx.download([[title],headers,...lines()],"vitruvia-indice.xlsx")}catch(e){status.textContent="No se pudo crear XLSX: "+e.message+". Usá CSV."}});
+ action("Excel · listado XLSX",()=>{try{window.VitruviaXlsx.download([[title],headers,...lines()],"vitruvia-indice.xlsx")}catch(e){status.textContent="No se pudo crear XLSX: "+e.message+". Usa CSV."}});
  action("Excel · listado CSV",()=>save(new Blob(["\uFEFF",[[title],headers,...lines()].map(row=>row.map(cell).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),"vitruvia-indice.csv"));
  action("Word · listado HTML",()=>save(new Blob([report()],{type:"text/html;charset=utf-8"}),"vitruvia-indice.html"));
  action("PDF · imprimir",()=>{const url=URL.createObjectURL(new Blob([report()],{type:"text/html;charset=utf-8"}));const a=make("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();});
@@ -804,7 +804,7 @@ button.addEventListener("click",()=>{const full=window.VitruviaFullConcordance;i
 semantic.addEventListener("click",()=>execute("semantic"));
 // Corpus complementario explícitamente bajo demanda: el buscador principal
 // no debe lanzar una segunda búsqueda exhaustiva de todas las ediciones.
-input.addEventListener("input",()=>{serial++;inlineRevision++;selectedWorkId="";currentLiteralRows=[];selectedLiteralRows=[];translationContext=null;currentQuery="";button.disabled=false;semantic.disabled=false;list.replaceChildren();workSummary.replaceChildren();workSummary.hidden=true;status.textContent="Escribí una palabra y pulsá Buscar para listar libros, cantidades y párrafos.";});
+input.addEventListener("input",()=>{serial++;inlineRevision++;selectedWorkId="";currentLiteralRows=[];selectedLiteralRows=[];translationContext=null;currentQuery="";button.disabled=false;semantic.disabled=false;list.replaceChildren();workSummary.replaceChildren();workSummary.hidden=true;status.textContent="Escribe una palabra y pulsá Buscar para listar libros, cantidades y párrafos.";});
 status.textContent="Consulta bajo demanda: no se cargan todas las ediciones al abrir Lexicon.";
 // Deep links with an actual term should produce attested corpus results automatically.
 // Delay until the parent Lexicon has populated its search control.
@@ -862,7 +862,7 @@ if(authorForm){
  const eqLabel=mk("label");const eq=mk("input");eq.type="checkbox";eq.checked=true;eqLabel.append(eq,document.createTextNode(" Incluir equivalencias grecolatinas documentadas"));
  const stop=mk("button","Cancelar");stop.type="button";stop.hidden=true;
  const bar=mk("div");bar.className="lx-author-bar lx-author-search-pill";const lens=mk("span","⌕");lens.className="lx-author-search-icon";lens.setAttribute("aria-hidden","true");const clear=mk("button","✕");clear.type="button";clear.className="lx-author-clear";clear.title="Limpiar autor";clear.setAttribute("aria-label","Limpiar autor");bar.append(lens,author,clear,stop);
- const notice=mk("p","Usá Buscar arriba o Enter. Con autor, los pasajes aparecen aquí, debajo de la búsqueda. Las equivalencias son candidatas contextuales, no citas literales del término original.");
+ const notice=mk("p","Usa Buscar arriba o Enter. Con autor, los pasajes aparecen aquí, debajo de la búsqueda. Las equivalencias son candidatas contextuales, no citas literales del término original.");
  const msg=mk("p");msg.setAttribute("role","status");msg.setAttribute("aria-live","polite");
  const out=mk("div");out.id="lx-author-results";panel.append(label,bar,datalist,eqLabel,notice,msg,out);
  (authorForm.closest(".search-wrap")||authorForm).after(panel);
@@ -932,10 +932,10 @@ if(authorForm){
    if(/\p{Script=Hebrew}/u.test(q)){msg.textContent="Esta concordancia está limitada al latín y al griego.";return}
    const groups=await catalogue();if(!live())return;
    const matches=pick(groups,name);if(!matches.length){msg.textContent="Autor no localizado en el registro textual grecolatino; no equivale a cero coincidencias.";return}
-   if(matches.length>1){msg.textContent="Elegí un autor preciso: "+matches.slice(0,15).map(g=>g.name).join(" · ");return}
+   if(matches.length>1){msg.textContent="Elige un autor preciso: "+matches.slice(0,15).map(g=>g.name).join(" · ");return}
    const g=matches[0];author.value=g.name;
    const jobs=[];for(const language of ["la","grc"]){const forms=formsFor(q).filter(f=>f.language===language);if(!forms.length)continue;for(const id of new Set(g.editions.filter(e=>e.language===language).map(e=>e.workId)))for(let i=0;i<forms.length;i+=12)jobs.push({id,language,forms:forms.slice(i,i+12)})}
-   if(!jobs.length){msg.textContent=g.name+": no hay ediciones registradas en la lengua solicitada. Activá las equivalencias documentadas si están disponibles, o consultá una forma de la lengua original.";return}
+   if(!jobs.length){msg.textContent=g.name+": no hay ediciones registradas en la lengua solicitada. Activa las equivalencias documentadas si están disponibles, o consulta una forma de la lengua original.";return}
    const rows=[],seen=new Map();let failed=0,loaded=0,done=0;
    for(const job of jobs){if(!live())return;
     try{
