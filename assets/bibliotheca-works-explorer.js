@@ -117,7 +117,7 @@ function mount(host){
  search.type="search";search.placeholder="Autor, obra o título traducido: Homero, Platón, Eneida…";
  search.autocomplete="off";search.setAttribute("aria-label","Buscar una obra por autor o título");
 
- const count=add("p","vdl-works-result-count","Buscá por autor, título latino, griego o traducido.",panel);count.setAttribute("role","status");
+ const count=add("p","vdl-works-result-count","Busca por autor, título latino, griego o traducido.",panel);count.setAttribute("role","status");
  const listing=add("div","vdl-works-list",null,panel);listing.setAttribute("role","list");listing.hidden=true;
  let items=null,limit=40;
  const more=add("button","vdl-works-more","Mostrar más obras",panel);more.type="button";more.hidden=true;more.addEventListener("click",()=>{limit+=40;render()});
@@ -147,7 +147,7 @@ function mount(host){
   if(!items)return;
   const q=normalize(search.value);
   listing.replaceChildren();more.hidden=true;
-  if(q.length<2){listing.hidden=true;count.textContent=q?"Escribí al menos dos letras para buscar.":"Buscá por autor, título latino, griego o traducido.";return}
+  if(q.length<2){listing.hidden=true;count.textContent=q?"Escribe al menos dos letras para buscar.":"Busca por autor, título latino, griego o traducido.";return}
   const found=items.all.map((item,i)=>({item,i,rank:score(item,q)})).filter(x=>x.rank>=0)
    .sort((a,b)=>b.rank-a.rank||Number(b.item.originalIndexed)-Number(a.item.originalIndexed)||a.i-b.i);
   listing.hidden=!found.length;
@@ -187,7 +187,7 @@ function mount(host){
   if(items)return;
   count.textContent="Cargando catálogo…";
   try{items=await catalog();render()}
-  catch(e){count.textContent="El catálogo no se pudo cargar. Abrí Bibliotheca Graeca et Latina."}
+  catch(e){count.textContent="El catálogo no se pudo cargar. Abre Bibliotheca Graeca et Latina."}
  }
  // One permanent input, like Bibliotheca: no search dialog or expansion on focus.
  search.addEventListener("input",()=>{limit=40;if(search.value.trim().length<2){if(items)render();return;}if(items)render();else void load()});
