@@ -158,7 +158,8 @@ assert(searchSource.includes("!codexIntent&&!locusIntent&&!textualIntent")&&
  "Manuscripts, explicit editions and passage lookups must retain priority over biographies");
 const articleSource=readFileSync("assets/vitruvia-article.js","utf8");
 assert(articleSource.includes("if(!wiki&&verifiedAuthority)")&&
- articleSource.includes("verifiedAuthority?null:await topicWikiData"),
+ articleSource.includes("(!verifiedAuthority||x.wikidataId===verifiedAuthority.wikidataId)")&&
+ articleSource.includes("verifiedAuthority?Promise.resolve(null):topicWikiData("),
  "Research article must show an authority card rather than an unverified namesake");
 checks+=3;
 console.log("PASS Vitruvia: "+checks+" broad offline authority, ranking, fallback and speed-path assertions");
