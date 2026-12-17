@@ -10,13 +10,14 @@
  "use strict";
  const p=new URLSearchParams(location.search);
  const u=new URL("classics-text-reader.html",location.href);
- for(const key of ["work","locus","q"]){
+ for(const key of ["work","locus","q","edition","literal"]){
   if(p.has(key))u.searchParams.set(key,p.get(key));
  }
- const left=p.get("left");
+ const left=p.get("left")||p.get("lang");
  if(left&&/^(la|grc|es|en|fr|it|de|pt)$/.test(left))u.searchParams.set("lang",left);
- const target=(p.get("right")||"").replace(/^auto-/,"");
+ const target=(p.get("right")||p.get("to")||"").replace(/^auto-/,"");
  if(/^(es|en|fr)$/.test(target))u.searchParams.set("to",target);
+ u.hash=location.hash;
  location.replace(u.href);
 })();
 </script>
