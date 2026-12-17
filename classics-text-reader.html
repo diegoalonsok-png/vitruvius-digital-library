@@ -830,15 +830,18 @@ html:not([data-parallel-view="true"]):not([data-reading-mode="simple"]) body.aca
 </style>
 
 <style id="vdl-academic-paper-textures-20261118">
-/* Reutilización exacta de las dos texturas CSS del visor simplificado.
+/* Texturas de papel del visor académico.
    Solo los cuerpos de los dos visores (sin barras, encabezados ni PDF). */
 html:not([data-parallel-view="true"]) body.academic-reader
 .cl-dual-reader[data-paper-style="canson"]>.cl-source-column,
 html:not([data-parallel-view="true"]) body.academic-reader
 .cl-dual-reader[data-paper-style="canson"]>.cl-translation-column:not(.cl-pdf-mode){
  background-color:#f0e9dd!important;
- background-image:radial-gradient(ellipse at 18% 24%,rgba(255,255,255,.15),transparent 62%),radial-gradient(circle at 2px 3px,rgba(105,87,63,.028) .35px,transparent .9px),radial-gradient(circle at 8px 7px,rgba(255,255,255,.22) .4px,transparent 1px),repeating-linear-gradient(112deg,rgba(110,93,70,.007) 0px,transparent 1px,transparent 12px)!important;
- background-size:100% 100%,13px 17px,19px 23px,100% 100%!important;
+ /* Procedural matte paper grain: non-periodic-looking fine fibres, no remote asset. */
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.57%22%20numOctaves%3D%223%22%20seed%3D%2217%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%22.19%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22fiber%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.12%20.65%22%20numOctaves%3D%223%22%20seed%3D%2231%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%22.10%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h256v256H0z%22%20filter%3D%22url(%23grain)%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h256v256H0z%22%20filter%3D%22url(%23fiber)%22%2F%3E%3C%2Fsvg%3E"),radial-gradient(ellipse at 18% 24%,rgba(255,255,255,.20),transparent 65%)!important;
+ background-size:256px 256px,100% 100%!important;
+ background-repeat:repeat,no-repeat!important;
+ background-blend-mode:multiply,normal!important;
  color:#292a28!important;
 }
 html:not([data-parallel-view="true"]) body.academic-reader
