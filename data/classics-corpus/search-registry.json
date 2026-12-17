@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-17",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1472,
+ "count": 1476,
  "works": 1015,
  "entries": [
   {
@@ -10001,6 +10001,19 @@
    "workId": "cts-tlg0062-tlg059",
    "author": "Luciano de Samósata",
    "title": "Apologia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg059-en-add957aec3ede248.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg059&lang=en&edition=add957aec3ede248",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg059.perseus-eng4",
+   "sha256": "add957aec3ede248d528572bbcc010f1ed97f73bac8188478ffbdb648bb54c91",
+   "passages": 18
+  },
+  {
+   "workId": "cts-tlg0062-tlg059",
+   "author": "Luciano de Samósata",
+   "title": "Apologia",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg059-grc-12baf9fc7871e8e5.json",
@@ -10009,6 +10022,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg059.perseus-grc3",
    "sha256": "12baf9fc7871e8e511b661ac6e04db7048be043ed96cd551eb74b3fd846c140c",
    "passages": 17
+  },
+  {
+   "workId": "cts-tlg0062-tlg060",
+   "author": "Luciano de Samósata",
+   "title": "Harmonides",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg060-en-bfe30647c9a46741.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg060&lang=en&edition=bfe30647c9a46741",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg060.perseus-eng4",
+   "sha256": "bfe30647c9a467419f9fb26188feac3dec4d1e9372b5eb3359045f46462abc15",
+   "passages": 9
   },
   {
    "workId": "cts-tlg0062-tlg060",
@@ -10027,6 +10053,19 @@
    "workId": "cts-tlg0062-tlg061",
    "author": "Luciano de Samósata",
    "title": "Hesiod",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg061-en-67166878c14b0078.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg061&lang=en&edition=67166878c14b0078",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg061.perseus-eng4",
+   "sha256": "67166878c14b0078f085ece0615aac2206a5aee1623f8bb9ec0b1e2a013e00ce",
+   "passages": 12
+  },
+  {
+   "workId": "cts-tlg0062-tlg061",
+   "author": "Luciano de Samósata",
+   "title": "Hesiod",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg061-grc-52788fc49b94637e.json",
@@ -10035,6 +10074,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0062.tlg061.perseus-grc3",
    "sha256": "52788fc49b94637e56b4d1f29e3443b2473a482a609413740e3bc56d477c43fa",
    "passages": 10
+  },
+  {
+   "workId": "cts-tlg0062-tlg062",
+   "author": "Luciano de Samósata",
+   "title": "Scytha",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg062-en-9052796d08f45559.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0062-tlg062&lang=en&edition=9052796d08f45559",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg062.perseus-eng4",
+   "sha256": "9052796d08f45559a314febfcff262ffbf57ac0982eaf2bcb0f7d906ff4e111f",
+   "passages": 17
   },
   {
    "workId": "cts-tlg0062-tlg062",

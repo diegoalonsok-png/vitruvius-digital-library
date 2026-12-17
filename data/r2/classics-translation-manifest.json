@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-17T01:39:24.230991+00:00",
+ "generated": "2026-12-17T02:54:24.625719+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -5576,6 +5576,102 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg058-en-23a7a8110e825d05.json",
    "indexSha256": "23a7a8110e825d05491ce418d64b3deb719148f9aed70348d565ca161ec9f1b4"
+  },
+  {
+   "workId": "cts-tlg0062-tlg059",
+   "author": "Luciano de Samósata",
+   "title": "Apologia",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg059-en-add957aec3ede248.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg059-en-add957aec3ede248.json",
+   "sha256": "add957aec3ede248d528572bbcc010f1ed97f73bac8188478ffbdb648bb54c91",
+   "passages": 18,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg059/tlg0062.tlg059.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg059.perseus-eng4",
+   "sourceSha256": "f293852406186b3e17e0b6ebf3188db574f14e5ab3c73a0980165fda426d04f7",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f293852406186b3e17e0b6ebf3188db574f14e5ab3c73a0980165fda426d04f7.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg059-en-da753a736ba2b39f.json",
+   "indexSha256": "da753a736ba2b39f82a57a79ca6393c7cf03f80b9df3db072522c4fe57abf9f1"
+  },
+  {
+   "workId": "cts-tlg0062-tlg060",
+   "author": "Luciano de Samósata",
+   "title": "Harmonides",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg060-en-bfe30647c9a46741.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg060-en-bfe30647c9a46741.json",
+   "sha256": "bfe30647c9a467419f9fb26188feac3dec4d1e9372b5eb3359045f46462abc15",
+   "passages": 9,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg060/tlg0062.tlg060.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg060.perseus-eng4",
+   "sourceSha256": "4d27ac10e6ba7dc542ebe42dc95c37650fbeacfe13f581540cfed891f466ce5c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4d27ac10e6ba7dc542ebe42dc95c37650fbeacfe13f581540cfed891f466ce5c.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg060-en-2abd311e609bd9a3.json",
+   "indexSha256": "2abd311e609bd9a3ee3ac0feb0ab7cd4b6bcbf4af2f003145d1f5bd288e9b3e5"
+  },
+  {
+   "workId": "cts-tlg0062-tlg061",
+   "author": "Luciano de Samósata",
+   "title": "Hesiod",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg061-en-67166878c14b0078.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg061-en-67166878c14b0078.json",
+   "sha256": "67166878c14b0078f085ece0615aac2206a5aee1623f8bb9ec0b1e2a013e00ce",
+   "passages": 12,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg061/tlg0062.tlg061.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg061.perseus-eng4",
+   "sourceSha256": "1f431c938a1bda61253e2f29850905b2036cf78d317ba186fa14da8868e5386a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1f431c938a1bda61253e2f29850905b2036cf78d317ba186fa14da8868e5386a.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg061-en-8ba316cbc1ecf751.json",
+   "indexSha256": "8ba316cbc1ecf75159b00a07eab070c0f0abd49ae3c6260f46ca100d7d09f8a4"
+  },
+  {
+   "workId": "cts-tlg0062-tlg062",
+   "author": "Luciano de Samósata",
+   "title": "Scytha",
+   "language": "en",
+   "filename": "cts-tlg0062-tlg062-en-9052796d08f45559.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0062-tlg062-en-9052796d08f45559.json",
+   "sha256": "9052796d08f45559a314febfcff262ffbf57ac0982eaf2bcb0f7d906ff4e111f",
+   "passages": 17,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg062/tlg0062.tlg062.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg062.perseus-eng4",
+   "sourceSha256": "be6ce38da04f8687911d4e2b80ee467297bb34713b642af6c9877ebfddf8e609",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/be6ce38da04f8687911d4e2b80ee467297bb34713b642af6c9877ebfddf8e609.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0062-tlg062-en-30529b89aa68952b.json",
+   "indexSha256": "30529b89aa68952bd6f4942984b28d4e8a6e78cdda8d420d2efcc5719eb13bdd"
   }
  ],
  "lastDeferred": [
@@ -6666,6 +6762,22 @@
   {
    "workId": "cts-tlg0062-tlg054",
    "reason": "Sin traducción publicable: tlg0062.tlg054.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg055",
+   "reason": "Sin traducción publicable: tlg0062.tlg055.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg056",
+   "reason": "Sin traducción publicable: tlg0062.tlg056.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg057",
+   "reason": "Sin traducción publicable: tlg0062.tlg057.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "cts-tlg0062-tlg058",
+   "reason": "Sin traducción publicable: tlg0062.tlg058.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
   }
  ],
  "policy": "Una obra bibliográfica, varias versiones humanas identificadas por URN, sin eliminar ni reemplazar ninguna"
