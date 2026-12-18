@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-18",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1492,
+ "count": 1496,
  "works": 1015,
  "entries": [
   {
@@ -11769,6 +11769,19 @@
    "workId": "cts-tlg0627-tlg006",
    "author": "Corpus hipocrático",
    "title": "De morbis popularibus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-en-e78605faf1d68cff.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg006&lang=en&edition=e78605faf1d68cff",
+   "sourceDescription": "Traducción humana acreditada: William Henry Samuel Jones; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg006.perseus-eng4",
+   "sha256": "e78605faf1d68cff5eb1cc0257dc31111c6f8a9a1c06b184b231e19ecc1749b7",
+   "passages": 424
+  },
+  {
+   "workId": "cts-tlg0627-tlg006",
+   "author": "Corpus hipocrático",
+   "title": "De morbis popularibus",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-grc-23c667dfdcda8dd9.json",
@@ -11777,6 +11790,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg006.perseus-grc2",
    "sha256": "23c667dfdcda8dd9cb4e5753bcf1ab18b7570a6d1c842fa20a23e6cf4993c73b",
    "passages": 97
+  },
+  {
+   "workId": "cts-tlg0627-tlg007",
+   "author": "Corpus hipocrático",
+   "title": "De capitis vulneribus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-en-ca78c14f78c59a39.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg007&lang=en&edition=ca78c14f78c59a39",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg007.perseus-eng2",
+   "sha256": "ca78c14f78c59a3964c15585e8d3da22b13cab4c8a6d5d5454c716942cf97c55",
+   "passages": 21
   },
   {
    "workId": "cts-tlg0627-tlg007",
@@ -11795,6 +11821,19 @@
    "workId": "cts-tlg0627-tlg008",
    "author": "Corpus hipocrático",
    "title": "De officina medici",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-en-0291fe9667ee5f97.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg008&lang=en&edition=0291fe9667ee5f97",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg008.perseus-eng2",
+   "sha256": "0291fe9667ee5f97885736e416a5ed1dc4370d210b0318815d87424716545b96",
+   "passages": 25
+  },
+  {
+   "workId": "cts-tlg0627-tlg008",
+   "author": "Corpus hipocrático",
+   "title": "De officina medici",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-grc-6552bc9f3a585eb4.json",
@@ -11803,6 +11842,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg008.perseus-grc2",
    "sha256": "6552bc9f3a585eb4a6841027d404bc8d7812fe5eb155f4b530dacd2b87d230c1",
    "passages": 51
+  },
+  {
+   "workId": "cts-tlg0627-tlg009",
+   "author": "Corpus hipocrático",
+   "title": "De fracturis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-en-fd61f91d89415f3f.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg009&lang=en&edition=fd61f91d89415f3f",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg009.perseus-eng2",
+   "sha256": "fd61f91d89415f3f20e157fd90f1f8567d8881c8155323aae5d01bc758128154",
+   "passages": 49
   },
   {
    "workId": "cts-tlg0627-tlg009",

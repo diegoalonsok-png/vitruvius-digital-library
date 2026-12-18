@@ -74104,7 +74104,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-grc-f44529b85776e45f.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-grc-f44529b85776e45f.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-en-ca78c14f78c59a39.json"
    },
    "localVersions": [
     {
@@ -74116,6 +74117,14 @@
       "urn:cts:greekLit:tlg0627.tlg007.perseus-grc2"
      ],
      "sha256": "f44529b85776e45f5d792721fbb245945cbfe007ac50c3727948350fcb3b869b"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-en-ca78c14f78c59a39.json",
+     "label": "Traducción humana: Francis Adams",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg007&lang=en&edition=ca78c14f78c59a39",
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg007.perseus-eng2",
+     "sha256": "ca78c14f78c59a3964c15585e8d3da22b13cab4c8a6d5d5454c716942cf97c55"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -74152,7 +74161,22 @@
     "characters": 29381,
     "bytes": 66185,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-grc-f44529b85776e45f.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Francis Adams"
+     ],
+     "publicationYear": 1886,
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg007.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-en-ca78c14f78c59a39.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg007-en-5e6d7c361ddc1f03.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0627-tlg006",
@@ -74205,6 +74229,14 @@
      "reader": "classics-text-reader.html?work=cts-tlg0627-tlg006&lang=en&edition=9f83d5e47845f0e8",
      "sourceUrn": "urn:cts:greekLit:tlg0627.tlg006.perseus-eng3",
      "sha256": "9f83d5e47845f0e84d5ef2ad255badfbb02a1f58d644066d3b8c573ea5370be8"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-en-e78605faf1d68cff.json",
+     "label": "Traducción humana: William Henry Samuel Jones",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg006&lang=en&edition=e78605faf1d68cff",
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg006.perseus-eng4",
+     "sha256": "e78605faf1d68cff5eb1cc0257dc31111c6f8a9a1c06b184b231e19ecc1749b7"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -74255,6 +74287,19 @@
      ],
      "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-en-9f83d5e47845f0e8.json",
      "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg006-en-6a4d68d91e7af32d.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "William Henry Samuel Jones"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg006.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-en-e78605faf1d68cff.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg006-en-99ab1036780da783.json"
     }
    ]
   },
@@ -74288,7 +74333,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-grc-6552bc9f3a585eb4.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-grc-6552bc9f3a585eb4.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-en-0291fe9667ee5f97.json"
    },
    "localVersions": [
     {
@@ -74300,6 +74346,14 @@
       "urn:cts:greekLit:tlg0627.tlg008.perseus-grc2"
      ],
      "sha256": "6552bc9f3a585eb4a6841027d404bc8d7812fe5eb155f4b530dacd2b87d230c1"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-en-0291fe9667ee5f97.json",
+     "label": "Traducción humana: Francis Adams",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg008&lang=en&edition=0291fe9667ee5f97",
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg008.perseus-eng2",
+     "sha256": "0291fe9667ee5f97885736e416a5ed1dc4370d210b0318815d87424716545b96"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -74336,7 +74390,22 @@
     "characters": 13284,
     "bytes": 35628,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-grc-6552bc9f3a585eb4.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Francis Adams"
+     ],
+     "publicationYear": 1886,
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg008.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-en-0291fe9667ee5f97.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg008-en-b21933d652797b54.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0627-tlg009",
@@ -74368,7 +74437,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-grc-b46151b75f70061a.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-grc-b46151b75f70061a.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-en-fd61f91d89415f3f.json"
    },
    "localVersions": [
     {
@@ -74380,6 +74450,14 @@
       "urn:cts:greekLit:tlg0627.tlg009.perseus-grc2"
      ],
      "sha256": "b46151b75f70061a130309a0d8be15af3f6eeaa46ac54a3d6b8f8ede0f165583"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-en-fd61f91d89415f3f.json",
+     "label": "Traducción humana: Francis Adams",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg009&lang=en&edition=fd61f91d89415f3f",
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg009.perseus-eng2",
+     "sha256": "fd61f91d89415f3f20e157fd90f1f8567d8881c8155323aae5d01bc758128154"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -74416,7 +74494,22 @@
     "characters": 68891,
     "bytes": 151646,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-grc-b46151b75f70061a.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Francis Adams"
+     ],
+     "publicationYear": 1886,
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg009.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-en-fd61f91d89415f3f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg009-en-bc20d0e83a0986fb.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0627-tlg010",

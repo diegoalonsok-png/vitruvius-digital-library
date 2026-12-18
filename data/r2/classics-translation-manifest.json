@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-18T07:20:06.941507+00:00",
+ "generated": "2026-12-18T14:29:04.997404+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6047,6 +6047,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg006-en-6a4d68d91e7af32d.json",
    "indexSha256": "6a4d68d91e7af32d9af1b6d04634693131a24a547c8bc360e921f7a8f2e68272"
+  },
+  {
+   "workId": "cts-tlg0627-tlg006",
+   "author": "Corpus hipocrático",
+   "title": "De morbis popularibus",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg006-en-e78605faf1d68cff.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-en-e78605faf1d68cff.json",
+   "sha256": "e78605faf1d68cff5eb1cc0257dc31111c6f8a9a1c06b184b231e19ecc1749b7",
+   "passages": 424,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg006/tlg0627.tlg006.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg006.perseus-eng4",
+   "sourceSha256": "a3f04f05db0661ac1cce5247a6de8b536ee65f5c7fb792c893aca05f1524942a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a3f04f05db0661ac1cce5247a6de8b536ee65f5c7fb792c893aca05f1524942a.xml",
+   "translators": [
+    "William Henry Samuel Jones"
+   ],
+   "publicationYear": 1923,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg006-en-99ab1036780da783.json",
+   "indexSha256": "99ab1036780da7832b0ffa24b4945464509f8c27b0a556b530a48d21098906e0"
+  },
+  {
+   "workId": "cts-tlg0627-tlg007",
+   "author": "Corpus hipocrático",
+   "title": "De capitis vulneribus",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg007-en-ca78c14f78c59a39.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg007-en-ca78c14f78c59a39.json",
+   "sha256": "ca78c14f78c59a3964c15585e8d3da22b13cab4c8a6d5d5454c716942cf97c55",
+   "passages": 21,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg007/tlg0627.tlg007.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg007.perseus-eng2",
+   "sourceSha256": "eae5908ca1a94d334394fa0d1b8b54438163805fdfb42ac15e1e62f76fb3533c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/eae5908ca1a94d334394fa0d1b8b54438163805fdfb42ac15e1e62f76fb3533c.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg007-en-5e6d7c361ddc1f03.json",
+   "indexSha256": "5e6d7c361ddc1f03f69e10f9dd6127217ee0dcbd8902693acb09e7ab50fad8ba"
+  },
+  {
+   "workId": "cts-tlg0627-tlg008",
+   "author": "Corpus hipocrático",
+   "title": "De officina medici",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg008-en-0291fe9667ee5f97.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg008-en-0291fe9667ee5f97.json",
+   "sha256": "0291fe9667ee5f97885736e416a5ed1dc4370d210b0318815d87424716545b96",
+   "passages": 25,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg008/tlg0627.tlg008.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg008.perseus-eng2",
+   "sourceSha256": "7eaba18d884f07196823a2bbd641d4721b33881eaf81aa46d5c0be44c0b46ccc",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/7eaba18d884f07196823a2bbd641d4721b33881eaf81aa46d5c0be44c0b46ccc.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg008-en-b21933d652797b54.json",
+   "indexSha256": "b21933d652797b54aed21a070bdc2956237985d8c5a81217244441e81b7d1998"
+  },
+  {
+   "workId": "cts-tlg0627-tlg009",
+   "author": "Corpus hipocrático",
+   "title": "De fracturis",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg009-en-fd61f91d89415f3f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg009-en-fd61f91d89415f3f.json",
+   "sha256": "fd61f91d89415f3f20e157fd90f1f8567d8881c8155323aae5d01bc758128154",
+   "passages": 49,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg009/tlg0627.tlg009.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg009.perseus-eng2",
+   "sourceSha256": "6fe0bd926392f74160e006da9f3f82429834871820e552aafaa829689d95039e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6fe0bd926392f74160e006da9f3f82429834871820e552aafaa829689d95039e.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg009-en-bc20d0e83a0986fb.json",
+   "indexSha256": "bc20d0e83a0986fb425240e5ca67a44512ddafa32a1e21696ec3fd2393738406"
   }
  ],
  "lastDeferred": [
