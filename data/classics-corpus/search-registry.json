@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-18",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1496,
+ "count": 1500,
  "works": 1015,
  "entries": [
   {
@@ -11873,6 +11873,19 @@
    "workId": "cts-tlg0627-tlg010",
    "author": "Corpus hipocrático",
    "title": "De articulis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg010-en-7f80d3feed35ac51.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg010&lang=en&edition=7f80d3feed35ac51",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg010.perseus-eng2",
+   "sha256": "7f80d3feed35ac51846b3aa52ab92904bb271e1a2235ae46938c43ab88a7a83e",
+   "passages": 87
+  },
+  {
+   "workId": "cts-tlg0627-tlg010",
+   "author": "Corpus hipocrático",
+   "title": "De articulis",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg010-grc-e7919f6656b9ac30.json",
@@ -11886,6 +11899,19 @@
    "workId": "cts-tlg0627-tlg011",
    "author": "Corpus hipocrático",
    "title": "Vectiarius",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg011-en-f2b4ba1f7e1bc218.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg011&lang=en&edition=f2b4ba1f7e1bc218",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg011.perseus-eng2",
+   "sha256": "f2b4ba1f7e1bc21809c9166fe8d9906b87e16e4a9969f7e8dd2834f5aaafa289",
+   "passages": 42
+  },
+  {
+   "workId": "cts-tlg0627-tlg011",
+   "author": "Corpus hipocrático",
+   "title": "Vectiarius",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg011-grc-a9a7498960c93ed8.json",
@@ -11894,6 +11920,32 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg011.perseus-grc2",
    "sha256": "a9a7498960c93ed89e27ef355615857de767b0fdfc84dbfccb4557783b433f8b",
    "passages": 85
+  },
+  {
+   "workId": "cts-tlg0627-tlg013",
+   "author": "Corpus hipocrático",
+   "title": "Jusjurandum",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg013-en-7cb27f57ed1a8d0e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg013&lang=en&edition=7cb27f57ed1a8d0e",
+   "sourceDescription": "Traducción humana acreditada: William Henry Samuel Jones; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg013.perseus-eng5",
+   "sha256": "7cb27f57ed1a8d0ea641abecf3567ce4a0cc34da0658c6ac4f43ded9ca84756e",
+   "passages": 2
+  },
+  {
+   "workId": "cts-tlg0627-tlg013",
+   "author": "Corpus hipocrático",
+   "title": "Jusjurandum",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg013-en-e66f28c9f1c5494a.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg013&lang=en&edition=e66f28c9f1c5494a",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg013.perseus-eng4",
+   "sha256": "e66f28c9f1c5494a257208e2571ced3ca4e3ab97b6e41e09b181b6b8cbfabc52",
+   "passages": 1
   },
   {
    "workId": "cts-tlg0627-tlg013",

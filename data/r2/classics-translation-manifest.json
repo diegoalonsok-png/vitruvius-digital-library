@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-18T14:29:04.997404+00:00",
+ "generated": "2026-12-18T20:52:35.374157+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6139,6 +6139,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg009-en-bc20d0e83a0986fb.json",
    "indexSha256": "bc20d0e83a0986fb425240e5ca67a44512ddafa32a1e21696ec3fd2393738406"
+  },
+  {
+   "workId": "cts-tlg0627-tlg010",
+   "author": "Corpus hipocrático",
+   "title": "De articulis",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg010-en-7f80d3feed35ac51.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg010-en-7f80d3feed35ac51.json",
+   "sha256": "7f80d3feed35ac51846b3aa52ab92904bb271e1a2235ae46938c43ab88a7a83e",
+   "passages": 87,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg010/tlg0627.tlg010.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg010.perseus-eng2",
+   "sourceSha256": "e667b69c89ae75b591da55e1e2a7c43eccc3fd0e98195ef1ce13cf37971e8791",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e667b69c89ae75b591da55e1e2a7c43eccc3fd0e98195ef1ce13cf37971e8791.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg010-en-86c24780f66479e4.json",
+   "indexSha256": "86c24780f66479e444a43cfe42f6abef5ba5c2e60cd841409626be3e45d4c37f"
+  },
+  {
+   "workId": "cts-tlg0627-tlg011",
+   "author": "Corpus hipocrático",
+   "title": "Vectiarius",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg011-en-f2b4ba1f7e1bc218.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg011-en-f2b4ba1f7e1bc218.json",
+   "sha256": "f2b4ba1f7e1bc21809c9166fe8d9906b87e16e4a9969f7e8dd2834f5aaafa289",
+   "passages": 42,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg011/tlg0627.tlg011.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg011.perseus-eng2",
+   "sourceSha256": "0349919691ebe795491149c36506b81f437832ce5ba5ebfb0c93313f5adbe3c9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0349919691ebe795491149c36506b81f437832ce5ba5ebfb0c93313f5adbe3c9.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg011-en-dd2b4ebe5596a003.json",
+   "indexSha256": "dd2b4ebe5596a00361c9eacc764d56b79d17fa2266a5ced8545a1829cc0c3c9a"
+  },
+  {
+   "workId": "cts-tlg0627-tlg013",
+   "author": "Corpus hipocrático",
+   "title": "Jusjurandum",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg013-en-e66f28c9f1c5494a.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg013-en-e66f28c9f1c5494a.json",
+   "sha256": "e66f28c9f1c5494a257208e2571ced3ca4e3ab97b6e41e09b181b6b8cbfabc52",
+   "passages": 1,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg013/tlg0627.tlg013.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg013.perseus-eng4",
+   "sourceSha256": "732ae40b25da75c644e4acfc6ee369d8bdea330e13112b3fe0fc5c9c170e9914",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/732ae40b25da75c644e4acfc6ee369d8bdea330e13112b3fe0fc5c9c170e9914.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg013-en-97a5b9ca832ce882.json",
+   "indexSha256": "97a5b9ca832ce882fdd32376138e138649834c5698e5300bb6743b08dd82ce91"
+  },
+  {
+   "workId": "cts-tlg0627-tlg013",
+   "author": "Corpus hipocrático",
+   "title": "Jusjurandum",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg013-en-7cb27f57ed1a8d0e.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg013-en-7cb27f57ed1a8d0e.json",
+   "sha256": "7cb27f57ed1a8d0ea641abecf3567ce4a0cc34da0658c6ac4f43ded9ca84756e",
+   "passages": 2,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg013/tlg0627.tlg013.perseus-eng5.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg013.perseus-eng5",
+   "sourceSha256": "5588dab25a62188ea57d59d22bb87a0b8f67e278fa70dfc8eaaa371c173452c0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/5588dab25a62188ea57d59d22bb87a0b8f67e278fa70dfc8eaaa371c173452c0.xml",
+   "translators": [
+    "William Henry Samuel Jones"
+   ],
+   "publicationYear": 1923,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg013-en-f292c2732f71e893.json",
+   "indexSha256": "f292c2732f71e893da0ab44180981a257e3a560c0069e329bb6748514d967da4"
   }
  ],
  "lastDeferred": [
