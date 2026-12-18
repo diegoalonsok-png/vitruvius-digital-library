@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-17T23:09:18.022482+00:00",
+  "generated": "2026-12-18T07:20:07.137971+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -13928,6 +13928,10 @@
       "declaredRemoteIndexedText": [
         {
           "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg002-en-78a490c857e38890.json"
+        },
+        {
+          "language": "en",
           "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg002-en-cc669adc4a373f57.json"
         },
         {
@@ -13945,6 +13949,10 @@
       "locallyIndexedText": [],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg004-en-0342b3aaffd0c4b7.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg004-grc-ace174ac7555f678.json"
         }
@@ -13958,6 +13966,10 @@
       "catalogue": "github",
       "locallyIndexedText": [],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg003-en-306f9504da7faa6d.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg003-grc-aecba72f5ef285b2.json"
@@ -14000,6 +14012,10 @@
       "catalogue": "github",
       "locallyIndexedText": [],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-en-9f83d5e47845f0e8.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-grc-23c667dfdcda8dd9.json"

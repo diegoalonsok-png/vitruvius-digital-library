@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1488,
+ "count": 1492,
  "works": 1015,
  "entries": [
   {
@@ -11654,6 +11654,19 @@
    "title": "De aere, aquis, locis",
    "language": "en",
    "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg002-en-78a490c857e38890.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg002&lang=en&edition=78a490c857e38890",
+   "sourceDescription": "Traducción humana acreditada: William Henry Samuel Jones; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg002.perseus-eng4",
+   "sha256": "78a490c857e38890e225eca91d8e56c78c679c6fc54ee732e7f57b05f9b7a1ad",
+   "passages": 28
+  },
+  {
+   "workId": "cts-tlg0627-tlg002",
+   "author": "Corpus hipocrático",
+   "title": "De aere, aquis, locis",
+   "language": "en",
+   "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg002-en-cc669adc4a373f57.json",
    "reader": "classics-text-reader.html?work=cts-tlg0627-tlg002&lang=en&edition=cc669adc4a373f57",
    "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
@@ -11678,6 +11691,19 @@
    "workId": "cts-tlg0627-tlg003",
    "author": "Corpus hipocrático",
    "title": "Prognosticon",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg003-en-306f9504da7faa6d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg003&lang=en&edition=306f9504da7faa6d",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg003.perseus-eng2",
+   "sha256": "306f9504da7faa6df87e8bc4122529f0398d6bbe7c8cd082f9ecd17a7d4f518b",
+   "passages": 25
+  },
+  {
+   "workId": "cts-tlg0627-tlg003",
+   "author": "Corpus hipocrático",
+   "title": "Prognosticon",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg003-grc-aecba72f5ef285b2.json",
@@ -11686,6 +11712,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg003.perseus-grc2",
    "sha256": "aecba72f5ef285b2037b395062dadac0e8433acdc5cc61aff42caa363a827c1f",
    "passages": 51
+  },
+  {
+   "workId": "cts-tlg0627-tlg004",
+   "author": "Corpus hipocrático",
+   "title": "De diaeta in morbis acutis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg004-en-0342b3aaffd0c4b7.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg004&lang=en&edition=0342b3aaffd0c4b7",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg004.perseus-eng2",
+   "sha256": "0342b3aaffd0c4b7b9a312715f05d25fc52bac7a8fb947398edbfd20549a5ac0",
+   "passages": 96
   },
   {
    "workId": "cts-tlg0627-tlg004",
@@ -11712,6 +11751,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg005.perseus-grc2",
    "sha256": "9e64f8167f816f60924e578928eef8777541a33a98295eef64c94c2e86312877",
    "passages": 77
+  },
+  {
+   "workId": "cts-tlg0627-tlg006",
+   "author": "Corpus hipocrático",
+   "title": "De morbis popularibus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg006-en-9f83d5e47845f0e8.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg006&lang=en&edition=9f83d5e47845f0e8",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg006.perseus-eng3",
+   "sha256": "9f83d5e47845f0e84d5ef2ad255badfbb02a1f58d644066d3b8c573ea5370be8",
+   "passages": 165
   },
   {
    "workId": "cts-tlg0627-tlg006",
