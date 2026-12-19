@@ -26718,7 +26718,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "grc": "data/classics-corpus/demosthenes-de-corona-grc.json"
+    "grc": "data/classics-corpus/demosthenes-de-corona-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-de-corona-en-c07f7e1a68b2885e.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -26797,6 +26798,14 @@
       "urn:cts:greekLit:tlg0014.tlg018.perseus-grc2"
      ],
      "sha256": "25758d90038d204aa85d24eff1a2e90034de7726d6eb77d93ee0b60293455a50"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-de-corona-en-c07f7e1a68b2885e.json",
+     "label": "Traducción humana: Charles Anthony Vince, James Herbert Vince",
+     "reader": "classics-text-reader.html?work=demosthenes-de-corona&lang=en&edition=c07f7e1a68b2885e",
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg018.perseus-eng2",
+     "sha256": "c07f7e1a68b2885e12dc325428d10c339d5893d5b89dd7bb697395ee88e61ab7"
     }
    ],
    "indexedEdition": {
@@ -26832,7 +26841,23 @@
     "characters": 142006,
     "bytes": 340663,
     "url": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-de-corona-grc-25758d90038d204a.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Charles Anthony Vince",
+      "James Herbert Vince"
+     ],
+     "publicationYear": 1926,
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg018.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-de-corona-en-c07f7e1a68b2885e.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/demosthenes-de-corona-en-cb491a66410c881a.json"
+    }
+   ]
   },
   {
    "id": "demosthenes-philippicae",
@@ -26884,7 +26909,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "grc": "data/classics-corpus/demosthenes-philippicae-grc.json"
+    "grc": "data/classics-corpus/demosthenes-philippicae-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-philippicae-en-2f83b4bd64d67248.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -26965,6 +26991,14 @@
       "urn:cts:greekLit:tlg0014.tlg010.perseus-grc2"
      ],
      "sha256": "ad6432832c69087c3e06a5c96adb5cf042f07cd1c50c1b56487280a40c40e963"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-philippicae-en-2f83b4bd64d67248.json",
+     "label": "Traducción humana: James Herbert Vince",
+     "reader": "classics-text-reader.html?work=demosthenes-philippicae&lang=en&edition=2f83b4bd64d67248",
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg004.perseus-eng2",
+     "sha256": "2f83b4bd64d672482bd9591a951d35f274052c1b54af16ff4da1db5e9daf2594"
     }
    ],
    "indexedEdition": {
@@ -27071,7 +27105,22 @@
     "characters": 88297,
     "bytes": 216303,
     "url": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-philippicae-grc-ad6432832c69087c.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "James Herbert Vince"
+     ],
+     "publicationYear": 1930,
+     "sourceUrn": "urn:cts:greekLit:tlg0014.tlg004.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-philippicae-en-2f83b4bd64d67248.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/demosthenes-philippicae-en-6e92b23c58ef4b10.json"
+    }
+   ]
   },
   {
    "id": "pindar-olympian",
@@ -83443,7 +83492,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-grc-648f7c680a2436c3.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-grc-648f7c680a2436c3.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-en-081ae43d96d6fa8d.json"
    },
    "localVersions": [
     {
@@ -83455,6 +83505,14 @@
       "urn:cts:greekLit:tlg0627.tlg046.perseus-grc2"
      ],
      "sha256": "648f7c680a2436c31944235f9dec36abf0ee10c6d977fa542143424de03f3c44"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-en-081ae43d96d6fa8d.json",
+     "label": "Traducción humana: William Henry Samuel Jones",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg046&lang=en&edition=081ae43d96d6fa8d",
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg046.perseus-eng2",
+     "sha256": "081ae43d96d6fa8d0fc750d3f34f165c23b3d22b24ab30b048f5c9c1980eaea6"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -83491,7 +83549,22 @@
     "characters": 7953,
     "bytes": 26046,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-grc-648f7c680a2436c3.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "William Henry Samuel Jones"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg046.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-en-081ae43d96d6fa8d.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg046-en-3eeb28cd06bd0f44.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0627-tlg050",
@@ -95716,7 +95789,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-grc-c46ab15a9a0792d1.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-grc-c46ab15a9a0792d1.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-en-f485464f3b53b0c6.json"
    },
    "localVersions": [
     {
@@ -95728,6 +95802,14 @@
       "urn:cts:greekLit:tlg0627.tlg051.perseus-grc2"
      ],
      "sha256": "c46ab15a9a0792d1026ebf1aff5ca354e2017ecbb912436d6feafbd2960a6c9c"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-en-f485464f3b53b0c6.json",
+     "label": "Traducción humana: William Henry Samuel Jones",
+     "reader": "classics-text-reader.html?work=cts-tlg0627-tlg051&lang=en&edition=f485464f3b53b0c6",
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg051.perseus-eng2",
+     "sha256": "f485464f3b53b0c61acb2c0c6b3c298782df924437241d53d5452a57b9f2729c"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -95764,7 +95846,22 @@
     "characters": 9204,
     "bytes": 22167,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-grc-c46ab15a9a0792d1.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "William Henry Samuel Jones"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg051.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-en-f485464f3b53b0c6.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg051-en-83a6a1d8f2da76bf.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0627-tlg053",

@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-19",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1504,
+ "count": 1508,
  "works": 1015,
  "entries": [
   {
@@ -12419,6 +12419,19 @@
    "workId": "cts-tlg0627-tlg046",
    "author": "Corpus hipocrático",
    "title": "De alimento",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-en-081ae43d96d6fa8d.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg046&lang=en&edition=081ae43d96d6fa8d",
+   "sourceDescription": "Traducción humana acreditada: William Henry Samuel Jones; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg046.perseus-eng2",
+   "sha256": "081ae43d96d6fa8d0fc750d3f34f165c23b3d22b24ab30b048f5c9c1980eaea6",
+   "passages": 55
+  },
+  {
+   "workId": "cts-tlg0627-tlg046",
+   "author": "Corpus hipocrático",
+   "title": "De alimento",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-grc-648f7c680a2436c3.json",
@@ -12479,6 +12492,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg050.1st1K-grc1",
    "sha256": "8523923ec3e970c8b19142b1e6123b849ccaba088bd5ac27c42e87f2c74a7a3b",
    "passages": 19
+  },
+  {
+   "workId": "cts-tlg0627-tlg051",
+   "author": "Corpus hipocrático",
+   "title": "Praeceptiones",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-en-f485464f3b53b0c6.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg051&lang=en&edition=f485464f3b53b0c6",
+   "sourceDescription": "Traducción humana acreditada: William Henry Samuel Jones; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg051.perseus-eng2",
+   "sha256": "f485464f3b53b0c61acb2c0c6b3c298782df924437241d53d5452a57b9f2729c",
+   "passages": 14
   },
   {
    "workId": "cts-tlg0627-tlg051",
@@ -13458,6 +13484,19 @@
    "workId": "demosthenes-de-corona",
    "author": "Demóstenes",
    "title": "Περὶ τοῦ στεφάνου",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-de-corona-en-c07f7e1a68b2885e.json",
+   "reader": "classics-text-reader.html?work=demosthenes-de-corona&lang=en&edition=c07f7e1a68b2885e",
+   "sourceDescription": "Traducción humana acreditada: Charles Anthony Vince, James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg018.perseus-eng2",
+   "sha256": "c07f7e1a68b2885e12dc325428d10c339d5893d5b89dd7bb697395ee88e61ab7",
+   "passages": 380
+  },
+  {
+   "workId": "demosthenes-de-corona",
+   "author": "Demóstenes",
+   "title": "Περὶ τοῦ στεφάνου",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/demosthenes-de-corona-grc.json",
@@ -13496,6 +13535,19 @@
    "path": "data/classics-corpus/demosthenes-first-olynthiac-grc.json",
    "reader": "classics-text-reader.html?work=demosthenes-first-olynthiac&lang=grc",
    "sourceDescription": "Texto griego editado por S. H. Butcher, 1903; Perseus Digital Library TEI; 28 secciones documentadas y coincidentes entre ambas ediciones"
+  },
+  {
+   "workId": "demosthenes-philippicae",
+   "author": "Demóstenes",
+   "title": "Φιλιππικοί",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/demosthenes-philippicae-en-2f83b4bd64d67248.json",
+   "reader": "classics-text-reader.html?work=demosthenes-philippicae&lang=en&edition=2f83b4bd64d67248",
+   "sourceDescription": "Traducción humana acreditada: James Herbert Vince; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0014.tlg004.perseus-eng2",
+   "sha256": "2f83b4bd64d672482bd9591a951d35f274052c1b54af16ff4da1db5e9daf2594",
+   "passages": 53
   },
   {
    "workId": "demosthenes-philippicae",

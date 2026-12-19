@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1343,
+    "indexedTextVersions": 1347,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -3740,6 +3740,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/demosthenes-de-corona-en.json",
         "data/classics-corpus/demosthenes-de-corona-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/demosthenes-de-corona-en-c07f7e1a68b2885e.json",
         "https://libros.vitruvius-digital-library.org/corpus/demosthenes-de-corona-grc-25758d90038d204a.json"
       ],
       "localPDF": null,
@@ -3759,10 +3760,12 @@
       "dating": "siglo IV a. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/demosthenes-philippicae-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/demosthenes-philippicae-en-2f83b4bd64d67248.json",
         "https://libros.vitruvius-digital-library.org/corpus/demosthenes-philippicae-grc-ad6432832c69087c.json"
       ],
       "localPDF": null,
@@ -13976,9 +13979,11 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-en-081ae43d96d6fa8d.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg046-grc-648f7c680a2436c3.json"
       ],
       "manuscriptRecords": 0,
@@ -16156,9 +16161,11 @@
       "originalLanguage": "grc",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-en-f485464f3b53b0c6.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg051-grc-c46ab15a9a0792d1.json"
       ],
       "manuscriptRecords": 0,
