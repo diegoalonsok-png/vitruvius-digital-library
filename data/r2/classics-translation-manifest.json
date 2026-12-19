@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-19T07:03:48.974658+00:00",
+ "generated": "2026-12-19T13:39:44.393083+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6416,6 +6416,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/demosthenes-philippicae-en-6e92b23c58ef4b10.json",
    "indexSha256": "6e92b23c58ef4b10d6ba8f786e10a0a586c1e332ac3a829207bdaa52255b9538"
+  },
+  {
+   "workId": "epictetus-enchiridion",
+   "author": "Epicteto (transmitido por Arriano)",
+   "title": "Ἐγχειρίδιον · Enchiridion",
+   "language": "en",
+   "filename": "epictetus-enchiridion-en-b5b6398cfba9c9ca.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-b5b6398cfba9c9ca.json",
+   "sha256": "b5b6398cfba9c9cae43703baf7ab2a60cf9c39c02af7d6692d3ce01eef6be67e",
+   "passages": 67,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng3",
+   "sourceSha256": "bb8befcde4dab99b2326c3d4d5510bb3bd3391cfbd1d595023e1eb9b656b0fe4",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/bb8befcde4dab99b2326c3d4d5510bb3bd3391cfbd1d595023e1eb9b656b0fe4.xml",
+   "translators": [
+    "George Long"
+   ],
+   "publicationYear": 1890,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/epictetus-enchiridion-en-97dccbddb93c3c7f.json",
+   "indexSha256": "97dccbddb93c3c7f7e85281b11eed957a3dd67b613aa3cdacd5ffc701a7b4641"
+  },
+  {
+   "workId": "epictetus-enchiridion",
+   "author": "Epicteto (transmitido por Arriano)",
+   "title": "Ἐγχειρίδιον · Enchiridion",
+   "language": "en",
+   "filename": "epictetus-enchiridion-en-5748401093d6a7c0.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-5748401093d6a7c0.json",
+   "sha256": "5748401093d6a7c0eb409d056cfa2622a5b99fcd8bd54cc581ac24d4222d60f8",
+   "passages": 70,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng4",
+   "sourceSha256": "8e100b32130bbd3053a0ad5264fc01152859621aaa3e62b30a792d108c071aa2",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8e100b32130bbd3053a0ad5264fc01152859621aaa3e62b30a792d108c071aa2.xml",
+   "translators": [
+    "Thomas Wentworth Higginson"
+   ],
+   "publicationYear": 1890,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/epictetus-enchiridion-en-aaaf004c0aea96cd.json",
+   "indexSha256": "aaaf004c0aea96cdbd898da14a41964d9763b6e0bfeb3f8b10425184f92eaa20"
+  },
+  {
+   "workId": "euclid-elementa",
+   "author": "Euclides",
+   "title": "Στοιχεῖα · Elementa",
+   "language": "en",
+   "filename": "euclid-elementa-en-b5aa4e2774f6f159.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-en-b5aa4e2774f6f159.json",
+   "sha256": "b5aa4e2774f6f159db30e3999b252e83631239d12524b20bcff6d4e474f41dea",
+   "passages": 6775,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg1799/tlg001/tlg1799.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg1799.tlg001.perseus-eng2",
+   "sourceSha256": "78e9fabcb038807c66e744e9abf12e4d74485289cdaa6dcfc12152ad32136029",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/78e9fabcb038807c66e744e9abf12e4d74485289cdaa6dcfc12152ad32136029.xml",
+   "translators": [
+    "Thomas Little Heath"
+   ],
+   "publicationYear": 1908,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euclid-elementa-en-564324d965d22cb6.json",
+   "indexSha256": "564324d965d22cb6f522c0086b5dd00cbd03f3cdfd50915ed6d96fa498140009"
+  },
+  {
+   "workId": "euripides-alcestis",
+   "author": "Eurípides",
+   "title": "Ἄλκηστις",
+   "language": "en",
+   "filename": "euripides-alcestis-en-f2dfa573abd0c878.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-alcestis-en-f2dfa573abd0c878.json",
+   "sha256": "f2dfa573abd0c878895be6914b47215d88d37216295f750cec53f551d5ce9789",
+   "passages": 331,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg002/tlg0006.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg002.perseus-eng2",
+   "sourceSha256": "445e15f48ae1affa9a4cff952aaf63d42f466b0c81b3117db88e204d471c9f9d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/445e15f48ae1affa9a4cff952aaf63d42f466b0c81b3117db88e204d471c9f9d.xml",
+   "translators": [
+    "Edward P. Coleridge"
+   ],
+   "publicationYear": 1906,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-alcestis-en-a8a8be17475b6fe1.json",
+   "indexSha256": "a8a8be17475b6fe118ea7e1badd66dcf3a8d15f86b8cb16d98ae6e7256248812"
   }
  ],
  "lastDeferred": [
@@ -8369,6 +8461,14 @@
   },
   {
    "workId": "cts-tlg9004-tlg001",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "euclid-optica",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "euclid-phaenomena",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],

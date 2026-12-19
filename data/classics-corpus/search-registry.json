@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-19",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1508,
+ "count": 1512,
  "works": 1015,
  "entries": [
   {
@@ -13686,6 +13686,32 @@
    "workId": "epictetus-enchiridion",
    "author": "Epicteto (transmitido por Arriano)",
    "title": "Ἐγχειρίδιον · Enchiridion",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-5748401093d6a7c0.json",
+   "reader": "classics-text-reader.html?work=epictetus-enchiridion&lang=en&edition=5748401093d6a7c0",
+   "sourceDescription": "Traducción humana acreditada: Thomas Wentworth Higginson; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng4",
+   "sha256": "5748401093d6a7c0eb409d056cfa2622a5b99fcd8bd54cc581ac24d4222d60f8",
+   "passages": 70
+  },
+  {
+   "workId": "epictetus-enchiridion",
+   "author": "Epicteto (transmitido por Arriano)",
+   "title": "Ἐγχειρίδιον · Enchiridion",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-b5b6398cfba9c9ca.json",
+   "reader": "classics-text-reader.html?work=epictetus-enchiridion&lang=en&edition=b5b6398cfba9c9ca",
+   "sourceDescription": "Traducción humana acreditada: George Long; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng3",
+   "sha256": "b5b6398cfba9c9cae43703baf7ab2a60cf9c39c02af7d6692d3ce01eef6be67e",
+   "passages": 67
+  },
+  {
+   "workId": "epictetus-enchiridion",
+   "author": "Epicteto (transmitido por Arriano)",
+   "title": "Ἐγχειρίδιον · Enchiridion",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/epictetus-enchiridion-grc.json",
@@ -13728,6 +13754,19 @@
    "sourceDescription": "Perseus/First1KGreek TEI · edición atribuida en el archivo · sin cotejo ni alineación automática",
    "sha256": "00c95e79f0ef75b1a4c2678e91906906844985a83d4d764f0c0364661ba83cbb",
    "passages": 717
+  },
+  {
+   "workId": "euclid-elementa",
+   "author": "Euclides",
+   "title": "Στοιχεῖα · Elementa",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-en-b5aa4e2774f6f159.json",
+   "reader": "classics-text-reader.html?work=euclid-elementa&lang=en&edition=b5aa4e2774f6f159",
+   "sourceDescription": "Traducción humana acreditada: Thomas Little Heath; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg1799.tlg001.perseus-eng2",
+   "sha256": "b5aa4e2774f6f159db30e3999b252e83631239d12524b20bcff6d4e474f41dea",
+   "passages": 6775
   },
   {
    "workId": "euclid-elementa",
@@ -13785,6 +13824,19 @@
    "path": "data/classics-corpus/euripides-alcestis-en.json",
    "reader": "classics-text-reader.html?work=euripides-alcestis&lang=en",
    "sourceDescription": "Traducción histórica de Edward P. Coleridge (1906); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "euripides-alcestis",
+   "author": "Eurípides",
+   "title": "Ἄλκηστις",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-alcestis-en-f2dfa573abd0c878.json",
+   "reader": "classics-text-reader.html?work=euripides-alcestis&lang=en&edition=f2dfa573abd0c878",
+   "sourceDescription": "Traducción humana acreditada: Edward P. Coleridge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg002.perseus-eng2",
+   "sha256": "f2dfa573abd0c878895be6914b47215d88d37216295f750cec53f551d5ce9789",
+   "passages": 331
   },
   {
    "workId": "euripides-alcestis",

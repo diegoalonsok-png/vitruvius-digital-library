@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1347,
+    "indexedTextVersions": 1351,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -3100,6 +3100,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/euripides-alcestis-en.json",
         "data/classics-corpus/euripides-alcestis-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/euripides-alcestis-en-f2dfa573abd0c878.json",
         "https://libros.vitruvius-digital-library.org/corpus/euripides-alcestis-grc-74e01fcd5ff7102c.json"
       ],
       "localPDF": null,
@@ -4551,6 +4552,8 @@
       "indexedTextFiles": [
         "data/classics-corpus/epictetus-enchiridion-en.json",
         "data/classics-corpus/epictetus-enchiridion-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-5748401093d6a7c0.json",
+        "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-b5b6398cfba9c9ca.json",
         "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-grc-d5199dc818462d3e.json"
       ],
       "localPDF": "documents/classics/epictetus-theophrastus-greek-1870.pdf",
@@ -4826,10 +4829,12 @@
       "dating": "c. 300 a. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/euclid-elementa-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-en-b5aa4e2774f6f159.json",
         "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-grc-de76536de07cc463.json"
       ],
       "localPDF": null,

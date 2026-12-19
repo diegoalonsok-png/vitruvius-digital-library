@@ -21934,6 +21934,14 @@
       "urn:cts:greekLit:tlg0006.tlg002.perseus-grc2"
      ],
      "sha256": "74e01fcd5ff7102cb6e655d3b6554aeb7f614dcdccfa99d1512252fe53e307e3"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-alcestis-en-f2dfa573abd0c878.json",
+     "label": "Traducción humana: Edward P. Coleridge",
+     "reader": "classics-text-reader.html?work=euripides-alcestis&lang=en&edition=f2dfa573abd0c878",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg002.perseus-eng2",
+     "sha256": "f2dfa573abd0c878895be6914b47215d88d37216295f750cec53f551d5ce9789"
     }
    ],
    "indexationAudit": {
@@ -22036,7 +22044,22 @@
     "characters": 42280,
     "bytes": 136081,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-alcestis-grc-74e01fcd5ff7102c.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward P. Coleridge"
+     ],
+     "publicationYear": 1906,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-alcestis-en-f2dfa573abd0c878.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-alcestis-en-a8a8be17475b6fe1.json"
+    }
+   ]
   },
   {
    "id": "euripides-electra",
@@ -32295,6 +32318,22 @@
       "urn:cts:greekLit:tlg0557.tlg002.perseus-grc2"
      ],
      "sha256": "d5199dc818462d3e80b06ad20c197888060d4a86c9133da6303d2adc7321c7a8"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-b5b6398cfba9c9ca.json",
+     "label": "Traducción humana: George Long",
+     "reader": "classics-text-reader.html?work=epictetus-enchiridion&lang=en&edition=b5b6398cfba9c9ca",
+     "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng3",
+     "sha256": "b5b6398cfba9c9cae43703baf7ab2a60cf9c39c02af7d6692d3ce01eef6be67e"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-5748401093d6a7c0.json",
+     "label": "Traducción humana: Thomas Wentworth Higginson",
+     "reader": "classics-text-reader.html?work=epictetus-enchiridion&lang=en&edition=5748401093d6a7c0",
+     "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng4",
+     "sha256": "5748401093d6a7c0eb409d056cfa2622a5b99fcd8bd54cc581ac24d4222d60f8"
     }
    ],
    "indexedEdition": {
@@ -32330,7 +32369,35 @@
     "characters": 30379,
     "bytes": 78204,
     "url": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-grc-d5199dc818462d3e.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "George Long"
+     ],
+     "publicationYear": 1890,
+     "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-b5b6398cfba9c9ca.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/epictetus-enchiridion-en-97dccbddb93c3c7f.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Thomas Wentworth Higginson"
+     ],
+     "publicationYear": 1890,
+     "sourceUrn": "urn:cts:greekLit:tlg0557.tlg002.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/epictetus-enchiridion-en-5748401093d6a7c0.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/epictetus-enchiridion-en-aaaf004c0aea96cd.json"
+    }
+   ]
   },
   {
    "id": "cebes-tabula",
@@ -33729,7 +33796,8 @@
    "localReader": null,
    "addedBy": "ampliación 2026-11-05 · tratados técnicos y científicos",
    "corpusFiles": {
-    "grc": "data/classics-corpus/euclid-elementa-grc.json"
+    "grc": "data/classics-corpus/euclid-elementa-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-en-b5aa4e2774f6f159.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "fuente-externa-identificada",
@@ -33799,6 +33867,14 @@
       "urn:cts:greekLit:tlg1799.tlg001.perseus-grc2"
      ],
      "sha256": "de76536de07cc4636b54431f3954e4d9dcd27b8a21c1e7484c7e5c773adc4c18"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-en-b5aa4e2774f6f159.json",
+     "label": "Traducción humana: Thomas Little Heath",
+     "reader": "classics-text-reader.html?work=euclid-elementa&lang=en&edition=b5aa4e2774f6f159",
+     "sourceUrn": "urn:cts:greekLit:tlg1799.tlg001.perseus-eng2",
+     "sha256": "b5aa4e2774f6f159db30e3999b252e83631239d12524b20bcff6d4e474f41dea"
     }
    ],
    "indexedEdition": {
@@ -33836,7 +33912,22 @@
     "characters": 744659,
     "bytes": 1831217,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-grc-de76536de07cc463.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Thomas Little Heath"
+     ],
+     "publicationYear": 1908,
+     "sourceUrn": "urn:cts:greekLit:tlg1799.tlg001.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euclid-elementa-en-b5aa4e2774f6f159.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euclid-elementa-en-564324d965d22cb6.json"
+    }
+   ]
   },
   {
    "id": "euclid-optica",
