@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1500,
+ "count": 1504,
  "works": 1015,
  "entries": [
   {
@@ -12146,6 +12146,19 @@
    "workId": "cts-tlg0627-tlg027",
    "author": "Corpus hipocrático",
    "title": "De morbo sacro",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg027-en-5b1f92aaa32748d7.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg027&lang=en&edition=5b1f92aaa32748d7",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg027.perseus-eng2",
+   "sha256": "5b1f92aaa32748d73d306d7b565d467069740afa62afa3946ad550dccbde1fdd",
+   "passages": 21
+  },
+  {
+   "workId": "cts-tlg0627-tlg027",
+   "author": "Corpus hipocrático",
+   "title": "De morbo sacro",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg027-grc-c9e8227213941efa.json",
@@ -12154,6 +12167,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg027.perseus-grc2",
    "sha256": "c9e8227213941efa0a0cf0b0fb864859ee8aab8b5ee9a6b51887a44a75a1b225",
    "passages": 37
+  },
+  {
+   "workId": "cts-tlg0627-tlg028",
+   "author": "Corpus hipocrático",
+   "title": "De ulceribus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg028-en-0129915bc4de8a95.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg028&lang=en&edition=0129915bc4de8a95",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg028.perseus-eng2",
+   "sha256": "0129915bc4de8a9594e1f85f9b102a324be386706ca3f06f63773885694b46f1",
+   "passages": 31
   },
   {
    "workId": "cts-tlg0627-tlg028",
@@ -12172,6 +12198,19 @@
    "workId": "cts-tlg0627-tlg029",
    "author": "Corpus hipocrático",
    "title": "De haemorrhoidibus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg029-en-78e33d6ff3f6fb27.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg029&lang=en&edition=78e33d6ff3f6fb27",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg029.perseus-eng2",
+   "sha256": "78e33d6ff3f6fb277ed3e6d77af605bbe1e62d93f34a1f8e06a5cb56d13f9330",
+   "passages": 10
+  },
+  {
+   "workId": "cts-tlg0627-tlg029",
+   "author": "Corpus hipocrático",
+   "title": "De haemorrhoidibus",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg029-grc-b7f39a0a32dde4f7.json",
@@ -12180,6 +12219,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0627.tlg029.perseus-grc2",
    "sha256": "b7f39a0a32dde4f71f617ac20dd816e5bf54f6b9a01cdb10a247de9ae8a44548",
    "passages": 19
+  },
+  {
+   "workId": "cts-tlg0627-tlg030",
+   "author": "Corpus hipocrático",
+   "title": "De fistulis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg030-en-80178e05da3b236e.json",
+   "reader": "classics-text-reader.html?work=cts-tlg0627-tlg030&lang=en&edition=80178e05da3b236e",
+   "sourceDescription": "Traducción humana acreditada: Francis Adams; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg030.perseus-eng2",
+   "sha256": "80178e05da3b236e80e2db6ef6956683b7ce0bb855ab96ad860953e8580fd2ca",
+   "passages": 14
   },
   {
    "workId": "cts-tlg0627-tlg030",

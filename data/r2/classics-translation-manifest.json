@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-18T20:52:35.374157+00:00",
+ "generated": "2026-12-19T01:46:06.526068+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6231,6 +6231,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg013-en-f292c2732f71e893.json",
    "indexSha256": "f292c2732f71e893da0ab44180981a257e3a560c0069e329bb6748514d967da4"
+  },
+  {
+   "workId": "cts-tlg0627-tlg027",
+   "author": "Corpus hipocrático",
+   "title": "De morbo sacro",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg027-en-5b1f92aaa32748d7.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg027-en-5b1f92aaa32748d7.json",
+   "sha256": "5b1f92aaa32748d73d306d7b565d467069740afa62afa3946ad550dccbde1fdd",
+   "passages": 21,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg027/tlg0627.tlg027.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg027.perseus-eng2",
+   "sourceSha256": "d44050b159c01bf4bbb50c78726339326f1c273acd5673342ec2f6d14f42c129",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/d44050b159c01bf4bbb50c78726339326f1c273acd5673342ec2f6d14f42c129.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg027-en-0ec1b4b1ad2cff0a.json",
+   "indexSha256": "0ec1b4b1ad2cff0a9e92842b90c6ed67bacd3e227f5d14b2350e32de9a175ea6"
+  },
+  {
+   "workId": "cts-tlg0627-tlg028",
+   "author": "Corpus hipocrático",
+   "title": "De ulceribus",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg028-en-0129915bc4de8a95.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg028-en-0129915bc4de8a95.json",
+   "sha256": "0129915bc4de8a9594e1f85f9b102a324be386706ca3f06f63773885694b46f1",
+   "passages": 31,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg028/tlg0627.tlg028.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg028.perseus-eng2",
+   "sourceSha256": "c9360c68570bf23ecf6f5d9ea75929952cf90d5f1bfd182a7b6dc63de308531d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c9360c68570bf23ecf6f5d9ea75929952cf90d5f1bfd182a7b6dc63de308531d.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg028-en-56613f4df07fd6b7.json",
+   "indexSha256": "56613f4df07fd6b7489c7e1eb4fb4e1bdaf1895449841d6f9108ec6a50d457ad"
+  },
+  {
+   "workId": "cts-tlg0627-tlg029",
+   "author": "Corpus hipocrático",
+   "title": "De haemorrhoidibus",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg029-en-78e33d6ff3f6fb27.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg029-en-78e33d6ff3f6fb27.json",
+   "sha256": "78e33d6ff3f6fb277ed3e6d77af605bbe1e62d93f34a1f8e06a5cb56d13f9330",
+   "passages": 10,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg029/tlg0627.tlg029.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg029.perseus-eng2",
+   "sourceSha256": "b07cf9f7497f1722760b30c06c4d116d01c03d1dc650ddaf36289f046d914645",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b07cf9f7497f1722760b30c06c4d116d01c03d1dc650ddaf36289f046d914645.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg029-en-914348e813d0fdff.json",
+   "indexSha256": "914348e813d0fdff0e4d59e01153c42a48450fba5f570bcb65050c3c47e5c920"
+  },
+  {
+   "workId": "cts-tlg0627-tlg030",
+   "author": "Corpus hipocrático",
+   "title": "De fistulis",
+   "language": "en",
+   "filename": "cts-tlg0627-tlg030-en-80178e05da3b236e.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/cts-tlg0627-tlg030-en-80178e05da3b236e.json",
+   "sha256": "80178e05da3b236e80e2db6ef6956683b7ce0bb855ab96ad860953e8580fd2ca",
+   "passages": 14,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg030/tlg0627.tlg030.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg030.perseus-eng2",
+   "sourceSha256": "6a15e1c1a3f594b712e231661f171c8763da5d4ef03e8e7a937f358201ec9062",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6a15e1c1a3f594b712e231661f171c8763da5d4ef03e8e7a937f358201ec9062.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-tlg0627-tlg030-en-481a8955fa7877fd.json",
+   "indexSha256": "481a8955fa7877fd0b096685309f7efd8addc331d4576ea8f18cc8763d7dd486"
   }
  ],
  "lastDeferred": [
@@ -7772,6 +7864,62 @@
   },
   {
    "workId": "cts-tlg0627-tlg005",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg014",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg015",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg016",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg017",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg018",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg019",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg020",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg021",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg022",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg023",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg024a",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg024b",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg025",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "cts-tlg0627-tlg026",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],
