@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-19",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1512,
+ "count": 1516,
  "works": 1015,
  "entries": [
   {
@@ -13895,6 +13895,19 @@
    "workId": "euripides-bacchae",
    "author": "Eurípides",
    "title": "Βάκχαι",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-bacchae-en-4d002b094b7b85b0.json",
+   "reader": "classics-text-reader.html?work=euripides-bacchae&lang=en&edition=4d002b094b7b85b0",
+   "sourceDescription": "Traducción humana acreditada: T. A. Buckley; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg017.perseus-eng2",
+   "sha256": "4d002b094b7b85b0083385581e4099682fb74d9baa91c83cc219fc78a6112b92",
+   "passages": 335
+  },
+  {
+   "workId": "euripides-bacchae",
+   "author": "Eurípides",
+   "title": "Βάκχαι",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/euripides-bacchae-grc.json",
@@ -13948,6 +13961,19 @@
    "workId": "euripides-electra",
    "author": "Eurípides",
    "title": "Ἠλέκτρα",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-electra-en-8aa83acbae29f367.json",
+   "reader": "classics-text-reader.html?work=euripides-electra&lang=en&edition=8aa83acbae29f367",
+   "sourceDescription": "Traducción humana acreditada: Edward P. Coleridge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg012.perseus-eng2",
+   "sha256": "8aa83acbae29f367fd6fadeae16661bd2b571991906f44d9cd5adcabdcefb55f",
+   "passages": 375
+  },
+  {
+   "workId": "euripides-electra",
+   "author": "Eurípides",
+   "title": "Ἠλέκτρα",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/euripides-electra-grc.json",
@@ -13976,6 +14002,19 @@
    "path": "data/classics-corpus/euripides-hecuba-en.json",
    "reader": "classics-text-reader.html?work=euripides-hecuba&lang=en",
    "sourceDescription": "Traducción histórica de Edward P. Coleridge (1891); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "euripides-hecuba",
+   "author": "Eurípides",
+   "title": "Ἑκάβη",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-hecuba-en-28164bbe942f6bed.json",
+   "reader": "classics-text-reader.html?work=euripides-hecuba&lang=en&edition=28164bbe942f6bed",
+   "sourceDescription": "Traducción humana acreditada: Edward P. Coleridge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg007.perseus-eng2",
+   "sha256": "28164bbe942f6bedf4811dcd0efdc54d6384474056e450e2b53442a02d56d9b3",
+   "passages": 273
   },
   {
    "workId": "euripides-hecuba",
@@ -14069,6 +14108,19 @@
    "path": "data/classics-corpus/euripides-hippolytus-en.json",
    "reader": "classics-text-reader.html?work=euripides-hippolytus&lang=en",
    "sourceDescription": "Traducción histórica de Edward P. Coleridge (1906); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "euripides-hippolytus",
+   "author": "Eurípides",
+   "title": "Ἱππόλυτος",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-hippolytus-en-af1d11da5b4ff726.json",
+   "reader": "classics-text-reader.html?work=euripides-hippolytus&lang=en&edition=af1d11da5b4ff726",
+   "sourceDescription": "Traducción humana acreditada: Edward P. Coleridge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg005.perseus-eng2",
+   "sha256": "af1d11da5b4ff726f725a2ecfb5163f0bfdc20c7d5425086dfd835d37afc2414",
+   "passages": 301
   },
   {
    "workId": "euripides-hippolytus",

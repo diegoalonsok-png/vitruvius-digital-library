@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-19T13:39:44.393083+00:00",
+ "generated": "2026-12-19T17:58:48.178215+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6508,6 +6508,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-alcestis-en-a8a8be17475b6fe1.json",
    "indexSha256": "a8a8be17475b6fe118ea7e1badd66dcf3a8d15f86b8cb16d98ae6e7256248812"
+  },
+  {
+   "workId": "euripides-bacchae",
+   "author": "Eurípides",
+   "title": "Βάκχαι",
+   "language": "en",
+   "filename": "euripides-bacchae-en-4d002b094b7b85b0.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-bacchae-en-4d002b094b7b85b0.json",
+   "sha256": "4d002b094b7b85b0083385581e4099682fb74d9baa91c83cc219fc78a6112b92",
+   "passages": 335,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg017/tlg0006.tlg017.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg017.perseus-eng2",
+   "sourceSha256": "6fb69d8ede28267df2e4c2774f59b05f2fd0a028edde922399db466cdb5b549f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6fb69d8ede28267df2e4c2774f59b05f2fd0a028edde922399db466cdb5b549f.xml",
+   "translators": [
+    "T. A. Buckley"
+   ],
+   "publicationYear": 1850,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-bacchae-en-76547d2966bccb5e.json",
+   "indexSha256": "76547d2966bccb5e237d8b735885ee7c8e0f5e3fe89353542aa742d7a1d0c06c"
+  },
+  {
+   "workId": "euripides-electra",
+   "author": "Eurípides",
+   "title": "Ἠλέκτρα",
+   "language": "en",
+   "filename": "euripides-electra-en-8aa83acbae29f367.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-electra-en-8aa83acbae29f367.json",
+   "sha256": "8aa83acbae29f367fd6fadeae16661bd2b571991906f44d9cd5adcabdcefb55f",
+   "passages": 375,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg012/tlg0006.tlg012.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg012.perseus-eng2",
+   "sourceSha256": "046aacbbef731d9e9b57ee2a4678e41ab61837787894043a73aa13d94e48e5a0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/046aacbbef731d9e9b57ee2a4678e41ab61837787894043a73aa13d94e48e5a0.xml",
+   "translators": [
+    "Edward P. Coleridge"
+   ],
+   "publicationYear": 1891,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-electra-en-e3b3f0e9aeba5691.json",
+   "indexSha256": "e3b3f0e9aeba569154d9e27728c3d192bfbb4e5528e98c4868da322cfbfe962f"
+  },
+  {
+   "workId": "euripides-hecuba",
+   "author": "Eurípides",
+   "title": "Ἑκάβη",
+   "language": "en",
+   "filename": "euripides-hecuba-en-28164bbe942f6bed.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hecuba-en-28164bbe942f6bed.json",
+   "sha256": "28164bbe942f6bedf4811dcd0efdc54d6384474056e450e2b53442a02d56d9b3",
+   "passages": 273,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg007/tlg0006.tlg007.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg007.perseus-eng2",
+   "sourceSha256": "0160c5078fe8bc8e340277515e24b32cf918ef06bb41b9c0bec13cb2060c15d5",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0160c5078fe8bc8e340277515e24b32cf918ef06bb41b9c0bec13cb2060c15d5.xml",
+   "translators": [
+    "Edward P. Coleridge"
+   ],
+   "publicationYear": 1891,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-hecuba-en-d29b9fd7d4744189.json",
+   "indexSha256": "d29b9fd7d4744189e6213106903bd6d7e806a1164c4189f7ac0390c318542e1c"
+  },
+  {
+   "workId": "euripides-hippolytus",
+   "author": "Eurípides",
+   "title": "Ἱππόλυτος",
+   "language": "en",
+   "filename": "euripides-hippolytus-en-af1d11da5b4ff726.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hippolytus-en-af1d11da5b4ff726.json",
+   "sha256": "af1d11da5b4ff726f725a2ecfb5163f0bfdc20c7d5425086dfd835d37afc2414",
+   "passages": 301,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg005/tlg0006.tlg005.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg005.perseus-eng2",
+   "sourceSha256": "f0a07a59a0db0fc9ac241f409a3648cab46dcd27b0a2e945e1a6e053491b811e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f0a07a59a0db0fc9ac241f409a3648cab46dcd27b0a2e945e1a6e053491b811e.xml",
+   "translators": [
+    "Edward P. Coleridge"
+   ],
+   "publicationYear": 1906,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-hippolytus-en-001065e5c3d6f6eb.json",
+   "indexSha256": "001065e5c3d6f6eba8d22b7ef96dc6cc0c96c33a4e655683a43d7d59998e63f4"
   }
  ],
  "lastDeferred": [

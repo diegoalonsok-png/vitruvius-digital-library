@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-19T16:01:20.856691+00:00",
+  "generated": "2026-12-19T17:58:48.368751+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -4885,6 +4885,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-bacchae-en-4d002b094b7b85b0.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-bacchae-grc-34429bbacd7694b3.json"
         }
@@ -4907,6 +4911,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hippolytus-en-af1d11da5b4ff726.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hippolytus-grc-e816f91a43cc0e4d.json"
@@ -4957,6 +4965,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-electra-en-8aa83acbae29f367.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-electra-grc-9d1f267736c75530.json"
@@ -5014,6 +5026,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hecuba-en-28164bbe942f6bed.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hecuba-grc-40185bc38f8ae812.json"

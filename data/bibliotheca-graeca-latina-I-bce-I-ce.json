@@ -21558,6 +21558,14 @@
       "urn:cts:greekLit:tlg0006.tlg017.perseus-grc2"
      ],
      "sha256": "34429bbacd7694b382defffd888117d94098c776b15fcf3b10157dd09736524a"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-bacchae-en-4d002b094b7b85b0.json",
+     "label": "Traducción humana: T. A. Buckley",
+     "reader": "classics-text-reader.html?work=euripides-bacchae&lang=en&edition=4d002b094b7b85b0",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg017.perseus-eng2",
+     "sha256": "4d002b094b7b85b0083385581e4099682fb74d9baa91c83cc219fc78a6112b92"
     }
    ],
    "indexationAudit": {
@@ -21660,7 +21668,22 @@
     "characters": 49743,
     "bytes": 149858,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-bacchae-grc-34429bbacd7694b3.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "T. A. Buckley"
+     ],
+     "publicationYear": 1850,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg017.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-bacchae-en-4d002b094b7b85b0.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-bacchae-en-76547d2966bccb5e.json"
+    }
+   ]
   },
   {
    "id": "euripides-hippolytus",
@@ -21746,6 +21769,14 @@
       "urn:cts:greekLit:tlg0006.tlg005.perseus-grc2"
      ],
      "sha256": "e816f91a43cc0e4dac2a373727c2cb5b318af395b36817af073ca20af26b8e3e"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-hippolytus-en-af1d11da5b4ff726.json",
+     "label": "Traducción humana: Edward P. Coleridge",
+     "reader": "classics-text-reader.html?work=euripides-hippolytus&lang=en&edition=af1d11da5b4ff726",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg005.perseus-eng2",
+     "sha256": "af1d11da5b4ff726f725a2ecfb5163f0bfdc20c7d5425086dfd835d37afc2414"
     }
    ],
    "indexationAudit": {
@@ -21848,7 +21879,22 @@
     "characters": 52130,
     "bytes": 151279,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hippolytus-grc-e816f91a43cc0e4d.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward P. Coleridge"
+     ],
+     "publicationYear": 1906,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg005.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hippolytus-en-af1d11da5b4ff726.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-hippolytus-en-001065e5c3d6f6eb.json"
+    }
+   ]
   },
   {
    "id": "euripides-alcestis",
@@ -22145,6 +22191,14 @@
       "urn:cts:greekLit:tlg0006.tlg012.perseus-grc2"
      ],
      "sha256": "9d1f267736c755307d51656e80d0e83574ae16cf07310306e6cef4050071add1"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-electra-en-8aa83acbae29f367.json",
+     "label": "Traducción humana: Edward P. Coleridge",
+     "reader": "classics-text-reader.html?work=euripides-electra&lang=en&edition=8aa83acbae29f367",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg012.perseus-eng2",
+     "sha256": "8aa83acbae29f367fd6fadeae16661bd2b571991906f44d9cd5adcabdcefb55f"
     }
    ],
    "indexationAudit": {
@@ -22247,7 +22301,22 @@
     "characters": 50035,
     "bytes": 158247,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-electra-grc-9d1f267736c75530.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward P. Coleridge"
+     ],
+     "publicationYear": 1891,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg012.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-electra-en-8aa83acbae29f367.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-electra-en-e3b3f0e9aeba5691.json"
+    }
+   ]
   },
   {
    "id": "euripides-troades",
@@ -22521,6 +22590,14 @@
       "urn:cts:greekLit:tlg0006.tlg007.perseus-grc2"
      ],
      "sha256": "40185bc38f8ae812d3e84e2aefcdc74de23004edf337a9030546214b13c769ed"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-hecuba-en-28164bbe942f6bed.json",
+     "label": "Traducción humana: Edward P. Coleridge",
+     "reader": "classics-text-reader.html?work=euripides-hecuba&lang=en&edition=28164bbe942f6bed",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg007.perseus-eng2",
+     "sha256": "28164bbe942f6bedf4811dcd0efdc54d6384474056e450e2b53442a02d56d9b3"
     }
    ],
    "indexationAudit": {
@@ -22623,7 +22700,22 @@
     "characters": 46439,
     "bytes": 133606,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hecuba-grc-40185bc38f8ae812.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward P. Coleridge"
+     ],
+     "publicationYear": 1891,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg007.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-hecuba-en-28164bbe942f6bed.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-hecuba-en-d29b9fd7d4744189.json"
+    }
+   ]
   },
   {
    "id": "euripides-iphigenia-aulid",
