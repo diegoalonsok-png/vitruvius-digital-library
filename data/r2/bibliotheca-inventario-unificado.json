@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-19T17:58:48.368751+00:00",
+  "generated": "2026-12-19T22:37:23.917193+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -4281,6 +4281,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-en-0fbe80c4db7560d7.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-grc-e30ae176ff19444b.json"
         }
@@ -4326,6 +4330,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-en-1cbc454411953a83.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-grc-70947463faac0fcc.json"
@@ -5004,6 +5012,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-en-935d413898313f76.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-grc-c84c045ca0e6bd1c.json"
         }
@@ -5053,6 +5065,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-en-e3163577b5bd820b.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-grc-1a7cf0a271932833.json"

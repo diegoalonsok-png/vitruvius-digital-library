@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-19",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1516,
+ "count": 1520,
  "works": 1015,
  "entries": [
   {
@@ -14179,6 +14179,19 @@
    "workId": "euripides-iphigenia-aulid",
    "author": "Eurípides",
    "title": "Ἰφιγένεια ἐν Αὐλίδι",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-en-e3163577b5bd820b.json",
+   "reader": "classics-text-reader.html?work=euripides-iphigenia-aulid&lang=en&edition=e3163577b5bd820b",
+   "sourceDescription": "Traducción humana acreditada: Edward P. Coleridge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg018.perseus-eng2",
+   "sha256": "e3163577b5bd820b08a62c2784ca50d5d9d88dd7ef33e1952150af066f02f467",
+   "passages": 425
+  },
+  {
+   "workId": "euripides-iphigenia-aulid",
+   "author": "Eurípides",
+   "title": "Ἰφιγένεια ἐν Αὐλίδι",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/euripides-iphigenia-aulid-grc.json",
@@ -14207,6 +14220,19 @@
    "path": "data/classics-corpus/euripides-medea-en.json",
    "reader": "classics-text-reader.html?work=euripides-medea&lang=en",
    "sourceDescription": "Traducción histórica de Edward P. Coleridge (1906); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "euripides-medea",
+   "author": "Eurípides",
+   "title": "Μήδεια",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-en-0fbe80c4db7560d7.json",
+   "reader": "classics-text-reader.html?work=euripides-medea&lang=en&edition=0fbe80c4db7560d7",
+   "sourceDescription": "Traducción humana acreditada: Edward P. Coleridge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg003.perseus-eng2",
+   "sha256": "0fbe80c4db7560d7a3d54a5fc69b7408f33be261fa4ef8af9738477630b5f260",
+   "passages": 255
   },
   {
    "workId": "euripides-medea",
@@ -14280,6 +14306,19 @@
    "path": "data/classics-corpus/euripides-troades-en.json",
    "reader": "classics-text-reader.html?work=euripides-troades&lang=en",
    "sourceDescription": "Traducción histórica de Edward P. Coleridge (1906); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "euripides-troades",
+   "author": "Eurípides",
+   "title": "Τρῳάδες",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-en-935d413898313f76.json",
+   "reader": "classics-text-reader.html?work=euripides-troades&lang=en&edition=935d413898313f76",
+   "sourceDescription": "Traducción humana acreditada: Edward P. Coleridge; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg011.perseus-eng2",
+   "sha256": "935d413898313f765926038eb9332de9d978c9d8ac78954223bde4cc503da26d",
+   "passages": 231
   },
   {
    "workId": "euripides-troades",
@@ -15067,6 +15106,19 @@
    "path": "data/classics-corpus/hero-pneumatica-grc.json",
    "reader": "classics-text-reader.html?work=hero-pneumatica&lang=grc",
    "sourceDescription": "OpenGreekAndLatin First1KGreek TEI · fuente editada documentada, sin colación automática"
+  },
+  {
+   "workId": "herodotus-historiae",
+   "author": "Heródoto",
+   "title": "Ἱστορίαι",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-en-1cbc454411953a83.json",
+   "reader": "classics-text-reader.html?work=herodotus-historiae&lang=en&edition=1cbc454411953a83",
+   "sourceDescription": "Traducción humana acreditada: A. D. Godley; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2",
+   "sha256": "1cbc454411953a8368e076e13c8883e16aeab1c5b984a2ed7ec3ded952df9ca9",
+   "passages": 4338
   },
   {
    "workId": "herodotus-historiae",

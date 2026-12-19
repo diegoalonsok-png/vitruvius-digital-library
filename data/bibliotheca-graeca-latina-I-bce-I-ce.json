@@ -17347,6 +17347,14 @@
       "urn:cts:greekLit:tlg0006.tlg003.perseus-grc2"
      ],
      "sha256": "e30ae176ff19444b3292d121b01dcb8cc54057a1e91d1f09b87f9536e5cf73ad"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-en-0fbe80c4db7560d7.json",
+     "label": "Traducción humana: Edward P. Coleridge",
+     "reader": "classics-text-reader.html?work=euripides-medea&lang=en&edition=0fbe80c4db7560d7",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg003.perseus-eng2",
+     "sha256": "0fbe80c4db7560d7a3d54a5fc69b7408f33be261fa4ef8af9738477630b5f260"
     }
    ],
    "century": "V a. C.",
@@ -17441,7 +17449,22 @@
     "characters": 51047,
     "bytes": 141380,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-grc-e30ae176ff19444b.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward P. Coleridge"
+     ],
+     "publicationYear": 1906,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg003.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-en-0fbe80c4db7560d7.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-medea-en-e88eba0e7575beab.json"
+    }
+   ]
   },
   {
    "id": "aristophanes-clouds",
@@ -17726,7 +17749,8 @@
     "method": "Edición del texto enlazado o alojado en esta ficha (dominio público). No sustituye la edición crítica más reciente, que debe consultarse para citar variantes."
    },
    "corpusFiles": {
-    "grc": "data/classics-corpus/herodotus-historiae-grc.json"
+    "grc": "data/classics-corpus/herodotus-historiae-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-en-1cbc454411953a83.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -17822,6 +17846,14 @@
       "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2"
      ],
      "sha256": "70947463faac0fcc2eb74397fbd395e5c879d8776f17a297f295df8ce82834f9"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-en-1cbc454411953a83.json",
+     "label": "Traducción humana: A. D. Godley",
+     "reader": "classics-text-reader.html?work=herodotus-historiae&lang=en&edition=1cbc454411953a83",
+     "sourceUrn": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2",
+     "sha256": "1cbc454411953a8368e076e13c8883e16aeab1c5b984a2ed7ec3ded952df9ca9"
     }
    ],
    "indexedEdition": {
@@ -17860,7 +17892,22 @@
     "characters": 1166000,
     "bytes": 2984441,
     "url": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-grc-70947463faac0fcc.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "A. D. Godley"
+     ],
+     "publicationYear": 1920,
+     "sourceUrn": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-en-1cbc454411953a83.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/herodotus-historiae-en-e7fd5512d772a199.json"
+    }
+   ]
   },
   {
    "id": "thucydides-war",
@@ -22402,6 +22449,14 @@
       "urn:cts:greekLit:tlg0006.tlg011.perseus-grc2"
      ],
      "sha256": "c84c045ca0e6bd1ce27904343bc8d94ed2c0b3640bfd3c9a2239ddf3323c5cd5"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-en-935d413898313f76.json",
+     "label": "Traducción humana: Edward P. Coleridge",
+     "reader": "classics-text-reader.html?work=euripides-troades&lang=en&edition=935d413898313f76",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg011.perseus-eng2",
+     "sha256": "935d413898313f765926038eb9332de9d978c9d8ac78954223bde4cc503da26d"
     }
    ],
    "indexationAudit": {
@@ -22504,7 +22559,22 @@
     "characters": 46323,
     "bytes": 127731,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-grc-c84c045ca0e6bd1c.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward P. Coleridge"
+     ],
+     "publicationYear": 1906,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg011.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-en-935d413898313f76.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-troades-en-8d638f61679ce1b2.json"
+    }
+   ]
   },
   {
    "id": "euripides-hecuba",
@@ -22801,6 +22871,14 @@
       "urn:cts:greekLit:tlg0006.tlg018.perseus-grc2"
      ],
      "sha256": "1a7cf0a271932833c85a4683d143ec11ecac88bd36cc11ab62b33ec03230f3c7"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-en-e3163577b5bd820b.json",
+     "label": "Traducción humana: Edward P. Coleridge",
+     "reader": "classics-text-reader.html?work=euripides-iphigenia-aulid&lang=en&edition=e3163577b5bd820b",
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg018.perseus-eng2",
+     "sha256": "e3163577b5bd820b08a62c2784ca50d5d9d88dd7ef33e1952150af066f02f467"
     }
    ],
    "indexationAudit": {
@@ -22903,7 +22981,22 @@
     "characters": 61293,
     "bytes": 188690,
     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-grc-1a7cf0a271932833.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edward P. Coleridge"
+     ],
+     "publicationYear": 1891,
+     "sourceUrn": "urn:cts:greekLit:tlg0006.tlg018.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-en-e3163577b5bd820b.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-iphigenia-aulid-en-8e64c541dc2da282.json"
+    }
+   ]
   },
   {
    "id": "aristophanes-aves",

@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1355,
+    "indexedTextVersions": 1359,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -2460,6 +2460,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/euripides-medea-en.json",
         "data/classics-corpus/euripides-medea-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-en-0fbe80c4db7560d7.json",
         "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-grc-e30ae176ff19444b.json"
       ],
       "localPDF": null,
@@ -2505,10 +2506,12 @@
       "dating": "siglo V a. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/herodotus-historiae-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-en-1cbc454411953a83.json",
         "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-grc-70947463faac0fcc.json"
       ],
       "localPDF": null,
@@ -3154,6 +3157,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/euripides-troades-en.json",
         "data/classics-corpus/euripides-troades-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-en-935d413898313f76.json",
         "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-grc-c84c045ca0e6bd1c.json"
       ],
       "localPDF": null,
@@ -3205,6 +3209,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/euripides-iphigenia-aulid-en.json",
         "data/classics-corpus/euripides-iphigenia-aulid-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-en-e3163577b5bd820b.json",
         "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-grc-1a7cf0a271932833.json"
       ],
       "localPDF": null,

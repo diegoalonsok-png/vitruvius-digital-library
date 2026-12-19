@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-19T17:58:48.178215+00:00",
+ "generated": "2026-12-19T22:37:23.630392+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6600,6 +6600,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-hippolytus-en-001065e5c3d6f6eb.json",
    "indexSha256": "001065e5c3d6f6eba8d22b7ef96dc6cc0c96c33a4e655683a43d7d59998e63f4"
+  },
+  {
+   "workId": "euripides-iphigenia-aulid",
+   "author": "Eurípides",
+   "title": "Ἰφιγένεια ἐν Αὐλίδι",
+   "language": "en",
+   "filename": "euripides-iphigenia-aulid-en-e3163577b5bd820b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-iphigenia-aulid-en-e3163577b5bd820b.json",
+   "sha256": "e3163577b5bd820b08a62c2784ca50d5d9d88dd7ef33e1952150af066f02f467",
+   "passages": 425,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg018/tlg0006.tlg018.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg018.perseus-eng2",
+   "sourceSha256": "908e0e58ce0dff037dfff336e35a803a6a41763fdb919698ee722252815d36eb",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/908e0e58ce0dff037dfff336e35a803a6a41763fdb919698ee722252815d36eb.xml",
+   "translators": [
+    "Edward P. Coleridge"
+   ],
+   "publicationYear": 1891,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-iphigenia-aulid-en-8e64c541dc2da282.json",
+   "indexSha256": "8e64c541dc2da28202edccf90bcabd59bde66a5ff2a5094cec169c58181f112c"
+  },
+  {
+   "workId": "euripides-medea",
+   "author": "Eurípides",
+   "title": "Μήδεια",
+   "language": "en",
+   "filename": "euripides-medea-en-0fbe80c4db7560d7.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-medea-en-0fbe80c4db7560d7.json",
+   "sha256": "0fbe80c4db7560d7a3d54a5fc69b7408f33be261fa4ef8af9738477630b5f260",
+   "passages": 255,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg003/tlg0006.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg003.perseus-eng2",
+   "sourceSha256": "1de7fe451991f93348888f508cb32c55b53345e5ab29b33f84aca3c60a3087fd",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1de7fe451991f93348888f508cb32c55b53345e5ab29b33f84aca3c60a3087fd.xml",
+   "translators": [
+    "Edward P. Coleridge"
+   ],
+   "publicationYear": 1906,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-medea-en-e88eba0e7575beab.json",
+   "indexSha256": "e88eba0e7575beab0ff3a338a496e4f5861446f07df53061697794a8f8647351"
+  },
+  {
+   "workId": "euripides-troades",
+   "author": "Eurípides",
+   "title": "Τρῳάδες",
+   "language": "en",
+   "filename": "euripides-troades-en-935d413898313f76.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/euripides-troades-en-935d413898313f76.json",
+   "sha256": "935d413898313f765926038eb9332de9d978c9d8ac78954223bde4cc503da26d",
+   "passages": 231,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg011/tlg0006.tlg011.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0006.tlg011.perseus-eng2",
+   "sourceSha256": "e1bbf0e64ef4996298891172c54d3a19b2cca34179246caca5353723f9e0663e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/e1bbf0e64ef4996298891172c54d3a19b2cca34179246caca5353723f9e0663e.xml",
+   "translators": [
+    "Edward P. Coleridge"
+   ],
+   "publicationYear": 1906,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/euripides-troades-en-8d638f61679ce1b2.json",
+   "indexSha256": "8d638f61679ce1b284cf52bee5719da0d8e25b129a9ec7894f07d185366561dc"
+  },
+  {
+   "workId": "herodotus-historiae",
+   "author": "Heródoto",
+   "title": "Ἱστορίαι",
+   "language": "en",
+   "filename": "herodotus-historiae-en-1cbc454411953a83.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/herodotus-historiae-en-1cbc454411953a83.json",
+   "sha256": "1cbc454411953a8368e076e13c8883e16aeab1c5b984a2ed7ec3ded952df9ca9",
+   "passages": 4338,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2",
+   "sourceSha256": "517fcce78c9f461dad4f7d9e9cd599b325b6ee53241c46ddfd1a49a511303a3e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/517fcce78c9f461dad4f7d9e9cd599b325b6ee53241c46ddfd1a49a511303a3e.xml",
+   "translators": [
+    "A. D. Godley"
+   ],
+   "publicationYear": 1920,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/herodotus-historiae-en-e7fd5512d772a199.json",
+   "indexSha256": "e7fd5512d772a1997cb3515ef610d490a3062363ab734c1e5ceb36ed4c539767"
   }
  ],
  "lastDeferred": [
@@ -8561,6 +8653,30 @@
   },
   {
    "workId": "euclid-phaenomena",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "eusebio",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "galen-ars-medica",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "galen-de-usu-partium",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "galeno-facultades-naturales",
+   "reason": "Sin traducción publicable: tlg0057.tlg010.perseus-eng2.xml: No está marcado como traducción humana TEI"
+  },
+  {
+   "workId": "geminus-isagoge",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "hero-belopoeica",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],
