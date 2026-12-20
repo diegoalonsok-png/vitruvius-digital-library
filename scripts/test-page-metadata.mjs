@@ -8,10 +8,11 @@ const locked=new Set([...readFileSync(".github/workflows/candado-correcciones.ym
 let fail=0,pages=0;const bad=(f,m)=>{fail++;console.error("✗ "+f+": "+m)};
 for(const f of readdirSync(".").filter(x=>x.endsWith(".html")).sort()){
  if(locked.has(f)||f==="google3c5cb2d9ef8db916.html")continue;
+ const oneScript=f==="vitruvia-ia.html"; // su control exige un único <script>
  const s=readFileSync(f,"utf8");const i=s.indexOf("</head>");if(i<0)continue;const h=s.slice(0,i);
  if(/<meta[^>]+name="robots"[^>]+noindex/i.test(h)||!/<title>/.test(h))continue;
  pages++;
- for(const [k,re] of [["citation_title",/name="citation_title"/],["DC.title",/name="DC\.title"/],["og:title",/property="og:title"/],["canonical",/rel="canonical"/],["JSON-LD",/application\/ld\+json/]])if(!re.test(k==="JSON-LD"?s:h))bad(f,"falta "+k);
+ for(const [k,re] of [["citation_title",/name="citation_title"/],["DC.title",/name="DC\.title"/],["og:title",/property="og:title"/],["canonical",/rel="canonical"/],["JSON-LD",/application\/ld\+json/]])if(!(k==="JSON-LD"&&oneScript)&&!re.test(k==="JSON-LD"?s:h))bad(f,"falta "+k);
  const mark=h.indexOf("<!-- vdl-meta-academica -->");
  if(mark>=0)for(const m of h.slice(mark).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{const d=JSON.parse(m[1]);if(!d.author?.identifier?.includes("orcid.org"))bad(f,"JSON-LD sin ORCID")}catch(e){bad(f,"JSON-LD no válido: "+e.message)}}
  const sk=s.match(/<a class="vdl-skip" href="#([^"]+)"/);

@@ -26,6 +26,8 @@ MARK = "<!-- vdl-meta-academica -->"
 PROTECTED = {l.strip() for l in re.findall(r"^\s{12}([\w./-]+\.(?:html|js|json))\s*$",
              open(".github/workflows/candado-correcciones.yml", encoding="utf-8").read(), re.M)}
 SKIP = {"google3c5cb2d9ef8db916.html"}
+# Páginas cuyo control exige un único <script> (scripts/test-vitruvia-ia.mjs): sin JSON-LD añadido.
+ONE_SCRIPT = {"vitruvia-ia.html"}
 CHECK = "--check" in sys.argv
 
 
@@ -107,7 +109,7 @@ def main():
             if desc:
                 add.append(f'<meta property="og:description" content="{esc(desc)}">')
             report["open_graph"] += 1
-        if "application/ld+json" not in s:
+        if "application/ld+json" not in s and f not in ONE_SCRIPT:
             ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": canon + "#pagina", "url": canon,
                   "name": title, "inLanguage": lang, "datePublished": d0, "dateModified": d1,
                   "isAccessibleForFree": True,
