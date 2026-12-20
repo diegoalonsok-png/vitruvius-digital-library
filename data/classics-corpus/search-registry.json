@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-20",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1528,
+ "count": 1532,
  "works": 1015,
  "entries": [
   {
@@ -15791,6 +15791,19 @@
    "workId": "jenofonte-ciropedia",
    "author": "Jenofonte",
    "title": "Κύρου παιδεία · Cyropaedia",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-en-e6b76ae575b64616.json",
+   "reader": "classics-text-reader.html?work=jenofonte-ciropedia&lang=en&edition=e6b76ae575b64616",
+   "sourceDescription": "Traducción humana acreditada: Walter Miller; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg007.perseus-eng2",
+   "sha256": "e6b76ae575b646165e3a9a8116ccc2f5033137a291039f14f263888e9f08f940",
+   "passages": 1408
+  },
+  {
+   "workId": "jenofonte-ciropedia",
+   "author": "Jenofonte",
+   "title": "Κύρου παιδεία · Cyropaedia",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-grc-4e7aa43f734d4e1f.json",
@@ -15970,6 +15983,19 @@
    "workId": "lucian-dialogi-mortuorum",
    "author": "Luciano de Samósata",
    "title": "Νεκρικοὶ διάλογοι",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-en-a3811df51b8f56aa.json",
+   "reader": "classics-text-reader.html?work=lucian-dialogi-mortuorum&lang=en&edition=a3811df51b8f56aa",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg066.perseus-eng4",
+   "sha256": "a3811df51b8f56aa0beebcbea50326c38a0873d31b828121de728699535fcdd6",
+   "passages": 584
+  },
+  {
+   "workId": "lucian-dialogi-mortuorum",
+   "author": "Luciano de Samósata",
+   "title": "Νεκρικοὶ διάλογοι",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/lucian-dialogi-mortuorum-grc.json",
@@ -16082,6 +16108,32 @@
    "path": "data/classics-corpus/lucian-verae-historiae-en.json",
    "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en",
    "sourceDescription": "Traducción histórica de Austin Morris Harmon (1913); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "lucian-verae-historiae",
+   "author": "Luciano de Samósata",
+   "title": "Ἀληθῆ διηγήματα",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-2056f707c5b74b70.json",
+   "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en&edition=2056f707c5b74b70",
+   "sourceDescription": "Traducción humana acreditada: Austin Morris Harmon; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng2",
+   "sha256": "2056f707c5b74b70a9447f352c6cbbba91e89023af5d66a8fca9732b190b9c89",
+   "passages": 120
+  },
+  {
+   "workId": "lucian-verae-historiae",
+   "author": "Luciano de Samósata",
+   "title": "Ἀληθῆ διηγήματα",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-7d281efd820455df.json",
+   "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en&edition=7d281efd820455df",
+   "sourceDescription": "Traducción humana acreditada: Henry Watson Fowler, Francis George Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng4",
+   "sha256": "7d281efd820455dfcfbd2b3a476f76e92def9e4f4c31446df1aa6b8dc89a00cd",
+   "passages": 99
   },
   {
    "workId": "lucian-verae-historiae",

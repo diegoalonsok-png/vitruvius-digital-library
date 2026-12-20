@@ -14794,7 +14794,8 @@
     "Dialogues of the Dead"
    ],
    "corpusFiles": {
-    "grc": "data/classics-corpus/lucian-dialogi-mortuorum-grc.json"
+    "grc": "data/classics-corpus/lucian-dialogi-mortuorum-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-en-a3811df51b8f56aa.json"
    },
    "century": "II",
    "period": "II",
@@ -14864,6 +14865,14 @@
       "urn:cts:greekLit:tlg0062.tlg066.perseus-grc3"
      ],
      "sha256": "34e898d0e8feed1a130c40f2b83eeff69ef84fa66ae2b209c7c0c80a21d99307"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-en-a3811df51b8f56aa.json",
+     "label": "Traducción humana: Henry Watson Fowler, Francis George Fowler",
+     "reader": "classics-text-reader.html?work=lucian-dialogi-mortuorum&lang=en&edition=a3811df51b8f56aa",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg066.perseus-eng4",
+     "sha256": "a3811df51b8f56aa0beebcbea50326c38a0873d31b828121de728699535fcdd6"
     }
    ],
    "indexedEdition": {
@@ -14900,7 +14909,23 @@
     "characters": 72153,
     "bytes": 226521,
     "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-grc-34e898d0e8feed1a.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Henry Watson Fowler",
+      "Francis George Fowler"
+     ],
+     "publicationYear": 1905,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg066.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-en-a3811df51b8f56aa.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-dialogi-mortuorum-en-57001490adbd64dc.json"
+    }
+   ]
   },
   {
    "id": "lucian-verae-historiae",
@@ -14974,6 +14999,22 @@
       "urn:cts:greekLit:tlg0062.tlg012.perseus-grc2"
      ],
      "sha256": "09fde046b8ef04d28c655a78598d59eb0febce915a5a9424cd00fed86f9ce3c5"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-2056f707c5b74b70.json",
+     "label": "Traducción humana: Austin Morris Harmon",
+     "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en&edition=2056f707c5b74b70",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng2",
+     "sha256": "2056f707c5b74b70a9447f352c6cbbba91e89023af5d66a8fca9732b190b9c89"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-7d281efd820455df.json",
+     "label": "Traducción humana: Henry Watson Fowler, Francis George Fowler",
+     "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en&edition=7d281efd820455df",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng4",
+     "sha256": "7d281efd820455dfcfbd2b3a476f76e92def9e4f4c31446df1aa6b8dc89a00cd"
     }
    ],
    "century": "II",
@@ -15067,7 +15108,36 @@
     "characters": 71748,
     "bytes": 159991,
     "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-grc-09fde046b8ef04d2.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Austin Morris Harmon"
+     ],
+     "publicationYear": 1913,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-2056f707c5b74b70.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-c1bdd5fdfe72ed9e.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Henry Watson Fowler",
+      "Francis George Fowler"
+     ],
+     "publicationYear": 1905,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-7d281efd820455df.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-4f8fddf029b94f60.json"
+    }
+   ]
   },
   {
    "id": "pausanias-periegesis",
@@ -37416,7 +37486,8 @@
    "century": "IV a. C.",
    "period": "IV a. C.",
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-grc-4e7aa43f734d4e1f.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-grc-4e7aa43f734d4e1f.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-en-e6b76ae575b64616.json"
    },
    "localVersions": [
     {
@@ -37428,6 +37499,14 @@
       "urn:cts:greekLit:tlg0032.tlg007.perseus-grc2"
      ],
      "sha256": "4e7aa43f734d4e1fa00da4d49cd64ca23e5efb68c8ba634a5a6664bf5b7c88dd"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-en-e6b76ae575b64616.json",
+     "label": "Traducción humana: Walter Miller",
+     "reader": "classics-text-reader.html?work=jenofonte-ciropedia&lang=en&edition=e6b76ae575b64616",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg007.perseus-eng2",
+     "sha256": "e6b76ae575b646165e3a9a8116ccc2f5033137a291039f14f263888e9f08f940"
     }
    ],
    "indexedEdition": {
@@ -37463,7 +37542,22 @@
     "characters": 480431,
     "bytes": 1172056,
     "url": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-grc-4e7aa43f734d4e1f.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Miller"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg007.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-en-e6b76ae575b64616.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/jenofonte-ciropedia-en-066a578b17c28e71.json"
+    }
+   ]
   },
   {
    "id": "jenofonte-economico",

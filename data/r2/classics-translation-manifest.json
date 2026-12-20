@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-20T07:09:44.614265+00:00",
+ "generated": "2026-12-20T13:51:10.152651+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6878,6 +6878,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homeric-hymns-en-6640be174c81d4aa.json",
    "indexSha256": "6640be174c81d4aabb516befccaf43b301cbc9bb0e6d633d18040b8de8373dd5"
+  },
+  {
+   "workId": "jenofonte-ciropedia",
+   "author": "Jenofonte",
+   "title": "Κύρου παιδεία · Cyropaedia",
+   "language": "en",
+   "filename": "jenofonte-ciropedia-en-e6b76ae575b64616.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-en-e6b76ae575b64616.json",
+   "sha256": "e6b76ae575b646165e3a9a8116ccc2f5033137a291039f14f263888e9f08f940",
+   "passages": 1408,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg007/tlg0032.tlg007.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg007.perseus-eng2",
+   "sourceSha256": "26495ee43c1b1551c104107a54d09cc63f7c749e3fe4c316708a5436ca0837a0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/26495ee43c1b1551c104107a54d09cc63f7c749e3fe4c316708a5436ca0837a0.xml",
+   "translators": [
+    "Walter Miller"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/jenofonte-ciropedia-en-066a578b17c28e71.json",
+   "indexSha256": "066a578b17c28e71fac1b6cb7a9b9e00a2ce46eab4b38b2b1ea5852965fb5487"
+  },
+  {
+   "workId": "lucian-dialogi-mortuorum",
+   "author": "Luciano de Samósata",
+   "title": "Νεκρικοὶ διάλογοι",
+   "language": "en",
+   "filename": "lucian-dialogi-mortuorum-en-a3811df51b8f56aa.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-en-a3811df51b8f56aa.json",
+   "sha256": "a3811df51b8f56aa0beebcbea50326c38a0873d31b828121de728699535fcdd6",
+   "passages": 584,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg066/tlg0062.tlg066.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg066.perseus-eng4",
+   "sourceSha256": "98ad156e1f7e3d2b3aedd8eb9339842aab3d3f7895953e0f6fd6668a1c9742a4",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/98ad156e1f7e3d2b3aedd8eb9339842aab3d3f7895953e0f6fd6668a1c9742a4.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-dialogi-mortuorum-en-57001490adbd64dc.json",
+   "indexSha256": "57001490adbd64dc92c12004a1e0f5eb9427f08f02914677cda52baf2540538b"
+  },
+  {
+   "workId": "lucian-verae-historiae",
+   "author": "Luciano de Samósata",
+   "title": "Ἀληθῆ διηγήματα",
+   "language": "en",
+   "filename": "lucian-verae-historiae-en-2056f707c5b74b70.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-2056f707c5b74b70.json",
+   "sha256": "2056f707c5b74b70a9447f352c6cbbba91e89023af5d66a8fca9732b190b9c89",
+   "passages": 120,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg012/tlg0062.tlg012.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng2",
+   "sourceSha256": "b16428e8155e1507a938cefd33a1434df8ac896fc7372c134796fff23ca60f7c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b16428e8155e1507a938cefd33a1434df8ac896fc7372c134796fff23ca60f7c.xml",
+   "translators": [
+    "Austin Morris Harmon"
+   ],
+   "publicationYear": 1913,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-c1bdd5fdfe72ed9e.json",
+   "indexSha256": "c1bdd5fdfe72ed9e4658c670ff274c3aae661c4dc3222df835b0c442a2c3e557"
+  },
+  {
+   "workId": "lucian-verae-historiae",
+   "author": "Luciano de Samósata",
+   "title": "Ἀληθῆ διηγήματα",
+   "language": "en",
+   "filename": "lucian-verae-historiae-en-7d281efd820455df.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-7d281efd820455df.json",
+   "sha256": "7d281efd820455dfcfbd2b3a476f76e92def9e4f4c31446df1aa6b8dc89a00cd",
+   "passages": 99,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg012/tlg0062.tlg012.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng4",
+   "sourceSha256": "96382d950adabff27fcfda57354d5ae0186f0f11faaca52da7147a64b658c3cd",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/96382d950adabff27fcfda57354d5ae0186f0f11faaca52da7147a64b658c3cd.xml",
+   "translators": [
+    "Henry Watson Fowler",
+    "Francis George Fowler"
+   ],
+   "publicationYear": 1905,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-4f8fddf029b94f60.json",
+   "indexSha256": "4f8fddf029b94f60701d11564110949bf80bac99a56bbd46a2cf795abc127627"
   }
  ],
  "lastDeferred": [

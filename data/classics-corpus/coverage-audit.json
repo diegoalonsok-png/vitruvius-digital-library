@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1367,
+    "indexedTextVersions": 1371,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -2098,10 +2098,12 @@
       "dating": "siglo II d. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/lucian-dialogi-mortuorum-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-en-a3811df51b8f56aa.json",
         "https://libros.vitruvius-digital-library.org/corpus/lucian-dialogi-mortuorum-grc-34e898d0e8feed1a.json"
       ],
       "localPDF": null,
@@ -2127,6 +2129,8 @@
       "indexedTextFiles": [
         "data/classics-corpus/lucian-verae-historiae-en.json",
         "data/classics-corpus/lucian-verae-historiae-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-2056f707c5b74b70.json",
+        "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-7d281efd820455df.json",
         "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-grc-09fde046b8ef04d2.json"
       ],
       "localPDF": null,
@@ -5606,9 +5610,11 @@
       "dating": "Siglo IV a. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-en-e6b76ae575b64616.json",
         "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-grc-4e7aa43f734d4e1f.json",
         "https://libros.vitruvius-digital-library.org/corpus/jenofonte-ciropedia-grc.json"
       ],
