@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-20T01:31:27.418374+00:00",
+  "generated": "2026-12-20T07:09:44.800253+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -4114,6 +4114,10 @@
       "declaredRemoteIndexedText": [
         {
           "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-2621f1a816bc145a.json"
+        },
+        {
+          "language": "en",
           "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-7dad70e65bb08bc9.json"
         },
         {
@@ -4139,6 +4143,14 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-0dc640a42c67774c.json"
+        },
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-aaf2b6ecc4423087.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-grc-58c5474cb0794dad.json"
@@ -5778,6 +5790,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/homeric-hymns-en-f58b82d4ed477a64.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/homeric-hymns-grc-bcea97dd83a75532.json"

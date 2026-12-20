@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-20T01:31:27.134561+00:00",
+ "generated": "2026-12-20T07:09:44.614265+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6785,6 +6785,99 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-iliad-en-800ea42ed93ed13b.json",
    "indexSha256": "800ea42ed93ed13be0f164a81f7eeb04db6fad19326906d432b9b2e3de3fe58d"
+  },
+  {
+   "workId": "homer-iliad",
+   "author": "Homero (autoría tradicional)",
+   "title": "Ἰλιάς",
+   "language": "en",
+   "filename": "homer-iliad-en-2621f1a816bc145a.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-2621f1a816bc145a.json",
+   "sha256": "2621f1a816bc145a731afd98ff685d90010263d547cbbee2697242e39ba9ee04",
+   "passages": 1454,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0012.tlg001.perseus-eng4",
+   "sourceSha256": "ca4d6dcdb549b598a012e562194b3e8022974e56d08bb9cb523a0e8c2c129500",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ca4d6dcdb549b598a012e562194b3e8022974e56d08bb9cb523a0e8c2c129500.xml",
+   "translators": [
+    "Samuel Butler"
+   ],
+   "publicationYear": 1898,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-iliad-en-81dd4f17982c0c94.json",
+   "indexSha256": "81dd4f17982c0c94bd96110dbb94c8e1e3512334575d272adecf94e45a84f947"
+  },
+  {
+   "workId": "homer-odyssey",
+   "author": "Homero (autoría tradicional)",
+   "title": "Ὀδύσσεια",
+   "language": "en",
+   "filename": "homer-odyssey-en-aaf2b6ecc4423087.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-aaf2b6ecc4423087.json",
+   "sha256": "aaf2b6ecc44230878339840f2e6aee44c15846881644cf3327a9fac8ac93cd20",
+   "passages": 288,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0012.tlg002.perseus-eng3",
+   "sourceSha256": "eb22422f3039ad0c3adb59091c1867063160b8a692eecaea25f3e292532b8e89",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/eb22422f3039ad0c3adb59091c1867063160b8a692eecaea25f3e292532b8e89.xml",
+   "translators": [
+    "Augustus Taber Murray",
+    "A. T. Murray"
+   ],
+   "publicationYear": 1919,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-odyssey-en-d5cac36110ceb200.json",
+   "indexSha256": "d5cac36110ceb200a2f68f24a9ff29515debf935e15bed690882891efe402cf4"
+  },
+  {
+   "workId": "homer-odyssey",
+   "author": "Homero (autoría tradicional)",
+   "title": "Ὀδύσσεια",
+   "language": "en",
+   "filename": "homer-odyssey-en-0dc640a42c67774c.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-0dc640a42c67774c.json",
+   "sha256": "0dc640a42c67774c61badc362c4e585333d054378efa26b1a50316ec8d7893b8",
+   "passages": 1051,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0012.tlg002.perseus-eng4",
+   "sourceSha256": "1574e003304769596b0da4ef81c0ce2f0267a115b35275adee573207247dad6e",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/1574e003304769596b0da4ef81c0ce2f0267a115b35275adee573207247dad6e.xml",
+   "translators": [
+    "Samuel Butler"
+   ],
+   "publicationYear": 1900,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-odyssey-en-ea3f0cadf84cc491.json",
+   "indexSha256": "ea3f0cadf84cc491ebab9553620cd87b0a99e34c690eccc5b745f4d0ac1ceeed"
+  },
+  {
+   "workId": "homeric-hymns",
+   "author": "Anónimo (atribución antigua a Homero)",
+   "title": "Ὁμηρικοὶ ὕμνοι",
+   "language": "en",
+   "filename": "homeric-hymns-en-f58b82d4ed477a64.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/homeric-hymns-en-f58b82d4ed477a64.json",
+   "sha256": "f58b82d4ed477a64aed020ad94d9a59ff60ebb0f3eac46410e9a053ba6d89e9b",
+   "passages": 6,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg001/tlg0013.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0013.tlg001.perseus-eng2",
+   "sourceSha256": "48bbc1740789323c75723b4de9b48496848405590a366004464cb94ba457fe98",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/48bbc1740789323c75723b4de9b48496848405590a366004464cb94ba457fe98.xml",
+   "translators": [
+    "Hugh G. Evelyn-White"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homeric-hymns-en-6640be174c81d4aa.json",
+   "indexSha256": "6640be174c81d4aabb516befccaf43b301cbc9bb0e6d633d18040b8de8373dd5"
   }
  ],
  "lastDeferred": [

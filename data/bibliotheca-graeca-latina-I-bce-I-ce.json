@@ -16156,6 +16156,14 @@
      "reader": "classics-text-reader.html?work=homer-iliad&lang=en&edition=7dad70e65bb08bc9",
      "sourceUrn": "urn:cts:greekLit:tlg0012.tlg001.perseus-eng3",
      "sha256": "7dad70e65bb08bc9c08d6d54a5434f8288906183beaa001a2575952bb535ef7a"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-2621f1a816bc145a.json",
+     "label": "Traducción humana: Samuel Butler",
+     "reader": "classics-text-reader.html?work=homer-iliad&lang=en&edition=2621f1a816bc145a",
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg001.perseus-eng4",
+     "sha256": "2621f1a816bc145a731afd98ff685d90010263d547cbbee2697242e39ba9ee04"
     }
    ],
    "lexicalIndex": {
@@ -16258,6 +16266,19 @@
      ],
      "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-7dad70e65bb08bc9.json",
      "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-iliad-en-800ea42ed93ed13b.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Samuel Butler"
+     ],
+     "publicationYear": 1898,
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg001.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-2621f1a816bc145a.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-iliad-en-81dd4f17982c0c94.json"
     }
    ]
   },
@@ -16440,6 +16461,22 @@
       "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2"
      ],
      "sha256": "58c5474cb0794dada69fd4f83124275dc40decbb7ba1bdfaa94978ae4e662d2e"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-aaf2b6ecc4423087.json",
+     "label": "Traducción humana: Augustus Taber Murray, A. T. Murray",
+     "reader": "classics-text-reader.html?work=homer-odyssey&lang=en&edition=aaf2b6ecc4423087",
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg002.perseus-eng3",
+     "sha256": "aaf2b6ecc44230878339840f2e6aee44c15846881644cf3327a9fac8ac93cd20"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-0dc640a42c67774c.json",
+     "label": "Traducción humana: Samuel Butler",
+     "reader": "classics-text-reader.html?work=homer-odyssey&lang=en&edition=0dc640a42c67774c",
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg002.perseus-eng4",
+     "sha256": "0dc640a42c67774c61badc362c4e585333d054378efa26b1a50316ec8d7893b8"
     }
    ],
    "indexedEdition": {
@@ -16474,7 +16511,36 @@
     "characters": 533714,
     "bytes": 1670623,
     "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-grc-58c5474cb0794dad.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Augustus Taber Murray",
+      "A. T. Murray"
+     ],
+     "publicationYear": 1919,
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg002.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-aaf2b6ecc4423087.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-odyssey-en-d5cac36110ceb200.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Samuel Butler"
+     ],
+     "publicationYear": 1900,
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg002.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/homer-odyssey-en-0dc640a42c67774c.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-odyssey-en-ea3f0cadf84cc491.json"
+    }
+   ]
   },
   {
    "id": "hesiod-theogony",
@@ -27729,7 +27795,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "grc": "data/classics-corpus/homeric-hymns-grc.json"
+    "grc": "data/classics-corpus/homeric-hymns-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/homeric-hymns-en-f58b82d4ed477a64.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -27814,6 +27881,14 @@
       "urn:cts:greekLit:tlg0013.tlg033.perseus-grc2"
      ],
      "sha256": "bcea97dd83a755320c165497ae9c676e2221bf6b8464820341074a7d19ea526b"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/homeric-hymns-en-f58b82d4ed477a64.json",
+     "label": "Traducción humana: Hugh G. Evelyn-White",
+     "reader": "classics-text-reader.html?work=homeric-hymns&lang=en&edition=f58b82d4ed477a64",
+     "sourceUrn": "urn:cts:greekLit:tlg0013.tlg001.perseus-eng2",
+     "sha256": "f58b82d4ed477a64aed020ad94d9a59ff60ebb0f3eac46410e9a053ba6d89e9b"
     }
    ],
    "indexedEdition": {
@@ -28649,7 +28724,22 @@
     "characters": 101611,
     "bytes": 504723,
     "url": "https://libros.vitruvius-digital-library.org/corpus/homeric-hymns-grc-bcea97dd83a75532.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Hugh G. Evelyn-White"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0013.tlg001.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/homeric-hymns-en-f58b82d4ed477a64.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homeric-hymns-en-6640be174c81d4aa.json"
+    }
+   ]
   },
   {
    "id": "theophrastus-characters",
