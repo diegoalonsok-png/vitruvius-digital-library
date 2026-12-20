@@ -15,7 +15,8 @@ for(const f of readdirSync(".").filter(x=>x.endsWith(".html")).sort()){
  for(const [k,re] of [["citation_title",/name="citation_title"/],["DC.title",/name="DC\.title"/],["og:title",/property="og:title"/],["canonical",/rel="canonical"/],["JSON-LD",/application\/ld\+json/]])if(!(k==="JSON-LD"&&oneScript)&&!re.test(k==="JSON-LD"?s:h))bad(f,"falta "+k);
  const mark=h.indexOf("<!-- vdl-meta-academica -->");
  if(mark>=0)for(const m of h.slice(mark).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{const d=JSON.parse(m[1]);if(!d.author?.identifier?.includes("orcid.org"))bad(f,"JSON-LD sin ORCID")}catch(e){bad(f,"JSON-LD no válido: "+e.message)}}
- const sk=s.match(/<a class="vdl-skip" href="#([^"]+)"/);
+ const sk=s.match(/<a class="vdl-skip library-skip-link" href="#([^"]+)"/);
+ if(/<a class="vdl-skip" href=/.test(s))bad(f,"enlace de salto sin la clase que evita el duplicado de theme.js");
  if(sk&&!new RegExp('id="'+sk[1]+'"').test(s))bad(f,"el enlace de salto apunta a un id inexistente: "+sk[1]);
 }
 console.log(`${pages} páginas indexables revisadas · ${fail} problemas`);process.exit(fail?1:0);
