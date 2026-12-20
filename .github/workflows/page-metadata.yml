@@ -1,0 +1,20 @@
+name: Metadatos académicos de las páginas
+on:
+  push:
+    branches: [main]
+    paths: ["*.html", "scripts/enrich-page-metadata.py", "scripts/test-page-metadata.mjs", ".github/workflows/page-metadata.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["*.html", "scripts/enrich-page-metadata.py", "scripts/test-page-metadata.mjs", ".github/workflows/page-metadata.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/test-page-metadata.mjs
