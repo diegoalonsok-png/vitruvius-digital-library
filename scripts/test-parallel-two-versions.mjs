@@ -7,7 +7,7 @@ const read=path=>readFileSync(path,"utf8");
 const parallel=read("classics-parallel-reader.html");
 const reader=read("classics-text-reader.html");
 const js=read("assets/classics-text-reader.js");
-const scripts=[...parallel.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(Boolean);
+const scripts=[...parallel.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)].filter(x=>!/type\s*=\s*["']?application\/(ld\+)?json/i.test(x[1]||"")).map(x=>x[2]).filter(Boolean);
 assert.equal(scripts.length,1,"Debe haber un controlador único para el lector enfrentado");
 new Script(scripts[0],{filename:"classics-parallel-reader.html:inline.js"});
 new Script(js,{filename:"assets/classics-text-reader.js"});
