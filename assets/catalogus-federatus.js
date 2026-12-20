@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const fold=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/v/g,"u").replace(/j/g,"i").replace(/ς/g,"σ");
 const DATA="data/catalogus-federatus/";
-const VERSION="20261220-v3";
+const VERSION="20261220-v4";
 const KIND={e:"edición",t:"traducción",c:"comentario"};
 const LANG={grc:"griego",lat:"latín",la:"latín",eng:"inglés",en:"inglés",fre:"francés",fra:"francés",fr:"francés",ger:"alemán",deu:"alemán",ita:"italiano",spa:"castellano",heb:"hebreo",ara:"árabe",cop:"copto",syc:"siríaco"};
 const langName=l=>LANG[l]||l||"sin declarar";
@@ -215,6 +215,26 @@ function parseTEI(xml){
  return{passages:out,canonical,head:header(doc)};
 }
 
+/* ======================= Colación de dos ediciones ======================= */
+/* Compara palabra por palabra dos ediciones del mismo locus (subsecuencia común más larga). Se
+   ignoran mayúsculas y puntuación; se conservan acentos y espíritus, que en una edición son
+   decisiones del editor, salvo el grave, que es la forma ortográfica del agudo ante otra palabra. Marca lo que una edición tiene y la otra no: es una ayuda para cotejar,
+   no un aparato crítico, y no dice cuál lectura es la correcta. */
+function collate(a,b){
+ const norm=t=>t.normalize("NFD").replace(/\u0300/g,"\u0301").normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu,"");
+ const A=String(a).split(/(\s+)/),B=String(b).split(/(\s+)/);
+ const wa=A.map((t,i)=>i%2?null:norm(t)),wb=B.map((t,i)=>i%2?null:norm(t));
+ const ia=wa.map((w,i)=>w?i:-1).filter(i=>i>=0),ib=wb.map((w,i)=>w?i:-1).filter(i=>i>=0);
+ const n=ia.length,m=ib.length;
+ if(!n||!m||n*m>2.5e6)return{a:esc(a),b:esc(b),n:0,skipped:n*m>2.5e6};
+ const L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=wa[ia[i]]===wb[ib[j]]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=new Set(ia),db=new Set(ib);let i=0,j=0;
+ while(i<n&&j<m){if(wa[ia[i]]===wb[ib[j]]){da.delete(ia[i]);db.delete(ib[j]);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ const out=(T,d)=>T.map((t,k)=>d.has(k)?`<mark class="fl-var">${esc(t)}</mark>`:esc(t)).join("");
+ return{a:out(A,da),b:out(B,db),n:da.size+db.size};
+}
+
 /* ======================= Lector ======================= */
 async function readerPage(){
  const params=new URLSearchParams(location.search);
@@ -232,11 +252,14 @@ async function readerPage(){
  const eds=work.v.filter(x=>x[0]!=="t"),trs=work.v.filter(x=>x[0]==="t");
  const pick=(list,id)=>list.find(x=>x[1]===id)||null;
  let ed=pick(eds,params.get("v"))||eds[0]||work.v[0];
- let tr=params.get("t")==="0"?null:(pick(trs,params.get("t"))||(eds.length?trs.find(x=>/^(eng|en)$/.test(x[2]))||trs[0]:null)||null);
+ const others=eds.filter(x=>x!==ed&&x[1]!==ed?.[1]);
+ let tr=params.get("t")==="0"?null:(pick([...trs,...others],params.get("t"))||(eds.length?trs.find(x=>/^(eng|en)$/.test(x[2]))||trs[0]:null)||null);
  const vSel=$("fl-version"),tSel=$("fl-trad");
  for(const x of eds.length?eds:work.v)vSel.append(new Option(`${KIND[x[0]]} · ${langName(x[2])} · ${x[1]}`,x[1]));
  tSel.append(new Option("sin traducción enfrentada","0"));
  for(const x of trs)if(x!==ed)tSel.append(new Option(`${langName(x[2])} · ${x[1]}`,x[1]));
+ if(others.length){const g=document.createElement("optgroup");g.label="Otra edición (colación)";for(const x of others)g.append(new Option(`edición · ${langName(x[2])} · ${x[1]}`,x[1]));tSel.append(g)}
+ const collating=!!tr&&tr[0]!=="t";
  vSel.value=ed[1];tSel.value=tr?tr[1]:"0";
  const go=()=>{const u=new URL(location.href);u.searchParams.set("v",vSel.value);u.searchParams.set("t",tSel.value);u.searchParams.delete("loc");location.href=u.pathname+u.search};
  vSel.onchange=go;tSel.onchange=go;
@@ -259,7 +282,7 @@ async function readerPage(){
   <dt>Fuente</dt><dd>${esc(ci.nombre)} · <a href="${esc(O.web)}">archivo TEI en el commit <code>${esc(ci.commit.slice(0,10))}</code></a> · <a href="${esc(O.raw)}">XML</a></dd>
   <dt>Licencia del archivo</dt><dd>${licence(O.head,ci)}</dd>
   <dt>Fiabilidad del texto</dt><dd>${esc(FIAB[ci.fiabilidad]||ci.fiabilidad)} (<a href="catalogus-federatus.html#fiabilidad">criterios</a>)</dd>
-  ${T?`<dt>Traducción enfrentada</dt><dd>${T.error?"no disponible: "+esc(T.error):`<code>${esc(work.u+"."+tr[1])}</code> · ${esc(langName(tr[2]))}${tr[3]?" · "+esc(tr[3]):""} · <a href="${esc(T.web)}">archivo TEI</a> · licencia: ${licence(T.head,T.c)}`}</dd>`:""}
+  ${T?`<dt>${collating?"Edición comparada":"Traducción enfrentada"}</dt><dd>${T.error?"no disponible: "+esc(T.error):`<code>${esc(work.u+"."+tr[1])}</code> · ${esc(langName(tr[2]))}${tr[3]?" · "+esc(tr[3]):""} · <a href="${esc(T.web)}">archivo TEI</a> · licencia: ${licence(T.head,T.c)}`}</dd>`:""}
   <dt>Citas</dt><dd>${O.canonical?"loci según las unidades citables del TEI (libro, capítulo, sección o verso)":"<strong>el TEI no declara unidades citables</strong>: los rótulos «§n» son una segmentación del visor por párrafo, útil para localizar, no para citar; cite por la edición impresa que indica el encabezado"}</dd>
  </dl>`;
  if(!O.passages.length){status.textContent="El archivo no contiene texto legible en su cuerpo.";return}
@@ -285,7 +308,9 @@ async function readerPage(){
   for(const p of slice){
    const art=document.createElement("article");art.className="fl-pasaje"+(trans.length?" fl-dos":"");art.id="loc-"+p.locus;
    const pt=partner(p);
-   art.innerHTML=`<header><a class="fl-locus" href="?${esc(new URLSearchParams({c:key,urn:work.u,v:ed[1],t:tr?tr[1]:"0",loc:p.locus}).toString())}">${esc(p.locus)}</a> <button type="button" class="fl-citar">Citar</button> <button type="button" class="fl-ris" title="Referencia del pasaje para Zotero, EndNote o Mendeley">RIS</button></header><div class="fl-orig" lang="${lang}">${mark(p.text).replace(/\n/g,"<br>")}</div>${trans.length?`<div class="fl-tr" lang="${esc(tr[2]==="eng"?"en":tr[2])}">${pt?(pt.exact?"":`<p class="fl-aviso">Sin locus idéntico en la traducción; se muestra la sección ${esc(pt.pre)}.</p>`)+pt.list.map(x=>`<p><span class="fl-locus-t">${esc(x.locus)}</span> ${mark(x.text).replace(/\n/g,"<br>")}</p>`).join(""):'<p class="fl-aviso">La traducción no tiene una sección que corresponda a este locus.</p>'}</div>`:""}<p class="fl-cita" hidden></p>`;
+   const col=collating&&pt&&pt.exact&&!query?collate(p.text,pt.list[0].text):null;
+   if(col&&col.n)art.classList.add("fl-con-var");
+   art.innerHTML=`<header><a class="fl-locus" href="?${esc(new URLSearchParams({c:key,urn:work.u,v:ed[1],t:tr?tr[1]:"0",loc:p.locus}).toString())}">${esc(p.locus)}</a> <button type="button" class="fl-citar">Citar</button> <button type="button" class="fl-ris" title="Referencia del pasaje para Zotero, EndNote o Mendeley">RIS</button></header><div class="fl-orig" lang="${lang}">${(col?col.a:mark(p.text)).replace(/\n/g,"<br>")}</div>${trans.length?`<div class="fl-tr" lang="${esc(tr[2]==="eng"?"en":tr[2])}">${pt?(pt.exact?"":`<p class="fl-aviso">Sin locus idéntico en ${collating?"la edición comparada":"la traducción"}; se muestra la sección ${esc(pt.pre)}.</p>`)+pt.list.map(x=>`<p><span class="fl-locus-t">${esc(x.locus)}</span> ${(col?col.b:mark(x.text)).replace(/\n/g,"<br>")}</p>`).join(""):`<p class="fl-aviso">${collating?"La edición comparada":"La traducción"} no tiene una sección que corresponda a este locus.</p>`}</div>`:""}<p class="fl-cita" hidden></p>`;
    art.querySelector(".fl-citar").onclick=async e=>{const c=citation(p);const out=art.querySelector(".fl-cita");out.textContent=c;out.hidden=false;try{await navigator.clipboard.writeText(c);e.target.textContent="Cita copiada ✓"}catch{e.target.textContent="Cita abajo"}};
    art.querySelector(".fl-ris").onclick=()=>download(work.u.split(":").pop()+"."+ed[1]+"_"+p.locus.replace(/[^\w.-]/g,"_")+".ris",ris(ctxFor(p)),"application/x-research-info-systems");
    box.append(art);
@@ -308,7 +333,8 @@ async function readerPage(){
  $("fl-txt").onclick=()=>{const L=[work.a+" · "+work.t,`${work.u}.${ed[1]} · ${ci.nombre} · commit ${ci.commit} · ${O.web}`,"Licencia: "+(O.head.licence?.text||"no declarada en el archivo"),""];
   for(const p of O.passages){L.push("["+p.locus+"]",p.text);const pt=partner(p);if(pt&&pt.exact)L.push("— "+pt.list.map(x=>x.text).join(" "));L.push("")}
   download(base+".txt",L.join("\n"),"text/plain;charset=utf-8")};
- status.textContent=`${O.passages.length.toLocaleString("es")} pasajes leídos de la fuente${trans.length?` · traducción con ${trans.length.toLocaleString("es")} secciones`:""}.`;
+ let nvar=0;if(collating)for(const p of O.passages){const pt=partner(p);if(pt&&pt.exact&&collate(p.text,pt.list[0].text).n)nvar++}
+ status.textContent=`${O.passages.length.toLocaleString("es")} pasajes leídos de la fuente${trans.length?(collating?` · edición comparada con ${trans.length.toLocaleString("es")} secciones · ${nvar.toLocaleString("es")} pasajes con diferencias de palabra (colación automática: no sustituye un aparato crítico)`:` · traducción con ${trans.length.toLocaleString("es")} secciones`):""}.`;
  const want=params.get("loc");
  if(want){const i=O.passages.findIndex(p=>p.locus===want);if(i>=0){page=Math.floor(i/PAGE);render();document.getElementById("loc-"+want)?.scrollIntoView();return}}
  render();
@@ -317,5 +343,5 @@ async function readerPage(){
 const run=f=>f().catch(e=>{const s=$("fc-estado")||$("fl-estado");if(s)s.textContent="No se pudo cargar el catálogo federado: "+e.message});
 if($("fc-catalogo"))run(catalogPage);
 if($("fc-lector"))run(readerPage);
-window.VDLCatalogusFederatus={parseTEI,filePath,citationContext,formatCitation,bibtex,ris,cslJson,editionClause,STYLES};
+window.VDLCatalogusFederatus={parseTEI,filePath,collate,citationContext,formatCitation,bibtex,ris,cslJson,editionClause,STYLES};
 })();
