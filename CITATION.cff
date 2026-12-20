@@ -7,7 +7,30 @@ authors:
   - family-names: Kurilo
     given-names: Diego A.
     affiliation: "Independent researcher, Buenos Aires, Argentina"
+    orcid: "https://orcid.org/0009-0004-3527-1588"
 abstract: "Independent open-access digital research library for Vitruvius, De architectura, its manuscript and editorial history, and multilingual consultation tools."
 url: "https://vitruvius-digital-library.org/"
 repository-code: "https://github.com/diegoalonsok-png/vitruvius-digital-library"
 license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23868910"
+    description: "Vitruvius Digital Library, all versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.24201044"
+    description: "Vitruvia, academic search software (own record)"
+  - type: doi
+    value: "10.5281/zenodo.24201083"
+    description: "Vitruvia Lexicon (own record)"
+  - type: doi
+    value: "10.5281/zenodo.24199923"
+    description: "Bibliotheca Graeca et Latina, dataset (own record)"
+  - type: doi
+    value: "10.5281/zenodo.23884757"
+    description: "Vitruvio, De architectura, nueva recensio bilingüe V514 (castellano)"
+  - type: doi
+    value: "10.5281/zenodo.23885110"
+    description: "Vitruve, De architectura, recensio bilingue V554 (français)"
+  - type: doi
+    value: "10.5281/zenodo.23885403"
+    description: "The Architect of Theory, V297 (English), all versions"
