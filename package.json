@@ -49,7 +49,9 @@
     "check:public-downloads": "node scripts/test-classics-public-downloads.mjs",
     "check:lexicon-continuation": "node scripts/test-lexicon-continuation.mjs",
     "build:catalogus-federatus": "python3 scripts/build-catalogus-federatus.py",
-    "check:catalogus-federatus": "node scripts/test-catalogus-federatus.mjs"
+    "check:catalogus-federatus": "node scripts/test-catalogus-federatus.mjs",
+    "build:metadatos-paginas": "python3 scripts/enrich-page-metadata.py",
+    "check:metadatos-paginas": "node scripts/test-page-metadata.mjs"
   },
   "devDependencies": {
     "jsdom": "^31.0.0"
