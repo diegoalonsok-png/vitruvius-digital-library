@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-20T16:12:25.912221+00:00",
+  "generated": "2026-12-20T20:22:06.544527+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -3952,6 +3952,10 @@
           "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-7d281efd820455df.json"
         },
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-8cc9c9681fa24713.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-grc-09fde046b8ef04d2.json"
         }
@@ -4486,6 +4490,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/plato-apology-en-3e5dd2bbd6b38e2a.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/plato-apology-grc-65e14cf32c920155.json"
@@ -5360,6 +5368,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/plato-gorgias-en-6b1cae87c1b393d5.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/plato-gorgias-grc-33aa448ba31d252f.json"
         }
@@ -5496,6 +5508,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/plato-crito-en-55ecc5276e637825.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/plato-crito-grc-1838b50a9751d0db.json"

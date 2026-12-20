@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-20T13:51:10.152651+00:00",
+ "generated": "2026-12-20T20:22:06.356426+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6972,6 +6972,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-4f8fddf029b94f60.json",
    "indexSha256": "4f8fddf029b94f60701d11564110949bf80bac99a56bbd46a2cf795abc127627"
+  },
+  {
+   "workId": "lucian-verae-historiae",
+   "author": "Luciano de Samósata",
+   "title": "Ἀληθῆ διηγήματα",
+   "language": "en",
+   "filename": "lucian-verae-historiae-en-8cc9c9681fa24713.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-8cc9c9681fa24713.json",
+   "sha256": "8cc9c9681fa247134cc0065ffa8d2680544cd84a7540d17ef235bbb09dfab604",
+   "passages": 67,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0062/tlg012/tlg0062.tlg012.perseus-eng5.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng5",
+   "sourceSha256": "b557571915a89f650cf2a7e462560f86428d7a25b9a170ee72c165253e5bcf02",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b557571915a89f650cf2a7e462560f86428d7a25b9a170ee72c165253e5bcf02.xml",
+   "translators": [
+    "Emily James Smith"
+   ],
+   "publicationYear": 1892,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-470e89518e7cb2fa.json",
+   "indexSha256": "470e89518e7cb2fac58ac033cf34b38a4b5648e10e36eb3c4b02b8e2c02ee71f"
+  },
+  {
+   "workId": "plato-apology",
+   "author": "Platón",
+   "title": "Ἀπολογία Σωκράτους",
+   "language": "en",
+   "filename": "plato-apology-en-3e5dd2bbd6b38e2a.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-apology-en-3e5dd2bbd6b38e2a.json",
+   "sha256": "3e5dd2bbd6b38e2a4d7a62271b3dca7b6827a6ca3a609984e7cf655c632824ec",
+   "passages": 27,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg002.perseus-eng2",
+   "sourceSha256": "c91bdee3b66186b4c01bdf89d5388c322cf2c25cf1a262dd08b2ffff30d00d94",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c91bdee3b66186b4c01bdf89d5388c322cf2c25cf1a262dd08b2ffff30d00d94.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-apology-en-f3950f3b1e8f330e.json",
+   "indexSha256": "f3950f3b1e8f330e780f31290b4b8b4cf17f133dc353af3c2a6e670742409bc7"
+  },
+  {
+   "workId": "plato-crito",
+   "author": "Platón",
+   "title": "Κρίτων",
+   "language": "en",
+   "filename": "plato-crito-en-55ecc5276e637825.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-crito-en-55ecc5276e637825.json",
+   "sha256": "55ecc5276e637825744ba65564132bcd1851c51736dd893acc02a58d61bb9625",
+   "passages": 102,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg003/tlg0059.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg003.perseus-eng2",
+   "sourceSha256": "620ecd45a785fa00f653d1be12b837f38b153ca587d534cf2f6a9a2d6ddcbc68",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/620ecd45a785fa00f653d1be12b837f38b153ca587d534cf2f6a9a2d6ddcbc68.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-crito-en-1d43ce6fcb6b9575.json",
+   "indexSha256": "1d43ce6fcb6b9575e7835112e67bd713d668342d3b6b0595bd2ead2a11cd8868"
+  },
+  {
+   "workId": "plato-gorgias",
+   "author": "Platón",
+   "title": "Γοργίας",
+   "language": "en",
+   "filename": "plato-gorgias-en-6b1cae87c1b393d5.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-gorgias-en-6b1cae87c1b393d5.json",
+   "sha256": "6b1cae87c1b393d53a2eb530849bf60e2dfd67b39ed671209f337dc2c058c570",
+   "passages": 1107,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg023/tlg0059.tlg023.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg023.perseus-eng2",
+   "sourceSha256": "a0bc912edbe0d8c7efe8635d42b174a9f677491219027ea506f7c106da26c17d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a0bc912edbe0d8c7efe8635d42b174a9f677491219027ea506f7c106da26c17d.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-gorgias-en-1316a5a549653096.json",
+   "indexSha256": "1316a5a5496530960aaac8ce1b568b87953ea8340a07bc27724314b0b4eafd91"
   }
  ],
  "lastDeferred": [
@@ -8957,6 +9049,14 @@
   },
   {
    "workId": "hero-belopoeica",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "lucian-dialogi-mortuorum",
+   "reason": "Sin traducción publicable: tlg0062.tlg066.perseus-eng3.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "marcus-aurelius-meditations",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],

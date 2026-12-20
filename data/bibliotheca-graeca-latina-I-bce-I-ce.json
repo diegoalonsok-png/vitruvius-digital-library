@@ -15015,6 +15015,14 @@
      "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en&edition=7d281efd820455df",
      "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng4",
      "sha256": "7d281efd820455dfcfbd2b3a476f76e92def9e4f4c31446df1aa6b8dc89a00cd"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-8cc9c9681fa24713.json",
+     "label": "Traducción humana: Emily James Smith",
+     "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en&edition=8cc9c9681fa24713",
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng5",
+     "sha256": "8cc9c9681fa247134cc0065ffa8d2680544cd84a7540d17ef235bbb09dfab604"
     }
    ],
    "century": "II",
@@ -15136,6 +15144,19 @@
      ],
      "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-7d281efd820455df.json",
      "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-4f8fddf029b94f60.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Emily James Smith"
+     ],
+     "publicationYear": 1892,
+     "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng5",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-8cc9c9681fa24713.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/lucian-verae-historiae-en-470e89518e7cb2fa.json"
     }
    ]
   },
@@ -18754,6 +18775,14 @@
       "urn:cts:greekLit:tlg0059.tlg002.perseus-grc2"
      ],
      "sha256": "65e14cf32c9201550bdd2ae9de44a74696ef8737c06454d6ebc3fed5fe620086"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-apology-en-3e5dd2bbd6b38e2a.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=plato-apology&lang=en&edition=3e5dd2bbd6b38e2a",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg002.perseus-eng2",
+     "sha256": "3e5dd2bbd6b38e2a4d7a62271b3dca7b6827a6ca3a609984e7cf655c632824ec"
     }
    ],
    "indexedEdition": {
@@ -18789,7 +18818,22 @@
     "characters": 52471,
     "bytes": 109130,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-apology-grc-65e14cf32c920155.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-apology-en-3e5dd2bbd6b38e2a.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-apology-en-f3950f3b1e8f330e.json"
+    }
+   ]
   },
   {
    "id": "aristotle-poetics",
@@ -24783,6 +24827,14 @@
       "urn:cts:greekLit:tlg0059.tlg023.perseus-grc2"
      ],
      "sha256": "33aa448ba31d252f8a6ee309ffab2428bb8f0c16e401ed06c7376ba5cf67c9d4"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-gorgias-en-6b1cae87c1b393d5.json",
+     "label": "Traducción humana: Walter Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=plato-gorgias&lang=en&edition=6b1cae87c1b393d5",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg023.perseus-eng2",
+     "sha256": "6b1cae87c1b393d53a2eb530849bf60e2dfd67b39ed671209f337dc2c058c570"
     }
    ],
    "indexationAudit": {
@@ -24882,7 +24934,22 @@
     "characters": 159309,
     "bytes": 487215,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-gorgias-grc-33aa448ba31d252f.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg023.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-gorgias-en-6b1cae87c1b393d5.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-gorgias-en-1316a5a549653096.json"
+    }
+   ]
   },
   {
    "id": "plato-timaeus",
@@ -25723,6 +25790,14 @@
       "urn:cts:greekLit:tlg0059.tlg003.perseus-grc2"
      ],
      "sha256": "1838b50a9751d0db4950ac75462689b2dc0e29143d2140f8c1a55ee7c4b8bdf0"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-crito-en-55ecc5276e637825.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=plato-crito&lang=en&edition=55ecc5276e637825",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg003.perseus-eng2",
+     "sha256": "55ecc5276e637825744ba65564132bcd1851c51736dd893acc02a58d61bb9625"
     }
    ],
    "indexationAudit": {
@@ -25822,7 +25897,22 @@
     "characters": 24859,
     "bytes": 66501,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-crito-grc-1838b50a9751d0db.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg003.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-crito-en-55ecc5276e637825.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-crito-en-1d43ce6fcb6b9575.json"
+    }
+   ]
   },
   {
    "id": "aristotle-nicomachean-ethics",

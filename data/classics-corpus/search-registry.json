@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-20",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1532,
+ "count": 1536,
  "works": 1015,
  "entries": [
   {
@@ -16139,6 +16139,19 @@
    "workId": "lucian-verae-historiae",
    "author": "Luciano de Samósata",
    "title": "Ἀληθῆ διηγήματα",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/lucian-verae-historiae-en-8cc9c9681fa24713.json",
+   "reader": "classics-text-reader.html?work=lucian-verae-historiae&lang=en&edition=8cc9c9681fa24713",
+   "sourceDescription": "Traducción humana acreditada: Emily James Smith; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0062.tlg012.perseus-eng5",
+   "sha256": "8cc9c9681fa247134cc0065ffa8d2680544cd84a7540d17ef235bbb09dfab604",
+   "passages": 67
+  },
+  {
+   "workId": "lucian-verae-historiae",
+   "author": "Luciano de Samósata",
+   "title": "Ἀληθῆ διηγήματα",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/lucian-verae-historiae-grc.json",
@@ -16683,6 +16696,19 @@
    "workId": "plato-apology",
    "author": "Platón",
    "title": "Ἀπολογία Σωκράτους",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plato-apology-en-3e5dd2bbd6b38e2a.json",
+   "reader": "classics-text-reader.html?work=plato-apology&lang=en&edition=3e5dd2bbd6b38e2a",
+   "sourceDescription": "Traducción humana acreditada: Harold North Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg002.perseus-eng2",
+   "sha256": "3e5dd2bbd6b38e2a4d7a62271b3dca7b6827a6ca3a609984e7cf655c632824ec",
+   "passages": 27
+  },
+  {
+   "workId": "plato-apology",
+   "author": "Platón",
+   "title": "Ἀπολογία Σωκράτους",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/plato-apology-grc.json",
@@ -16733,6 +16759,19 @@
    "path": "data/classics-corpus/plato-crito-en.json",
    "reader": "classics-text-reader.html?work=plato-crito&lang=en",
    "sourceDescription": "Traducción histórica de Harold North Fowler (1914); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "plato-crito",
+   "author": "Platón",
+   "title": "Κρίτων",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plato-crito-en-55ecc5276e637825.json",
+   "reader": "classics-text-reader.html?work=plato-crito&lang=en&edition=55ecc5276e637825",
+   "sourceDescription": "Traducción humana acreditada: Harold North Fowler; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg003.perseus-eng2",
+   "sha256": "55ecc5276e637825744ba65564132bcd1851c51736dd893acc02a58d61bb9625",
+   "passages": 102
   },
   {
    "workId": "plato-crito",
@@ -16810,6 +16849,19 @@
    "path": "data/classics-corpus/plato-gorgias-en.json",
    "reader": "classics-text-reader.html?work=plato-gorgias&lang=en",
    "sourceDescription": "Traducción histórica de Walter Rangeley Maitland Lamb (1925); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "plato-gorgias",
+   "author": "Platón",
+   "title": "Γοργίας",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plato-gorgias-en-6b1cae87c1b393d5.json",
+   "reader": "classics-text-reader.html?work=plato-gorgias&lang=en&edition=6b1cae87c1b393d5",
+   "sourceDescription": "Traducción humana acreditada: Walter Rangeley Maitland Lamb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg023.perseus-eng2",
+   "sha256": "6b1cae87c1b393d53a2eb530849bf60e2dfd67b39ed671209f337dc2c058c570",
+   "passages": 1107
   },
   {
    "workId": "plato-gorgias",
