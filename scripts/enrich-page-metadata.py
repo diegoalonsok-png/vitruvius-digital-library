@@ -130,7 +130,8 @@ def main():
                 new = new[: m.start()] + f'<main id="{mid}"' + m.group(1) + ">" + new[m.end():]
             b = re.search(r"<body\b[^>]*>", new)
             if b:
-                skip = (f'<a class="vdl-skip" href="#{mid}" lang="es">Saltar al contenido principal</a>')
+                # Clase library-skip-link: assets/theme.js no inyecta un segundo enlace si ya existe uno.
+                skip = (f'<a class="vdl-skip library-skip-link" href="#{mid}" lang="es">Saltar al contenido principal</a>')
                 new = new[: b.end()] + skip + new[b.end():]
                 add.append('<style>.vdl-skip{position:absolute;left:-9999px;top:6px;z-index:9999;padding:9px 13px;background:#fff;color:#111;font:600 14px/1.2 system-ui,sans-serif;border-radius:4px}.vdl-skip:focus{left:12px;outline:3px solid #ffdf75}</style>')
                 report["saltar_al_contenido"] += 1
