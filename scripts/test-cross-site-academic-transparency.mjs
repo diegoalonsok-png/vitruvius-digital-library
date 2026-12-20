@@ -7,7 +7,7 @@ const audit=read("auditoria-academica.html");
 for(const name of ["index.html","vitruvia.html","vitruvia-lexicon.html","bibliotheca-graeca-latina.html"]){
  assert.match(read(name),/href="auditoria-academica\.html"/,"Missing public transparency link: "+name);
 }
-const scripts=[...audit.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(Boolean);
+const scripts=[...audit.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)].filter(m=>!/type\s*=\s*["']?application\/(ld\+)?json/i.test(m[1]||"")).map(m=>m[2]).filter(Boolean);
 for(const source of scripts) new vm.Script(source,{filename:"auditoria-academica.html:inline"});
 assert.match(audit,/id="external-coverage-status"/);
 assert.match(audit,/corpus-originales-griegos-20261108/);
