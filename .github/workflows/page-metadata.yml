@@ -2,10 +2,10 @@ name: Metadatos académicos de las páginas
 on:
   push:
     branches: [main]
-    paths: ["*.html", "scripts/enrich-page-metadata.py", "scripts/test-page-metadata.mjs", ".github/workflows/page-metadata.yml"]
+    paths: ["*.html", "scripts/enrich-page-metadata.py", "scripts/add-author-orcid.py", "documents/*.html", "scripts/test-page-metadata.mjs", ".github/workflows/page-metadata.yml"]
   pull_request:
     branches: [main]
-    paths: ["*.html", "scripts/enrich-page-metadata.py", "scripts/test-page-metadata.mjs", ".github/workflows/page-metadata.yml"]
+    paths: ["*.html", "scripts/enrich-page-metadata.py", "scripts/add-author-orcid.py", "documents/*.html", "scripts/test-page-metadata.mjs", ".github/workflows/page-metadata.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,3 +18,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/test-page-metadata.mjs
+      - name: ORCID del autor declarado en los metadatos para citar
+        run: python3 scripts/add-author-orcid.py --check
