@@ -1,0 +1,715 @@
+{
+ "schema": "vdl-catalogus-federatus-validacion-1",
+ "fecha": "2026-12-20",
+ "metodo": "Muestra sistemática de hasta 15 obras por corpus (una de cada k fichas, en el orden del catálogo); se descarga la primera edición de cada obra desde el commit fijado y se analiza con el mismo código del lector (assets/catalogus-federatus.js, parseTEI).",
+ "generador": "scripts/validate-catalogus-federatus.mjs",
+ "por_corpus": {
+  "perseus-grc": {
+   "muestra": 15,
+   "legibles": 15,
+   "con_citas_canonicas": 15,
+   "con_licencia_cc_by_sa_en_el_archivo": 15
+  },
+  "perseus-lat": {
+   "muestra": 15,
+   "legibles": 15,
+   "con_citas_canonicas": 15,
+   "con_licencia_cc_by_sa_en_el_archivo": 5
+  },
+  "first1k": {
+   "muestra": 15,
+   "legibles": 15,
+   "con_citas_canonicas": 15,
+   "con_licencia_cc_by_sa_en_el_archivo": 15
+  },
+  "csel": {
+   "muestra": 15,
+   "legibles": 15,
+   "con_citas_canonicas": 15,
+   "con_licencia_cc_by_sa_en_el_archivo": 15
+  },
+  "pl": {
+   "muestra": 15,
+   "legibles": 15,
+   "con_citas_canonicas": 1,
+   "con_licencia_cc_by_sa_en_el_archivo": 15
+  }
+ },
+ "resultados": [
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0001.tlg001.perseus-grc2",
+   "http": 200,
+   "pasajes": 4,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0007.tlg032.perseus-grc2",
+   "http": 200,
+   "pasajes": 155,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0007.tlg084b.perseus-grc3",
+   "http": 200,
+   "pasajes": 59,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0007.tlg140.perseus-grc2",
+   "http": 200,
+   "pasajes": 34,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0013.tlg012.perseus-grc2",
+   "http": 200,
+   "pasajes": 1,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0014.tlg034.perseus-grc2",
+   "http": 200,
+   "pasajes": 52,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0020.tlg002.perseus-grc2",
+   "http": 200,
+   "pasajes": 28,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0032.tlg003.perseus-grc2",
+   "http": 200,
+   "pasajes": 397,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0059.tlg029.perseus-grc2",
+   "http": 200,
+   "pasajes": 5,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0062.tlg043.perseus-grc2",
+   "http": 200,
+   "pasajes": 33,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0086.tlg003.perseus-grc2",
+   "http": 200,
+   "pasajes": 307,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0284.tlg039.perseus-grc2",
+   "http": 200,
+   "pasajes": 15,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0527.tlg044.1st1K-grc1",
+   "http": 200,
+   "pasajes": 51,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0545.tlg002.perseus-grc2",
+   "http": 200,
+   "pasajes": 464,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-grc",
+   "urn": "urn:cts:greekLit:tlg0627.tlg051.perseus-grc2",
+   "http": 200,
+   "pasajes": 14,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0119.phi001.perseus-lat2",
+   "http": 200,
+   "pasajes": 15,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0134.phi004.perseus-lat2",
+   "http": 200,
+   "pasajes": 26,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0474.phi015.perseus-lat2",
+   "http": 200,
+   "pasajes": 93,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0474.phi038.perseus-lat2",
+   "http": 200,
+   "pasajes": 141,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0550.phi001.perseus-lat1",
+   "http": 200,
+   "pasajes": 6,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0588.abo023.perseus-lat2",
+   "http": 200,
+   "pasajes": 13,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0836.phi002.perseus-lat4",
+   "http": 200,
+   "pasajes": 211,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi0975.phi001.perseus-lat2",
+   "http": 200,
+   "pasajes": 132,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi1020.phi003.perseus-lat2",
+   "http": 200,
+   "pasajes": 2,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi1348.abo021.perseus-lat2",
+   "http": 200,
+   "pasajes": 26,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:phi2331.phi016.perseus-lat2",
+   "http": 200,
+   "pasajes": 9,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:stoa0045.stoa007.perseus-lat2",
+   "http": 200,
+   "pasajes": 26,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:stoa0058.stoa023.perseus-lat1",
+   "http": 200,
+   "pasajes": 9,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:stoa0238.stoa004.perseus-lat2",
+   "http": 200,
+   "pasajes": 12,
+   "citas_canonicas": true,
+   "licencia": false,
+   "legible": true
+  },
+  {
+   "corpus": "perseus-lat",
+   "urn": "urn:cts:latinLit:stoa0275.stoa006.opp-lat1",
+   "http": 200,
+   "pasajes": 143,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:ggm0001.ggm001.1st1K-grc1",
+   "http": 200,
+   "pasajes": 8,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg0057.tlg015.1st1K-grc1",
+   "http": 200,
+   "pasajes": 6,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg0057.tlg084.1st1K-grc1",
+   "http": 200,
+   "pasajes": 1,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg0086.tlg032.1st1K-grc1",
+   "http": 200,
+   "pasajes": 128,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg0096.tlg002.1st1K-grc1",
+   "http": 200,
+   "pasajes": 522,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg0552.tlg010.1st1K-grc1",
+   "http": 200,
+   "pasajes": 17,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg0627.tlg031.1st1K-grc1",
+   "http": 200,
+   "pasajes": 93,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg0733.tlg001.1st1K-grc1",
+   "http": 200,
+   "pasajes": 84,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg1402.tlg003.1st1K-grc1",
+   "http": 200,
+   "pasajes": 30,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg1799.tlg012.1st1K-grc1",
+   "http": 200,
+   "pasajes": 18,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg2035.tlg002.1st1K-grc1",
+   "http": 200,
+   "pasajes": 331,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg2137.tlg001.1st1K-grc1",
+   "http": 200,
+   "pasajes": 24,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg2200.tlg00509.opp-grc1",
+   "http": 200,
+   "pasajes": 39,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg2959.tlg007.opp-grc1",
+   "http": 200,
+   "pasajes": 25,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "first1k",
+   "urn": "urn:cts:greekLit:tlg4090.tlg001.1st1K-grc1",
+   "http": 200,
+   "pasajes": 2043,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:phi9500.phi035.opp-lat1",
+   "http": 200,
+   "pasajes": 1,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0022.stoa051.opp-lat1",
+   "http": 200,
+   "pasajes": 1071,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0040.stoa021.opp-lat1",
+   "http": 200,
+   "pasajes": 127,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0040.stoa035a.opp-lat1",
+   "http": 200,
+   "pasajes": 29,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0040.stoa056.opp-lat1",
+   "http": 200,
+   "pasajes": 96,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0040.stoa077c.opp-lat1",
+   "http": 200,
+   "pasajes": 9,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0104a.stoa003.opp-lat1",
+   "http": 200,
+   "pasajes": 24,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0104p.stoa003.opp-lat2",
+   "http": 200,
+   "pasajes": 6,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0111.stoa001.opp-lat3",
+   "http": 200,
+   "pasajes": 278,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0117.stoa003.opp-lat1",
+   "http": 200,
+   "pasajes": 221,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0149b.stoa002.opp-lat1",
+   "http": 200,
+   "pasajes": 325,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0171.stoa004.opp-lat1",
+   "http": 200,
+   "pasajes": 3,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0215b.stoa002.opp-lat1",
+   "http": 200,
+   "pasajes": 5,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0234e.stoa001.opp-lat1",
+   "http": 200,
+   "pasajes": 86,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "csel",
+   "urn": "urn:cts:latinLit:stoa0252.stoa008.opp-lat1",
+   "http": 200,
+   "pasajes": 134,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0022.stoa001.opp-lat1",
+   "http": 200,
+   "pasajes": 217,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0022.stoa031.opp-lat1",
+   "http": 200,
+   "pasajes": 127,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0022.stoa055j.opp-lat1",
+   "http": 200,
+   "pasajes": 67,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0040.stoa013f.opp-lat1",
+   "http": 200,
+   "pasajes": 119,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0040.stoa041a.opp-lat1",
+   "http": 200,
+   "pasajes": 14,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0040.stoa064a.opp-lat1",
+   "http": 200,
+   "pasajes": 15,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0040.stoa076b.opp-lat1",
+   "http": 200,
+   "pasajes": 1,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0040a.stoa001c.opp-lat1",
+   "http": 200,
+   "pasajes": 194,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0105.stoa006.opp-lat1",
+   "http": 200,
+   "pasajes": 8,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0117.stoa008.opp-lat1",
+   "http": 200,
+   "pasajes": 22,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0128b.stoa011.opp-lat1",
+   "http": 200,
+   "pasajes": 135,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0154a.stoa002.opp-lat1",
+   "http": 200,
+   "pasajes": 916,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0190.stoa001.opp-lat1",
+   "http": 200,
+   "pasajes": 187,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0237.stoa002.opp-lat1",
+   "http": 200,
+   "pasajes": 29,
+   "citas_canonicas": false,
+   "licencia": true,
+   "legible": true
+  },
+  {
+   "corpus": "pl",
+   "urn": "urn:cts:latinLit:stoa0271.stoa002.opp-lat4",
+   "http": 200,
+   "pasajes": 964,
+   "citas_canonicas": true,
+   "licencia": true,
+   "legible": true
+  }
+ ]
+}
