@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const fold=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/v/g,"u").replace(/j/g,"i").replace(/ς/g,"σ");
 const DATA="data/catalogus-federatus/";
-const VERSION="20261220-v1";
+const VERSION="20261220-v2";
 const KIND={e:"edición",t:"traducción",c:"comentario"};
 const LANG={grc:"griego",lat:"latín",la:"latín",eng:"inglés",en:"inglés",fre:"francés",fra:"francés",fr:"francés",ger:"alemán",deu:"alemán",ita:"italiano",spa:"castellano",heb:"hebreo",ara:"árabe",cop:"copto",syc:"siríaco"};
 const langName=l=>LANG[l]||l||"sin declarar";
@@ -85,9 +85,104 @@ function header(doc){
  return{
   licence:lic?{text:lic.textContent.replace(/\s+/g," ").trim(),target:lic.getAttribute("target")||""}:av?{text:av.textContent.replace(/\s+/g," ").trim(),target:""}:null,
   source:src?src.textContent.replace(/\s+/g," ").trim().slice(0,400):"",
+  printed:src?printedSource(src):null,
   title:(first("title")?.textContent||"").replace(/\s+/g," ").trim()
  };
 }
+/* Edición impresa de base, tal como la declara el sourceDesc del TEI (biblStruct/monogr o bibl).
+   Solo se toma lo que el archivo dice; nada se completa por conjetura. */
+function printedSource(src){
+ const clean=t=>String(t||"").replace(/\s+/g," ").trim();
+ const box=src.getElementsByTagNameNS("*","monogr")[0]||src.getElementsByTagNameNS("*","bibl")[0];
+ if(!box)return null;
+ const own=n=>[...box.getElementsByTagNameNS("*",n)].filter(x=>!x.closest("series")||!box.contains(x.closest("series"))||x.closest("series")===box);
+ const val=n=>clean(own(n)[0]?.textContent);
+ const people=[...box.getElementsByTagNameNS("*","editor")].map(e=>({name:clean(e.textContent),role:(e.getAttribute("role")||"editor").toLowerCase()})).filter(e=>e.name);
+ const series=src.getElementsByTagNameNS("*","series")[0];
+ const scope=[...src.getElementsByTagNameNS("*","biblScope")].map(b=>({unit:b.getAttribute("unit")||b.getAttribute("type")||"",n:clean(b.textContent)})).filter(b=>b.n);
+ let scan="";for(const r of src.getElementsByTagNameNS("*","ref")){const t=r.getAttribute("target")||"";if(/^https:\/\/(archive\.org|books\.google\.|babel\.hathitrust\.org|gallica\.bnf\.fr|www\.e-rara\.ch|digi\.ub\.uni-heidelberg\.de|www\.digitale-sammlungen\.de)\//.test(t)){scan=t;break}}
+ const out={
+  authors:own("author").map(a=>clean(a.textContent)).filter(Boolean),
+  title:val("title"),
+  editors:people.filter(e=>!/transl/.test(e.role)).map(e=>e.name),
+  translators:people.filter(e=>/transl/.test(e.role)).map(e=>e.name),
+  place:val("pubPlace"),publisher:val("publisher"),date:val("date"),
+  series:series?clean(series.getElementsByTagNameNS("*","title")[0]?.textContent):"",
+  volume:(scope.find(b=>/vol/i.test(b.unit))||{}).n||"",
+  pages:(scope.find(b=>/page|pp/i.test(b.unit))||{}).n||"",
+  scan
+ };
+ return out.title||out.editors.length||out.publisher?out:null;
+}
+
+/* ======================= Citas ======================= */
+/* Cada formato se arma con los mismos datos: obra, locus, URN del pasaje, edición impresa declarada
+   en el TEI, repositorio y commit fijado. Si un dato falta en el archivo, el formato lo omite. */
+function imprint(pr){const a=[pr.place,pr.publisher].filter(Boolean).join(": ");return [a,pr.date].filter(Boolean).join(", ")}
+function initials(name){const parts=String(name).trim().split(/\s+/);if(parts.length<2)return name;const last=parts.pop();return parts.map(x=>x[0].toUpperCase()+".").join(" ")+" "+last}
+function surnameFirst(name){const parts=String(name).trim().split(/\s+/);if(parts.length<2)return name;const last=parts.pop();return last+", "+parts.map(x=>x[0].toUpperCase()+".").join(" ")}
+function listNames(names,f=x=>x){const n=names.map(f);return n.length<=2?n.join(" y "):n.slice(0,-1).join(", ")+" y "+n.at(-1)}
+function editionClause(pr,lang="es"){
+ if(!pr)return"";
+ const ed=pr.editors.length?(lang==="en"?"ed. ":"ed. ")+listNames(pr.editors):"";
+ const tr=pr.translators.length?(lang==="en"?"trans. ":"trad. ")+listNames(pr.translators):"";
+ const vol=pr.volume?(lang==="en"?"vol. ":"vol. ")+pr.volume:"";
+ const ser=pr.series||"";
+ const imp=imprint(pr);
+ return [ed,tr].filter(Boolean).join(", ")+(ser||vol||imp?` (${[ser,vol,imp].filter(Boolean).join(", ")})`:"");
+}
+function citationContext(o){
+ /* o: {author,title,locus,canonical,workUrn,version,corpus,commit,url,raw,printed,accessed:Date} */
+ const purn=o.canonical&&o.locus?`${o.workUrn}.${o.version}:${o.locus}`:"";
+ return{...o,purn,versionUrn:`${o.workUrn}.${o.version}`,iso:o.accessed.toISOString().slice(0,10),
+  esDate:o.accessed.toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),
+  enDate:o.accessed.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})};
+}
+const STYLES={
+ clasica:{name:"Filológica (autor, obra, locus, edición)",f:c=>{
+  const loc=c.locus?(c.canonical?" "+c.locus:` (${c.locus}, segmentación del visor)`):"";
+  const ed=editionClause(c.printed);
+  return `${c.author}, ${c.title}${loc}${ed?", "+ed:""}. Texto digital: ${c.corpus}${c.purn?", "+c.purn:", "+c.versionUrn}.`}},
+ chicago:{name:"Chicago, 18.ª ed. (nota)",f:c=>{
+  const loc=c.locus?(c.canonical?" "+c.locus:` (${c.locus}, segmentación del visor)`):"";
+  const ed=editionClause(c.printed);
+  return `${c.author}, ${c.title}${loc}${ed?", "+ed:""}, texto TEI en ${c.corpus}${c.purn?", "+c.purn:", "+c.versionUrn}, commit ${c.commit.slice(0,10)}, ${c.url}, consultado el ${c.esDate}.`}},
+ mla:{name:"MLA, 9.ª ed.",f:c=>{
+  const pr=c.printed||{};const and=n=>listNames(n).replace(/ y /g," and ");
+  const who=[pr.editors?.length?"Edited by "+and(pr.editors):"",pr.translators?.length?(pr.editors?.length?"translated by ":"Translated by ")+and(pr.translators):""].filter(Boolean).join(", ");
+  const pub=[pr.publisher,pr.date].filter(Boolean).join(", ");
+  const loc=c.purn||(c.locus?c.versionUrn+", "+c.locus:c.versionUrn);
+  return `${c.author}. ${c.title}. ${who?who+", ":""}${pub?pub+". ":""}${c.corpus}, ${loc}, ${c.url}. Accessed ${c.enDate}.`}},
+ apa:{name:"APA, 7.ª ed.",f:c=>{
+  const pr=c.printed||{};const amp=n=>listNames(n.map(initials)).replace(/ y /g," & ");
+  const roles=[pr.editors?.length?`${amp(pr.editors)}, Ed${pr.editors.length>1?"s":""}.`:"",pr.translators?.length?`${amp(pr.translators)}, Trans.`:""].filter(Boolean).join("; ");
+  const year=(pr.date||"").match(/\d{4}/)?.[0]||"s. f.";
+  return `${c.author}. (${year}). ${c.title}${roles?` (${roles})`:""}${c.locus?` [${c.purn||c.locus}]`:""}. ${c.corpus}. ${c.url}`}}
+};
+function formatCitation(style,ctx){return (STYLES[style]||STYLES.clasica).f(ctx)}
+const bibEsc=s=>String(s||"").replace(/[\\{}]/g,m=>"\\"+m).replace(/&/g,"\\&").replace(/%/g,"\\%").replace(/#/g,"\\#").replace(/_/g,"\\_");
+function bibtex(c){
+ const pr=c.printed||{};const key=(c.workUrn.split(":").pop()+"_"+c.version).replace(/[^A-Za-z0-9_]/g,"_");
+ const f=[["author",c.author],["title",c.title],["editor",(pr.editors||[]).join(" and ")],["translator",(pr.translators||[]).join(" and ")],["series",pr.series],["volume",pr.volume],["publisher",pr.publisher],["address",pr.place],["year",(pr.date||"").match(/\d{4}/)?.[0]||""],
+  ["howpublished",c.corpus+", TEI XML"],["url",c.url],["urldate",c.iso],["note",`CTS URN ${c.purn||c.versionUrn}; commit ${c.commit}`]];
+ return `@book{${key},\n`+f.filter(x=>x[1]).map(([k,v])=>`  ${k} = {${k==="url"?v:bibEsc(v)}}`).join(",\n")+"\n}\n";
+}
+function ris(c){
+ const pr=c.printed||{};const L=[["TY","BOOK"],["AU",c.author],["TI",c.title],...(pr.editors||[]).map(e=>["ED",e]),...(pr.translators||[]).map(e=>["A4",e]),["T3",pr.series],["VL",pr.volume],["PB",pr.publisher],["CY",pr.place],["PY",(pr.date||"").match(/\d{4}/)?.[0]||""],["DB",c.corpus],["UR",c.url],["Y2",c.iso],["N1",`CTS URN ${c.purn||c.versionUrn}; commit ${c.commit}`],["ER",""]];
+ return L.filter(([k,v])=>v||k==="ER").map(([k,v])=>`${k}  - ${v}`).join("\r\n")+"\r\n";
+}
+function cslJson(c){
+ const pr=c.printed||{};const name=n=>{const p=String(n).trim().split(/\s+/);return p.length>1?{family:p.pop(),given:p.join(" ")}:{literal:n}};
+ const y=(pr.date||"").match(/\d{4}/)?.[0];
+ const item={id:(c.workUrn+"."+c.version).replace(/^urn:cts:/,""),type:"book",title:c.title,author:[{literal:c.author}],
+  ...(pr.editors?.length?{editor:pr.editors.map(name)}:{}),...(pr.translators?.length?{translator:pr.translators.map(name)}:{}),
+  ...(pr.series?{"collection-title":pr.series}:{}),...(pr.volume?{volume:pr.volume}:{}),...(pr.publisher?{publisher:pr.publisher}:{}),...(pr.place?{"publisher-place":pr.place}:{}),
+  ...(y?{issued:{"date-parts":[[Number(y)]]}}:{}),source:c.corpus,URL:c.url,accessed:{"date-parts":[c.iso.split("-").map(Number)]},
+  ...(c.locus?{locator:c.locus}:{}),note:`CTS URN ${c.purn||c.versionUrn}; commit ${c.commit}`};
+ return JSON.stringify([item],null,2)+"\n";
+}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+
 function parseTEI(xml){
  const doc=new DOMParser().parseFromString(decodeEntities(xml),"text/xml");
  if(doc.getElementsByTagName("parsererror").length)throw Error("el archivo TEI no es XML bien formado");
@@ -159,7 +254,8 @@ async function readerPage(){
  $("fl-ficha").innerHTML=`<dl class="fl-dl">
   <dt>URN de la obra</dt><dd><code>${esc(work.u)}</code></dd>
   <dt>Versión leída</dt><dd><code>${esc(work.u+"."+ed[1])}</code> · ${esc(KIND[ed[0]])} · ${esc(langName(ed[2]))}${ed[3]?" · "+esc(ed[3]):""}</dd>
-  <dt>Fuente</dt><dd>${esc(ci.nombre)} · <a href="${esc(O.web)}">archivo TEI en el commit <code>${esc(ci.commit.slice(0,10))}</code></a></dd>
+  ${O.head.printed?`<dt>Edición impresa de base</dt><dd>${esc([O.head.printed.authors.join(", "),O.head.printed.title?O.head.printed.title:""].filter(Boolean).join(", "))}${editionClause(O.head.printed)?", "+esc(editionClause(O.head.printed)):""}${O.head.printed.pages?", pp. "+esc(O.head.printed.pages):""} <span class="fl-aviso">según el encabezado TEI</span>${O.head.printed.scan?` · <a href="${esc(O.head.printed.scan)}">facsímil de la edición impresa</a>`:""}</dd>`:""}
+  <dt>Fuente</dt><dd>${esc(ci.nombre)} · <a href="${esc(O.web)}">archivo TEI en el commit <code>${esc(ci.commit.slice(0,10))}</code></a> · <a href="${esc(O.raw)}">XML</a></dd>
   <dt>Licencia del archivo</dt><dd>${licence(O.head,ci)}</dd>
   <dt>Fiabilidad del texto</dt><dd>${esc(FIAB[ci.fiabilidad]||ci.fiabilidad)} (<a href="catalogus-federatus.html#fiabilidad">criterios</a>)</dd>
   ${T?`<dt>Traducción enfrentada</dt><dd>${T.error?"no disponible: "+esc(T.error):`<code>${esc(work.u+"."+tr[1])}</code> · ${esc(langName(tr[2]))}${tr[3]?" · "+esc(tr[3]):""} · <a href="${esc(T.web)}">archivo TEI</a> · licencia: ${licence(T.head,T.c)}`}</dd>`:""}
@@ -178,19 +274,19 @@ async function readerPage(){
  const PAGE=25;let page=0,list=O.passages,query="";
  const mark=t=>{if(!query)return esc(t);const ws=query.split(/\s+/).filter(w=>w.length>1).map(fold);return t.split(/(\s+)/).map(tok=>{const f=fold(tok.replace(/[^\p{L}\p{N}]/gu,""));return f&&ws.some(w=>f===w||(w.length>=4&&f.startsWith(w)))?"<mark>"+esc(tok)+"</mark>":esc(tok)}).join("")};
  const lang=/^(grc)$/.test(ed[2])?"grc":/^(lat|la)$/.test(ed[2])?"la":(ed[2]||"und");
- function citation(p){
-  const d=new Date().toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"});
-  const purn=O.canonical?`${work.u}.${ed[1]}:${p.locus}`:"";
-  return `${work.a}, ${work.t} ${O.canonical?p.locus:"("+p.locus+", segmentación del visor)"}. Texto: ${ci.nombre}${purn?", "+purn:""}, commit ${ci.commit.slice(0,10)}, ${O.web}, consultado el ${d}.`;
- }
+ const ctxFor=p=>citationContext({author:work.a,title:work.t,locus:p?p.locus:"",canonical:O.canonical,workUrn:work.u,version:ed[1],corpus:ci.nombre,commit:ci.commit,url:O.web,raw:O.raw,printed:O.head.printed,accessed:new Date()});
+ let style=(()=>{try{return localStorage.getItem("vdl-cts-cita")||"clasica"}catch{return"clasica"}})();
+ if(!STYLES[style])style="clasica";
+ const citation=p=>formatCitation(style,ctxFor(p));
  function render(){
   const box=$("fl-texto");box.replaceChildren();
   const slice=list.slice(page*PAGE,page*PAGE+PAGE);
   for(const p of slice){
    const art=document.createElement("article");art.className="fl-pasaje"+(trans.length?" fl-dos":"");art.id="loc-"+p.locus;
    const pt=partner(p);
-   art.innerHTML=`<header><a class="fl-locus" href="?${esc(new URLSearchParams({c:key,urn:work.u,v:ed[1],t:tr?tr[1]:"0",loc:p.locus}).toString())}">${esc(p.locus)}</a> <button type="button" class="fl-citar">Citar</button></header><div class="fl-orig" lang="${lang}">${mark(p.text).replace(/\n/g,"<br>")}</div>${trans.length?`<div class="fl-tr" lang="${esc(tr[2]==="eng"?"en":tr[2])}">${pt?(pt.exact?"":`<p class="fl-aviso">Sin locus idéntico en la traducción; se muestra la sección ${esc(pt.pre)}.</p>`)+pt.list.map(x=>`<p><span class="fl-locus-t">${esc(x.locus)}</span> ${mark(x.text).replace(/\n/g,"<br>")}</p>`).join(""):'<p class="fl-aviso">La traducción no tiene una sección que corresponda a este locus.</p>'}</div>`:""}<p class="fl-cita" hidden></p>`;
+   art.innerHTML=`<header><a class="fl-locus" href="?${esc(new URLSearchParams({c:key,urn:work.u,v:ed[1],t:tr?tr[1]:"0",loc:p.locus}).toString())}">${esc(p.locus)}</a> <button type="button" class="fl-citar">Citar</button> <button type="button" class="fl-ris" title="Referencia del pasaje para Zotero, EndNote o Mendeley">RIS</button></header><div class="fl-orig" lang="${lang}">${mark(p.text).replace(/\n/g,"<br>")}</div>${trans.length?`<div class="fl-tr" lang="${esc(tr[2]==="eng"?"en":tr[2])}">${pt?(pt.exact?"":`<p class="fl-aviso">Sin locus idéntico en la traducción; se muestra la sección ${esc(pt.pre)}.</p>`)+pt.list.map(x=>`<p><span class="fl-locus-t">${esc(x.locus)}</span> ${mark(x.text).replace(/\n/g,"<br>")}</p>`).join(""):'<p class="fl-aviso">La traducción no tiene una sección que corresponda a este locus.</p>'}</div>`:""}<p class="fl-cita" hidden></p>`;
    art.querySelector(".fl-citar").onclick=async e=>{const c=citation(p);const out=art.querySelector(".fl-cita");out.textContent=c;out.hidden=false;try{await navigator.clipboard.writeText(c);e.target.textContent="Cita copiada ✓"}catch{e.target.textContent="Cita abajo"}};
+   art.querySelector(".fl-ris").onclick=()=>download(work.u.split(":").pop()+"."+ed[1]+"_"+p.locus.replace(/[^\w.-]/g,"_")+".ris",ris(ctxFor(p)),"application/x-research-info-systems");
    box.append(art);
   }
   const pages=Math.max(1,Math.ceil(list.length/PAGE));
@@ -202,9 +298,15 @@ async function readerPage(){
  $("fl-buscar").onsubmit=e=>{e.preventDefault();query=$("fl-q").value.trim();const ws=query.split(/\s+/).filter(w=>w.length>1).map(fold);
   list=ws.length?O.passages.filter(p=>{const words=fold(p.text).split(/[^\p{L}\p{N}]+/u);const tw=fold(partner(p)?.list.map(x=>x.text).join(" ")||"").split(/[^\p{L}\p{N}]+/u);return ws.every(w=>words.some(x=>x===w||(w.length>=4&&x.startsWith(w)))||tw.some(x=>x===w||(w.length>=4&&x.startsWith(w))))}):O.passages;page=0;render()};
  $("fl-ir").onsubmit=e=>{e.preventDefault();const l=$("fl-loc").value.trim();const i=O.passages.findIndex(p=>p.locus===l||p.locus.startsWith(l+"."));if(i<0){$("fl-pag").textContent="No hay un locus «"+l+"» en esta versión.";return}query="";list=O.passages;page=Math.floor(i/PAGE);render();document.getElementById("loc-"+O.passages[i].locus)?.scrollIntoView()};
+ const cs=$("fl-estilo");if(cs){for(const [k,v] of Object.entries(STYLES))cs.append(new Option(v.name,k));cs.value=style;cs.onchange=()=>{style=cs.value;try{localStorage.setItem("vdl-cts-cita",style)}catch{}for(const out of document.querySelectorAll(".fl-cita:not([hidden])")){const id=out.closest(".fl-pasaje")?.id.slice(4);const p=O.passages.find(x=>x.locus===id);if(p)out.textContent=citation(p)}const w=$("fl-cita-obra");if(w)w.textContent=formatCitation(style,ctxFor(null))}}
+ const wc=$("fl-cita-obra");if(wc)wc.textContent=formatCitation(style,ctxFor(null));
+ const base=work.u.split(":").pop()+"."+ed[1];
+ if($("fl-bib"))$("fl-bib").onclick=()=>download(base+".bib",bibtex(ctxFor(null)),"application/x-bibtex");
+ if($("fl-risobra"))$("fl-risobra").onclick=()=>download(base+".ris",ris(ctxFor(null)),"application/x-research-info-systems");
+ if($("fl-csl"))$("fl-csl").onclick=()=>download(base+".json",cslJson(ctxFor(null)),"application/vnd.citationstyles.csl+json");
  $("fl-txt").onclick=()=>{const L=[work.a+" · "+work.t,`${work.u}.${ed[1]} · ${ci.nombre} · commit ${ci.commit} · ${O.web}`,"Licencia: "+(O.head.licence?.text||"no declarada en el archivo"),""];
   for(const p of O.passages){L.push("["+p.locus+"]",p.text);const pt=partner(p);if(pt&&pt.exact)L.push("— "+pt.list.map(x=>x.text).join(" "));L.push("")}
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}));a.download=(work.u.split(":").pop()+"."+ed[1]+".txt");document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)};
+  download(base+".txt",L.join("\n"),"text/plain;charset=utf-8")};
  status.textContent=`${O.passages.length.toLocaleString("es")} pasajes leídos de la fuente${trans.length?` · traducción con ${trans.length.toLocaleString("es")} secciones`:""}.`;
  const want=params.get("loc");
  if(want){const i=O.passages.findIndex(p=>p.locus===want);if(i>=0){page=Math.floor(i/PAGE);render();document.getElementById("loc-"+want)?.scrollIntoView();return}}
@@ -214,5 +316,5 @@ async function readerPage(){
 const run=f=>f().catch(e=>{const s=$("fc-estado")||$("fl-estado");if(s)s.textContent="No se pudo cargar el catálogo federado: "+e.message});
 if($("fc-catalogo"))run(catalogPage);
 if($("fc-lector"))run(readerPage);
-window.VDLCatalogusFederatus={parseTEI,filePath};
+window.VDLCatalogusFederatus={parseTEI,filePath,citationContext,formatCitation,bibtex,ris,cslJson,editionClause,STYLES};
 })();

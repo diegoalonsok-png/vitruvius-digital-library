@@ -2,10 +2,10 @@ name: Catalogus federatus CTS
 on:
   push:
     branches: [main]
-    paths: ["catalogus-federatus.html", "lector-cts-federado.html", "assets/catalogus-federatus.js", "data/catalogus-federatus/**", "scripts/*catalogus-federatus*", ".github/workflows/catalogus-federatus.yml"]
+    paths: ["catalogus-federatus.html", "lector-cts-federado.html", "assets/catalogus-federatus.js", "data/catalogus-federatus/**", "scripts/*catalogus-federatus*", "scripts/test-cts-citas.mjs", ".github/workflows/catalogus-federatus.yml"]
   pull_request:
     branches: [main]
-    paths: ["catalogus-federatus.html", "lector-cts-federado.html", "assets/catalogus-federatus.js", "data/catalogus-federatus/**", "scripts/*catalogus-federatus*", ".github/workflows/catalogus-federatus.yml"]
+    paths: ["catalogus-federatus.html", "lector-cts-federado.html", "assets/catalogus-federatus.js", "data/catalogus-federatus/**", "scripts/*catalogus-federatus*", "scripts/test-cts-citas.mjs", ".github/workflows/catalogus-federatus.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,5 +24,6 @@ jobs:
       - name: Lectura real de una muestra desde los commits fijados
         run: |
           npm i --no-save jsdom
+          node scripts/test-cts-citas.mjs
           node scripts/validate-catalogus-federatus.mjs
           node -e 'const v=require("./data/catalogus-federatus/validacion.json");let m=0,l=0;for(const b of Object.values(v.por_corpus)){m+=b.muestra;l+=b.legibles}console.log(l+"/"+m+" legibles");if(l<m*0.95)process.exit(1)'
