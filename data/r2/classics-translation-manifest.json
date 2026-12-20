@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-19T22:37:23.630392+00:00",
+ "generated": "2026-12-20T01:31:27.134561+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -6692,6 +6692,99 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/herodotus-historiae-en-e7fd5512d772a199.json",
    "indexSha256": "e7fd5512d772a1997cb3515ef610d490a3062363ab734c1e5ceb36ed4c539767"
+  },
+  {
+   "workId": "hesiod-theogony",
+   "author": "Hesíodo",
+   "title": "Θεογονία",
+   "language": "en",
+   "filename": "hesiod-theogony-en-a9fc6783a5db6110.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/hesiod-theogony-en-a9fc6783a5db6110.json",
+   "sha256": "a9fc6783a5db6110a46c0aedaa4c483666c4c0f0cabbe4067585edcbdb1666ba",
+   "passages": 216,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg001/tlg0020.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0020.tlg001.perseus-eng2",
+   "sourceSha256": "230db15ef349bca4a14af13441ce67f85889482ba68612252095988a7ba9505b",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/230db15ef349bca4a14af13441ce67f85889482ba68612252095988a7ba9505b.xml",
+   "translators": [
+    "Hugh G. Evelyn-White"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/hesiod-theogony-en-1af681a03c7865d8.json",
+   "indexSha256": "1af681a03c7865d8b15e12bc40255671889d5c253f70fe2d4c9e13d991c1542b"
+  },
+  {
+   "workId": "hesiod-works-days",
+   "author": "Hesíodo",
+   "title": "Ἔργα καὶ Ἡμέραι",
+   "language": "en",
+   "filename": "hesiod-works-days-en-3ebfc3b5b1df131f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/hesiod-works-days-en-3ebfc3b5b1df131f.json",
+   "sha256": "3ebfc3b5b1df131f74060f93678c3b88d5a266d612ee70b64e0211bfac166e6d",
+   "passages": 179,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg002/tlg0020.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0020.tlg002.perseus-eng2",
+   "sourceSha256": "06ac7fd7d66cca92c887d47d39f26ae85b2dbcf8c3784791dea1ef3518f5a090",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/06ac7fd7d66cca92c887d47d39f26ae85b2dbcf8c3784791dea1ef3518f5a090.xml",
+   "translators": [
+    "Hugh G. Evelyn-White"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/hesiod-works-days-en-e2201fefcec292fc.json",
+   "indexSha256": "e2201fefcec292fc9aaaeab5ecfff86ad09f10beb4c489ded717df923a78f882"
+  },
+  {
+   "workId": "hippocrates-aphorisms",
+   "author": "Corpus hipocrático",
+   "title": "Ἀφορισμοί",
+   "language": "en",
+   "filename": "hippocrates-aphorisms-en-8eee03111931dae7.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/hippocrates-aphorisms-en-8eee03111931dae7.json",
+   "sha256": "8eee03111931dae71574831ca78d1890d2bfb2f3e3abc4f4bd09a91cd1f63a76",
+   "passages": 420,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg012/tlg0627.tlg012.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0627.tlg012.perseus-eng2",
+   "sourceSha256": "fc7810fae1e3987458cc16387b52661e5fc71f5ef5c4df02f33eca61d745b1a2",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/fc7810fae1e3987458cc16387b52661e5fc71f5ef5c4df02f33eca61d745b1a2.xml",
+   "translators": [
+    "Francis Adams"
+   ],
+   "publicationYear": 1886,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/hippocrates-aphorisms-en-f5e9bec330db6f49.json",
+   "indexSha256": "f5e9bec330db6f49d2f73106a84022ec91cb7f32ee41a87a204040f997161ec2"
+  },
+  {
+   "workId": "homer-iliad",
+   "author": "Homero (autoría tradicional)",
+   "title": "Ἰλιάς",
+   "language": "en",
+   "filename": "homer-iliad-en-7dad70e65bb08bc9.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-7dad70e65bb08bc9.json",
+   "sha256": "7dad70e65bb08bc9c08d6d54a5434f8288906183beaa001a2575952bb535ef7a",
+   "passages": 425,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0012.tlg001.perseus-eng3",
+   "sourceSha256": "25dd23bced50680e2a4b62ed5a7b4f217fb4543745406557509ef2fb2c8ad53f",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/25dd23bced50680e2a4b62ed5a7b4f217fb4543745406557509ef2fb2c8ad53f.xml",
+   "translators": [
+    "Augustus Taber Murray",
+    "A. T. Murray"
+   ],
+   "publicationYear": 1924,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-iliad-en-800ea42ed93ed13b.json",
+   "indexSha256": "800ea42ed93ed13be0f164a81f7eeb04db6fad19326906d432b9b2e3de3fe58d"
   }
  ],
  "lastDeferred": [

@@ -1,6 +1,6 @@
 {
   "schema": "vitruvia-classics-coverage-audit-v1",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "scope": "Se auditan exclusivamente 271 fichas de obras del catálogo local; no es un censo universal de literatura grecolatina.",
   "method": "Cruce de fichas bibliográficas, vínculos locales, corpus legible, registro de búsqueda y testimonios manuscritos; sin OCR ni verificación externa de los enlaces.",
   "counts": {
@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1359,
+    "indexedTextVersions": 1363,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -2308,6 +2308,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/homer-iliad-en.json",
         "data/classics-corpus/homer-iliad-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-7dad70e65bb08bc9.json",
         "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-grc-aca5401c60ffd77c.json"
       ],
       "localPDF": null,
@@ -2358,6 +2359,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/hesiod-theogony-en.json",
         "data/classics-corpus/hesiod-theogony-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/hesiod-theogony-en-a9fc6783a5db6110.json",
         "https://libros.vitruvius-digital-library.org/corpus/hesiod-theogony-grc-a225cba98b4e7f8d.json"
       ],
       "localPDF": null,
@@ -2383,6 +2385,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/hesiod-works-days-en.json",
         "data/classics-corpus/hesiod-works-days-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/hesiod-works-days-en-3ebfc3b5b1df131f.json",
         "https://libros.vitruvius-digital-library.org/corpus/hesiod-works-days-grc-e0c2c3bd4cb44e9f.json"
       ],
       "localPDF": null,
@@ -2684,6 +2687,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/hippocrates-aphorisms-en.json",
         "data/classics-corpus/hippocrates-aphorisms-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/hippocrates-aphorisms-en-8eee03111931dae7.json",
         "https://libros.vitruvius-digital-library.org/corpus/hippocrates-aphorisms-grc-a711032a61a08af6.json"
       ],
       "localPDF": null,

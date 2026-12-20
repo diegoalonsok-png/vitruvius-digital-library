@@ -1,6 +1,6 @@
 {
   "schema": "vitruvius-classics-translation-availability-v1",
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "basis": "Cálculo a partir de works[] y search-registry.json. Los campos de compatibilidad locallyIndexedWorks y localEditionLanguages incluyen índices registrados en R2. originalIndexed y verifiedLocalEditionLanguages solo cuentan archivos locales. originalR2Registered identifica declaraciones remotas; no certifica disponibilidad HTTP ni cotejo.",
   "scope": "271 obras del repertorio grecolatino; originales locales, índices remotos declarados y traducciones alojadas ES/EN/FR",
   "totals": {
@@ -19,11 +19,11 @@
     "declaredRemoteOnlyWorks": 688,
     "declaredR2OriginalWorks": 783,
     "registeredOriginalWorks": 887,
-    "registeredTextVersions": 1359,
+    "registeredTextVersions": 1363,
     "verifiedLocalTextVersions": 281,
     "verifiedLocalOriginalTextIndexed": 197,
     "supplementaryTextVersions": 161,
-    "allRegisteredTextVersions": 1520
+    "allRegisteredTextVersions": 1524
   },
   "works": [
     {
@@ -2725,6 +2725,7 @@
         "grc"
       ],
       "remoteEditionLanguages": [
+        "en",
         "grc"
       ],
       "verifiedLocalEditionLanguages": [
@@ -2789,6 +2790,7 @@
         "grc"
       ],
       "remoteEditionLanguages": [
+        "en",
         "grc"
       ],
       "verifiedLocalEditionLanguages": [
@@ -2821,6 +2823,7 @@
         "grc"
       ],
       "remoteEditionLanguages": [
+        "en",
         "grc"
       ],
       "verifiedLocalEditionLanguages": [
@@ -3201,6 +3204,7 @@
         "grc"
       ],
       "remoteEditionLanguages": [
+        "en",
         "grc"
       ],
       "verifiedLocalEditionLanguages": [

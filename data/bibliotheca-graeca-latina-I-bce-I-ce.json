@@ -16148,6 +16148,14 @@
       "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2"
      ],
      "sha256": "aca5401c60ffd77cab0786982c5517569259eced9aa7a5c539218e5d3b3a4237"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-7dad70e65bb08bc9.json",
+     "label": "Traducción humana: Augustus Taber Murray, A. T. Murray",
+     "reader": "classics-text-reader.html?work=homer-iliad&lang=en&edition=7dad70e65bb08bc9",
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg001.perseus-eng3",
+     "sha256": "7dad70e65bb08bc9c08d6d54a5434f8288906183beaa001a2575952bb535ef7a"
     }
    ],
    "lexicalIndex": {
@@ -16235,7 +16243,23 @@
     "characters": 681141,
     "bytes": 2597389,
     "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-grc-aca5401c60ffd77c.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Augustus Taber Murray",
+      "A. T. Murray"
+     ],
+     "publicationYear": 1924,
+     "sourceUrn": "urn:cts:greekLit:tlg0012.tlg001.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/homer-iliad-en-7dad70e65bb08bc9.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/homer-iliad-en-800ea42ed93ed13b.json"
+    }
+   ]
   },
   {
    "id": "homer-odyssey",
@@ -16526,6 +16550,14 @@
       "urn:cts:greekLit:tlg0020.tlg001.perseus-grc2"
      ],
      "sha256": "a225cba98b4e7f8deacee76277f70963ea46c4e215f1769d7f41b329fd1dd8ee"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/hesiod-theogony-en-a9fc6783a5db6110.json",
+     "label": "Traducción humana: Hugh G. Evelyn-White",
+     "reader": "classics-text-reader.html?work=hesiod-theogony&lang=en&edition=a9fc6783a5db6110",
+     "sourceUrn": "urn:cts:greekLit:tlg0020.tlg001.perseus-eng2",
+     "sha256": "a9fc6783a5db6110a46c0aedaa4c483666c4c0f0cabbe4067585edcbdb1666ba"
     }
    ],
    "bibliography": {
@@ -16640,7 +16672,22 @@
     "characters": 44148,
     "bytes": 221105,
     "url": "https://libros.vitruvius-digital-library.org/corpus/hesiod-theogony-grc-a225cba98b4e7f8d.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Hugh G. Evelyn-White"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0020.tlg001.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/hesiod-theogony-en-a9fc6783a5db6110.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/hesiod-theogony-en-1af681a03c7865d8.json"
+    }
+   ]
   },
   {
    "id": "hesiod-works-days",
@@ -16716,6 +16763,14 @@
       "urn:cts:greekLit:tlg0020.tlg002.perseus-grc2"
      ],
      "sha256": "e0c2c3bd4cb44e9f59096f4eee1576ad8252d67cfe901140580ff0d271f705d0"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/hesiod-works-days-en-3ebfc3b5b1df131f.json",
+     "label": "Traducción humana: Hugh G. Evelyn-White",
+     "reader": "classics-text-reader.html?work=hesiod-works-days&lang=en&edition=3ebfc3b5b1df131f",
+     "sourceUrn": "urn:cts:greekLit:tlg0020.tlg002.perseus-eng2",
+     "sha256": "3ebfc3b5b1df131f74060f93678c3b88d5a266d612ee70b64e0211bfac166e6d"
     }
    ],
    "bibliography": {
@@ -16832,7 +16887,22 @@
     "characters": 35755,
     "bytes": 181707,
     "url": "https://libros.vitruvius-digital-library.org/corpus/hesiod-works-days-grc-e0c2c3bd4cb44e9f.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Hugh G. Evelyn-White"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0020.tlg002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/hesiod-works-days-en-3ebfc3b5b1df131f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/hesiod-works-days-en-e2201fefcec292fc.json"
+    }
+   ]
   },
   {
    "id": "aeschylus-oresteia",
@@ -19070,6 +19140,14 @@
       "urn:cts:greekLit:tlg0627.tlg012.perseus-grc2"
      ],
      "sha256": "a711032a61a08af6ddda4771fdb485f4d20e7a9e6e40b5ede8c6dd997b36ece7"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/hippocrates-aphorisms-en-8eee03111931dae7.json",
+     "label": "Traducción humana: Francis Adams",
+     "reader": "classics-text-reader.html?work=hippocrates-aphorisms&lang=en&edition=8eee03111931dae7",
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg012.perseus-eng2",
+     "sha256": "8eee03111931dae71574831ca78d1890d2bfb2f3e3abc4f4bd09a91cd1f63a76"
     }
    ],
    "lexicalIndex": {
@@ -19138,7 +19216,22 @@
     "characters": 48399,
     "bytes": 227976,
     "url": "https://libros.vitruvius-digital-library.org/corpus/hippocrates-aphorisms-grc-a711032a61a08af6.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Francis Adams"
+     ],
+     "publicationYear": 1886,
+     "sourceUrn": "urn:cts:greekLit:tlg0627.tlg012.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/hippocrates-aphorisms-en-8eee03111931dae7.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/hippocrates-aphorisms-en-f5e9bec330db6f49.json"
+    }
+   ]
   },
   {
    "id": "epictetus-discourses",
