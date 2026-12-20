@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const fold=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/v/g,"u").replace(/j/g,"i").replace(/ς/g,"σ");
 const DATA="data/catalogus-federatus/";
-const VERSION="20261220-v2";
+const VERSION="20261220-v3";
 const KIND={e:"edición",t:"traducción",c:"comentario"};
 const LANG={grc:"griego",lat:"latín",la:"latín",eng:"inglés",en:"inglés",fre:"francés",fra:"francés",fr:"francés",ger:"alemán",deu:"alemán",ita:"italiano",spa:"castellano",heb:"hebreo",ara:"árabe",cop:"copto",syc:"siríaco"};
 const langName=l=>LANG[l]||l||"sin declarar";
@@ -35,7 +35,7 @@ async function catalogPage(){
  const sel=$("fc-corpus");for(const c of m.corpora)sel.append(new Option(c.nombre,c.corpus));
  $("fc-estado").textContent="Cargando las fichas de los cinco corpus…";
  const all=[];
- for(const c of m.corpora){const s=await loadShard(c.corpus);for(const w of s.works)all.push({...w,c:c.corpus,f:c.fiabilidad,k:fold(w.a+" "+w.t+" "+w.u)})}
+ for(const c of m.corpora){const s=await loadShard(c.corpus);for(const w of s.works)all.push({...w,c:c.corpus,f:c.fiabilidad,k:fold(w.a+" "+w.t+" "+(w.o||"")+" "+w.u)})}
  let shown=0,hits=[];
  const params=new URLSearchParams(location.search);
  if(params.get("q"))$("fc-q").value=params.get("q").slice(0,120);
@@ -53,7 +53,7 @@ async function catalogPage(){
    const li=document.createElement("li");li.className="fc-obra";
    const vers=w.v.map(x=>`<span class="fc-v" title="${esc(x[3])}">${esc(KIND[x[0]])} · ${esc(langName(x[2]))}</span>`).join(" ");
    const read=`lector-cts-federado.html?c=${encodeURIComponent(w.c)}&urn=${encodeURIComponent(w.u)}`;
-   li.innerHTML=`<p class="fc-tit"><strong>${esc(w.a)}</strong> · <i>${esc(w.t)}</i></p><p class="fc-meta"><code>${esc(w.u)}</code> · fiabilidad ${esc(w.f)} · ${vers}</p><p class="fc-acc"><a href="${read}">Leer en la fuente (lector federado)</a>${w.b?` · <a href="lector-clasico.html?obra=${encodeURIComponent(w.b)}">Abrir en el Lector clásico</a>`:` · <span class="fc-nueva">nueva para la Bibliotheca</span>`}</p>`;
+   li.innerHTML=`<p class="fc-tit"><strong>${esc(w.a)}</strong> · ${w.o?`<i lang="${/[\u0370-\u03ff\u1f00-\u1fff]/.test(w.o)?"grc":"la"}">${esc(w.o)}</i> <span class="fc-meta">(${esc(w.t)})</span>`:`<i>${esc(w.t)}</i>`}</p><p class="fc-meta"><code>${esc(w.u)}</code> · fiabilidad ${esc(w.f)} · ${vers}</p><p class="fc-acc"><a href="${read}">Leer en la fuente (lector federado)</a>${w.b?` · <a href="lector-clasico.html?obra=${encodeURIComponent(w.b)}">Abrir en el Lector clásico</a>`:` · <span class="fc-nueva">nueva para la Bibliotheca</span>`}</p>`;
    frag.append(li);
   }
   shown=Math.min(hits.length,shown+60);$("fc-lista").append(frag);
@@ -226,8 +226,9 @@ async function readerPage(){
  if(key&&corpusInfo(key))work=(await loadShard(key)).works.find(w=>w.u===urn);
  if(!work)for(const c of m.corpora){const s=await loadShard(c.corpus);const w=s.works.find(x=>x.u===urn);if(w){work=w;key=c.corpus;break}}
  if(!work){status.textContent="Esa URN no figura en el catálogo federado.";return}
- document.title=work.a+" · "+work.t+" · Lector federado CTS | Vitruvius Digital Library";
- $("fl-titulo").innerHTML=`${esc(work.a)} · <i>${esc(work.t)}</i>`;
+ const otitle=work.o||work.t,olang=work.o?(/[\u0370-\u03ff\u1f00-\u1fff]/.test(work.o)?"grc":"la"):"";
+ document.title=work.a+" · "+otitle+" · Lector federado CTS | Vitruvius Digital Library";
+ $("fl-titulo").innerHTML=`${esc(work.a)} · <i${olang?` lang="${olang}"`:""}>${esc(otitle)}</i>${work.o?` <span class="fl-aviso">(${esc(work.t)})</span>`:""}`;
  const eds=work.v.filter(x=>x[0]!=="t"),trs=work.v.filter(x=>x[0]==="t");
  const pick=(list,id)=>list.find(x=>x[1]===id)||null;
  let ed=pick(eds,params.get("v"))||eds[0]||work.v[0];
@@ -274,7 +275,7 @@ async function readerPage(){
  const PAGE=25;let page=0,list=O.passages,query="";
  const mark=t=>{if(!query)return esc(t);const ws=query.split(/\s+/).filter(w=>w.length>1).map(fold);return t.split(/(\s+)/).map(tok=>{const f=fold(tok.replace(/[^\p{L}\p{N}]/gu,""));return f&&ws.some(w=>f===w||(w.length>=4&&f.startsWith(w)))?"<mark>"+esc(tok)+"</mark>":esc(tok)}).join("")};
  const lang=/^(grc)$/.test(ed[2])?"grc":/^(lat|la)$/.test(ed[2])?"la":(ed[2]||"und");
- const ctxFor=p=>citationContext({author:work.a,title:work.t,locus:p?p.locus:"",canonical:O.canonical,workUrn:work.u,version:ed[1],corpus:ci.nombre,commit:ci.commit,url:O.web,raw:O.raw,printed:O.head.printed,accessed:new Date()});
+ const ctxFor=p=>citationContext({author:work.a,title:otitle,locus:p?p.locus:"",canonical:O.canonical,workUrn:work.u,version:ed[1],corpus:ci.nombre,commit:ci.commit,url:O.web,raw:O.raw,printed:O.head.printed,accessed:new Date()});
  let style=(()=>{try{return localStorage.getItem("vdl-cts-cita")||"clasica"}catch{return"clasica"}})();
  if(!STYLES[style])style="clasica";
  const citation=p=>formatCitation(style,ctxFor(p));

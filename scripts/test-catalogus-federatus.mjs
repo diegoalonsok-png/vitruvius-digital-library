@@ -25,6 +25,7 @@ for(const c of m.corpora){
   ok(!/tmp/.test(w.u.split(":").pop()),"sin URN provisional: "+w.u);
   ok(!seen.has(w.u),"URN única entre corpus: "+w.u+" ("+seen.get(w.u)+", "+c.corpus+")");seen.set(w.u,c.corpus);
   ok(typeof w.a==="string"&&w.a&&typeof w.t==="string"&&w.t,"autor y título: "+w.u);
+  if("o" in w){ok(typeof w.o==="string"&&w.o&&w.o!==w.t,"título original distinto del título de la obra: "+w.u);const g=/[\u0370-\u03ff\u1f00-\u1fff]/.test(w.o);ok(g?w.v.some(x=>x[0]==="e"&&x[2]==="grc"):w.v.some(x=>x[0]==="e"&&/^(lat|la)$/.test(x[2])),"el título original corresponde a la lengua de una edición: "+w.u)}
   ok(Array.isArray(w.v)&&w.v.length>0,"al menos una versión: "+w.u);
   const ids=new Set();
   for(const x of w.v){

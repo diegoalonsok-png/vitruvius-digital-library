@@ -100,6 +100,31 @@ def local_reader_ids():
     return ids
 
 
+ENGLISH = re.compile(r" (the|of|on|and|against|for|to|war|letters|speech|speeches|life|lives|concerning|about|with|from|book|books|treatise|oration|history|histories|works) ")
+GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
+def original_title(w, title):
+    """Título en lengua original, tomado del rótulo de una edición en griego o latín del mismo
+    inventario __cts__.xml. Solo se acepta si el inventario lo declara: rótulo de una edición cuyo
+    idioma es grc o lat, distinto del título de la obra y de los rótulos de sus traducciones, y, en
+    griego, escrito en alfabeto griego. Nada se traduce ni se completa por conjetura."""
+    tr = {clean(x.text or "").lower() for v in w.findall("ti:translation", NS) for x in v.findall("ti:label", NS)}
+    for v in w.findall("ti:edition", NS):
+        lang = v.get(XL) or w.get(XL) or ""
+        for lab in v.findall("ti:label", NS):
+            t = clean(lab.text or "", 200)
+            if not t or t.lower() == title.lower() or t.lower() in tr:
+                continue
+            if lang == "grc" and GREEK.search(t):
+                return t
+            # En latín el título de la obra suele estar ya en latín; el rótulo de la edición solo se
+            # toma cuando el título de la obra está en inglés (p. ej. «On Architecture»), porque en los
+            # demás casos el rótulo describe la edición (recensio, selección) y no la obra.
+            if (lang in ("lat", "la") and not GREEK.search(t) and (lab.get(XL) or lang) in ("lat", "la")
+                    and ENGLISH.search(" " + title.lower() + " ")):
+                return t
+    return ""
+
+
 def build(key, d, local):
     meta = CORPORA[key]
     sha = git(d, "rev-parse", "HEAD").strip()
@@ -152,6 +177,9 @@ def build(key, d, local):
             if not versions:
                 continue
             rec = {"u": urn, "a": author, "t": clean(t.text if t is not None else wk), "l": w.get(XL, "")}
+            orig = original_title(w, rec["t"])
+            if orig:
+                rec["o"] = orig
             # Ruta derivable: data/{grupo}/{obra}/{grupo}.{obra}.{versión}.xml (comprobado arriba).
             rec["v"] = versions
             if urn in local:
