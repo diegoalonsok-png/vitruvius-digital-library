@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-21",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1544,
+ "count": 1548,
  "works": 1015,
  "entries": [
   {
@@ -17542,6 +17542,19 @@
    "title": "Ἠθικά (Moralia)",
    "language": "en",
    "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-03d4f8e73791e7e3.json",
+   "reader": "classics-text-reader.html?work=plutarch-moralia&lang=en&edition=03d4f8e73791e7e3",
+   "sourceDescription": "Traducción humana acreditada: Simon Ford; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng4",
+   "sha256": "03d4f8e73791e7e335b36ca8721f0f58e9128a6e546f862aaf505f571722b2b3",
+   "passages": 41
+  },
+  {
+   "workId": "plutarch-moralia",
+   "author": "Plutarco",
+   "title": "Ἠθικά (Moralia)",
+   "language": "en",
+   "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json",
    "reader": "classics-text-reader.html?work=plutarch-moralia&lang=en&edition=2c1e8f5667811ffe",
    "sourceDescription": "Traducción humana acreditada: Frank Cole Babbitt; TEI Perseus, licencia y SHA256 verificados",
@@ -17560,6 +17573,19 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sha256": "544c57706b559b702a1e8dfa713de10819941656fbfd178e2a025898da626eb2",
    "passages": 3522
+  },
+  {
+   "workId": "polybius-historiae",
+   "author": "Polibio",
+   "title": "Ἱστορίαι",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-en-13965083f0603e03.json",
+   "reader": "classics-text-reader.html?work=polybius-historiae&lang=en&edition=13965083f0603e03",
+   "sourceDescription": "Traducción humana acreditada: Evelyn S. Shuckburgh; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0543.tlg001.perseus-eng2",
+   "sha256": "13965083f0603e0390b665f9fe09d51d88640a0279741f4034120892e8416c2f",
+   "passages": 3454
   },
   {
    "workId": "polybius-historiae",
@@ -17878,6 +17904,19 @@
    "workId": "sophocles-ajax",
    "author": "Sófocles",
    "title": "Αἴας",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-en-79d80d07c3288e60.json",
+   "reader": "classics-text-reader.html?work=sophocles-ajax&lang=en&edition=79d80d07c3288e60",
+   "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg003.perseus-eng2",
+   "sha256": "79d80d07c3288e60f8079846b0e8a03723956624adc8735bbae55b32b44c1f12",
+   "passages": 326
+  },
+  {
+   "workId": "sophocles-ajax",
+   "author": "Sófocles",
+   "title": "Αἴας",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/sophocles-ajax-grc.json",
@@ -17906,6 +17945,19 @@
    "path": "data/classics-corpus/sophocles-antigone-en.json",
    "reader": "classics-text-reader.html?work=sophocles-antigone&lang=en",
    "sourceDescription": "Traducción histórica de Richard Jebb (1891); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "sophocles-antigone",
+   "author": "Sófocles",
+   "title": "Ἀντιγόνη",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-en-91f4dea99b4a1a17.json",
+   "reader": "classics-text-reader.html?work=sophocles-antigone&lang=en&edition=91f4dea99b4a1a17",
+   "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg002.perseus-eng2",
+   "sha256": "91f4dea99b4a1a1766f0633b0279746e4d10dd944a9dad868d2dd6269d4da168",
+   "passages": 315
   },
   {
    "workId": "sophocles-antigone",

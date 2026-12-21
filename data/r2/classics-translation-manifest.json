@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-21T07:58:53.709888+00:00",
+ "generated": "2026-12-21T19:59:50.351973+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -7248,6 +7248,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-moralia-en-a1f21fc78c03615d.json",
    "indexSha256": "a1f21fc78c03615d2cf1c762b6e3462cb4a1b50ec33a734c77c661beaaf7136e"
+  },
+  {
+   "workId": "plutarch-moralia",
+   "author": "Plutarco",
+   "title": "Ἠθικά (Moralia)",
+   "language": "en",
+   "filename": "plutarch-moralia-en-03d4f8e73791e7e3.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-03d4f8e73791e7e3.json",
+   "sha256": "03d4f8e73791e7e335b36ca8721f0f58e9128a6e546f862aaf505f571722b2b3",
+   "passages": 41,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg067/tlg0007.tlg067.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng4",
+   "sourceSha256": "ea0f229193eca55565052cf24a2c9015b2e53aacd93bfe12f1df1d1f4c22b2bf",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ea0f229193eca55565052cf24a2c9015b2e53aacd93bfe12f1df1d1f4c22b2bf.xml",
+   "translators": [
+    "Simon Ford"
+   ],
+   "publicationYear": 1874,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-moralia-en-c9d9b8c55a42fa2c.json",
+   "indexSha256": "c9d9b8c55a42fa2ccad52a1127215f844484b0214d4b9b5d0ee0f5d499fe6dca"
+  },
+  {
+   "workId": "polybius-historiae",
+   "author": "Polibio",
+   "title": "Ἱστορίαι",
+   "language": "en",
+   "filename": "polybius-historiae-en-13965083f0603e03.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-en-13965083f0603e03.json",
+   "sha256": "13965083f0603e0390b665f9fe09d51d88640a0279741f4034120892e8416c2f",
+   "passages": 3454,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0543/tlg001/tlg0543.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0543.tlg001.perseus-eng2",
+   "sourceSha256": "eccbc4ffab728d25833a7205a97f81b5d067850c8c4b30c336734010d60539c9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/eccbc4ffab728d25833a7205a97f81b5d067850c8c4b30c336734010d60539c9.xml",
+   "translators": [
+    "Evelyn S. Shuckburgh"
+   ],
+   "publicationYear": 1889,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/polybius-historiae-en-743383de8be1483a.json",
+   "indexSha256": "743383de8be1483a80d11f862ebe1ce889ea87d3ca28b4945d0961bd56f964fc"
+  },
+  {
+   "workId": "sophocles-ajax",
+   "author": "Sófocles",
+   "title": "Αἴας",
+   "language": "en",
+   "filename": "sophocles-ajax-en-79d80d07c3288e60.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-en-79d80d07c3288e60.json",
+   "sha256": "79d80d07c3288e60f8079846b0e8a03723956624adc8735bbae55b32b44c1f12",
+   "passages": 326,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg003/tlg0011.tlg003.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg003.perseus-eng2",
+   "sourceSha256": "636a9c9a3c6077a3651d0aef22c30681b9688c8fb63e275bbb23b2b06922ea26",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/636a9c9a3c6077a3651d0aef22c30681b9688c8fb63e275bbb23b2b06922ea26.xml",
+   "translators": [
+    "Richard Jebb"
+   ],
+   "publicationYear": 1893,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-ajax-en-c84996d79d19b5bd.json",
+   "indexSha256": "c84996d79d19b5bdb406bc6261f3f14eb279f377702ba8f26ee6ebd2a656fce9"
+  },
+  {
+   "workId": "sophocles-antigone",
+   "author": "Sófocles",
+   "title": "Ἀντιγόνη",
+   "language": "en",
+   "filename": "sophocles-antigone-en-91f4dea99b4a1a17.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-en-91f4dea99b4a1a17.json",
+   "sha256": "91f4dea99b4a1a1766f0633b0279746e4d10dd944a9dad868d2dd6269d4da168",
+   "passages": 315,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg002/tlg0011.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg002.perseus-eng2",
+   "sourceSha256": "6b641addf62750563ebd6b087ae859739cdab21e590a47da392c5b546ab09e5d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6b641addf62750563ebd6b087ae859739cdab21e590a47da392c5b546ab09e5d.xml",
+   "translators": [
+    "Richard Jebb"
+   ],
+   "publicationYear": 1891,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-antigone-en-8a4df89d0ad695db.json",
+   "indexSha256": "8a4df89d0ad695db340c98043484864e84d226ccedd03cfe5327f985cdb9c352"
   }
  ],
  "lastDeferred": [
@@ -9249,6 +9341,18 @@
   },
   {
    "workId": "plotino-eneadas",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "ps-aristotle-mechanica",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "ptolemy-almagest",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "seneca-epistulae",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],

@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-21T19:58:24.125685+00:00",
+  "generated": "2026-12-21T19:59:50.542206+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -3827,6 +3827,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-en-13965083f0603e03.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-grc-adddcc44597c861b.json"
         }
@@ -3901,6 +3905,10 @@
       "catalogue": "github",
       "locallyIndexedText": [],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-03d4f8e73791e7e3.json"
+        },
         {
           "language": "en",
           "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json"
@@ -4789,6 +4797,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-en-91f4dea99b4a1a17.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-grc-66405788a958fe40.json"
         }
@@ -4822,6 +4834,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-en-79d80d07c3288e60.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-grc-c04b15a588ea7a83.json"

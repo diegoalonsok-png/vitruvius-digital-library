@@ -12254,7 +12254,8 @@
     "Histories"
    ],
    "corpusFiles": {
-    "grc": "data/classics-corpus/polybius-historiae-grc.json"
+    "grc": "data/classics-corpus/polybius-historiae-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-en-13965083f0603e03.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -12333,6 +12334,14 @@
       "urn:cts:greekLit:tlg0543.tlg001.perseus-grc2"
      ],
      "sha256": "adddcc44597c861b527fda4e3e9a87bcc3fcacd038994bb7afd97316f3dbec63"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-en-13965083f0603e03.json",
+     "label": "Traducción humana: Evelyn S. Shuckburgh",
+     "reader": "classics-text-reader.html?work=polybius-historiae&lang=en&edition=13965083f0603e03",
+     "sourceUrn": "urn:cts:greekLit:tlg0543.tlg001.perseus-eng2",
+     "sha256": "13965083f0603e0390b665f9fe09d51d88640a0279741f4034120892e8416c2f"
     }
    ],
    "indexedEdition": {
@@ -12371,7 +12380,22 @@
     "characters": 2061233,
     "bytes": 6066910,
     "url": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-grc-adddcc44597c861b.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Evelyn S. Shuckburgh"
+     ],
+     "publicationYear": 1889,
+     "sourceUrn": "urn:cts:greekLit:tlg0543.tlg001.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-en-13965083f0603e03.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/polybius-historiae-en-743383de8be1483a.json"
+    }
+   ]
   },
   {
    "id": "pseudo-apollodorus-bibliotheca",
@@ -12791,6 +12815,14 @@
      "reader": "classics-text-reader.html?work=plutarch-moralia&lang=en&edition=2c1e8f5667811ffe",
      "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng3",
      "sha256": "2c1e8f5667811ffe26dad13aad73e36a96d6020cef61dea10d3c64ebe3cc32d3"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-03d4f8e73791e7e3.json",
+     "label": "Traducción humana: Simon Ford",
+     "reader": "classics-text-reader.html?work=plutarch-moralia&lang=en&edition=03d4f8e73791e7e3",
+     "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng4",
+     "sha256": "03d4f8e73791e7e335b36ca8721f0f58e9128a6e546f862aaf505f571722b2b3"
     }
    ],
    "indexedEdition": {
@@ -14792,6 +14824,19 @@
      ],
      "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json",
      "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-moralia-en-a1f21fc78c03615d.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Simon Ford"
+     ],
+     "publicationYear": 1874,
+     "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-03d4f8e73791e7e3.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-moralia-en-c9d9b8c55a42fa2c.json"
     }
    ]
   },
@@ -20855,6 +20900,14 @@
       "urn:cts:greekLit:tlg0011.tlg002.perseus-grc2"
      ],
      "sha256": "66405788a958fe405e76f4a1f0276ad5a484a227effd85c31e9025b8bc370d33"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-en-91f4dea99b4a1a17.json",
+     "label": "Traducción humana: Richard Jebb",
+     "reader": "classics-text-reader.html?work=sophocles-antigone&lang=en&edition=91f4dea99b4a1a17",
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg002.perseus-eng2",
+     "sha256": "91f4dea99b4a1a1766f0633b0279746e4d10dd944a9dad868d2dd6269d4da168"
     }
    ],
    "indexationAudit": {
@@ -20959,7 +21012,22 @@
     "characters": 47223,
     "bytes": 141491,
     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-grc-66405788a958fe40.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Richard Jebb"
+     ],
+     "publicationYear": 1891,
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-en-91f4dea99b4a1a17.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-antigone-en-8a4df89d0ad695db.json"
+    }
+   ]
   },
   {
    "id": "sophocles-ajax",
@@ -21011,7 +21079,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "grc": "data/classics-corpus/sophocles-ajax-grc.json"
+    "grc": "data/classics-corpus/sophocles-ajax-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-en-79d80d07c3288e60.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -21093,6 +21162,14 @@
       "urn:cts:greekLit:tlg0011.tlg003.perseus-grc2"
      ],
      "sha256": "c04b15a588ea7a8372326f3d475bcbf221e7c720b7feba89c90cc7b1877c660a"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-en-79d80d07c3288e60.json",
+     "label": "Traducción humana: Richard Jebb",
+     "reader": "classics-text-reader.html?work=sophocles-ajax&lang=en&edition=79d80d07c3288e60",
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg003.perseus-eng2",
+     "sha256": "79d80d07c3288e60f8079846b0e8a03723956624adc8735bbae55b32b44c1f12"
     }
    ],
    "indexedEdition": {
@@ -21128,7 +21205,22 @@
     "characters": 50386,
     "bytes": 149447,
     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-grc-c04b15a588ea7a83.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Richard Jebb"
+     ],
+     "publicationYear": 1893,
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg003.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-en-79d80d07c3288e60.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-ajax-en-c84996d79d19b5bd.json"
+    }
+   ]
   },
   {
    "id": "sophocles-electra",
