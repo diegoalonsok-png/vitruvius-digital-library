@@ -1,6 +1,6 @@
 {
   "schema": "vitruvia-classics-coverage-audit-v1",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "scope": "Se auditan exclusivamente 271 fichas de obras del catálogo local; no es un censo universal de literatura grecolatina.",
   "method": "Cruce de fichas bibliográficas, vínculos locales, corpus legible, registro de búsqueda y testimonios manuscritos; sin OCR ni verificación externa de los enlaces.",
   "counts": {
@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1375,
+    "indexedTextVersions": 1379,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -3417,6 +3417,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/plato-phaedo-en.json",
         "data/classics-corpus/plato-phaedo-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/plato-phaedo-en-aefa5a17ebc30a6c.json",
         "https://libros.vitruvius-digital-library.org/corpus/plato-phaedo-grc-891ade35e86fb2a1.json"
       ],
       "localPDF": null,
@@ -3493,6 +3494,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/plato-meno-en.json",
         "data/classics-corpus/plato-meno-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/plato-meno-en-1e19f14397104146.json",
         "https://libros.vitruvius-digital-library.org/corpus/plato-meno-grc-eb1bcd7ca8af333a.json"
       ],
       "localPDF": null,
@@ -3518,6 +3520,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/plato-phaedrus-en.json",
         "data/classics-corpus/plato-phaedrus-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/plato-phaedrus-en-ca46786869753d42.json",
         "https://libros.vitruvius-digital-library.org/corpus/plato-phaedrus-grc-7dff6138449b836a.json"
       ],
       "localPDF": null,
@@ -3543,6 +3546,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/plato-laws-en.json",
         "data/classics-corpus/plato-laws-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/plato-laws-en-2e4c6ef9dead4d79.json",
         "https://libros.vitruvius-digital-library.org/corpus/plato-laws-grc-a427d13c999d2b7f.json"
       ],
       "localPDF": null,

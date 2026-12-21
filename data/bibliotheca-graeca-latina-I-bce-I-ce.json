@@ -24639,6 +24639,14 @@
       "urn:cts:greekLit:tlg0059.tlg004.perseus-grc2"
      ],
      "sha256": "891ade35e86fb2a12cd71e717bc5fbe5370be5d82609fad31ad1a65ea11fdc1d"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedo-en-aefa5a17ebc30a6c.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=plato-phaedo&lang=en&edition=aefa5a17ebc30a6c",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg004.perseus-eng2",
+     "sha256": "aefa5a17ebc30a6cab542697a9482d95bed9d1d2e8e6b3717f01761124ce5c1f"
     }
    ],
    "indexationAudit": {
@@ -24738,7 +24746,22 @@
     "characters": 130694,
     "bytes": 271900,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedo-grc-891ade35e86fb2a1.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg004.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedo-en-aefa5a17ebc30a6c.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-phaedo-en-07e4c60b1a4a43e7.json"
+    }
+   ]
   },
   {
    "id": "plato-gorgias",
@@ -25232,6 +25255,14 @@
       "urn:cts:greekLit:tlg0059.tlg024.perseus-grc2"
      ],
      "sha256": "eb1bcd7ca8af333aca0d8ad1d0538d677dc87ce486db46ccea93b9f2d0299af0"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-meno-en-1e19f14397104146.json",
+     "label": "Traducción humana: Walter Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=plato-meno&lang=en&edition=1e19f14397104146",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg024.perseus-eng2",
+     "sha256": "1e19f143971041461ae8cdae11cc2b0a65fed1b817e29b3e0db699ffdb83ddc2"
     }
    ],
    "indexationAudit": {
@@ -25331,7 +25362,22 @@
     "characters": 58919,
     "bytes": 205992,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-meno-grc-eb1bcd7ca8af333a.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1924,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg024.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-meno-en-1e19f14397104146.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-meno-en-69f6e068894340ea.json"
+    }
+   ]
   },
   {
    "id": "plato-phaedrus",
@@ -25420,6 +25466,14 @@
       "urn:cts:greekLit:tlg0059.tlg012.perseus-grc2"
      ],
      "sha256": "7dff6138449b836a3d5f1cd54f8b729b291c4aa8b8c9d546c124886cf241aa8b"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedrus-en-ca46786869753d42.json",
+     "label": "Traducción humana: Harold North Fowler",
+     "reader": "classics-text-reader.html?work=plato-phaedrus&lang=en&edition=ca46786869753d42",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg012.perseus-eng2",
+     "sha256": "ca46786869753d42585372850f47a903dd52285dcc93411509c3a5b3f915d1fb"
     }
    ],
    "indexationAudit": {
@@ -25519,7 +25573,22 @@
     "characters": 101353,
     "bytes": 262776,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedrus-grc-7dff6138449b836a.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Harold North Fowler"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg012.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedrus-en-ca46786869753d42.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-phaedrus-en-71876d245ef7239c.json"
+    }
+   ]
   },
   {
    "id": "plato-laws",
@@ -25591,7 +25660,8 @@
     "note": "Pasajes de De architectura en los que Vitruvio nombra a este autor (latín de la edición V514); la mención no implica cita literal de esta obra concreta."
    },
    "corpusFiles": {
-    "grc": "data/classics-corpus/plato-laws-grc.json"
+    "grc": "data/classics-corpus/plato-laws-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/plato-laws-en-2e4c6ef9dead4d79.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "fuente-externa-identificada",
@@ -25666,6 +25736,14 @@
       "urn:cts:greekLit:tlg0059.tlg034.perseus-grc2"
      ],
      "sha256": "a427d13c999d2b7f7476ac4b5228b6b0cf695e975eca984bc15e548b7fa908be"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-laws-en-2e4c6ef9dead4d79.json",
+     "label": "Traducción humana: Robert Gregg Bury",
+     "reader": "classics-text-reader.html?work=plato-laws&lang=en&edition=2e4c6ef9dead4d79",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg034.perseus-eng2",
+     "sha256": "2e4c6ef9dead4d798b1f91760b66eccd069fa081aadca88b960c736b019e0cd5"
     }
    ],
    "indexedEdition": {
@@ -25701,7 +25779,22 @@
     "characters": 639950,
     "bytes": 1567627,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-laws-grc-a427d13c999d2b7f.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Robert Gregg Bury"
+     ],
+     "publicationYear": 1926,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg034.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-laws-en-2e4c6ef9dead4d79.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-laws-en-f32043dc0f455fe8.json"
+    }
+   ]
   },
   {
    "id": "plato-crito",

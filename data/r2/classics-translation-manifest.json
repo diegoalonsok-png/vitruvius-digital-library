@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-20T20:22:06.356426+00:00",
+ "generated": "2026-12-21T01:37:33.853890+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -7064,6 +7064,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-gorgias-en-1316a5a549653096.json",
    "indexSha256": "1316a5a5496530960aaac8ce1b568b87953ea8340a07bc27724314b0b4eafd91"
+  },
+  {
+   "workId": "plato-laws",
+   "author": "Platón",
+   "title": "Νόμοι",
+   "language": "en",
+   "filename": "plato-laws-en-2e4c6ef9dead4d79.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-laws-en-2e4c6ef9dead4d79.json",
+   "sha256": "2e4c6ef9dead4d798b1f91760b66eccd069fa081aadca88b960c736b019e0cd5",
+   "passages": 2007,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg034/tlg0059.tlg034.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg034.perseus-eng2",
+   "sourceSha256": "7fdc23b4913d2285551eb751fda9629f7f07f62ba1803ac0d69cef625d0ba67d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/7fdc23b4913d2285551eb751fda9629f7f07f62ba1803ac0d69cef625d0ba67d.xml",
+   "translators": [
+    "Robert Gregg Bury"
+   ],
+   "publicationYear": 1926,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-laws-en-f32043dc0f455fe8.json",
+   "indexSha256": "f32043dc0f455fe8ca9acebfc5d330fb9f9130a107732347d01e64e88865a01d"
+  },
+  {
+   "workId": "plato-meno",
+   "author": "Platón",
+   "title": "Μένων",
+   "language": "en",
+   "filename": "plato-meno-en-1e19f14397104146.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-meno-en-1e19f14397104146.json",
+   "sha256": "1e19f143971041461ae8cdae11cc2b0a65fed1b817e29b3e0db699ffdb83ddc2",
+   "passages": 569,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg024/tlg0059.tlg024.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg024.perseus-eng2",
+   "sourceSha256": "4a4e7fe22ae100a3267da7c1af27079713be8998f5270f0f940862473ed0f0f9",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4a4e7fe22ae100a3267da7c1af27079713be8998f5270f0f940862473ed0f0f9.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1924,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-meno-en-69f6e068894340ea.json",
+   "indexSha256": "69f6e068894340ea1469ad9b2715024d9e4ddd56e49e023dbf6296d78702fa7e"
+  },
+  {
+   "workId": "plato-phaedo",
+   "author": "Platón",
+   "title": "Φαίδων",
+   "language": "en",
+   "filename": "plato-phaedo-en-aefa5a17ebc30a6c.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedo-en-aefa5a17ebc30a6c.json",
+   "sha256": "aefa5a17ebc30a6cab542697a9482d95bed9d1d2e8e6b3717f01761124ce5c1f",
+   "passages": 94,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg004/tlg0059.tlg004.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg004.perseus-eng2",
+   "sourceSha256": "b097e08a8d4a971e9c16eb876198355bcbd10e64114a9e3976bebe0c23f4fd46",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/b097e08a8d4a971e9c16eb876198355bcbd10e64114a9e3976bebe0c23f4fd46.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-phaedo-en-07e4c60b1a4a43e7.json",
+   "indexSha256": "07e4c60b1a4a43e7fe9e629948dc3df06f6b3557dcfc4977ba6fc3f40e70e8ad"
+  },
+  {
+   "workId": "plato-phaedrus",
+   "author": "Platón",
+   "title": "Φαῖδρος",
+   "language": "en",
+   "filename": "plato-phaedrus-en-ca46786869753d42.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-phaedrus-en-ca46786869753d42.json",
+   "sha256": "ca46786869753d42585372850f47a903dd52285dcc93411509c3a5b3f915d1fb",
+   "passages": 400,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg012/tlg0059.tlg012.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg012.perseus-eng2",
+   "sourceSha256": "4302140589a5f7aa71a0d71c27cde7de6df53b82af5c904f695fab98ca066f02",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/4302140589a5f7aa71a0d71c27cde7de6df53b82af5c904f695fab98ca066f02.xml",
+   "translators": [
+    "Harold North Fowler"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-phaedrus-en-71876d245ef7239c.json",
+   "indexSha256": "71876d245ef7239c3d893b8061cec10757aa1d78d0e456447820b47eb47e1330"
   }
  ],
  "lastDeferred": [
