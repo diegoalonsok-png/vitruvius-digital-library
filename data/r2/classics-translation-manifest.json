@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-21T01:37:33.853890+00:00",
+ "generated": "2026-12-21T07:58:53.709888+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -7156,6 +7156,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-phaedrus-en-71876d245ef7239c.json",
    "indexSha256": "71876d245ef7239c3d893b8061cec10757aa1d78d0e456447820b47eb47e1330"
+  },
+  {
+   "workId": "plato-symposium",
+   "author": "Platón",
+   "title": "Συμπόσιον",
+   "language": "en",
+   "filename": "plato-symposium-en-8bb332f545dd023b.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-symposium-en-8bb332f545dd023b.json",
+   "sha256": "8bb332f545dd023bfe241d2d2b7942eb2387d14106634e5c852a0739ad6984c9",
+   "passages": 63,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg011/tlg0059.tlg011.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg011.perseus-eng2",
+   "sourceSha256": "6c5334c99381b85dbcfd2b44af9dd95f4c03e5ca83fe5979620d287f565d5690",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/6c5334c99381b85dbcfd2b44af9dd95f4c03e5ca83fe5979620d287f565d5690.xml",
+   "translators": [
+    "Walter Rangeley Maitland Lamb"
+   ],
+   "publicationYear": 1925,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-symposium-en-9e7a91daa9d85533.json",
+   "indexSha256": "9e7a91daa9d8553321c23e24ac5839573d3df2e726b4834049d5f0274243704a"
+  },
+  {
+   "workId": "plato-timaeus",
+   "author": "Platón",
+   "title": "Τίμαιος",
+   "language": "en",
+   "filename": "plato-timaeus-en-88d57827082fdb68.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plato-timaeus-en-88d57827082fdb68.json",
+   "sha256": "88d57827082fdb6854a5307862581234dd71d38af86081733d9adbe885980ff8",
+   "passages": 113,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg031/tlg0059.tlg031.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg031.perseus-eng2",
+   "sourceSha256": "df0da4c20d1dc730309d937f020ac71ea88405b93218032f4c35ba9089f8c5d0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/df0da4c20d1dc730309d937f020ac71ea88405b93218032f4c35ba9089f8c5d0.xml",
+   "translators": [
+    "Robert Gregg Bury"
+   ],
+   "publicationYear": 1929,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-timaeus-en-5b0334848841a8fc.json",
+   "indexSha256": "5b0334848841a8fc86ee7058cf61c922b5d9971a6859f2f2ed33e2bc4576689e"
+  },
+  {
+   "workId": "plutarch-lives",
+   "author": "Plutarco",
+   "title": "Βίοι Παράλληλοι · Vidas paralelas",
+   "language": "en",
+   "filename": "plutarch-lives-en-3de96c004d410ca6.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-en-3de96c004d410ca6.json",
+   "sha256": "3de96c004d410ca638c0fdab11363dd0314b717be6baa1aedab3235b30eb99cd",
+   "passages": 141,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg001/tlg0007.tlg001.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0007.tlg001.perseus-eng3",
+   "sourceSha256": "c982818f49b19605d49a81a5fbd858e2f81feb60ed77b9f7cf1847177813b84b",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c982818f49b19605d49a81a5fbd858e2f81feb60ed77b9f7cf1847177813b84b.xml",
+   "translators": [
+    "Bernadotte Perrin"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-lives-en-c4c81e368839c795.json",
+   "indexSha256": "c4c81e368839c79514616f0c87f8aa594d2f9b94d804dc8688ae896f3e15b690"
+  },
+  {
+   "workId": "plutarch-moralia",
+   "author": "Plutarco",
+   "title": "Ἠθικά (Moralia)",
+   "language": "en",
+   "filename": "plutarch-moralia-en-2c1e8f5667811ffe.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json",
+   "sha256": "2c1e8f5667811ffe26dad13aad73e36a96d6020cef61dea10d3c64ebe3cc32d3",
+   "passages": 55,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg067/tlg0007.tlg067.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng3",
+   "sourceSha256": "8c2d9a9a297b928831a320c01148ad589893c3fa711666b372cba3b185099b2b",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8c2d9a9a297b928831a320c01148ad589893c3fa711666b372cba3b185099b2b.xml",
+   "translators": [
+    "Frank Cole Babbitt"
+   ],
+   "publicationYear": 1927,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-moralia-en-a1f21fc78c03615d.json",
+   "indexSha256": "a1f21fc78c03615d2cf1c762b6e3462cb4a1b50ec33a734c77c661beaaf7136e"
   }
  ],
  "lastDeferred": [
@@ -9149,6 +9241,14 @@
   },
   {
    "workId": "marcus-aurelius-meditations",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "plato-republic",
+   "reason": "Sin traducción publicable: tlg0059.tlg030.perseus-eng2.xml: Edición histórica anterior a 1931 no acreditada"
+  },
+  {
+   "workId": "plotino-eneadas",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],

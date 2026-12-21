@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-21",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1540,
+ "count": 1544,
  "works": 1015,
  "entries": [
   {
@@ -17311,6 +17311,19 @@
    "workId": "plato-symposium",
    "author": "Platón",
    "title": "Συμπόσιον",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plato-symposium-en-8bb332f545dd023b.json",
+   "reader": "classics-text-reader.html?work=plato-symposium&lang=en&edition=8bb332f545dd023b",
+   "sourceDescription": "Traducción humana acreditada: Walter Rangeley Maitland Lamb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg011.perseus-eng2",
+   "sha256": "8bb332f545dd023bfe241d2d2b7942eb2387d14106634e5c852a0739ad6984c9",
+   "passages": 63
+  },
+  {
+   "workId": "plato-symposium",
+   "author": "Platón",
+   "title": "Συμπόσιον",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/plato-symposium-grc.json",
@@ -17359,6 +17372,19 @@
    "path": "data/classics-corpus/plato-timaeus-en.json",
    "reader": "classics-text-reader.html?work=plato-timaeus&lang=en",
    "sourceDescription": "Traducción histórica de Robert Gregg Bury (1929); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "plato-timaeus",
+   "author": "Platón",
+   "title": "Τίμαιος",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plato-timaeus-en-88d57827082fdb68.json",
+   "reader": "classics-text-reader.html?work=plato-timaeus&lang=en&edition=88d57827082fdb68",
+   "sourceDescription": "Traducción humana acreditada: Robert Gregg Bury; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0059.tlg031.perseus-eng2",
+   "sha256": "88d57827082fdb6854a5307862581234dd71d38af86081733d9adbe885980ff8",
+   "passages": 113
   },
   {
    "workId": "plato-timaeus",
@@ -17489,6 +17515,19 @@
    "workId": "plutarch-lives",
    "author": "Plutarco",
    "title": "Βίοι Παράλληλοι · Vidas paralelas",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-en-3de96c004d410ca6.json",
+   "reader": "classics-text-reader.html?work=plutarch-lives&lang=en&edition=3de96c004d410ca6",
+   "sourceDescription": "Traducción humana acreditada: Bernadotte Perrin; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0007.tlg001.perseus-eng3",
+   "sha256": "3de96c004d410ca638c0fdab11363dd0314b717be6baa1aedab3235b30eb99cd",
+   "passages": 141
+  },
+  {
+   "workId": "plutarch-lives",
+   "author": "Plutarco",
+   "title": "Βίοι Παράλληλοι · Vidas paralelas",
    "language": "grc",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-grc-58cbbdaf742a60cf.json",
@@ -17496,6 +17535,19 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sha256": "58cbbdaf742a60cf0be49bcc6f7fb428cf69822f562820a1f62457a9cf935bab",
    "passages": 9961
+  },
+  {
+   "workId": "plutarch-moralia",
+   "author": "Plutarco",
+   "title": "Ἠθικά (Moralia)",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json",
+   "reader": "classics-text-reader.html?work=plutarch-moralia&lang=en&edition=2c1e8f5667811ffe",
+   "sourceDescription": "Traducción humana acreditada: Frank Cole Babbitt; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng3",
+   "sha256": "2c1e8f5667811ffe26dad13aad73e36a96d6020cef61dea10d3c64ebe3cc32d3",
+   "passages": 55
   },
   {
    "workId": "plutarch-moralia",

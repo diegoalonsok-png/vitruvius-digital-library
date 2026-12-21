@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1379,
+    "indexedTextVersions": 1383,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -1196,9 +1196,11 @@
       "dating": "Finales del siglo I – comienzos del II d. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-en-3de96c004d410ca6.json",
         "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-grc-58cbbdaf742a60cf.json"
       ],
       "localPDF": null,
@@ -2076,9 +2078,11 @@
       "dating": "siglos I–II d. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json",
         "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-grc-544c57706b559b70.json"
       ],
       "localPDF": null,
@@ -3392,6 +3396,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/plato-symposium-en.json",
         "data/classics-corpus/plato-symposium-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/plato-symposium-en-8bb332f545dd023b.json",
         "https://libros.vitruvius-digital-library.org/corpus/plato-symposium-grc-faf96d0dfa371f66.json"
       ],
       "localPDF": null,
@@ -3469,6 +3474,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/plato-timaeus-en.json",
         "data/classics-corpus/plato-timaeus-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/plato-timaeus-en-88d57827082fdb68.json",
         "https://libros.vitruvius-digital-library.org/corpus/plato-timaeus-grc-2590a7fe55f9b9cb.json"
       ],
       "localPDF": null,

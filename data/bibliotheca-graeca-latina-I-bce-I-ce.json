@@ -6774,7 +6774,8 @@
     "earliestWitness": "elegido por la fecha de inicio más temprana entre los testimonios catalogados"
    },
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-grc-58cbbdaf742a60cf.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-grc-58cbbdaf742a60cf.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-en-3de96c004d410ca6.json"
    },
    "localVersions": [
     {
@@ -6782,6 +6783,14 @@
      "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-grc-58cbbdaf742a60cf.json",
      "label": "Original grc · edición TEI en R2",
      "reader": "classics-text-reader.html?work=plutarch-lives&lang=grc"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-en-3de96c004d410ca6.json",
+     "label": "Traducción humana: Bernadotte Perrin",
+     "reader": "classics-text-reader.html?work=plutarch-lives&lang=en&edition=3de96c004d410ca6",
+     "sourceUrn": "urn:cts:greekLit:tlg0007.tlg001.perseus-eng3",
+     "sha256": "3de96c004d410ca638c0fdab11363dd0314b717be6baa1aedab3235b30eb99cd"
     }
    ],
    "indexedEdition": {
@@ -8442,7 +8451,22 @@
     "characters": 3304055,
     "bytes": 8140506,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-grc-58cbbdaf742a60cf.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Bernadotte Perrin"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0007.tlg001.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-lives-en-3de96c004d410ca6.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-lives-en-c4c81e368839c795.json"
+    }
+   ]
   },
   {
    "id": "apollodorus-poliorcetics",
@@ -12750,7 +12774,8 @@
     "earliestWitness": "elegido por la fecha de inicio más temprana entre los testimonios catalogados"
    },
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-grc-544c57706b559b70.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-grc-544c57706b559b70.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json"
    },
    "localVersions": [
     {
@@ -12758,6 +12783,14 @@
      "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-grc-544c57706b559b70.json",
      "label": "Original grc · edición TEI en R2",
      "reader": "classics-text-reader.html?work=plutarch-moralia&lang=grc"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json",
+     "label": "Traducción humana: Frank Cole Babbitt",
+     "reader": "classics-text-reader.html?work=plutarch-moralia&lang=en&edition=2c1e8f5667811ffe",
+     "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng3",
+     "sha256": "2c1e8f5667811ffe26dad13aad73e36a96d6020cef61dea10d3c64ebe3cc32d3"
     }
    ],
    "indexedEdition": {
@@ -14745,7 +14778,22 @@
     "characters": 3275361,
     "bytes": 7060410,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-grc-544c57706b559b70.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Frank Cole Babbitt"
+     ],
+     "publicationYear": 1927,
+     "sourceUrn": "urn:cts:greekLit:tlg0007.tlg067.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-2c1e8f5667811ffe.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plutarch-moralia-en-a1f21fc78c03615d.json"
+    }
+   ]
   },
   {
    "id": "lucian-dialogi-mortuorum",
@@ -24453,6 +24501,14 @@
       "urn:cts:greekLit:tlg0059.tlg011.perseus-grc2"
      ],
      "sha256": "faf96d0dfa371f663c3d49e52e4b8254a42c6a556a34645e41995db8ae96de10"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-symposium-en-8bb332f545dd023b.json",
+     "label": "Traducción humana: Walter Rangeley Maitland Lamb",
+     "reader": "classics-text-reader.html?work=plato-symposium&lang=en&edition=8bb332f545dd023b",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg011.perseus-eng2",
+     "sha256": "8bb332f545dd023bfe241d2d2b7942eb2387d14106634e5c852a0739ad6984c9"
     }
    ],
    "indexationAudit": {
@@ -24550,7 +24606,22 @@
     "characters": 103613,
     "bytes": 213692,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-symposium-grc-faf96d0dfa371f66.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Rangeley Maitland Lamb"
+     ],
+     "publicationYear": 1925,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg011.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-symposium-en-8bb332f545dd023b.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-symposium-en-9e7a91daa9d85533.json"
+    }
+   ]
   },
   {
    "id": "plato-phaedo",
@@ -25069,6 +25140,14 @@
       "urn:cts:greekLit:tlg0059.tlg031.perseus-grc2"
      ],
      "sha256": "2590a7fe55f9b9cbade227022e9ce0c807f45751d05b61254b9c56073a35689c"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/plato-timaeus-en-88d57827082fdb68.json",
+     "label": "Traducción humana: Robert Gregg Bury",
+     "reader": "classics-text-reader.html?work=plato-timaeus&lang=en&edition=88d57827082fdb68",
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg031.perseus-eng2",
+     "sha256": "88d57827082fdb6854a5307862581234dd71d38af86081733d9adbe885980ff8"
     }
    ],
    "indexationAudit": {
@@ -25166,7 +25245,22 @@
     "characters": 145595,
     "bytes": 304033,
     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-timaeus-grc-2590a7fe55f9b9cb.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Robert Gregg Bury"
+     ],
+     "publicationYear": 1929,
+     "sourceUrn": "urn:cts:greekLit:tlg0059.tlg031.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/plato-timaeus-en-88d57827082fdb68.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/plato-timaeus-en-5b0334848841a8fc.json"
+    }
+   ]
   },
   {
    "id": "plato-meno",
