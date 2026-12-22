@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const fold=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/v/g,"u").replace(/j/g,"i").replace(/ς/g,"σ");
 const DATA="data/catalogus-federatus/";
-const VERSION="20261220-v4";
+const VERSION="20261222-v5";
 const KIND={e:"edición",t:"traducción",c:"comentario"};
 const LANG={grc:"griego",lat:"latín",la:"latín",eng:"inglés",en:"inglés",fre:"francés",fra:"francés",fr:"francés",ger:"alemán",deu:"alemán",ita:"italiano",spa:"castellano",heb:"hebreo",ara:"árabe",cop:"copto",syc:"siríaco"};
 const langName=l=>LANG[l]||l||"sin declarar";
@@ -183,6 +183,23 @@ function cslJson(c){
 }
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
 
+/* ======================= Versos numerados ======================= */
+/* Un pasaje en verso llega como líneas «n  texto» (el número es el @n del <l> TEI). Se dispone en
+   columna con el número al margen; a la vista se rotula cada quinto verso y el primero del pasaje,
+   como en las ediciones impresas, y la opción «todos los versos» muestra el resto. El número sigue
+   en el texto, de modo que se copia y se imprime con él. Si menos de la mitad de las líneas trae
+   número, el pasaje se deja como prosa con saltos de línea. */
+function verseHTML(html){
+ const lines=String(html).split("\n");
+ const re=/^(\d+[a-z]?)  (.*)$/;
+ const hits=lines.filter(l=>re.test(l)).length;
+ if(lines.length<2||hits*2<lines.length)return{verse:false,html:lines.join("<br>")};
+ const out=lines.map((l,i)=>{const m=re.exec(l);if(!m)return`<span class="fl-v"><span class="fl-vn"></span><span class="fl-vt">${l}</span></span>`;
+  const n=parseInt(m[1],10);const show=i===0||(String(n)===m[1]&&n%5===0)||String(n)!==m[1];
+  return`<span class="fl-v"><span class="fl-vn${show?" fl-vn5":""}">${m[1]}</span><span class="fl-vt">${m[2]}</span></span>`});
+ return{verse:true,html:out.join("")};
+}
+
 function parseTEI(xml){
  const doc=new DOMParser().parseFromString(decodeEntities(xml),"text/xml");
  if(doc.getElementsByTagName("parsererror").length)throw Error("el archivo TEI no es XML bien formado");
@@ -302,6 +319,24 @@ async function readerPage(){
  let style=(()=>{try{return localStorage.getItem("vdl-cts-cita")||"clasica"}catch{return"clasica"}})();
  if(!STYLES[style])style="clasica";
  const citation=p=>formatCitation(style,ctxFor(p));
+ /* Impresión con cita: cada pasaje impreso lleva debajo su referencia en el estilo elegido y la
+    dirección permanente del locus; al terminar se devuelve la página a su estado. */
+ function printPassages(arts){
+  const restore=[];
+  document.body.classList.add("fl-imprimiendo");
+  if(arts.length===1)document.body.classList.add("fl-imprimir-uno");
+  for(const art of arts){
+   const p=O.passages.find(x=>"loc-"+x.locus===art.id);if(!p)continue;
+   art.classList.add("fl-a-imprimir");
+   const out=art.querySelector(".fl-cita");restore.push([out,out.hidden,out.textContent]);
+   out.textContent=citation(p);out.hidden=false;
+   const u=document.createElement("p");u.className="fl-url-imp";u.textContent=new URL(art.querySelector(".fl-locus").getAttribute("href"),location.href).href;art.append(u);restore.push([u]);
+  }
+  const done=()=>{document.body.classList.remove("fl-imprimiendo","fl-imprimir-uno");for(const a of arts)a.classList.remove("fl-a-imprimir");for(const r of restore){if(r.length===1)r[0].remove();else{r[0].hidden=r[1];r[0].textContent=r[2]}}removeEventListener("afterprint",done)};
+  addEventListener("afterprint",done);
+  window.print();
+  if(!("onafterprint" in window))done();
+ }
  function render(){
   const box=$("fl-texto");box.replaceChildren();
   const slice=list.slice(page*PAGE,page*PAGE+PAGE);
@@ -310,9 +345,10 @@ async function readerPage(){
    const pt=partner(p);
    const col=collating&&pt&&pt.exact&&!query?collate(p.text,pt.list[0].text):null;
    if(col&&col.n)art.classList.add("fl-con-var");
-   art.innerHTML=`<header><a class="fl-locus" href="?${esc(new URLSearchParams({c:key,urn:work.u,v:ed[1],t:tr?tr[1]:"0",loc:p.locus}).toString())}">${esc(p.locus)}</a> <button type="button" class="fl-citar">Citar</button> <button type="button" class="fl-ris" title="Referencia del pasaje para Zotero, EndNote o Mendeley">RIS</button></header><div class="fl-orig" lang="${lang}">${(col?col.a:mark(p.text)).replace(/\n/g,"<br>")}</div>${trans.length?`<div class="fl-tr" lang="${esc(tr[2]==="eng"?"en":tr[2])}">${pt?(pt.exact?"":`<p class="fl-aviso">Sin locus idéntico en ${collating?"la edición comparada":"la traducción"}; se muestra la sección ${esc(pt.pre)}.</p>`)+pt.list.map(x=>`<p><span class="fl-locus-t">${esc(x.locus)}</span> ${(col?col.b:mark(x.text)).replace(/\n/g,"<br>")}</p>`).join(""):`<p class="fl-aviso">${collating?"La edición comparada":"La traducción"} no tiene una sección que corresponda a este locus.</p>`}</div>`:""}<p class="fl-cita" hidden></p>`;
+   art.innerHTML=`<header><a class="fl-locus" href="?${esc(new URLSearchParams({c:key,urn:work.u,v:ed[1],t:tr?tr[1]:"0",loc:p.locus}).toString())}">${esc(p.locus)}</a> <button type="button" class="fl-citar">Citar</button> <button type="button" class="fl-ris" title="Referencia del pasaje para Zotero, EndNote o Mendeley">RIS</button> <button type="button" class="fl-imp" title="Imprimir o guardar en PDF este pasaje con su cita">Imprimir</button></header><div class="fl-orig" lang="${lang}">${verseHTML(col?col.a:mark(p.text)).html}</div>${trans.length?`<div class="fl-tr" lang="${esc(tr[2]==="eng"?"en":tr[2])}">${pt?(pt.exact?"":`<p class="fl-aviso">Sin locus idéntico en ${collating?"la edición comparada":"la traducción"}; se muestra la sección ${esc(pt.pre)}.</p>`)+pt.list.map(x=>`<p><span class="fl-locus-t">${esc(x.locus)}</span> ${verseHTML(col?col.b:mark(x.text)).html}</p>`).join(""):`<p class="fl-aviso">${collating?"La edición comparada":"La traducción"} no tiene una sección que corresponda a este locus.</p>`}</div>`:""}<p class="fl-cita" hidden></p>`;
    art.querySelector(".fl-citar").onclick=async e=>{const c=citation(p);const out=art.querySelector(".fl-cita");out.textContent=c;out.hidden=false;try{await navigator.clipboard.writeText(c);e.target.textContent="Cita copiada ✓"}catch{e.target.textContent="Cita abajo"}};
    art.querySelector(".fl-ris").onclick=()=>download(work.u.split(":").pop()+"."+ed[1]+"_"+p.locus.replace(/[^\w.-]/g,"_")+".ris",ris(ctxFor(p)),"application/x-research-info-systems");
+   art.querySelector(".fl-imp").onclick=()=>printPassages([art]);
    box.append(art);
   }
   const pages=Math.max(1,Math.ceil(list.length/PAGE));
@@ -330,6 +366,8 @@ async function readerPage(){
  if($("fl-bib"))$("fl-bib").onclick=()=>download(base+".bib",bibtex(ctxFor(null)),"application/x-bibtex");
  if($("fl-risobra"))$("fl-risobra").onclick=()=>download(base+".ris",ris(ctxFor(null)),"application/x-research-info-systems");
  if($("fl-csl"))$("fl-csl").onclick=()=>download(base+".json",cslJson(ctxFor(null)),"application/vnd.citationstyles.csl+json");
+ if($("fl-imprimir"))$("fl-imprimir").onclick=()=>printPassages([...document.querySelectorAll("#fl-texto .fl-pasaje")]);
+ const todos=$("fl-todos");if(todos){try{todos.checked=localStorage.getItem("vdl-cts-versos")==="todos"}catch{}const ap=()=>$("fl-texto").classList.toggle("fl-todos-versos",todos.checked);ap();todos.onchange=()=>{ap();try{localStorage.setItem("vdl-cts-versos",todos.checked?"todos":"cinco")}catch{}}}
  $("fl-txt").onclick=()=>{const L=[work.a+" · "+work.t,`${work.u}.${ed[1]} · ${ci.nombre} · commit ${ci.commit} · ${O.web}`,"Licencia: "+(O.head.licence?.text||"no declarada en el archivo"),""];
   for(const p of O.passages){L.push("["+p.locus+"]",p.text);const pt=partner(p);if(pt&&pt.exact)L.push("— "+pt.list.map(x=>x.text).join(" "));L.push("")}
   download(base+".txt",L.join("\n"),"text/plain;charset=utf-8")};
@@ -343,5 +381,5 @@ async function readerPage(){
 const run=f=>f().catch(e=>{const s=$("fc-estado")||$("fl-estado");if(s)s.textContent="No se pudo cargar el catálogo federado: "+e.message});
 if($("fc-catalogo"))run(catalogPage);
 if($("fc-lector"))run(readerPage);
-window.VDLCatalogusFederatus={parseTEI,filePath,collate,citationContext,formatCitation,bibtex,ris,cslJson,editionClause,STYLES};
+window.VDLCatalogusFederatus={parseTEI,verseHTML,filePath,collate,citationContext,formatCitation,bibtex,ris,cslJson,editionClause,STYLES};
 })();
