@@ -1,0 +1,22 @@
+name: Conspectus codicum
+on:
+  pull_request:
+    paths: ["conspectus-testimoniorum.html", "assets/conspectus-testimoniorum.js", "data/apparatus/conspectus-testimoniorum-recursos.json", "data/apparatus/aparato-comparativo.json", "data/vitruvia-codices.json", "data/r2/manifiesto-r2.json", "scripts/*conspectus*", ".github/workflows/conspectus-codicum.yml"]
+  push:
+    branches: [main]
+    paths: ["conspectus-testimoniorum.html", "assets/conspectus-testimoniorum.js", "data/apparatus/conspectus-testimoniorum-recursos.json", "data/apparatus/aparato-comparativo.json", "data/vitruvia-codices.json", "data/r2/manifiesto-r2.json", "scripts/*conspectus*", ".github/workflows/conspectus-codicum.yml"]
+permissions:
+  contents: read
+jobs:
+  conspectus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Sintaxis del script
+        run: node --check assets/conspectus-testimoniorum.js
+      - name: Siglas con folios R2 (solo enlaces), IIIF y registro institucional
+        run: |
+          npm i --no-save jsdom
+          node scripts/test-conspectus-recursos.mjs
