@@ -137,7 +137,7 @@
   dragButton.title=document.documentElement.lang==='en'?'Drag navigator':document.documentElement.lang==='fr'?'Déplacer le panneau':'Arrastrar navegador';
   homeButton.title=document.documentElement.lang==='en'?'Dock to sidebar':document.documentElement.lang==='fr'?'Replacer dans la colonne':'Volver al lateral';
   if(!ui.input.value)ui.count.textContent=t[4];
-  for(const el of body.querySelectorAll('.vr-source-citation')){el.textContent=t[10];el.title=t[11]}
+  for(const el of body.querySelectorAll('.vr-source-citation')){el.textContent=t[10];el.title=t[11];el.setAttribute('aria-label',t[10]+' · '+t[11])}
  }
  function mount(){
   if(panel.classList.contains('vr-is-floating')){
@@ -169,7 +169,7 @@
    const source=p.getAttribute('data-vr-origin');
    if(!sourceAllowed(source)||p.querySelector('.vr-source-citation'))continue;
    const a=document.createElement('a');a.href=source;a.target='_blank';a.rel='noopener noreferrer';
-   a.className='vr-source-citation';a.textContent=t[10];a.title=t[11];a.setAttribute('aria-label',t[11]);
+   a.className='vr-source-citation';a.textContent=t[10];a.title=t[11];a.setAttribute('aria-label',t[10]+' · '+t[11]);
    p.append(document.createTextNode(' '),a);
   }
  }

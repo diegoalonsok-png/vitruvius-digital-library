@@ -57,7 +57,7 @@
   paletteSwatches.forEach((btn,index)=>{
    btn.setAttribute('aria-label',t.swatchNames[index]);btn.title=t.swatchNames[index];
   });
-  summary.setAttribute('aria-label',t.title);summary.title=t.title;
+  summary.removeAttribute('aria-label');summary.title=t.title;{const sr=summary.querySelector('.vr-sr-only');if(sr)sr.textContent=t.title+', '+(t.size||'').toLowerCase()+' '}
   color.setAttribute('aria-label',t.color);
   background.setAttribute('aria-label',t.background);
  }

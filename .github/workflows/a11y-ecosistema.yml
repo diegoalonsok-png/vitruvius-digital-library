@@ -1,0 +1,36 @@
+name: Accesibilidad del ecosistema (WCAG 2.1 AA)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 8 * * 1"
+  pull_request:
+    paths: ["vitruvia.html", "vitruvia-lexicon.html", "lexicon-vitruvianum.html", "dictionarium-architecturae-vitruvianae.html", "codex-h-*.html", "concordancia-folios.html", "harleianus.html", "index-codicum.html", "conspectus-testimoniorum.html", "codices-historicos.html", "scriptorium-gudiani.html", "catalogus-federatus.html", "lector-cts-federado.html", "assets/**", "scripts/audit-a11y-ecosistema.mjs", ".github/workflows/a11y-ecosistema.yml"]
+permissions:
+  contents: read
+jobs:
+  axe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright y axe-core
+        run: |
+          npm i --no-save playwright@1.56.1 axe-core@4
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -n "$CHROME_BIN" ]; then echo "CHROME=$CHROME_BIN" >> "$GITHUB_ENV"; else npx playwright install chromium; fi
+      - name: Servidor local
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/a11y-server.log 2>&1 &
+          sleep 2
+      - name: Auditoría axe (informe)
+        run: node scripts/audit-a11y-ecosistema.mjs
+      - name: Informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-ecosistema
+          path: reports/a11y-ecosistema.json
+          if-no-files-found: ignore

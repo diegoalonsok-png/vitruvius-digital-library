@@ -45,7 +45,7 @@
   ".book[data-ch-study]:not([data-ch-study=spread])[data-ch-side=right] .leaf.left{display:none}",
   "html[data-reader-theme=dark] .ch-study-tools{background:#394754;color:#f9ecdc}",
   "html[data-reader-theme=dark] .ch-study-tools button{background:#263a4a;color:#f9ecdc}",
-  "html[data-reader-theme=dark] .ch-study-tools button[aria-pressed=true]{background:#9b7844;color:#fff}",
+  "html[data-reader-theme=dark] .ch-study-tools button[aria-pressed=true]{background:#7d5f30;color:#fff}",
   "@media(max-width:840px){.book[data-ch-study=triple]{grid-template-columns:1fr 1fr}.book[data-ch-study=triple] .ch-study-translation{grid-column:1 / -1;max-height:55vh}}",
   "@media(max-width:520px){.book[data-ch-study=parallel],.book[data-ch-study=triple]{grid-template-columns:1fr}.book[data-ch-study=triple] .ch-study-translation{grid-column:auto}}"
  ].join("");

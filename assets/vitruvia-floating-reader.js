@@ -15,9 +15,9 @@
  bar.innerHTML=[
   '<div class="vrf-rail" role="toolbar" aria-label="Controles de lectura">',
   '<button type="button" id="vrf-drag" class="vrf-key vrf-drag" aria-label="Mover barra de lectura" title="Arrastrar para mover · doble clic para centrar">⠿</button>',
-  '<button type="button" id="vrf-decrease" class="vrf-key" aria-label="Reducir letra" title="Reducir letra">A−</button>',
+  '<button type="button" id="vrf-decrease" class="vrf-key" aria-label="A− · Reducir letra" title="Reducir letra">A−</button>',
   '<button type="button" id="vrf-settings" class="vrf-key vrf-key-main" aria-label="Opciones de lectura" aria-controls="vrf-panel" aria-expanded="false" title="Opciones de lectura">Aa</button>',
-  '<button type="button" id="vrf-increase" class="vrf-key" aria-label="Agrandar letra" title="Agrandar letra">A+</button>',
+  '<button type="button" id="vrf-increase" class="vrf-key" aria-label="A+ · Agrandar letra" title="Agrandar letra">A+</button>',
   '<button type="button" id="vrf-colors" class="vrf-key vrf-color-key" aria-label="Elegir color del texto" aria-controls="vrf-panel" aria-expanded="false" title="Color del texto"><span class="vrf-ink-dot" aria-hidden="true"></span></button>',
   '</div>',
   '<section id="vrf-panel" class="vrf-panel" hidden aria-labelledby="vrf-heading">',
@@ -51,7 +51,7 @@
   ui.grip.title=tongue==='en'?'Drag to move · double-click to reset':tongue==='fr'?'Glisser pour déplacer · double-clic pour réinitialiser':'Arrastrar para mover · doble clic para restaurar';
   ui.grip.setAttribute('aria-label',tongue==='en'?'Move reading toolbar':tongue==='fr'?'Déplacer la barre de lecture':'Mover barra de lectura');
   for(const [el,label] of [[ui.minus,l.smaller],[ui.plus,l.larger],[ui.open,l.settings],[ui.colors,l.colorShortcut]]){
-   el.setAttribute('aria-label',label);el.title=label;
+   const shown=(el.textContent||'').trim();el.setAttribute('aria-label',shown&&shown.length<4&&!label.startsWith(shown)?shown+' · '+label:label);el.title=label;
   }
   $('vrf-heading').textContent=l.title;
   ui.close.setAttribute('aria-label',l.close);ui.close.title=l.close;

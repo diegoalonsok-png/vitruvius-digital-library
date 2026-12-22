@@ -23,7 +23,7 @@ async function init(){
    const doi=create("a","DOI: "+b.doi,li);doi.href="https://doi.org/"+b.doi;doi.rel="noopener noreferrer";
    const ref=(b.bibliographic_author||"Kurilo, Diego")+". "+(b.bibliographic_title||b.title)+". "+b.edition_statement+". "+b.publication_place+": "+b.publisher+", "+b.year+". DOI: https://doi.org/"+b.doi+". ISBN editorial declarado: "+b.isbn+" (asignación por edición pendiente de verificación registral).";
    const citeButton=create("button","Citar · copiar referencia",li,"vdl-cite-button");
-   citeButton.type="button";citeButton.setAttribute("aria-label","Copiar cita de "+b.version);
+   citeButton.type="button";citeButton.setAttribute("aria-label",(citeButton.textContent||"Citar · copiar referencia")+" de "+b.version);
    citeButton.addEventListener("click",async()=>{try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(ref);citeButton.textContent="Cita copiada";}catch{const field=create("textarea",ref,li);field.value=ref;field.select();citeButton.textContent="Selecciona y copia la cita";}});
 
    const meta=create("span","ISBN: "+b.isbn+(b.isbn_status==="publisher-declared-shared"?" (declarado compartido; asignación registral por verificar)":"")+".",li,"vdl-edition-identifiers");
