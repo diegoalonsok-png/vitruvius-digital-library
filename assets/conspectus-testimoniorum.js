@@ -2,7 +2,7 @@
 /* Conspectus codicum: siglas del aparato comparativo con signatura, datación,
    visores del sitio, folios en alta resolución en R2 (solo enlaces, sin tocar
    las imágenes) y registros e IIIF institucionales. */
-const VERSION="20261222-1";
+const VERSION="20261222-2";
 const root=document.getElementById("conspectus-sigla");if(!root)return;
 const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k==="text")n.textContent=v;else n.setAttribute(k,v)}for(const c of kids){if(c!=null)n.append(c)}return n};
 const add=(parent,...kids)=>{for(const c of kids){if(c!=null)parent.append(c)}};
@@ -17,7 +17,7 @@ function entry(s,base){
  if(s.datacion)add(ul,linkRow("Datación",[document.createTextNode(s.datacion)]));
  const r2=s.r2;
  if(r2){
-  const li=el("li",{class:"cs-r2"},el("span",{class:"cs-k",text:"Folios en alta resolución (R2): "}));
+  const li=el("li",{class:"cs-r2"},el("span",{class:"cs-k",text:"Folios del archivo maestro (R2): "}));
   li.append(`${r2.imagenes} imágenes del archivo maestro, ${mb(r2.bytes)}, servidas tal como fueron descargadas y guardadas: sin redimensionar, recortar ni recodificar. `);
   li.append(ext(r2.muestra.url,`Abrir ${r2.muestra.etiqueta} en R2`)," · ",el("a",{href:r2.indice,text:"índice de las imágenes con huellas SHA-256"}));
   li.append(el("span",{class:"cs-hash",text:`SHA-256 de ${r2.muestra.etiqueta}: ${r2.muestra.sha256}`}));
