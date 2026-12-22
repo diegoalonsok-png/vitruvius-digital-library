@@ -11,8 +11,8 @@ function thumb(c){const r=c?.images?.[0]?.resource||c?.items?.[0]?.items?.[0]?.b
 function highlight(){const selected=Number(byId('page')?.value);grid.querySelectorAll('button[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.page)===selected)));}
 function openPage(i){const input=byId('page');input.value=String(i+1);input.dispatchEvent(new Event('change',{bubbles:true}));highlight();byId('folio-identification').scrollIntoView({behavior:'smooth',block:'start'});}
 function add(){const frag=document.createDocumentFragment();for(const i of filtered.slice(count,count+chunk)){
- const b=document.createElement('button');b.type='button';b.className='h-folio-card';b.dataset.page=String(i+1);b.setAttribute('aria-label','Imagen '+(i+1)+' '+label(canvases[i])+' · abrir');
- const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='Miniatura del Codex H: '+label(canvases[i]);im.src=thumb(canvases[i]);
+ const b=document.createElement('button');b.type='button';b.className='h-folio-card';b.dataset.page=String(i+1);b.title='Abrir imagen '+(i+1)+' '+label(canvases[i]);
+ const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.title='Miniatura del Codex H: '+label(canvases[i]);im.src=thumb(canvases[i]);
  const n=document.createElement('strong');n.textContent='Imagen '+(i+1);
  const l=document.createElement('span');l.textContent=label(canvases[i]);
  b.append(im,n,l);b.addEventListener('click',()=>openPage(i));frag.append(b);
