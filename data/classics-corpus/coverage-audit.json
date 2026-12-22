@@ -1,6 +1,6 @@
 {
   "schema": "vitruvia-classics-coverage-audit-v1",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "scope": "Se auditan exclusivamente 271 fichas de obras del catálogo local; no es un censo universal de literatura grecolatina.",
   "method": "Cruce de fichas bibliográficas, vínculos locales, corpus legible, registro de búsqueda y testimonios manuscritos; sin OCR ni verificación externa de los enlaces.",
   "counts": {
@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1387,
+    "indexedTextVersions": 1391,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -2453,6 +2453,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/sophocles-oedipus-en.json",
         "data/classics-corpus/sophocles-oedipus-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-en-fb4f22ffdf642bc7.json",
         "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-grc-8a1ca9bcb20a2676.json"
       ],
       "localPDF": null,
@@ -2975,6 +2976,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/sophocles-electra-en.json",
         "data/classics-corpus/sophocles-electra-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-en-cfdf0421df9b3c24.json",
         "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-grc-adc35d916caa86e6.json"
       ],
       "localPDF": null,
@@ -3000,6 +3002,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/sophocles-philoctetes-en.json",
         "data/classics-corpus/sophocles-philoctetes-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-en-cf48e5b7068638b4.json",
         "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-grc-79c04856bff3adb6.json"
       ],
       "localPDF": null,
@@ -3025,6 +3028,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/sophocles-oedipus-colonus-en.json",
         "data/classics-corpus/sophocles-oedipus-colonus-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-en-91f6c049bc3be5f9.json",
         "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-grc-0c79d59eb96a59af.json"
       ],
       "localPDF": null,

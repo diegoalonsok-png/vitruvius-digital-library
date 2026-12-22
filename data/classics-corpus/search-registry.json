@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1548,
+ "count": 1552,
  "works": 1015,
  "entries": [
   {
@@ -17996,6 +17996,19 @@
    "workId": "sophocles-electra",
    "author": "Sófocles",
    "title": "Ἠλέκτρα",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-en-cfdf0421df9b3c24.json",
+   "reader": "classics-text-reader.html?work=sophocles-electra&lang=en&edition=cfdf0421df9b3c24",
+   "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg005.perseus-eng2",
+   "sha256": "cfdf0421df9b3c2487f9dc2ae0f78f27cfe4b9cdcfe8baf9d4dfaffd9bd57e18",
+   "passages": 433
+  },
+  {
+   "workId": "sophocles-electra",
+   "author": "Sófocles",
+   "title": "Ἠλέκτρα",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/sophocles-electra-grc.json",
@@ -18024,6 +18037,19 @@
    "path": "data/classics-corpus/sophocles-oedipus-en.json",
    "reader": "classics-text-reader.html?work=sophocles-oedipus&lang=en",
    "sourceDescription": "Traducción histórica de Richard Jebb (1887); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "sophocles-oedipus",
+   "author": "Sófocles",
+   "title": "Οἰδίπους Τύραννος",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-en-fb4f22ffdf642bc7.json",
+   "reader": "classics-text-reader.html?work=sophocles-oedipus&lang=en&edition=fb4f22ffdf642bc7",
+   "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg004.perseus-eng2",
+   "sha256": "fb4f22ffdf642bc79ab24a9b87e7aebe6cc7f6e4ce325c9b76e2b778c3f20bf0",
+   "passages": 468
   },
   {
    "workId": "sophocles-oedipus",
@@ -18062,6 +18088,19 @@
    "workId": "sophocles-oedipus-colonus",
    "author": "Sófocles",
    "title": "Οἰδίπους ἐπὶ Κολωνῷ",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-en-91f6c049bc3be5f9.json",
+   "reader": "classics-text-reader.html?work=sophocles-oedipus-colonus&lang=en&edition=91f6c049bc3be5f9",
+   "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg007.perseus-eng2",
+   "sha256": "91f6c049bc3be5f90bfdbd394d64c222c156ff846e2c218ce77b9d9b883f925c",
+   "passages": 555
+  },
+  {
+   "workId": "sophocles-oedipus-colonus",
+   "author": "Sófocles",
+   "title": "Οἰδίπους ἐπὶ Κολωνῷ",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/sophocles-oedipus-colonus-grc.json",
@@ -18090,6 +18129,19 @@
    "path": "data/classics-corpus/sophocles-philoctetes-en.json",
    "reader": "classics-text-reader.html?work=sophocles-philoctetes&lang=en",
    "sourceDescription": "Traducción histórica de Richard Jebb (1898); TEI Perseus verificado por SHA; sin cotejo automático"
+  },
+  {
+   "workId": "sophocles-philoctetes",
+   "author": "Sófocles",
+   "title": "Φιλοκτήτης",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-en-cf48e5b7068638b4.json",
+   "reader": "classics-text-reader.html?work=sophocles-philoctetes&lang=en&edition=cf48e5b7068638b4",
+   "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg006.perseus-eng2",
+   "sha256": "cf48e5b7068638b4606ae7decb78aa8640d2d24fbb03fe3d659572e1faf181aa",
+   "passages": 423
   },
   {
    "workId": "sophocles-philoctetes",

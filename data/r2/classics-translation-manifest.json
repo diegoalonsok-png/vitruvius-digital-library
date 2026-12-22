@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-21T19:59:50.351973+00:00",
+ "generated": "2026-12-22T03:35:35.418165+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -7340,6 +7340,98 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-antigone-en-8a4df89d0ad695db.json",
    "indexSha256": "8a4df89d0ad695db340c98043484864e84d226ccedd03cfe5327f985cdb9c352"
+  },
+  {
+   "workId": "sophocles-electra",
+   "author": "Sófocles",
+   "title": "Ἠλέκτρα",
+   "language": "en",
+   "filename": "sophocles-electra-en-cfdf0421df9b3c24.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-en-cfdf0421df9b3c24.json",
+   "sha256": "cfdf0421df9b3c2487f9dc2ae0f78f27cfe4b9cdcfe8baf9d4dfaffd9bd57e18",
+   "passages": 433,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg005/tlg0011.tlg005.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg005.perseus-eng2",
+   "sourceSha256": "ec6a5cb115cdeb9702f1cd648c8ce3f1e9392026cbaa6c65e1deb30daeb6fb9a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/ec6a5cb115cdeb9702f1cd648c8ce3f1e9392026cbaa6c65e1deb30daeb6fb9a.xml",
+   "translators": [
+    "Richard Jebb"
+   ],
+   "publicationYear": 1894,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-electra-en-29af9c70bfbfbf3d.json",
+   "indexSha256": "29af9c70bfbfbf3d799f31c6e00541169df96d2c4a5dd84afb9ca2acf9965fa7"
+  },
+  {
+   "workId": "sophocles-oedipus",
+   "author": "Sófocles",
+   "title": "Οἰδίπους Τύραννος",
+   "language": "en",
+   "filename": "sophocles-oedipus-en-fb4f22ffdf642bc7.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-en-fb4f22ffdf642bc7.json",
+   "sha256": "fb4f22ffdf642bc79ab24a9b87e7aebe6cc7f6e4ce325c9b76e2b778c3f20bf0",
+   "passages": 468,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg004/tlg0011.tlg004.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg004.perseus-eng2",
+   "sourceSha256": "9a2273dc3e28655fa569984573131dbf7ae8fde23baa2fed57dfde7fb331cbc4",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/9a2273dc3e28655fa569984573131dbf7ae8fde23baa2fed57dfde7fb331cbc4.xml",
+   "translators": [
+    "Richard Jebb"
+   ],
+   "publicationYear": 1887,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-oedipus-en-c141a39cc0718f9b.json",
+   "indexSha256": "c141a39cc0718f9b42b5b40334decc2587661cd2b26b3c3560c1262000cd15df"
+  },
+  {
+   "workId": "sophocles-oedipus-colonus",
+   "author": "Sófocles",
+   "title": "Οἰδίπους ἐπὶ Κολωνῷ",
+   "language": "en",
+   "filename": "sophocles-oedipus-colonus-en-91f6c049bc3be5f9.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-en-91f6c049bc3be5f9.json",
+   "sha256": "91f6c049bc3be5f90bfdbd394d64c222c156ff846e2c218ce77b9d9b883f925c",
+   "passages": 555,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg007/tlg0011.tlg007.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg007.perseus-eng2",
+   "sourceSha256": "22bd7b357715ea211da5e8dd9a0b0b946ad222d84a607d91d1466970c3a94f77",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/22bd7b357715ea211da5e8dd9a0b0b946ad222d84a607d91d1466970c3a94f77.xml",
+   "translators": [
+    "Richard Jebb"
+   ],
+   "publicationYear": 1889,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-oedipus-colonus-en-57dc2d4480f7b266.json",
+   "indexSha256": "57dc2d4480f7b266324a8792936dbe78c64e0302926ca6994c0fa092308ca74c"
+  },
+  {
+   "workId": "sophocles-philoctetes",
+   "author": "Sófocles",
+   "title": "Φιλοκτήτης",
+   "language": "en",
+   "filename": "sophocles-philoctetes-en-cf48e5b7068638b4.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-en-cf48e5b7068638b4.json",
+   "sha256": "cf48e5b7068638b4606ae7decb78aa8640d2d24fbb03fe3d659572e1faf181aa",
+   "passages": 423,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg006/tlg0011.tlg006.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg006.perseus-eng2",
+   "sourceSha256": "8ca6e3a68e34393a25d4e7bef63631f441a1635681420e015a4ad9f5c15a01f7",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/8ca6e3a68e34393a25d4e7bef63631f441a1635681420e015a4ad9f5c15a01f7.xml",
+   "translators": [
+    "Richard Jebb"
+   ],
+   "publicationYear": 1898,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-philoctetes-en-b5d2110dd5471b00.json",
+   "indexSha256": "b5d2110dd5471b00571f5672e828e72b91c02ce0a9bb114a44f734798d47f6a6"
   }
  ],
  "lastDeferred": [

@@ -17489,6 +17489,14 @@
       "urn:cts:greekLit:tlg0011.tlg004.perseus-grc2"
      ],
      "sha256": "8a1ca9bcb20a2676ef00ad4dc4622966e182cdfdaa6d3ba7e6b01fd93c21cb4a"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-en-fb4f22ffdf642bc7.json",
+     "label": "Traducción humana: Richard Jebb",
+     "reader": "classics-text-reader.html?work=sophocles-oedipus&lang=en&edition=fb4f22ffdf642bc7",
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg004.perseus-eng2",
+     "sha256": "fb4f22ffdf642bc79ab24a9b87e7aebe6cc7f6e4ce325c9b76e2b778c3f20bf0"
     }
    ],
    "century": "V a. C.",
@@ -17585,7 +17593,22 @@
     "characters": 57952,
     "bytes": 188052,
     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-grc-8a1ca9bcb20a2676.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Richard Jebb"
+     ],
+     "publicationYear": 1887,
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg004.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-en-fb4f22ffdf642bc7.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-oedipus-en-c141a39cc0718f9b.json"
+    }
+   ]
   },
   {
    "id": "euripides-medea",
@@ -21297,6 +21320,14 @@
       "urn:cts:greekLit:tlg0011.tlg005.perseus-grc2"
      ],
      "sha256": "adc35d916caa86e6374febde1775ecd598b0f5e11f8b38ebc53501740c37fc9d"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-en-cfdf0421df9b3c24.json",
+     "label": "Traducción humana: Richard Jebb",
+     "reader": "classics-text-reader.html?work=sophocles-electra&lang=en&edition=cfdf0421df9b3c24",
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg005.perseus-eng2",
+     "sha256": "cfdf0421df9b3c2487f9dc2ae0f78f27cfe4b9cdcfe8baf9d4dfaffd9bd57e18"
     }
    ],
    "indexationAudit": {
@@ -21401,7 +21432,22 @@
     "characters": 55346,
     "bytes": 176765,
     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-grc-adc35d916caa86e6.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Richard Jebb"
+     ],
+     "publicationYear": 1894,
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg005.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-en-cfdf0421df9b3c24.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-electra-en-29af9c70bfbfbf3d.json"
+    }
+   ]
   },
   {
    "id": "sophocles-philoctetes",
@@ -21478,6 +21524,14 @@
       "urn:cts:greekLit:tlg0011.tlg006.perseus-grc2"
      ],
      "sha256": "79c04856bff3adb611af16bee521f5e2142a0cab87aab97d28be1f259243212a"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-en-cf48e5b7068638b4.json",
+     "label": "Traducción humana: Richard Jebb",
+     "reader": "classics-text-reader.html?work=sophocles-philoctetes&lang=en&edition=cf48e5b7068638b4",
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg006.perseus-eng2",
+     "sha256": "cf48e5b7068638b4606ae7decb78aa8640d2d24fbb03fe3d659572e1faf181aa"
     }
    ],
    "indexationAudit": {
@@ -21582,7 +21636,22 @@
     "characters": 55885,
     "bytes": 176430,
     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-grc-79c04856bff3adb6.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Richard Jebb"
+     ],
+     "publicationYear": 1898,
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg006.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-en-cf48e5b7068638b4.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-philoctetes-en-b5d2110dd5471b00.json"
+    }
+   ]
   },
   {
    "id": "sophocles-oedipus-colonus",
@@ -21659,6 +21728,14 @@
       "urn:cts:greekLit:tlg0011.tlg007.perseus-grc2"
      ],
      "sha256": "0c79d59eb96a59afb71841a9e6df93f4d1faabc492f04a4dab057c1293c0d4c0"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-en-91f6c049bc3be5f9.json",
+     "label": "Traducción humana: Richard Jebb",
+     "reader": "classics-text-reader.html?work=sophocles-oedipus-colonus&lang=en&edition=91f6c049bc3be5f9",
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg007.perseus-eng2",
+     "sha256": "91f6c049bc3be5f90bfdbd394d64c222c156ff846e2c218ce77b9d9b883f925c"
     }
    ],
    "indexationAudit": {
@@ -21763,7 +21840,22 @@
     "characters": 65409,
     "bytes": 215997,
     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-grc-0c79d59eb96a59af.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Richard Jebb"
+     ],
+     "publicationYear": 1889,
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg007.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-en-91f6c049bc3be5f9.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-oedipus-colonus-en-57dc2d4480f7b266.json"
+    }
+   ]
   },
   {
    "id": "sophocles-trachiniae",
