@@ -2987,7 +2987,8 @@
     "Geographica"
    ],
    "corpusFiles": {
-    "grc": "data/classics-corpus/strabo-grc.json"
+    "grc": "data/classics-corpus/strabo-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-90fc5ed7cf11c80f.json"
    },
    "century": "I a. C.–I",
    "period": "I a. C.–I",
@@ -3062,6 +3063,22 @@
       "urn:cts:greekLit:tlg0099.tlg001.perseus-grc2"
      ],
      "sha256": "0546c65ad86ac818693e81ce2466183a3fdac0c2fb56f3669835f1066b250b03"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-90fc5ed7cf11c80f.json",
+     "label": "Traducción humana: Horace Leonard Jones",
+     "reader": "classics-text-reader.html?work=strabo&lang=en&edition=90fc5ed7cf11c80f",
+     "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng3",
+     "sha256": "90fc5ed7cf11c80f9f65ef13423fd4bb4c717d4314e2084d222f75648fcd7280"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-20651e7919ecbadb.json",
+     "label": "Traducción humana: Hans Claude Hamilton, William Falconer",
+     "reader": "classics-text-reader.html?work=strabo&lang=en&edition=20651e7919ecbadb",
+     "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4",
+     "sha256": "20651e7919ecbadbabdd47227e56978db0791e9bbd74690b1f99b28eeae07946"
     }
    ],
    "indexedEdition": {
@@ -3099,7 +3116,36 @@
     "characters": 1781117,
     "bytes": 3743088,
     "url": "https://libros.vitruvius-digital-library.org/corpus/strabo-grc-0546c65ad86ac818.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Horace Leonard Jones"
+     ],
+     "publicationYear": 1924,
+     "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-90fc5ed7cf11c80f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/strabo-en-279960ac5b620f3f.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Hans Claude Hamilton",
+      "William Falconer"
+     ],
+     "publicationYear": 1854,
+     "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-20651e7919ecbadb.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/strabo-en-8bb364ecc21486a2.json"
+    }
+   ]
   },
   {
    "id": "philo",
@@ -4382,6 +4428,14 @@
       "urn:cts:latinLit:phi1351.phi001.perseus-lat2"
      ],
      "sha256": "2f923fec319b6a4789e072d868f3610748ff8fb78031467eb3509048bbe6604b"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json",
+     "label": "Traducción humana: Arthur Murphy",
+     "reader": "classics-text-reader.html?work=tacitus-agricola&lang=en&edition=a0fad061906761f1",
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng3",
+     "sha256": "a0fad061906761f18a49301463a613b7d64ce1f4a22568b03cae604cb994550b"
     }
    ],
    "bibliography": {
@@ -4473,7 +4527,22 @@
     "characters": 49621,
     "bytes": 85620,
     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-la-2f923fec319b6a47.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Arthur Murphy"
+     ],
+     "publicationYear": 1883,
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-agricola-en-7a8dd6ec73846254.json"
+    }
+   ]
   },
   {
    "id": "tacitus-germania",
@@ -21907,7 +21976,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "grc": "data/classics-corpus/sophocles-trachiniae-grc.json"
+    "grc": "data/classics-corpus/sophocles-trachiniae-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-en-5869faa6b5fdca0f.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -21989,6 +22059,14 @@
       "urn:cts:greekLit:tlg0011.tlg001.perseus-grc2"
      ],
      "sha256": "12d4fe9b38e222779a3b519a833682f11bedc4da063acdf633bbd9db97ad73fe"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-en-5869faa6b5fdca0f.json",
+     "label": "Traducción humana: Richard Jebb",
+     "reader": "classics-text-reader.html?work=sophocles-trachiniae&lang=en&edition=5869faa6b5fdca0f",
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg001.perseus-eng3",
+     "sha256": "5869faa6b5fdca0f929979fa34bfb2465cbe463908518984d3a171c3c2840d64"
     }
    ],
    "indexedEdition": {
@@ -22024,7 +22102,22 @@
     "characters": 46439,
     "bytes": 135807,
     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-grc-12d4fe9b38e22277.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Richard Jebb"
+     ],
+     "publicationYear": 1892,
+     "sourceUrn": "urn:cts:greekLit:tlg0011.tlg001.perseus-eng3",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-en-5869faa6b5fdca0f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-trachiniae-en-4c74f8ab79b75749.json"
+    }
+   ]
   },
   {
    "id": "euripides-bacchae",

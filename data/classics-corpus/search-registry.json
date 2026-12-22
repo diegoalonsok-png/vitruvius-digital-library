@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-22",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1552,
+ "count": 1556,
  "works": 1015,
  "entries": [
   {
@@ -18180,6 +18180,19 @@
    "workId": "sophocles-trachiniae",
    "author": "Sófocles",
    "title": "Τραχίνιαι",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-en-5869faa6b5fdca0f.json",
+   "reader": "classics-text-reader.html?work=sophocles-trachiniae&lang=en&edition=5869faa6b5fdca0f",
+   "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg001.perseus-eng3",
+   "sha256": "5869faa6b5fdca0f929979fa34bfb2465cbe463908518984d3a171c3c2840d64",
+   "passages": 280
+  },
+  {
+   "workId": "sophocles-trachiniae",
+   "author": "Sófocles",
+   "title": "Τραχίνιαι",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/sophocles-trachiniae-grc.json",
@@ -18208,6 +18221,32 @@
    "path": "data/classics-corpus/statius-thebais-la.json",
    "reader": "classics-text-reader.html?work=statius-thebais&lang=la",
    "sourceDescription": "Perseus TEI · edición atribuida en el archivo · sin cotejo ni alineación automática"
+  },
+  {
+   "workId": "strabo",
+   "author": "Estrabón",
+   "title": "Γεωγραφικά",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-20651e7919ecbadb.json",
+   "reader": "classics-text-reader.html?work=strabo&lang=en&edition=20651e7919ecbadb",
+   "sourceDescription": "Traducción humana acreditada: Hans Claude Hamilton, William Falconer; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4",
+   "sha256": "20651e7919ecbadbabdd47227e56978db0791e9bbd74690b1f99b28eeae07946",
+   "passages": 3431
+  },
+  {
+   "workId": "strabo",
+   "author": "Estrabón",
+   "title": "Γεωγραφικά",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-90fc5ed7cf11c80f.json",
+   "reader": "classics-text-reader.html?work=strabo&lang=en&edition=90fc5ed7cf11c80f",
+   "sourceDescription": "Traducción humana acreditada: Horace Leonard Jones; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng3",
+   "sha256": "90fc5ed7cf11c80f9f65ef13423fd4bb4c717d4314e2084d222f75648fcd7280",
+   "passages": 957
   },
   {
    "workId": "strabo",
@@ -18271,6 +18310,19 @@
    "path": "data/classics-corpus/tacitus-agricola-en.json",
    "reader": "classics-text-reader.html?work=tacitus-agricola&lang=en",
    "sourceDescription": "Traducción inglesa histórica acreditada (Alfred John Church y William Jackson Brodribb, 1877); TEI Perseus bajo CC BY-SA 4.0; sin alineación certificada con el original."
+  },
+  {
+   "workId": "tacitus-agricola",
+   "author": "Tácito",
+   "title": "Agricola",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json",
+   "reader": "classics-text-reader.html?work=tacitus-agricola&lang=en&edition=a0fad061906761f1",
+   "sourceDescription": "Traducción humana acreditada: Arthur Murphy; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng3",
+   "sha256": "a0fad061906761f18a49301463a613b7d64ce1f4a22568b03cae604cb994550b",
+   "passages": 45
   },
   {
    "workId": "tacitus-agricola",

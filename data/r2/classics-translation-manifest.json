@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-22T03:35:35.418165+00:00",
+ "generated": "2026-12-22T12:11:51.014783+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -7432,6 +7432,99 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-philoctetes-en-b5d2110dd5471b00.json",
    "indexSha256": "b5d2110dd5471b00571f5672e828e72b91c02ce0a9bb114a44f734798d47f6a6"
+  },
+  {
+   "workId": "sophocles-trachiniae",
+   "author": "Sófocles",
+   "title": "Τραχίνιαι",
+   "language": "en",
+   "filename": "sophocles-trachiniae-en-5869faa6b5fdca0f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-en-5869faa6b5fdca0f.json",
+   "sha256": "5869faa6b5fdca0f929979fa34bfb2465cbe463908518984d3a171c3c2840d64",
+   "passages": 280,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg001/tlg0011.tlg001.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0011.tlg001.perseus-eng3",
+   "sourceSha256": "941cb963255fa6f04f70317594c86dd117801ee13ad11167f0915698f3a722cd",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/941cb963255fa6f04f70317594c86dd117801ee13ad11167f0915698f3a722cd.xml",
+   "translators": [
+    "Richard Jebb"
+   ],
+   "publicationYear": 1892,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/sophocles-trachiniae-en-4c74f8ab79b75749.json",
+   "indexSha256": "4c74f8ab79b757497a74bcf22b8ec3f212e47119a0767862fb6e49071a961738"
+  },
+  {
+   "workId": "strabo",
+   "author": "Estrabón",
+   "title": "Γεωγραφικά",
+   "language": "en",
+   "filename": "strabo-en-90fc5ed7cf11c80f.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-90fc5ed7cf11c80f.json",
+   "sha256": "90fc5ed7cf11c80f9f65ef13423fd4bb4c717d4314e2084d222f75648fcd7280",
+   "passages": 957,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng3",
+   "sourceSha256": "f79c0e75b17a1ffc8ebd66b4fd2b5a3ad15ef417f87cd321ec8c91dc64b2ad71",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/f79c0e75b17a1ffc8ebd66b4fd2b5a3ad15ef417f87cd321ec8c91dc64b2ad71.xml",
+   "translators": [
+    "Horace Leonard Jones"
+   ],
+   "publicationYear": 1924,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/strabo-en-279960ac5b620f3f.json",
+   "indexSha256": "279960ac5b620f3f04435dfc7230f25e0745a59c63cbbf10b658a7bca2b08b42"
+  },
+  {
+   "workId": "strabo",
+   "author": "Estrabón",
+   "title": "Γεωγραφικά",
+   "language": "en",
+   "filename": "strabo-en-20651e7919ecbadb.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/strabo-en-20651e7919ecbadb.json",
+   "sha256": "20651e7919ecbadbabdd47227e56978db0791e9bbd74690b1f99b28eeae07946",
+   "passages": 3431,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4",
+   "sourceSha256": "0b9a955fde263aacb0b6ac97abccddeebb3126429ddd2330da4e19eb7403f3b4",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/0b9a955fde263aacb0b6ac97abccddeebb3126429ddd2330da4e19eb7403f3b4.xml",
+   "translators": [
+    "Hans Claude Hamilton",
+    "William Falconer"
+   ],
+   "publicationYear": 1854,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/strabo-en-8bb364ecc21486a2.json",
+   "indexSha256": "8bb364ecc21486a24b877b46e9fabda3b04b2e3709ec8d381a43cce063ba2d72"
+  },
+  {
+   "workId": "tacitus-agricola",
+   "author": "Tácito",
+   "title": "Agricola",
+   "language": "en",
+   "filename": "tacitus-agricola-en-a0fad061906761f1.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json",
+   "sha256": "a0fad061906761f18a49301463a613b7d64ce1f4a22568b03cae604cb994550b",
+   "passages": 45,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng3.xml",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng3",
+   "sourceSha256": "070bbc9f7ae27e973d0d19d53096ddaced5f1e9d957f136b180a7af53555d571",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/070bbc9f7ae27e973d0d19d53096ddaced5f1e9d957f136b180a7af53555d571.xml",
+   "translators": [
+    "Arthur Murphy"
+   ],
+   "publicationYear": 1883,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-agricola-en-7a8dd6ec73846254.json",
+   "indexSha256": "7a8dd6ec73846254b0f526c89f3bee4b046d76b08b9dfe09b11428dec9816b61"
   }
  ],
  "lastDeferred": [

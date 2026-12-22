@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1391,
+    "indexedTextVersions": 1395,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -476,10 +476,13 @@
       "dating": "c. 20 a. C.–23 d. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/strabo-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/strabo-en-20651e7919ecbadb.json",
+        "https://libros.vitruvius-digital-library.org/corpus/strabo-en-90fc5ed7cf11c80f.json",
         "https://libros.vitruvius-digital-library.org/corpus/strabo-grc-0546c65ad86ac818.json"
       ],
       "localPDF": null,
@@ -728,6 +731,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/tacitus-agricola-en.json",
         "data/classics-corpus/tacitus-agricola-la.json",
+        "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json",
         "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-la-2f923fec319b6a47.json"
       ],
       "localPDF": null,
@@ -3054,6 +3058,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/sophocles-trachiniae-en.json",
         "data/classics-corpus/sophocles-trachiniae-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-en-5869faa6b5fdca0f.json",
         "https://libros.vitruvius-digital-library.org/corpus/sophocles-trachiniae-grc-12d4fe9b38e22277.json"
       ],
       "localPDF": null,
