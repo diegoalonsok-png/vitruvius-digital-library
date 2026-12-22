@@ -1,0 +1,21 @@
+name: Lexicon Vitruvianum · distribución por libro
+on:
+  pull_request:
+    paths: ["lexicon-vitruvianum.html", "assets/lexicon-vitruvianum.mjs", "assets/search-core.mjs", "assets/concordance-academic.mjs", "data/structured/recensio-es.json", "scripts/test-lexicon-dispersion.mjs", ".github/workflows/lexicon-vitruvianum.yml"]
+  push:
+    branches: [main]
+    paths: ["lexicon-vitruvianum.html", "assets/lexicon-vitruvianum.mjs", "assets/search-core.mjs", "assets/concordance-academic.mjs", "data/structured/recensio-es.json", "scripts/test-lexicon-dispersion.mjs", ".github/workflows/lexicon-vitruvianum.yml"]
+permissions:
+  contents: read
+jobs:
+  dispersion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Frecuencias por libro y D de Juilland
+        run: |
+          npm i --no-save jsdom
+          node scripts/test-lexicon-dispersion.mjs
