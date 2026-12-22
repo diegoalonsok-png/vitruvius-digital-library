@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1395,
+    "indexedTextVersions": 1399,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -60,6 +60,7 @@
       "indexedTextFiles": [
         "corpus/cicero-de-officiis-en.html",
         "corpus/cicero-de-officiis-la.html",
+        "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-en-36bd6428c0d960e6.json",
         "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-la-27b0c1263a85dabe.json"
       ],
       "localPDF": "documents/classics/cicero-de-officiis-miller-1913.pdf",
@@ -7947,9 +7948,11 @@
       "originalLanguage": "la",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "la"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-en-ffad37f9e3c6876b.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-la-1629b2b729cde2a4.json"
       ],
       "manuscriptRecords": 0,
@@ -7992,9 +7995,11 @@
       "originalLanguage": "la",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "la"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-en-f24d02d48cfe5010.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-la-769ee7cc82185053.json"
       ],
       "manuscriptRecords": 0,
@@ -11608,9 +11613,11 @@
       "originalLanguage": "la",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "la"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-en-08912d4766c1847f.json",
         "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-la-411ded5fef8ef7a8.json"
       ],
       "manuscriptRecords": 0,

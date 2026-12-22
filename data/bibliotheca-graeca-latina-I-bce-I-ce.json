@@ -199,6 +199,14 @@
       "urn:cts:latinLit:phi0474.phi055.perseus-lat2"
      ],
      "sha256": "27b0c1263a85dabe7db7877059a1a363eb7bd031b11ad6d742ebaa84c3258c7d"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-en-36bd6428c0d960e6.json",
+     "label": "Traducción humana: Walter Miller",
+     "reader": "classics-text-reader.html?work=cicero-officiis&lang=en&edition=36bd6428c0d960e6",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi055.perseus-eng2",
+     "sha256": "36bd6428c0d960e67f839fa4734621f3758165bf2f73cc0df19a14efb3567b02"
     }
    ],
    "bibliography": {
@@ -341,7 +349,8 @@
     "earliestWitness": "elegido por la fecha de inicio más temprana entre los testimonios catalogados"
    },
    "corpusFiles": {
-    "la": "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-la-27b0c1263a85dabe.json"
+    "la": "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-la-27b0c1263a85dabe.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-en-36bd6428c0d960e6.json"
    },
    "indexedEdition": {
     "sources": [
@@ -376,7 +385,22 @@
     "characters": 232539,
     "bytes": 324421,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-la-27b0c1263a85dabe.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Walter Miller"
+     ],
+     "publicationYear": 1913,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi055.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-en-36bd6428c0d960e6.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cicero-officiis-en-6afd6b4257425aba.json"
+    }
+   ]
   },
   {
    "id": "cicero-oratore",
@@ -50120,7 +50144,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-la-1629b2b729cde2a4.json"
+    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-la-1629b2b729cde2a4.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-en-ffad37f9e3c6876b.json"
    },
    "localVersions": [
     {
@@ -50132,6 +50157,14 @@
       "urn:cts:latinLit:phi0474.phi058.perseus-lat2"
      ],
      "sha256": "1629b2b729cde2a4e56c0e92cee8b98d5292d5b667a5137da11b3e20148489a9"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-en-ffad37f9e3c6876b.json",
+     "label": "Traducción humana: Evelyn Shuckburgh, Evelyn S. Shuckburgh",
+     "reader": "classics-text-reader.html?work=cts-phi0474-phi058&lang=en&edition=ffad37f9e3c6876b",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi058.perseus-eng2",
+     "sha256": "ffad37f9e3c6876bffdb31dbdb5a609d96bf9e467ba82f73a73a7679e755df33"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50168,7 +50201,23 @@
     "characters": 122890,
     "bytes": 163331,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-la-1629b2b729cde2a4.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Evelyn Shuckburgh",
+      "Evelyn S. Shuckburgh"
+     ],
+     "publicationYear": 1908,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi058.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-en-ffad37f9e3c6876b.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-phi0474-phi058-en-7ed3242c28889646.json"
+    }
+   ]
   },
   {
    "id": "cts-phi0474-phi072",
@@ -50360,7 +50409,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-la-769ee7cc82185053.json"
+    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-la-769ee7cc82185053.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-en-f24d02d48cfe5010.json"
    },
    "localVersions": [
     {
@@ -50372,6 +50422,14 @@
       "urn:cts:latinLit:phi0474.phi057.perseus-lat2"
      ],
      "sha256": "769ee7cc821850538a0ce3d8b87e1f13abb9872ac87dcac44f0f7eeae4b9039d"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-en-f24d02d48cfe5010.json",
+     "label": "Traducción humana: Evelyn Shuckburgh, Evelyn S. Shuckburgh",
+     "reader": "classics-text-reader.html?work=cts-phi0474-phi057&lang=en&edition=f24d02d48cfe5010",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi057.perseus-eng2",
+     "sha256": "f24d02d48cfe5010460b39d6a920606da5767a246fb340ef70c07c9d802a7653"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50409,7 +50467,23 @@
     "characters": 823906,
     "bytes": 1172463,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-la-769ee7cc82185053.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Evelyn Shuckburgh",
+      "Evelyn S. Shuckburgh"
+     ],
+     "publicationYear": 1908,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi057.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-en-f24d02d48cfe5010.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-phi0474-phi057-en-7d7ed72d0eae874d.json"
+    }
+   ]
   },
   {
    "id": "cts-phi0692-phi002",
@@ -70773,7 +70847,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-la-411ded5fef8ef7a8.json"
+    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-la-411ded5fef8ef7a8.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-en-08912d4766c1847f.json"
    },
    "localVersions": [
     {
@@ -70785,6 +70860,14 @@
       "urn:cts:latinLit:phi0474.phi056.perseus-lat2"
      ],
      "sha256": "411ded5fef8ef7a84b1a4c33ba65e14dd73c0b9378726a8a5acade9b460c8822"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-en-08912d4766c1847f.json",
+     "label": "Traducción humana: Evelyn Shuckburgh, Evelyn S. Shuckburgh",
+     "reader": "classics-text-reader.html?work=cts-phi0474-phi056&lang=en&edition=08912d4766c1847f",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi056.perseus-eng2",
+     "sha256": "08912d4766c1847f5303bc4c0b9a8ee9e0c6c0cf7a535622bfbe2a9e4314fc15"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -70821,7 +70904,23 @@
     "characters": 784998,
     "bytes": 1084319,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-la-411ded5fef8ef7a8.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Evelyn Shuckburgh",
+      "Evelyn S. Shuckburgh"
+     ],
+     "publicationYear": 1908,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi056.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-en-08912d4766c1847f.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-phi0474-phi056-en-638dc2e62cf1bc31.json"
+    }
+   ]
   },
   {
    "id": "cts-tlg0006-tlg016",

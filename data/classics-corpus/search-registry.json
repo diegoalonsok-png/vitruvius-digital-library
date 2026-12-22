@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-22",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1556,
+ "count": 1560,
  "works": 1015,
  "entries": [
   {
@@ -1601,6 +1601,19 @@
    "workId": "cicero-officiis",
    "author": "Cicerón",
    "title": "De officiis",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cicero-officiis-en-36bd6428c0d960e6.json",
+   "reader": "classics-text-reader.html?work=cicero-officiis&lang=en&edition=36bd6428c0d960e6",
+   "sourceDescription": "Traducción humana acreditada: Walter Miller; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi055.perseus-eng2",
+   "sha256": "36bd6428c0d960e67f839fa4734621f3758165bf2f73cc0df19a14efb3567b02",
+   "passages": 565
+  },
+  {
+   "workId": "cicero-officiis",
+   "author": "Cicerón",
+   "title": "De officiis",
    "language": "la",
    "format": "html-text",
    "path": "corpus/cicero-de-officiis-la.html",
@@ -2838,6 +2851,19 @@
    "workId": "cts-phi0474-phi056",
    "author": "Cicerón",
    "title": "Letters to his Friends",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-en-08912d4766c1847f.json",
+   "reader": "classics-text-reader.html?work=cts-phi0474-phi056&lang=en&edition=08912d4766c1847f",
+   "sourceDescription": "Traducción humana acreditada: Evelyn Shuckburgh, Evelyn S. Shuckburgh; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi056.perseus-eng2",
+   "sha256": "08912d4766c1847f5303bc4c0b9a8ee9e0c6c0cf7a535622bfbe2a9e4314fc15",
+   "passages": 1545
+  },
+  {
+   "workId": "cts-phi0474-phi056",
+   "author": "Cicerón",
+   "title": "Letters to his Friends",
    "language": "la",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi056-la-411ded5fef8ef7a8.json",
@@ -2851,6 +2877,19 @@
    "workId": "cts-phi0474-phi057",
    "author": "Cicerón",
    "title": "Letters to Atticus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-en-f24d02d48cfe5010.json",
+   "reader": "classics-text-reader.html?work=cts-phi0474-phi057&lang=en&edition=f24d02d48cfe5010",
+   "sourceDescription": "Traducción humana acreditada: Evelyn Shuckburgh, Evelyn S. Shuckburgh; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi057.perseus-eng2",
+   "sha256": "f24d02d48cfe5010460b39d6a920606da5767a246fb340ef70c07c9d802a7653",
+   "passages": 1708
+  },
+  {
+   "workId": "cts-phi0474-phi057",
+   "author": "Cicerón",
+   "title": "Letters to Atticus",
    "language": "la",
    "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi057-la-769ee7cc82185053.json",
@@ -2859,6 +2898,19 @@
    "sourceUrn": "urn:cts:latinLit:phi0474.phi057.perseus-lat2",
    "sha256": "769ee7cc821850538a0ce3d8b87e1f13abb9872ac87dcac44f0f7eeae4b9039d",
    "passages": 2060
+  },
+  {
+   "workId": "cts-phi0474-phi058",
+   "author": "Cicerón",
+   "title": "Letters to his brother Quintus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi058-en-ffad37f9e3c6876b.json",
+   "reader": "classics-text-reader.html?work=cts-phi0474-phi058&lang=en&edition=ffad37f9e3c6876b",
+   "sourceDescription": "Traducción humana acreditada: Evelyn Shuckburgh, Evelyn S. Shuckburgh; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi058.perseus-eng2",
+   "sha256": "ffad37f9e3c6876bffdb31dbdb5a609d96bf9e467ba82f73a73a7679e755df33",
+   "passages": 130
   },
   {
    "workId": "cts-phi0474-phi058",
