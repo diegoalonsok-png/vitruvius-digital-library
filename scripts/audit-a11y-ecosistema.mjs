@@ -28,7 +28,7 @@ for(const [parte,urls] of Object.entries(PAGES))for(const u of urls){
  }catch(e){entry.error=String(e).slice(0,300)}
  report.paginas.push(entry);await page.close();
  console.log(`\n## ${parte} · ${u}`+(entry.error?` · ERROR ${entry.error}`:` · ${entry.infracciones.length} reglas`));
- for(const v of entry.infracciones){console.log(`- [${v.impacto}] ${v.regla} (${v.nodos}) ${v.ayuda}`);for(const x of v.ejemplos)console.log(`    ${x.selector} :: ${x.html.replace(/\s+/g," ")}`)}
+ for(const v of entry.infracciones){console.log(`- [${v.impacto}] ${v.regla} (${v.nodos}) ${v.ayuda}`);for(const x of v.ejemplos)console.log(`    ${x.selector} :: ${x.html.replace(/\s+/g," ")}`+(v.regla==="color-contrast"?`\n      ${x.resumen.replace(/\s+/g," ")}`:""))}
 }
 await browser.close();
 mkdirSync("reports",{recursive:true});writeFileSync("reports/a11y-ecosistema.json",JSON.stringify(report,null,1));

@@ -399,7 +399,7 @@ function addThumbs(){
   const f=images[i],btn=document.createElement("button");
   btn.className="folio-card";btn.type="button";btn.dataset.image=String(f.numeroImagen);
   btn.setAttribute("aria-current",String(folioToSpread.get(f.numeroImagen)===active));
-  btn.setAttribute("aria-label","Leer "+f.etiquetaOriginal+", imagen digital "+f.numeroImagen);
+  btn.setAttribute("aria-label",f.etiquetaOriginal+" · Imagen "+f.numeroImagen+" · leer este folio");
   const image=document.createElement("img");image.src=url(f);image.loading="lazy";image.decoding="async";image.alt="British Library, Harley MS 2767, "+f.etiquetaOriginal;
   const label=document.createElement("strong");label.textContent=f.etiquetaOriginal;
   const technical=document.createElement("small");technical.textContent="Imagen "+f.numeroImagen;

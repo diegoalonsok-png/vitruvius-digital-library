@@ -2,7 +2,7 @@
 /* Conspectus codicum: siglas del aparato comparativo con signatura, datación,
    visores del sitio, folios en alta resolución en R2 (solo enlaces, sin tocar
    las imágenes) y registros e IIIF institucionales. */
-const VERSION="20261222-2";
+const VERSION="20261222-3";
 const root=document.getElementById("conspectus-sigla");if(!root)return;
 const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k==="text")n.textContent=v;else n.setAttribute(k,v)}for(const c of kids){if(c!=null)n.append(c)}return n};
 const add=(parent,...kids)=>{for(const c of kids){if(c!=null)parent.append(c)}};
@@ -31,7 +31,7 @@ function entry(s,base){
  if(r2&&r2.derechos)add(ul,linkRow("Condiciones",[document.createTextNode(r2.derechos)]));
  if(!r2)ul.append(el("li",{class:"cs-nota",text:"Sin folios propios en R2 para este testimonio: la consulta remite al registro institucional."}));
  dd.append(ul);
- const cite=el("button",{type:"button",class:"cs-cite","aria-label":"Copiar la referencia del testimonio "+s.sigla,text:"Copiar referencia"});
+ const cite=el("button",{type:"button",class:"cs-cite","aria-label":"Copiar referencia del testimonio "+s.sigla,text:"Copiar referencia"});
  cite.addEventListener("click",()=>{const url=base+"#sigla-"+s.sigla;const txt=`${s.sigla} = ${s.titulo||s.descripcion}${s.datacion?", "+s.datacion:""}. Conspectus testimoniorum, Vitruvius Digital Library. ${url}`;
   const done=()=>{cite.textContent="Referencia copiada";setTimeout(()=>{cite.textContent="Copiar referencia"},2400)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>{cite.textContent=txt});else cite.textContent=txt});
