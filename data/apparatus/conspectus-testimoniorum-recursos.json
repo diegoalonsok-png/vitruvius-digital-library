@@ -1,0 +1,145 @@
+{
+ "schema": "vdl-conspectus-recursos-1",
+ "descripcion": "Recursos documentales por sigla: signatura, datación, visores del sitio, folios en alta resolución en R2 (solo enlace) y registros institucionales.",
+ "politicaImagenes": "Los folios se enlazan tal como fueron descargados y guardados en R2: sin redimensionar, recortar, recodificar ni reemplazar.",
+ "fuentes": [
+  "data/apparatus/aparato-comparativo.json",
+  "data/vitruvia-codices.json",
+  "data/r2/manifiesto-r2.json",
+  "images/CODEX_H_HARLEY_2767_ARCHIVO_MAESTRO_NO_BORRAR/indice-folios.json",
+  "bibliografia.json"
+ ],
+ "commit": "75794e69ce6a0a4295e4dabe453209ebe30bf705",
+ "siglas": [
+  {
+   "sigla": "H",
+   "descripcion": "London, British Library, Harley MS 2767 (s. IX¹; leído folio a folio en este sitio)",
+   "consenso": false,
+   "titulo": "Londres, British Library, Harley MS 2767 · Codex Harleianus (H)",
+   "custodia": "Londres, British Library",
+   "datacion": "s. IX¹ (c. 800–825)",
+   "visores": [
+    {
+     "titulo": "Visor principal",
+     "url": "concordancia-folios.html"
+    },
+    {
+     "titulo": "Doble hoja",
+     "url": "codex-h-doble-folio.html"
+    },
+    {
+     "titulo": "Folio individual",
+     "url": "codex-h-folios-local.html"
+    },
+    {
+     "titulo": "Ficha codicológica y galería",
+     "url": "harleianus.html"
+    }
+   ],
+   "institucional": [
+    {
+     "titulo": "British Library · registro Harley MS 2767",
+     "url": "https://searcharchives.bl.uk/catalog/040-002048598"
+    }
+   ],
+   "iiif": "https://bl.digirati.io/iiif/ark:/81055/vdc_100056038850.0x000001",
+   "r2": {
+    "imagenes": 341,
+    "imagenesIndice": 341,
+    "bytes": 59312124,
+    "prefijo": "https://libros.vitruvius-digital-library.org/images/CODEX_H_HARLEY_2767_ARCHIVO_MAESTRO_NO_BORRAR/",
+    "muestra": {
+     "etiqueta": "f.1r",
+     "url": "https://libros.vitruvius-digital-library.org/images/CODEX_H_HARLEY_2767_ARCHIVO_MAESTRO_NO_BORRAR/H_009_f-1r.jpg",
+     "sha256": "cc92a3fff044742bd171a490f3bd6328bc97b603850f62faf29c9120659cedf5"
+    },
+    "indice": "images/CODEX_H_HARLEY_2767_ARCHIVO_MAESTRO_NO_BORRAR/indice-folios.json",
+    "criterio": "Etiqueta IIIF original. Número de imagen digital y folio histórico no son equivalentes.",
+    "manifiestoInstitucional": "https://bl.digirati.io/iiif/ark:/81055/vdc_100056038850.0x000001",
+    "derechos": "Public Domain in most countries, other than the UK (IIIF metadata); consultar condiciones institucionales"
+   }
+  },
+  {
+   "sigla": "G",
+   "descripcion": "Wolfenbüttel, Herzog August Bibliothek, Cod. Guelf. 69 Gud. lat. (s. XI)",
+   "consenso": false,
+   "titulo": "Wolfenbüttel, Herzog August Bibliothek, Cod. Guelf. 69 Gud. lat. · Codex Gudianus (G)",
+   "custodia": "Wolfenbüttel, Herzog August Bibliothek",
+   "datacion": "s. XI",
+   "visores": [
+    {
+     "titulo": "Scriptorium Gudiani · lector experimental",
+     "url": "scriptorium-gudiani.html"
+    }
+   ],
+   "institucional": [
+    {
+     "titulo": "Herzog August Bibliothek · catálogo 69 Gud. lat.",
+     "url": "https://diglib.hab.de/?catalog=Milchsack&db=mss&id=69-gud-lat&list=ms"
+    }
+   ],
+   "iiif": "https://diglib.hab.de/mss/69-gud-lat/manifest",
+   "r2": null
+  },
+  {
+   "sigla": "E",
+   "descripcion": "Wolfenbüttel, Herzog August Bibliothek, Cod. Guelf. 132 Gud. lat. (s. X)",
+   "consenso": false,
+   "titulo": "Wolfenbüttel, Herzog August Bibliothek, Cod. Guelf. 132 Gud. lat. · Codex Gudianus (E)",
+   "custodia": "Wolfenbüttel, Herzog August Bibliothek",
+   "datacion": "s. X según Rose y Krohn; s. IX² (2.º tercio) según las descripciones de la HAB y de Corvey",
+   "visores": [
+    {
+     "titulo": "Visor principal",
+     "url": "index-codicum.html"
+    },
+    {
+     "titulo": "Scriptorium Gudiani · lector experimental",
+     "url": "scriptorium-gudiani.html"
+    }
+   ],
+   "institucional": [
+    {
+     "titulo": "Herzog August Bibliothek · catálogo",
+     "url": "https://diglib.hab.de/?db=mss&list=ms&id=132-gud-lat"
+    }
+   ],
+   "iiif": "https://diglib.hab.de/mss/132-gud-lat/manifest",
+   "r2": null
+  },
+  {
+   "sigla": "S",
+   "descripcion": "Sélestat, Bibliothèque humaniste, Ms 17 (s. X)",
+   "consenso": false,
+   "titulo": "Sélestat, Bibliothèque humaniste, Ms. 17 (olim 1153 bis) · Selestadiensis (S)",
+   "custodia": "Sélestat, Bibliothèque humaniste",
+   "datacion": "s. X ex.",
+   "visores": [
+    {
+     "titulo": "Index codicum · filiaciones discutidas",
+     "url": "index-codicum.html"
+    }
+   ],
+   "institucional": [
+    {
+     "titulo": "IRHT-CNRS · ARCA",
+     "url": "https://arca.irht.cnrs.fr/ark:/63955/md41mg74rm3w"
+    }
+   ],
+   "iiif": null,
+   "r2": null
+  },
+  {
+   "sigla": "x",
+   "descripcion": "consensus codicum en el aparato de Rose y de Krohn",
+   "consenso": true,
+   "titulo": null,
+   "custodia": null,
+   "datacion": null,
+   "visores": [],
+   "institucional": [],
+   "iiif": null,
+   "r2": null
+  }
+ ]
+}
