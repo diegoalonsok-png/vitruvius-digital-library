@@ -3,10 +3,10 @@
   "method": "Registry plus inspected local JSON edition metadata; R2 URLs are declarations only, not live checks. No invented attribution or automatic translation claims.",
   "counts": {
     "cataloguedWorks": 1053,
-    "editions": 1542,
+    "editions": 1550,
     "localFilesInspected": 427,
-    "remoteEditionsDeclared": 1102,
-    "worksWithoutHostedEnFrEs": 717
+    "remoteEditionsDeclared": 1110,
+    "worksWithoutHostedEnFrEs": 716
   },
   "works": [
     {
@@ -3390,8 +3390,28 @@
           "passages": null
         }
       ],
-      "translations": [],
-      "missingTranslation": true,
+      "translations": [
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἱστορίαι",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Evelyn S. Shuckburgh; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/polybius-historiae-en-13965083f0603e03.json",
+          "sourceDescription": "Traducción humana acreditada: Evelyn S. Shuckburgh; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
+        }
+      ],
+      "missingTranslation": false,
       "facsimiles": []
     },
     {
@@ -3551,6 +3571,25 @@
         }
       ],
       "translations": [
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἠθικά (Moralia)",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Simon Ford; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/plutarch-moralia-en-03d4f8e73791e7e3.json",
+          "sourceDescription": "Traducción humana acreditada: Simon Ford; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
+        },
         {
           "language": "en",
           "kind": "translation",
@@ -4617,6 +4656,25 @@
           "sourcePath": "data/classics-corpus/sophocles-oedipus-en.json",
           "sourceDescription": "Traducción histórica de Richard Jebb (1887); TEI Perseus verificado por SHA; sin cotejo automático",
           "passages": 69
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Οἰδίπους Τύραννος",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-en-fb4f22ffdf642bc7.json",
+          "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
@@ -5905,6 +5963,25 @@
           "sourcePath": "data/classics-corpus/sophocles-antigone-en.json",
           "sourceDescription": "Traducción histórica de Richard Jebb (1891); TEI Perseus verificado por SHA; sin cotejo automático",
           "passages": 52
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἀντιγόνη",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/sophocles-antigone-en-91f4dea99b4a1a17.json",
+          "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
@@ -5974,6 +6051,25 @@
           "sourcePath": "data/classics-corpus/sophocles-ajax-en.json",
           "sourceDescription": "Richard Claverhouse Jebb, traducción inglesa histórica; Perseus TEI perseus-eng2 · 528 unidades indexadas según marcadores TEI de verso; sin alineación griego-inglés certificada",
           "passages": 528
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Αἴας",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/sophocles-ajax-en-79d80d07c3288e60.json",
+          "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
@@ -6043,6 +6139,25 @@
           "sourcePath": "data/classics-corpus/sophocles-electra-en.json",
           "sourceDescription": "Traducción histórica de Richard Jebb (1894); TEI Perseus verificado por SHA; sin cotejo automático",
           "passages": 65
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἠλέκτρα",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/sophocles-electra-en-cfdf0421df9b3c24.json",
+          "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
@@ -6112,6 +6227,25 @@
           "sourcePath": "data/classics-corpus/sophocles-philoctetes-en.json",
           "sourceDescription": "Traducción histórica de Richard Jebb (1898); TEI Perseus verificado por SHA; sin cotejo automático",
           "passages": 63
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Φιλοκτήτης",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/sophocles-philoctetes-en-cf48e5b7068638b4.json",
+          "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
@@ -6181,6 +6315,25 @@
           "sourcePath": "data/classics-corpus/sophocles-oedipus-colonus-en.json",
           "sourceDescription": "Traducción histórica de Richard Jebb (1889); TEI Perseus verificado por SHA; sin cotejo automático",
           "passages": 82
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Οἰδίπους ἐπὶ Κολωνῷ",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/sophocles-oedipus-colonus-en-91f6c049bc3be5f9.json",
+          "sourceDescription": "Traducción humana acreditada: Richard Jebb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
