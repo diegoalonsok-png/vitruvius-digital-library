@@ -51,6 +51,7 @@
     "build:catalogus-federatus": "python3 scripts/build-catalogus-federatus.py",
     "check:catalogus-federatus": "node scripts/test-catalogus-federatus.mjs",
     "check:cts-citas": "node scripts/test-cts-citas.mjs",
+    "check:cts-versos": "node scripts/test-cts-versos-impresion.mjs",
     "build:metadatos-paginas": "python3 scripts/enrich-page-metadata.py",
     "check:metadatos-paginas": "node scripts/test-page-metadata.mjs"
   },
