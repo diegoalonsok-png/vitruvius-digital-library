@@ -53,6 +53,7 @@
     "check:cts-citas": "node scripts/test-cts-citas.mjs",
     "check:cts-versos": "node scripts/test-cts-versos-impresion.mjs",
     "check:conspectus": "node scripts/test-conspectus-recursos.mjs",
+    "check:codex-h-cita": "node scripts/test-codex-h-folio-cita.mjs",
     "build:metadatos-paginas": "python3 scripts/enrich-page-metadata.py",
     "check:metadatos-paginas": "node scripts/test-page-metadata.mjs"
   },

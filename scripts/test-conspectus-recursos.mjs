@@ -29,7 +29,7 @@ ok(R.siglas.find(s=>s.sigla==="x").consenso===true,"x es sigla de consenso");
 for(const s of R.siglas.filter(s=>s.sigla!=="H"))ok(s.r2===null,s.sigla+": no se inventan folios en R2");
 // Página
 const html=readFileSync("conspectus-testimoniorum.html","utf8");
-ok(html.includes("assets/conspectus-testimoniorum.js?v=20261222-1"),"la página carga la versión nueva del script");
+ok(html.includes("assets/conspectus-testimoniorum.js?v=20261222-2"),"la página carga la versión nueva del script");
 ok(/no se redimensionan, recortan ni recodifican/.test(html),"la página declara la política de folios");
 const dom=new JSDOM(html.replace(/<script\b[^>]*src=[^>]*><\/script>/g,""),{url:"https://vitruvius-digital-library.org/conspectus-testimoniorum#sigla-H",runScripts:"outside-only"});
 const w=dom.window,d=w.document;let copied="";
