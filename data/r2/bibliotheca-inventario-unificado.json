@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-23T17:43:31.227665+00:00",
+  "generated": "2026-12-23T19:46:23.083387+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -4494,6 +4494,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-grc-a9fc9e138c5450a9.json"
         }
@@ -5781,6 +5785,10 @@
       ],
       "declaredRemoteIndexedText": [
         {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json"
+        },
+        {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-grc-738694d4f0c9a805.json"
         }
@@ -5810,6 +5818,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json"
+        },
         {
           "language": "grc",
           "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-grc-602080dca4023c87.json"

@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1407,
+    "indexedTextVersions": 1410,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -2593,6 +2593,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/xenophon-anabasis-en.json",
         "data/classics-corpus/xenophon-anabasis-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json",
         "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-grc-a9fc9e138c5450a9.json"
       ],
       "localPDF": null,
@@ -3752,6 +3753,7 @@
       "indexedTextFiles": [
         "data/classics-corpus/xenophon-memorabilia-en.json",
         "data/classics-corpus/xenophon-memorabilia-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json",
         "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-grc-738694d4f0c9a805.json"
       ],
       "localPDF": null,
@@ -3771,10 +3773,12 @@
       "dating": "siglo IV a. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/xenophon-hellenica-grc.json",
+        "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json",
         "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-grc-602080dca4023c87.json"
       ],
       "localPDF": null,

@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-23T11:54:54.923721+00:00",
+ "generated": "2026-12-23T19:46:22.845097+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -7810,6 +7810,75 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/thucydides-war-en-1fa1ef750f070bba.json",
    "indexSha256": "1fa1ef750f070bba4c9c6c3e3ecd2a912fca705232e7cb0cb98012bff294e774"
+  },
+  {
+   "workId": "xenophon-anabasis",
+   "author": "Jenofonte",
+   "title": "Ἀνάβασις",
+   "language": "en",
+   "filename": "xenophon-anabasis-en-2ac0180e902ea864.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json",
+   "sha256": "2ac0180e902ea864ee7a7a2452db601c222afe4de1e93f51c4777c3b6e8a989a",
+   "passages": 1469,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg006/tlg0032.tlg006.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg006.perseus-eng2",
+   "sourceSha256": "504980fa84770313518888b1dc20947cdf87d2bfabe00e7a3238d419e98f13c2",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/504980fa84770313518888b1dc20947cdf87d2bfabe00e7a3238d419e98f13c2.xml",
+   "translators": [
+    "Carleton L. Brownson"
+   ],
+   "publicationYear": 1921,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/xenophon-anabasis-en-4a23edba1b132ea2.json",
+   "indexSha256": "4a23edba1b132ea278d6abc67a155abae6a3d5c5711d3c6e9609c4bab094626d"
+  },
+  {
+   "workId": "xenophon-hellenica",
+   "author": "Jenofonte",
+   "title": "Ἑλληνικά",
+   "language": "en",
+   "filename": "xenophon-hellenica-en-c6e44408f9b74b65.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json",
+   "sha256": "c6e44408f9b74b65eaca679a93e525b171e7789d776611b10642ff97132a6ba1",
+   "passages": 1146,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg001/tlg0032.tlg001.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg001.perseus-eng2",
+   "sourceSha256": "a8a2f6aedd574005911cdef457ae68c83058ccc787168e1344c65b9ca871a23c",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/a8a2f6aedd574005911cdef457ae68c83058ccc787168e1344c65b9ca871a23c.xml",
+   "translators": [
+    "Carleton L. Brownson"
+   ],
+   "publicationYear": 1918,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/xenophon-hellenica-en-081cd395cd60a27f.json",
+   "indexSha256": "081cd395cd60a27fd9c376c6a76e8039348baceeaf0f27c7010d1cae45027229"
+  },
+  {
+   "workId": "xenophon-memorabilia",
+   "author": "Jenofonte",
+   "title": "Ἀπομνημονεύματα",
+   "language": "en",
+   "filename": "xenophon-memorabilia-en-37817c4a321d7ce3.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json",
+   "sha256": "37817c4a321d7ce383baa7f0dd3deb89012cbec602e4add6093fb6d93bc430a6",
+   "passages": 608,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg002/tlg0032.tlg002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg002.perseus-eng2",
+   "sourceSha256": "00c9c03d4555939f6d2d50601261e4a8ef822f1dcb68937ee9edfd83e2748437",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/00c9c03d4555939f6d2d50601261e4a8ef822f1dcb68937ee9edfd83e2748437.xml",
+   "translators": [
+    "Edgar Carew Marchant"
+   ],
+   "publicationYear": 1923,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/xenophon-memorabilia-en-7883a3e3f8c2fec3.json",
+   "indexSha256": "7883a3e3f8c2fec355905e22b8ab29f20e8534e7f9eb11fd50f7dfc2ba9aeade"
   }
  ],
  "lastDeferred": [

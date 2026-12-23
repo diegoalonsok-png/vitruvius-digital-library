@@ -18668,7 +18668,8 @@
     "Expedición de los diez mil"
    ],
    "corpusFiles": {
-    "grc": "data/classics-corpus/xenophon-anabasis-grc.json"
+    "grc": "data/classics-corpus/xenophon-anabasis-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json"
    },
    "century": "IV a. C.",
    "period": "IV a. C.",
@@ -18759,6 +18760,14 @@
       "urn:cts:greekLit:tlg0032.tlg006.perseus-grc2"
      ],
      "sha256": "a9fc9e138c5450a93c6fc5c90cc131e0c37496595e66ffdd8e214b570242fe3b"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json",
+     "label": "Traducción humana: Carleton L. Brownson",
+     "reader": "classics-text-reader.html?work=xenophon-anabasis&lang=en&edition=2ac0180e902ea864",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg006.perseus-eng2",
+     "sha256": "2ac0180e902ea864ee7a7a2452db601c222afe4de1e93f51c4777c3b6e8a989a"
     }
    ],
    "indexedEdition": {
@@ -18794,7 +18803,22 @@
     "characters": 353860,
     "bytes": 933369,
     "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-grc-a9fc9e138c5450a9.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Carleton L. Brownson"
+     ],
+     "publicationYear": 1921,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg006.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/xenophon-anabasis-en-4a23edba1b132ea2.json"
+    }
+   ]
   },
   {
    "id": "plato-republic",
@@ -27523,7 +27547,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "grc": "data/classics-corpus/xenophon-memorabilia-grc.json"
+    "grc": "data/classics-corpus/xenophon-memorabilia-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -27620,6 +27645,14 @@
       "urn:cts:greekLit:tlg0032.tlg002.perseus-grc2"
      ],
      "sha256": "738694d4f0c9a805b16940d7883faf16b77c5ce9ebbdf4444bea0c04b40db4f3"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json",
+     "label": "Traducción humana: Edgar Carew Marchant",
+     "reader": "classics-text-reader.html?work=xenophon-memorabilia&lang=en&edition=37817c4a321d7ce3",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg002.perseus-eng2",
+     "sha256": "37817c4a321d7ce383baa7f0dd3deb89012cbec602e4add6093fb6d93bc430a6"
     }
    ],
    "indexedEdition": {
@@ -27655,7 +27688,22 @@
     "characters": 219737,
     "bytes": 529263,
     "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-grc-738694d4f0c9a805.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Edgar Carew Marchant"
+     ],
+     "publicationYear": 1923,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/xenophon-memorabilia-en-7883a3e3f8c2fec3.json"
+    }
+   ]
   },
   {
    "id": "xenophon-hellenica",
@@ -27707,7 +27755,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "grc": "data/classics-corpus/xenophon-hellenica-grc.json"
+    "grc": "data/classics-corpus/xenophon-hellenica-grc.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -27788,6 +27837,14 @@
       "urn:cts:greekLit:tlg0032.tlg001.perseus-grc2"
      ],
      "sha256": "602080dca4023c879430d67c54a73be7f49b66a0fccbd8bec0400678f2540df4"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json",
+     "label": "Traducción humana: Carleton L. Brownson",
+     "reader": "classics-text-reader.html?work=xenophon-hellenica&lang=en&edition=c6e44408f9b74b65",
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg001.perseus-eng2",
+     "sha256": "c6e44408f9b74b65eaca679a93e525b171e7789d776611b10642ff97132a6ba1"
     }
    ],
    "indexedEdition": {
@@ -27823,7 +27880,22 @@
     "characters": 425956,
     "bytes": 1023367,
     "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-grc-602080dca4023c87.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Carleton L. Brownson"
+     ],
+     "publicationYear": 1918,
+     "sourceUrn": "urn:cts:greekLit:tlg0032.tlg001.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/xenophon-hellenica-en-081cd395cd60a27f.json"
+    }
+   ]
   },
   {
    "id": "demosthenes-de-corona",

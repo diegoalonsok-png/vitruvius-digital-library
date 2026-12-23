@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-23",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1568,
+ "count": 1571,
  "works": 1015,
  "entries": [
   {
@@ -18900,6 +18900,19 @@
    "workId": "xenophon-anabasis",
    "author": "Jenofonte",
    "title": "Ἀνάβασις",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json",
+   "reader": "classics-text-reader.html?work=xenophon-anabasis&lang=en&edition=2ac0180e902ea864",
+   "sourceDescription": "Traducción humana acreditada: Carleton L. Brownson; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg006.perseus-eng2",
+   "sha256": "2ac0180e902ea864ee7a7a2452db601c222afe4de1e93f51c4777c3b6e8a989a",
+   "passages": 1469
+  },
+  {
+   "workId": "xenophon-anabasis",
+   "author": "Jenofonte",
+   "title": "Ἀνάβασις",
    "language": "grc",
    "format": "json-passages",
    "path": "data/classics-corpus/xenophon-anabasis-grc.json",
@@ -18930,6 +18943,19 @@
    "sourceUrn": "urn:cts:greekLit:tlg0032.tlg005.perseus-grc2",
    "sourceSha256": "f806649ec629aed02bad9f86e0024d50ce085ef4fb4712d018905ed29b829178",
    "sourceDescription": "Perseus DL TEI · Xenophon. Opera omnia, Vol. 2. Marchant, Edgar Cardew, editor. Oxford: Clarendon Press, 1921. · CC BY-SA 4.0; original sin cotejo independiente"
+  },
+  {
+   "workId": "xenophon-hellenica",
+   "author": "Jenofonte",
+   "title": "Ἑλληνικά",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json",
+   "reader": "classics-text-reader.html?work=xenophon-hellenica&lang=en&edition=c6e44408f9b74b65",
+   "sourceDescription": "Traducción humana acreditada: Carleton L. Brownson; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg001.perseus-eng2",
+   "sha256": "c6e44408f9b74b65eaca679a93e525b171e7789d776611b10642ff97132a6ba1",
+   "passages": 1146
   },
   {
    "workId": "xenophon-hellenica",
@@ -19023,6 +19049,19 @@
    "path": "data/classics-corpus/xenophon-memorabilia-en.json",
    "reader": "classics-text-reader.html?work=xenophon-memorabilia&lang=en",
    "sourceDescription": "Traducción humana de Edgar Cardew Marchant; texto Perseus TEI con 608 secciones indexadas y locus propio; sin afirmar alineación automática con griego"
+  },
+  {
+   "workId": "xenophon-memorabilia",
+   "author": "Jenofonte",
+   "title": "Ἀπομνημονεύματα",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json",
+   "reader": "classics-text-reader.html?work=xenophon-memorabilia&lang=en&edition=37817c4a321d7ce3",
+   "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0032.tlg002.perseus-eng2",
+   "sha256": "37817c4a321d7ce383baa7f0dd3deb89012cbec602e4add6093fb6d93bc430a6",
+   "passages": 608
   },
   {
    "workId": "xenophon-memorabilia",
