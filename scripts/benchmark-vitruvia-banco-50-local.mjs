@@ -40,7 +40,9 @@ async function aiSearch(page,q){
  try{await page.waitForFunction(()=>{const s=document.getElementById("ai-status");return s&&/^(?:success|fallback)$/.test(s.dataset.phase||"")&&/IA semántica activa|BM25|no se pudo/i.test(s.textContent||"")},null,{timeout:+(process.env.AI_TIMEOUT_MS||90000),polling:100});
   phase=await page.evaluate(()=>document.getElementById("ai-status").dataset.phase)}catch{}
  const status=await page.evaluate(()=>document.getElementById("ai-status")?.textContent||"");
- return {ms:Date.now()-t,phase,precomputed:/precalculado/.test(status)};
+ const e5=await page.evaluate(()=>document.querySelector("#result-state")?.dataset.e5||"");
+ const dense=await page.evaluate(()=>window.VitruviaSemanticDense?.stats?.()||null);
+ return {ms:Date.now()-t,phase,precomputed:/precalculado/.test(status),status:status.slice(0,220),e5,denseEditions:dense?.editions??null};
 }
 async function aiMode(page){
  await page.locator('[data-mode="ai"]').first().click();
