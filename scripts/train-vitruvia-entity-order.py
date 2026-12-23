@@ -27,6 +27,14 @@ def score(case, w):
     return best["id"] == case["gold"]
 
 
+def valid(w):
+    """Restricciones de sentido común: un nombre idéntico pesa al menos lo que un
+    nombre más largo que empieza igual; la importancia nunca resta; los usos
+    genéricos y los comercios nunca suman."""
+    return (w.get("exact", 0) >= w.get("prefix", 0) and w.get("sitelinks", 0) >= 0
+            and w.get("generic", 0) <= 0 and w.get("commercial", 0) <= 0)
+
+
 def accuracy(cases, w):
     return sum(score(c, w) for c in cases), len(cases)
 
@@ -49,7 +57,7 @@ def main() -> int:
             base = accuracy(train, w)[0]
             for s in steps:
                 trial = dict(w, **{k: w[k] + s})
-                if accuracy(train, trial)[0] > base:
+                if valid(trial) and accuracy(train, trial)[0] > base:
                     w, base, improved = trial, accuracy(train, trial)[0], True
         if not improved:
             break
@@ -67,9 +75,13 @@ def main() -> int:
         print("Propuesta (no aplicada; requiere revisión y PR): `" + json.dumps(w, ensure_ascii=False) + "`")
     else:
         print("Sin propuesta: los pesos vigentes ya son los mejores sin empeorar la parte reservada.")
-    fails = [c["q"] for c in cases if not score(c, proposal["weights"])]
+    fails = [c for c in cases if not score(c, proposal["weights"])]
     if fails:
-        print("\nCasos que siguen fallando (para revisar el banco o sumar rasgos): " + ", ".join(fails))
+        print("\nCasos que siguen fallando (para revisar el banco o sumar rasgos):\n")
+        W = proposal["weights"]
+        for c in fails:
+            top = sorted(c["candidates"], key=lambda x: -sum(W.get(k, 0) * v for k, v in x["features"].items()))[:3]
+            print(f"- {c['q']} (esperada {c['gold']}): " + "; ".join(f"{x['id']} {x.get('label','')} · {x.get('description','')[:50]} · {x.get('sitelinks',0)} sitelinks" for x in top))
     return 0
 
 
