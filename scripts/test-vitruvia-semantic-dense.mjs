@@ -152,4 +152,13 @@ const Q="Vitruvio elección de un lugar saludable para la ciudad";
  assert.equal(r.mode,"neural");assert.ok(r.dense&&r.dense.added>0,"pasajes añadidos por afinidad");
  console.log("PASS: consulta amplia:",r.dense,"·",r.rows.length,"filas.");
 }
+{ // Lugares reservados para lo más afín por sentido: nada se pierde, sólo se desplaza.
+ const {ai}=engine();
+ const row=id=>({doc:{id}}),sorted=Array.from({length:14},(_,i)=>row("d"+i));
+ const sem=new Map([["d12",1],["d0",2],["d13",3]]);
+ const out2=Array.from(ai.reserveSemantic(sorted,sem,3)).map(x=>x.doc.id);
+ assert.equal(out2.length,14);assert.deepEqual(out2.slice(0,10),["d0","d1","d2","d3","d4","d5","d6","d7","d12","d13"]);
+ assert.deepEqual(Array.from(ai.reserveSemantic(sorted,sem,0)).map(x=>x.doc.id),sorted.map(x=>x.doc.id));
+ console.log("PASS: lugares reservados por afinidad de sentido sin quitar resultados.");
+}
 console.log("Archivos temporales en",out,"(",readdirSync(out).length,"archivos, fuera del repositorio).");
