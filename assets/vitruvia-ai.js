@@ -692,6 +692,11 @@ function editionDocuments(source,data,wanted){
  return docs;
 }
 const DENSE_K=24;
+// Fusión de rangos recíprocos (RRF): k de suavizado y peso de la lista semántica.
+// En el modo «IA semántica» el visitante pidió sentido además de palabras; el peso
+// se fija con el banco de evaluación (ver scripts/sweep-vitruvia-fusion.mjs) y se
+// documenta allí, nunca por pregunta.
+const FUSION=Object.freeze({k:60,semanticWeight:1});
 // Devuelve null cuando el índice no está disponible: el llamador sigue con el
 // cálculo en vivo. Nunca sustituye la evidencia léxica: suma candidatos y
 // reutiliza vectores cuya huella coincide con el texto actual de la edición.
@@ -773,12 +778,18 @@ async function search(query,{method="neural",targetedOnly=false,learning=true}={
   }
   const lexRanks=new Map(ranked.map((entry,i)=>[entry.doc.id,i+1]));
   const semRanks=new Map(semantic.map((entry,i)=>[entry.doc.id,i+1]));
+  const simById=new Map(semantic.map(e=>[e.doc.id,e.similarity]));
+  const trace=typeof window.VitruviaFusionTrace==="function"?[]:null;
   const combined=candidates.map(entry=>{
    const l=lexRanks.get(entry.doc.id)||ranked.length+1,s=semRanks.get(entry.doc.id)||candidates.length+1;
+   const locusHit=!!(selection.locus&&entry.doc.workId==="vitruvius"&&entry.doc.locus.toLowerCase()===selection.locus);
    // Reciprocal Rank Fusion + phrase evidence. Semantic similarity is not textual proof.
-   const fused=1/(60+l)+1/(60+s)+(entry.score>=75?.011:0)+(selection.locus&&entry.doc.workId==="vitruvius"&&entry.doc.locus.toLowerCase()===selection.locus?1:0);
+   const fused=1/(FUSION.k+l)+FUSION.semanticWeight/(FUSION.k+s)+(entry.score>=75?.011:0)+(locusHit?1:0);
+   if(trace)trace.push({id:entry.doc.id,workId:entry.doc.workId,locus:entry.doc.locus,l,s,lexical:entry.score,similarity:simById.get(entry.doc.id)??null,locusHit,denseOnly:!!dense?.denseOnly.has(entry.doc.id)});
    return {...entry,score:adjust({...entry,score:fused*16000})};
   }).sort((a,b)=>b.score-a.score).slice(0,35);
+  // Sólo para la evaluación (opt-in): rasgos de la fusión, sin efecto en el orden.
+  if(trace)try{window.VitruviaFusionTrace({q,lexicalTotal:ranked.length,candidates:candidates.length,rows:trace})}catch{}
   const denseNotice=dense?" Índice semántico precalculado: "+dense.precomputed+" vectores leídos, "+dense.live+" calculados en vivo"+(dense.added?", "+dense.added+" pasajes añadidos por afinidad de sentido":"")+".":"";
   notify("IA semántica activa · "+data.documents.length+" fragmentos disponibles; "+candidates.length+" cotejados con embeddings."+denseNotice+(coverageNotice?" "+coverageNotice:""),data.unavailable.length?"fallback":"success");
   return {rows:combined.map(x=>renderRow(x.doc,q,x.score,true,!!dense?.denseOnly.has(x.doc.id))),mode:"neural",method:"e5",dense:dense?{precomputed:dense.precomputed,live:dense.live,added:dense.added}:null,stats:{chunks:data.documents.length,candidates:candidates.length,...coverage,works:data.works,declaredSources:data.declaredSources,loadedSources:data.works.length,unavailable:data.unavailable},warning:coverageNotice||undefined};
@@ -814,5 +825,5 @@ async function rank(query,docs,{limit=30,candidates=40}={}){
   notify("IA semántica activa en el visor.","success");return {mode:"neural",rows};
  }catch(e){return {mode:"bm25-fallback",rows:pool.slice(0,limit),warning:String(e.message||e)}}
 }
-window.VitruviaAI={search,rank,model:MODEL,version:"1.11.0-precomputed-dense-layer",editionDocuments,denseLayer,sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
+window.VitruviaAI={search,rank,model:MODEL,version:"1.11.0-precomputed-dense-layer",fusion:FUSION,editionDocuments,denseLayer,sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
 })();
