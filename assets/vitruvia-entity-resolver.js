@@ -310,6 +310,19 @@ async function authorityCandidates(q,lang,intent="",originalQuery=""){
  ));
  const hitGroups=responses.map((response,i)=>response.status==="fulfilled"?
   (response.value.search||[]).map((x,rank)=>({...x,rank,searchLang:probes[i].language,probe:probes[i].term})):[]);
+ // Un apellido solo («Newton») puede no traer a la persona entre los primeros
+ // resultados del buscador de etiquetas, ocupados por unidades, lugares o
+ // empresas homónimas. Una búsqueda adicional restringida a seres humanos
+ // (P31=Q5) incorpora candidatos; la puntuación de siempre decide entre ellos.
+ if(!royal&&!norm(q).includes(" ")&&norm(q).length>=4){
+  try{
+   const people=await get("https://www.wikidata.org/w/api.php?"+new URLSearchParams({
+    action:"query",list:"search",srsearch:q+" haswbstatement:P31=Q5",srlimit:"5",srnamespace:"0",format:"json",origin:"*"
+   }));
+   const group=(people?.query?.search||[]).filter(x=>/^Q\d+$/.test(x.title||"")).map((x,rank)=>({id:x.title,rank,searchLang:"humans",probe:q}));
+   if(group.length)hitGroups.push(group);
+  }catch{}
+ }
  const hits=hitGroups.flat();
  // Interleave candidate rank across variants so results for a common surname
  // cannot exhaust the cap before the complete name ("Rey Tut") is examined.
