@@ -68,13 +68,22 @@ for(const side of ["before","after"])report.dense[side]=await pages[side].evalua
  try{ready=D?await D.ready():null}catch(e){err=String(e&&e.message||e)}
  return {loaded:!!D,base:D?.base||null,ready,err,stats:D?.stats?.()||null,ai:window.VitruviaAI?.version||null,secure:window.isSecureContext,saveData:navigator.connection?.saveData===true};
 });
-console.error("capa densa",JSON.stringify(report.dense));
+console.error("capa densa",JSON.stringify(report.dense).slice(0,600));
+// Registro de llamadas a la capa densa durante la medición (solo diagnóstico).
+await pages.after.evaluate(()=>{const D=window.VitruviaSemanticDense;if(!D)return;window.__denseLog=[];
+ for(const k of ["prepare","search"]){const f=D[k];D[k]=function(...a){
+  const out=f.apply(this,a);const rec={k,args:k==="prepare"?(a[0]?a[0].length:null):null};
+  if(out&&typeof out.then==="function")return out.then(v=>{rec.result=v;window.__denseLog.push(rec);return v},e=>{rec.error=String(e);window.__denseLog.push(rec);throw e});
+  rec.result=Array.isArray(out)?out.length:out;window.__denseLog.push(rec);return out}}});
 for(const c of bank.semantic){
  const row={q:c.q};
  for(const side of ["before","after"])row[side]=await aiSearch(pages[side],c.q);
  report.ai.push(row);console.error("ia",JSON.stringify(row));
 }
-report.log={before:pages.before.__log.slice(0,40),after:pages.after.__log.slice(0,40)};
+report.denseCalls=await pages.after.evaluate(()=>(window.__denseLog||[]).slice(0,30));
+console.error("llamadas a la capa densa",JSON.stringify(report.denseCalls));
+const local=x=>x.filter(l=>/127\.0\.0\.1/.test(l));
+report.log={before:local(pages.before.__log).slice(0,40),after:local(pages.after.__log).slice(0,40)};
 console.error("registro del navegador",JSON.stringify(report.log));
 await browser.close();
 const vals=(rows,side,k)=>rows.map(r=>r[side][k]).filter(Number.isFinite);
