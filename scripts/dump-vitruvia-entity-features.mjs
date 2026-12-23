@@ -12,9 +12,12 @@ const politeFetch=(url,opts={})=>fetch(url,{...opts,headers:{...(opts.headers||{
 const window={addEventListener(){}};
 vm.runInNewContext(readFileSync(new URL("../assets/vitruvia-entity-order.js",import.meta.url),"utf8"),{window,URLSearchParams,AbortController,setTimeout,clearTimeout,console,fetch:politeFetch});
 const O=window.VitruviaEntityOrder;
-const bank=JSON.parse(readFileSync(new URL("../data/eval/vitruvia-entidades-ambiguas.json",import.meta.url),"utf8"));
+const bankPath=process.argv.includes("--bank")?process.argv[process.argv.indexOf("--bank")+1]:new URL("../data/eval/vitruvia-entidades-ambiguas.json",import.meta.url);
+const bank=JSON.parse(readFileSync(bankPath,"utf8"));
+// El banco de 50 trae los nombres en «names»; se miden todos como control (split «gate»).
+if(!bank.cases&&Array.isArray(bank.names))bank.cases=bank.names.map(c=>({...c,split:"gate"}));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const cases=[];let ok={train:[0,0],holdout:[0,0]};
+const cases=[];let ok={train:[0,0],holdout:[0,0],gate:[0,0]};
 for(const c of bank.cases){
  const p=new URLSearchParams({action:"wbsearchentities",search:c.q,language:c.lang,uselang:c.lang,type:"item",limit:"10",format:"json",origin:"*"});
  let search=[];for(let t=0;t<3&&!search.length;t++){try{search=(await (await politeFetch("https://www.wikidata.org/w/api.php?"+p)).json()).search||[]}catch{await sleep(1500)}}
@@ -29,6 +32,6 @@ for(const c of bank.cases){
 writeFileSync(outPath,JSON.stringify({weights:O.weights,cases},null,1));
 const pct=([a,n])=>a+"/"+n;
 console.log("### Vitruvia · orden por importancia (Wikidata en vivo)\n");
-console.log("Pesos vigentes: aciertos en primer lugar · entrenamiento "+pct(ok.train)+" · reservado "+pct(ok.holdout)+"\n");
+console.log("Pesos vigentes: aciertos en primer lugar · entrenamiento "+pct(ok.train)+" · reservado "+pct(ok.holdout)+(ok.gate[1]?" · banco de 50 "+pct(ok.gate):"")+"\n");
 console.log("| Consulta | Esperada | Primera | ¿Acierto? |\n| --- | --- | --- | --- |");
 for(const c of cases)console.log("| "+c.q+" | "+c.gold+" | "+c.top+" "+c.topLabel.replace(/\|/g,"/")+" | "+(c.hit?"✓":"✗")+(c.goldInSearch?"":" (no aparece en la búsqueda de Wikidata)")+" |");
