@@ -11,7 +11,7 @@
  *  Tiempos: Node en el ejecutor de CI, no el navegador de un lector. Sirven para comparar
  *  antes y después en la misma máquina, no como promesa de tiempos en otro equipo.
  */
-import {readFileSync,existsSync,writeFileSync} from "node:fs";
+import {appendFileSync,readFileSync,existsSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {register} from "node:module";
 import {webcrypto} from "node:crypto";
@@ -56,20 +56,27 @@ function context(fetchImpl){
  vm.createContext(ctx);return {ctx,window};
 }
 const opts={importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER};
-function engine({aiSource,dense}){
+function engine({aiSource,dense,trace=false}){
  const {ctx,window}=context(makeFetch({dense}));
  vm.runInContext(read("assets/classics-lexical-index.js"),ctx,{filename:"classics-lexical-index.js",...opts});
  if(!window.VitruviaClassicsIndex&&ctx.VitruviaClassicsIndex)window.VitruviaClassicsIndex=ctx.VitruviaClassicsIndex;
  if(dense)vm.runInContext(read("assets/vitruvia-semantic-dense.js"),ctx,{filename:"vitruvia-semantic-dense.js",...opts});
  vm.runInContext(aiSource,ctx,{filename:"vitruvia-ai.js",...opts});
- return window.VitruviaAI;
+ return trace?Object.assign(Object.create(window.VitruviaAI),{__window:window}):window.VitruviaAI;
 }
 const hit=(rows,gold)=>{const top=(rows||[]).slice(0,10);const i=top.findIndex(r=>r.workId==="vitruvius"&&gold.some(g=>String(r.locus||"").startsWith(g)));return i<0?null:i+1};
 const report={generated:new Date().toISOString(),semantic:[],names:[]};
 
 // ---- Semántica ----------------------------------------------------------------
 const before=engine({aiSource:readFileSync(BASELINE,"utf8"),dense:false});
-const after=engine({aiSource:read("assets/vitruvia-ai.js"),dense:true});
+// EVAL_FUSION={"k":..,"semanticWeight":..} prueba otra fusión sin tocar el archivo publicado.
+let afterSource=read("assets/vitruvia-ai.js");
+if(process.env.EVAL_FUSION){const f=JSON.parse(process.env.EVAL_FUSION);
+ const patched=afterSource.replace(/const FUSION=Object\.freeze\(\{[^}]*\}\);/,"const FUSION=Object.freeze({k:"+(+f.k)+",semanticWeight:"+(+f.semanticWeight)+"});");
+ if(patched===afterSource)throw Error("EVAL_FUSION: no se encontró FUSION en vitruvia-ai.js");afterSource=patched}
+const after=engine({aiSource:afterSource,dense:true,trace:!!process.env.EVAL_TRACE});
+let lastTrace=null;
+if(after.__window)after.__window.VitruviaFusionTrace=t=>{lastTrace=t};
 // Calentamiento: el modelo se descarga una vez; no se cuenta en los tiempos.
 for(const e of [before,after])await e.search("arquitectura y proporción",{method:"neural",learning:false});
 for(const c of bank.semantic){
@@ -78,6 +85,8 @@ for(const c of bank.semantic){
   const t=now();let r;try{r=await e.search(c.q,{method:"neural",learning:false})}catch(err){r={rows:[],mode:"error:"+err.message}}
   row[name]={ms:Math.round(now()-t),mode:r.mode,rank:hit(r.rows,c.gold),top:(r.rows||[]).slice(0,3).map(x=>x.workId+" "+x.locus),dense:r.dense||null};
  }
+ if(process.env.EVAL_TRACE&&lastTrace)appendFileSync(process.env.EVAL_TRACE,JSON.stringify({q:c.q,gold:c.gold,new:!!c.new,rows:lastTrace.rows})+"\n");
+ lastTrace=null;
  report.semantic.push(row);
  console.error("semántica",row.before.rank,row.after.rank,row.before.ms,row.after.ms,c.q);
 }
@@ -86,6 +95,7 @@ const {ctx:nctx,window:nwin}=context(makeFetch({dense:false}));
 vm.runInContext(read("assets/vitruvia-entity-resolver.js"),nctx,{filename:"vitruvia-entity-resolver.js"});
 vm.runInContext(read("assets/vitruvia-entity-order.js"),nctx,{filename:"vitruvia-entity-order.js"});
 const R=nwin.VitruviaEntityResolver,O=nwin.VitruviaEntityOrder;
+if(process.env.EVAL_SKIP_NAMES)bank.names=[];
 for(const c of bank.names){
  const t=now();let id=null,label="",err="";
  try{const v=await R.resolve(c.q,"es");id=v?.wikidataId||null;label=(v?.canonical||"")+(v?.description?" · "+String(v.description).slice(0,60):"")}catch(e){err=String(e.message||e)}
@@ -94,6 +104,13 @@ for(const c of bank.names){
  console.error("nombre",id===c.gold?"✓":"✗",c.q,id,label);
  await new Promise(r=>setTimeout(r,300));
 }
+// Verificación del dato esperado: etiqueta y descripción de la QID de oro en Wikidata.
+if(bank.names.length){try{
+ const ids=bank.names.map(c=>c.gold).join("|");
+ const r=await fetch("https://www.wikidata.org/w/api.php?"+new URLSearchParams({action:"wbgetentities",ids,props:"labels|descriptions",languages:"es|en",format:"json"}),{headers:{"user-agent":UA,"api-user-agent":UA}});
+ const ents=(await r.json()).entities||{};
+ for(const x of report.names){const e=ents[x.gold]||{};x.goldLabel=((e.labels?.es||e.labels?.en)?.value||"")+" · "+String((e.descriptions?.es||e.descriptions?.en)?.value||"").slice(0,60)}
+}catch(e){console.error("verificación de QID esperadas:",e.message)}}
 // ---- Informe ------------------------------------------------------------------
 const S=report.semantic,N=report.names;
 const okB=S.filter(x=>x.before.rank).length,okA=S.filter(x=>x.after.rank).length,okN=N.filter(x=>x.ok).length;
@@ -103,7 +120,7 @@ report.summary={semanticBefore:okB,semanticAfter:okA,names:okN,total:okA+okN,of:
  msBefore:{median:med(S.map(x=>x.before.ms)),mean:avg(S.map(x=>x.before.ms))},msAfter:{median:med(S.map(x=>x.after.ms)),mean:avg(S.map(x=>x.after.ms))},
  msNames:{median:med(N.map(x=>x.ms)),mean:avg(N.map(x=>x.ms))}};
 const L=[];
-L.push("### Vitruvia · banco de 50 casos","",`**Resultado: ${okA+okN}/50** (semántica ${okA}/25 con el índice, nombres ${okN}/25).`,"");
+L.push("### Vitruvia · banco de 50 casos"+(process.env.EVAL_FUSION?" · fusión de prueba "+process.env.EVAL_FUSION:"")+(process.env.EVAL_SKIP_NAMES?" · solo semántica":""),"",`**Resultado: ${okA+okN}/50** (semántica ${okA}/25 con el índice, nombres ${okN}/25).`,"");
 L.push("| | Antes (main, cálculo en vivo) | Después (índice precalculado) |","| --- | --- | --- |");
 L.push(`| Semántica: aciertos en 10 | ${okB}/25 | ${okA}/25 |`);
 L.push(`| Semántica: tiempo por búsqueda, mediana | ${report.summary.msBefore.median} ms | ${report.summary.msAfter.median} ms |`);
@@ -111,7 +128,7 @@ L.push(`| Semántica: tiempo por búsqueda, media | ${report.summary.msBefore.me
 L.push("| Búsqueda semántica | Nueva | Antes | Después | ms antes → después |","| --- | --- | --- | --- | --- |");
 for(const x of S)L.push(`| ${x.q} | ${x.new?"sí":""} | ${x.before.rank?"✓ "+x.before.rank:"✗"} | ${x.after.rank?"✓ "+x.after.rank:"✗ "+x.after.top.join(", ")} | ${x.before.ms} → ${x.after.ms} |`);
 L.push("","| Nombre | Nuevo | Esperada | Identificada | ¿Acierto? | ms |","| --- | --- | --- | --- | --- | --- |");
-for(const x of N)L.push(`| ${x.q} | ${x.new?"sí":""} | ${x.gold} | ${x.resolved||"—"} ${x.label.replace(/\|/g,"/")} | ${x.ok?"✓":"✗"} | ${x.ms} |`);
+for(const x of N)L.push(`| ${x.q} | ${x.new?"sí":""} | ${x.gold} ${String(x.goldLabel||"").replace(/\|/g,"/")} | ${x.resolved||"—"} ${x.label.replace(/\|/g,"/")} | ${x.ok?"✓":"✗"} | ${x.ms} |`);
 L.push("","Tiempos medidos en Node en el ejecutor de GitHub Actions (CPU), misma máquina para antes y después.");
 console.log(L.join("\n"));
 if(OUT)writeFileSync(OUT,JSON.stringify(report,null,1));

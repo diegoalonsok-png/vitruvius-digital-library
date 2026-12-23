@@ -33,14 +33,16 @@ async function aiSearch(page,q){
  await page.evaluate(()=>{const s=document.getElementById("ai-status");if(s){s.dataset.phase="";s.textContent=""}});
  await page.locator("#query").fill(q);const t=Date.now();await page.locator("#query").press("Enter");
  let phase="timeout";
- try{await page.waitForFunction(()=>{const s=document.getElementById("ai-status");return s&&/^(?:success|fallback)$/.test(s.dataset.phase||"")&&/IA semántica activa|BM25|no se pudo/i.test(s.textContent||"")},null,{timeout:120000,polling:100});
+ try{await page.waitForFunction(()=>{const s=document.getElementById("ai-status");return s&&/^(?:success|fallback)$/.test(s.dataset.phase||"")&&/IA semántica activa|BM25|no se pudo/i.test(s.textContent||"")},null,{timeout:+(process.env.AI_TIMEOUT_MS||90000),polling:100});
   phase=await page.evaluate(()=>document.getElementById("ai-status").dataset.phase)}catch{}
  const status=await page.evaluate(()=>document.getElementById("ai-status")?.textContent||"");
  return {ms:Date.now()-t,phase,precomputed:/precalculado/.test(status)};
 }
 async function aiMode(page){
  await page.locator('[data-mode="ai"]').first().click();
- await page.locator("#ai-method").selectOption("neural");
+ // El selector de motor está oculto en la interfaz pública (se elige con ?engine=e5);
+ // se fija su valor como lo hace la propia página al leer ese parámetro.
+ await page.evaluate(()=>{const s=document.getElementById("ai-method");s.value="neural";s.dispatchEvent(new Event("change",{bubbles:true}))});
 }
 const report={generated:new Date().toISOString(),text:[],ai:[]};
 const pages={before:await open("before"),after:await open("after")};
