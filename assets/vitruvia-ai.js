@@ -693,10 +693,25 @@ function editionDocuments(source,data,wanted){
 }
 const DENSE_K=24;
 // Fusión de rangos recíprocos (RRF): k de suavizado y peso de la lista semántica.
-// En el modo «IA semántica» el visitante pidió sentido además de palabras; el peso
-// se fija con el banco de evaluación (ver scripts/sweep-vitruvia-fusion.mjs) y se
-// documenta allí, nunca por pregunta.
-const FUSION=Object.freeze({k:60,semanticWeight:1});
+// En el modo «IA semántica» el visitante pidió sentido además de palabras. Peso 2
+// elegido el 23 dic 2026 con las 18 preguntas anteriores del banco (18/18) y
+// comprobado con las 7 nuevas como control (5/7, antes 3/7); ver
+// scripts/sweep-vitruvia-fusion.mjs. Nunca se ajusta por pregunta.
+// semanticSlots: en los 10 primeros se reservan lugares para los pasajes más
+// afines por sentido (rango semántico 1..n) que la fusión haya dejado afuera;
+// nunca se quita evidencia léxica de la lista, sólo se desplaza un puesto.
+const FUSION=Object.freeze({k:60,semanticWeight:2,semanticSlots:0});
+const FUSION_TOP=10;
+function reserveSemantic(sorted,semRanks,slots,top=FUSION_TOP){
+ if(!(slots>0)||sorted.length<=top)return sorted;
+ const head=new Set(sorted.slice(0,top).map(x=>x.doc.id));
+ const promote=sorted.filter(x=>!head.has(x.doc.id)&&(semRanks.get(x.doc.id)||Infinity)<=slots)
+  .sort((a,b)=>semRanks.get(a.doc.id)-semRanks.get(b.doc.id));
+ if(!promote.length)return sorted;
+ const ids=new Set(promote.map(x=>x.doc.id)),rest=sorted.filter(x=>!ids.has(x.doc.id));
+ const at=top-promote.length;
+ return [...rest.slice(0,at),...promote,...rest.slice(at)];
+}
 // Devuelve null cuando el índice no está disponible: el llamador sigue con el
 // cálculo en vivo. Nunca sustituye la evidencia léxica: suma candidatos y
 // reutiliza vectores cuya huella coincide con el texto actual de la edición.
@@ -780,14 +795,15 @@ async function search(query,{method="neural",targetedOnly=false,learning=true}={
   const semRanks=new Map(semantic.map((entry,i)=>[entry.doc.id,i+1]));
   const simById=new Map(semantic.map(e=>[e.doc.id,e.similarity]));
   const trace=typeof window.VitruviaFusionTrace==="function"?[]:null;
-  const combined=candidates.map(entry=>{
+  const fusedAll=candidates.map(entry=>{
    const l=lexRanks.get(entry.doc.id)||ranked.length+1,s=semRanks.get(entry.doc.id)||candidates.length+1;
    const locusHit=!!(selection.locus&&entry.doc.workId==="vitruvius"&&entry.doc.locus.toLowerCase()===selection.locus);
    // Reciprocal Rank Fusion + phrase evidence. Semantic similarity is not textual proof.
    const fused=1/(FUSION.k+l)+FUSION.semanticWeight/(FUSION.k+s)+(entry.score>=75?.011:0)+(locusHit?1:0);
    if(trace)trace.push({id:entry.doc.id,workId:entry.doc.workId,locus:entry.doc.locus,l,s,lexical:entry.score,similarity:simById.get(entry.doc.id)??null,locusHit,denseOnly:!!dense?.denseOnly.has(entry.doc.id)});
    return {...entry,score:adjust({...entry,score:fused*16000})};
-  }).sort((a,b)=>b.score-a.score).slice(0,35);
+  }).sort((a,b)=>b.score-a.score);
+  const combined=reserveSemantic(fusedAll,semRanks,FUSION.semanticSlots).slice(0,35);
   // Sólo para la evaluación (opt-in): rasgos de la fusión, sin efecto en el orden.
   if(trace)try{window.VitruviaFusionTrace({q,lexicalTotal:ranked.length,candidates:candidates.length,rows:trace})}catch{}
   const denseNotice=dense?" Índice semántico precalculado: "+dense.precomputed+" vectores leídos, "+dense.live+" calculados en vivo"+(dense.added?", "+dense.added+" pasajes añadidos por afinidad de sentido":"")+".":"";
@@ -825,5 +841,5 @@ async function rank(query,docs,{limit=30,candidates=40}={}){
   notify("IA semántica activa en el visor.","success");return {mode:"neural",rows};
  }catch(e){return {mode:"bm25-fallback",rows:pool.slice(0,limit),warning:String(e.message||e)}}
 }
-window.VitruviaAI={search,rank,model:MODEL,version:"1.11.0-precomputed-dense-layer",fusion:FUSION,editionDocuments,denseLayer,sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
+window.VitruviaAI={search,rank,model:MODEL,version:"1.11.0-precomputed-dense-layer",fusion:FUSION,reserveSemantic,editionDocuments,denseLayer,sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
 })();
