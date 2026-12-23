@@ -693,14 +693,16 @@ function editionDocuments(source,data,wanted){
 }
 const DENSE_K=24;
 // Fusión de rangos recíprocos (RRF): k de suavizado y peso de la lista semántica.
-// En el modo «IA semántica» el visitante pidió sentido además de palabras. Peso 2
-// elegido el 23 dic 2026 con las 18 preguntas anteriores del banco (18/18) y
-// comprobado con las 7 nuevas como control (5/7, antes 3/7); ver
-// scripts/sweep-vitruvia-fusion.mjs. Nunca se ajusta por pregunta.
+// En el modo «IA semántica» el visitante pidió sentido además de palabras.
+// 23 dic 2026, ver scripts/sweep-vitruvia-fusion.mjs: primero peso 2, elegido con
+// las 18 preguntas anteriores del banco (18/18; las 7 nuevas, 5/7); luego peso 3,
+// elegido con las 25 del banco (25/25) y comprobado con un control aparte de 10
+// búsquedas nunca usado para elegir (10/10; con el peso 1, 6/10). Un solo valor
+// global: nunca se ajusta por pregunta.
 // semanticSlots: en los 10 primeros se reservan lugares para los pasajes más
 // afines por sentido (rango semántico 1..n) que la fusión haya dejado afuera;
 // nunca se quita evidencia léxica de la lista, sólo se desplaza un puesto.
-const FUSION=Object.freeze({k:60,semanticWeight:2,semanticSlots:0});
+const FUSION=Object.freeze({k:60,semanticWeight:3,semanticSlots:0});
 const FUSION_TOP=10;
 function reserveSemantic(sorted,semRanks,slots,top=FUSION_TOP){
  if(!(slots>0)||sorted.length<=top)return sorted;
