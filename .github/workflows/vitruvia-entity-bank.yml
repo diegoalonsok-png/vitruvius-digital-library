@@ -1,0 +1,59 @@
+name: Vitruvia · orden por entidad e importancia
+
+# Mejora continua SUPERVISADA del orden por importancia:
+# - pruebas del módulo con Wikidata simulada;
+# - medición en vivo con Wikidata (API pública y gratuita) sobre el banco de
+#   nombres ambiguos, con una parte reservada que no se usa para ajustar;
+# - propuesta de pesos del motor Python. Nada se aplica solo: el flujo sólo lee.
+on:
+  pull_request:
+    paths:
+      - 'assets/vitruvia-entity-order.js'
+      - 'assets/vitruvia-article.js'
+      - 'assets/vitruvia-understand.js'
+      - 'scripts/test-vitruvia-entity-order.mjs'
+      - 'scripts/dump-vitruvia-entity-features.mjs'
+      - 'scripts/train-vitruvia-entity-order.py'
+      - 'scripts/vitruvia-torch-autoajuste.py'
+      - 'assets/vitruvia-entity-resolver.js'
+      - 'data/eval/vitruvia-entidades-ambiguas.json'
+      - '.github/workflows/vitruvia-entity-bank.yml'
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas del módulo (Wikidata simulada)
+        run: node scripts/test-vitruvia-entity-order.mjs
+      - name: Medición en vivo con Wikidata
+        run: node scripts/dump-vitruvia-entity-features.mjs --out "$RUNNER_TEMP/entity-features.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Motor Python · propuesta de pesos (no se aplica sola)
+        run: python scripts/train-vitruvia-entity-order.py --features "$RUNNER_TEMP/entity-features.json" --out "$RUNNER_TEMP/entity-weights-proposal.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Motor PyTorch · autoajuste con control del banco de 50 (no se aplica solo)
+        run: |
+          python -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          node scripts/dump-vitruvia-entity-features.mjs --bank data/eval/vitruvia-banco-50.json --out "$RUNNER_TEMP/bank50-features.json" > /dev/null
+          python scripts/vitruvia-torch-autoajuste.py --features "$RUNNER_TEMP/entity-features.json" --bank50 "$RUNNER_TEMP/bank50-features.json" --out "$RUNNER_TEMP/torch-proposal.json" --write-js "$RUNNER_TEMP/vitruvia-entity-order.propuesta.js" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vitruvia-entity-bank
+          path: |
+            ${{ runner.temp }}/entity-features.json
+            ${{ runner.temp }}/entity-weights-proposal.json
+            ${{ runner.temp }}/torch-proposal.json
+            ${{ runner.temp }}/vitruvia-entity-order.propuesta.js
+          retention-days: 30

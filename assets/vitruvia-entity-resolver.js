@@ -282,6 +282,10 @@ function occupationFit(description,intent){
  };
  return patterns[intent]?.test(d)?850:-450;
 }
+// Ocupaciones intelectuales para el criterio del apellido (aditivo, 23 dic 2026).
+function historicalThinker(occupation){
+ return /\b(fisico|physicist|matematico|mathematician|astronomo|astronomer|filosofo|philosopher|medico|physician|cientifico|scientist|naturalista|naturalist|quimico|chemist|historiador|historian|geografo|geographer|ingeniero|engineer|inventor|teologo|theologian|dramaturgo|playwright|orador|orator|jurista|jurist)\b/.test(norm(occupation));
+}
 async function authorityCandidates(q,lang,intent="",originalQuery=""){
  const languages=[...new Set([lang,"es","en"])];
  const shortName=honorificVariant(q);
@@ -306,6 +310,19 @@ async function authorityCandidates(q,lang,intent="",originalQuery=""){
  ));
  const hitGroups=responses.map((response,i)=>response.status==="fulfilled"?
   (response.value.search||[]).map((x,rank)=>({...x,rank,searchLang:probes[i].language,probe:probes[i].term})):[]);
+ // Un apellido solo («Newton») puede no traer a la persona entre los primeros
+ // resultados del buscador de etiquetas, ocupados por unidades, lugares o
+ // empresas homónimas. Una búsqueda adicional restringida a seres humanos
+ // (P31=Q5) incorpora candidatos; la puntuación de siempre decide entre ellos.
+ if(!royal&&!norm(q).includes(" ")&&norm(q).length>=4){
+  try{
+   const people=await get("https://www.wikidata.org/w/api.php?"+new URLSearchParams({
+    action:"query",list:"search",srsearch:q+" haswbstatement:P31=Q5",srlimit:"5",srnamespace:"0",format:"json",origin:"*"
+   }));
+   const group=(people?.query?.search||[]).filter(x=>/^Q\d+$/.test(x.title||"")).map((x,rank)=>({id:x.title,rank,searchLang:"humans",probe:q}));
+   if(group.length)hitGroups.push(group);
+  }catch{}
+ }
  const hits=hitGroups.flat();
  // Interleave candidate rank across variants so results for a common surname
  // cannot exhaust the cap before the complete name ("Rey Tut") is examined.
@@ -358,7 +375,10 @@ async function authorityCandidates(q,lang,intent="",originalQuery=""){
   const surnameCreator=human&&singleName&&[...labels,...aliases].some(name=>{
    const parts=norm(name).split(" ").filter(Boolean);
    return parts.length>=2&&parts.at(-1)===norm(q);
-  })&&/\b(pintor|painter|artista|artist|sculptor|escultor|architect|arquitecto|writer|escritor|poet|poeta|composer|compositor|musician|musico)\b/.test(norm(occupation));
+  })&&(/\b(pintor|painter|artista|artist|sculptor|escultor|architect|arquitecto|writer|escritor|poet|poeta|composer|compositor|musician|musico)\b/.test(norm(occupation))||
+   // Buscador de humanidades e historia de la ciencia: el apellido de un pensador o
+   // científico histórico («Newton», «Galeno») pesa como el de un artista.
+   historicalThinker(occupation));
   const surnameBonus=surnameCreator?460:0;
   const historicallyAttested=human&&/\b(ancient roman|roman general|roman statesman|roman dictator|military leader|independence|libertador|procer|historian|filosofo|philosopher|saint|santo|santa|religious figure|revolutionary|revolucionario|politico argentino|militar argentino)\b/.test(norm(occupation));
   // Historical relevance matters, but must not outrank an exact modern

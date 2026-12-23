@@ -1,0 +1,374 @@
+{
+ "schema": 1,
+ "description": "Banco de 50 casos para aprobar la publicación (pedido de Diego, 23 dic 2026: «Proba que funcione en 50 de 50 casos y ahí publicas»). 25 búsquedas semánticas sobre De architectura y 25 nombres ambiguos. Composición fijada ANTES de ver resultados: las 18 consultas semánticas del banco anterior + 7 nuevas; los 18 primeros nombres del banco anterior, en su orden original, + 7 nuevos. Los casos marcados new:true no se usaron para ajustar nada. No es el banco de 50 preguntas de AGENTS.md §6 ni el de velocidad de benchmark-vitruvia-50.mjs.",
+ "pass": {
+  "semantic": "en el modo «IA semántica» con motor E5, algún resultado entre los 10 primeros es un pasaje de Vitruvio cuyo locus empieza por un prefijo esperado (capítulo)",
+  "names": "la entidad que Vitruvia identifica para el nombre (VitruviaEntityResolver, interfaz en castellano) es la esperada en Wikidata"
+ },
+ "semantic": [
+  {
+   "q": "qué conocimientos debe reunir quien se forma como arquitecto",
+   "lang": "es",
+   "gold": [
+    "1.1."
+   ],
+   "new": false
+  },
+  {
+   "q": "the six fundamental terms of architecture: order, arrangement, eurythmy, symmetry, propriety and economy",
+   "lang": "en",
+   "gold": [
+    "1.2."
+   ],
+   "new": false
+  },
+  {
+   "q": "la solidez, la utilidad y la belleza de los edificios",
+   "lang": "es",
+   "gold": [
+    "1.3."
+   ],
+   "new": false
+  },
+  {
+   "q": "choosing a healthy location before founding a town",
+   "lang": "en",
+   "gold": [
+    "1.4."
+   ],
+   "new": false
+  },
+  {
+   "q": "orienter les rues pour se protéger des vents",
+   "lang": "fr",
+   "gold": [
+    "1.6."
+   ],
+   "new": false
+  },
+  {
+   "q": "cómo vivían los primeros hombres antes de construir casas y el hallazgo del fuego",
+   "lang": "es",
+   "gold": [
+    "2.1."
+   ],
+   "new": false
+  },
+  {
+   "q": "cuándo conviene fabricar los ladrillos y con qué tierra",
+   "lang": "es",
+   "gold": [
+    "2.3."
+   ],
+   "new": false
+  },
+  {
+   "q": "volcanic dust that makes masonry set hard even under the sea",
+   "lang": "en",
+   "gold": [
+    "2.6.",
+    "5.12."
+   ],
+   "new": false
+  },
+  {
+   "q": "le proporzioni del corpo umano come modello per il tempio",
+   "lang": "it",
+   "gold": [
+    "3.1."
+   ],
+   "new": false
+  },
+  {
+   "q": "origen de los órdenes de columnas dórico, jónico y corintio",
+   "lang": "es",
+   "gold": [
+    "4.1."
+   ],
+   "new": false
+  },
+  {
+   "q": "how to lay out the forum and the basilica",
+   "lang": "en",
+   "gold": [
+    "5.1."
+   ],
+   "new": false
+  },
+  {
+   "q": "elegir un emplazamiento saludable para el teatro",
+   "lang": "es",
+   "gold": [
+    "5.3."
+   ],
+   "new": false
+  },
+  {
+   "q": "bronze vessels placed under the seats to improve the acoustics of the theatre",
+   "lang": "en",
+   "gold": [
+    "5.5."
+   ],
+   "new": false
+  },
+  {
+   "q": "wie man verborgenes Wasser unter der Erde findet",
+   "lang": "de",
+   "gold": [
+    "8.1."
+   ],
+   "new": false
+  },
+  {
+   "q": "el rey quería saber si el orfebre había robado oro de la corona",
+   "lang": "es",
+   "gold": [
+    "9.praef."
+   ],
+   "new": false
+  },
+  {
+   "q": "instruments that tell the hour by the shadow of the sun or by flowing water",
+   "lang": "en",
+   "gold": [
+    "9.7.",
+    "9.8."
+   ],
+   "new": false
+  },
+  {
+   "q": "machines de guerre pour lancer des pierres contre les murailles",
+   "lang": "fr",
+   "gold": [
+    "10.10.",
+    "10.11.",
+    "10.12.",
+    "10.13.",
+    "10.15.",
+    "10.16."
+   ],
+   "new": false
+  },
+  {
+   "q": "máquinas para subir agua desde un río",
+   "lang": "es",
+   "gold": [
+    "10.4.",
+    "10.5.",
+    "10.6.",
+    "10.7."
+   ],
+   "new": false
+  },
+  {
+   "q": "how to plaster walls in damp places so the stucco does not decay",
+   "lang": "en",
+   "gold": [
+    "7.4."
+   ],
+   "new": true
+  },
+  {
+   "q": "colores de la pintura mural: el minio, el cinabrio y el ocre",
+   "lang": "es",
+   "gold": [
+    "7.7.",
+    "7.8.",
+    "7.9."
+   ],
+   "new": true
+  },
+  {
+   "q": "comment disposer les bains publics et chauffer l'eau",
+   "lang": "fr",
+   "gold": [
+    "5.10."
+   ],
+   "new": true
+  },
+  {
+   "q": "building harbours and walls that stand in the sea",
+   "lang": "en",
+   "gold": [
+    "5.12."
+   ],
+   "new": true
+  },
+  {
+   "q": "la scelta del legname e la stagione giusta per tagliare gli alberi",
+   "lang": "it",
+   "gold": [
+    "2.9."
+   ],
+   "new": true
+  },
+  {
+   "q": "proporciones de las columnas jónicas y el trazado de sus volutas",
+   "lang": "es",
+   "gold": [
+    "3.5."
+   ],
+   "new": true
+  },
+  {
+   "q": "a device that counts the miles travelled by a carriage",
+   "lang": "en",
+   "gold": [
+    "10.9."
+   ],
+   "new": true
+  }
+ ],
+ "names": [
+  {
+   "q": "Miguel Ángel",
+   "lang": "es",
+   "gold": "Q5592",
+   "new": false
+  },
+  {
+   "q": "Michelangelo",
+   "lang": "en",
+   "gold": "Q5592",
+   "new": false
+  },
+  {
+   "q": "Alejandro Magno",
+   "lang": "es",
+   "gold": "Q8409",
+   "new": false
+  },
+  {
+   "q": "Platón",
+   "lang": "es",
+   "gold": "Q859",
+   "new": false
+  },
+  {
+   "q": "Homero",
+   "lang": "es",
+   "gold": "Q6691",
+   "new": false
+  },
+  {
+   "q": "Vitruvio",
+   "lang": "es",
+   "gold": "Q47163",
+   "new": false
+  },
+  {
+   "q": "Cicerón",
+   "lang": "es",
+   "gold": "Q1541",
+   "new": false
+  },
+  {
+   "q": "Julio César",
+   "lang": "es",
+   "gold": "Q1048",
+   "new": false
+  },
+  {
+   "q": "Augusto",
+   "lang": "es",
+   "gold": "Q1405",
+   "new": false
+  },
+  {
+   "q": "Galileo",
+   "lang": "es",
+   "gold": "Q307",
+   "new": false
+  },
+  {
+   "q": "Newton",
+   "lang": "es",
+   "gold": "Q935",
+   "new": false
+  },
+  {
+   "q": "Dante",
+   "lang": "es",
+   "gold": "Q1067",
+   "new": false
+  },
+  {
+   "q": "Cervantes",
+   "lang": "es",
+   "gold": "Q5682",
+   "new": false
+  },
+  {
+   "q": "Mozart",
+   "lang": "es",
+   "gold": "Q254",
+   "new": false
+  },
+  {
+   "q": "Picasso",
+   "lang": "es",
+   "gold": "Q5593",
+   "new": false
+  },
+  {
+   "q": "Goya",
+   "lang": "es",
+   "gold": "Q5432",
+   "new": false
+  },
+  {
+   "q": "Velázquez",
+   "lang": "es",
+   "gold": "Q297",
+   "new": false
+  },
+  {
+   "q": "Arquímedes",
+   "lang": "es",
+   "gold": "Q8739",
+   "new": false
+  },
+  {
+   "q": "Virgilio",
+   "lang": "es",
+   "gold": "Q1398",
+   "new": true
+  },
+  {
+   "q": "Ovidio",
+   "lang": "es",
+   "gold": "Q7198",
+   "new": true
+  },
+  {
+   "q": "Séneca",
+   "lang": "es",
+   "gold": "Q2054",
+   "new": true
+  },
+  {
+   "q": "Tácito",
+   "lang": "es",
+   "gold": "Q2161",
+   "new": true
+  },
+  {
+   "q": "Heródoto",
+   "lang": "es",
+   "gold": "Q26825",
+   "new": true
+  },
+  {
+   "q": "Sófocles",
+   "lang": "es",
+   "gold": "Q7235",
+   "new": true
+  },
+  {
+   "q": "Hipócrates",
+   "lang": "es",
+   "gold": "Q5264",
+   "new": true
+  }
+ ]
+}
