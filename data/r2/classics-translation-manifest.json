@@ -1,6 +1,6 @@
 {
  "schema": "vdl-classics-translation-manifest-v1",
- "generated": "2026-12-23T02:59:22.662617+00:00",
+ "generated": "2026-12-23T11:54:54.923721+00:00",
  "method": "Traducciones humanas TEI licenciadas y publicadas en R2 con SHA-256, índice literal por pasaje, sin alineación automática",
  "editions": [
   {
@@ -7716,6 +7716,100 @@
    ],
    "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-dialogus-en-1b8ad80b3f3f3135.json",
    "indexSha256": "1b8ad80b3f3f3135cc80f842eafbf229f100d73fae11bc0a08346d3513c70b1f"
+  },
+  {
+   "workId": "tacitus-germania",
+   "author": "Tácito",
+   "title": "Germania",
+   "language": "en",
+   "filename": "tacitus-germania-en-a9dc3eff8d47e736.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-en-a9dc3eff8d47e736.json",
+   "sha256": "a9dc3eff8d47e7360f5ec253353f1152733725ebe8078a8a16ad0f7299765405",
+   "passages": 83,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi002.perseus-eng2",
+   "sourceSha256": "c417d45d26f075c13e2072d5523bdd3fa12a8c46b5decb0cc825f4532c2e3d31",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c417d45d26f075c13e2072d5523bdd3fa12a8c46b5decb0cc825f4532c2e3d31.xml",
+   "translators": [
+    "Alfred John Church",
+    "William Jackson Brodribb"
+   ],
+   "publicationYear": 1877,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-germania-en-ad8e47fa298e418c.json",
+   "indexSha256": "ad8e47fa298e418c1cd6001217821d783e22d6971819a7a91ebaf1a80aa6b8da"
+  },
+  {
+   "workId": "tacitus-historiae",
+   "author": "Tácito",
+   "title": "Historiae",
+   "language": "en",
+   "filename": "tacitus-historiae-en-718bcdafb9336299.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-en-718bcdafb9336299.json",
+   "sha256": "718bcdafb93362992079a53f3754f1463dff433afb6f61fb0eedd693ecfa38f6",
+   "passages": 398,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi004/phi1351.phi004.perseus-eng2.xml",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi004.perseus-eng2",
+   "sourceSha256": "c8599cd9db804198bb020ffae2b0fc89030f3df5c33751cb778d674d4e2c90e0",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/c8599cd9db804198bb020ffae2b0fc89030f3df5c33751cb778d674d4e2c90e0.xml",
+   "translators": [
+    "Alfred John Church",
+    "William Jackson Brodribb"
+   ],
+   "publicationYear": 1864,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-historiae-en-2ef9eb0db9ba701c.json",
+   "indexSha256": "2ef9eb0db9ba701c154c44ff68adddb49ad7de0d7399f7a05e5024a185b32ef1"
+  },
+  {
+   "workId": "thucydides-war",
+   "author": "Tucídides",
+   "title": "Ἱστορία τοῦ Πελοποννησιακοῦ πολέμου",
+   "language": "en",
+   "filename": "thucydides-war-en-9b7ac2367a41a698.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-9b7ac2367a41a698.json",
+   "sha256": "9b7ac2367a41a69824a3bb8e99bf45540bb91a868f204ad627abceecea814d89",
+   "passages": 3629,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4",
+   "sourceSha256": "bda52b8b2fb3ee5e771fe5dd2b6a786f97db5a14c4da86a3c51ee8f98d88352d",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/bda52b8b2fb3ee5e771fe5dd2b6a786f97db5a14c4da86a3c51ee8f98d88352d.xml",
+   "translators": [
+    "Thomas Hobbes"
+   ],
+   "publicationYear": 1843,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/thucydides-war-en-be893cd3497d882f.json",
+   "indexSha256": "be893cd3497d882f52f78169ecc29bb9638990c2b0b98c8ff69dc3636893fa65"
+  },
+  {
+   "workId": "thucydides-war",
+   "author": "Tucídides",
+   "title": "Ἱστορία τοῦ Πελοποννησιακοῦ πολέμου",
+   "language": "en",
+   "filename": "thucydides-war-en-e10932309a645095.json",
+   "url": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-e10932309a645095.json",
+   "sha256": "e10932309a645095c49be8297bf5ed13c69485b39ffdafd83b1158ee418915af",
+   "passages": 3593,
+   "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng6.xml",
+   "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng6",
+   "sourceSha256": "28786b751cbf9a0ca374f78d830508b8dcf4e2b77e08d6282faabf77cb0ab92a",
+   "sourceArchived": "https://libros.vitruvius-digital-library.org/corpus/fuentes/28786b751cbf9a0ca374f78d830508b8dcf4e2b77e08d6282faabf77cb0ab92a.xml",
+   "translators": [
+    "Richard Crawley"
+   ],
+   "publicationYear": 1914,
+   "license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/thucydides-war-en-1fa1ef750f070bba.json",
+   "indexSha256": "1fa1ef750f070bba4c9c6c3e3ecd2a912fca705232e7cb0cb98012bff294e774"
   }
  ],
  "lastDeferred": [
@@ -9709,6 +9803,18 @@
   },
   {
    "workId": "seneca-epistulae",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "terentius-heautontimorumenos",
+   "reason": "Sin traducción publicable: phi0134.phi002.perseus-eng2.xml: Sin licencia de reutilización explícita"
+  },
+  {
+   "workId": "theophrastus-characters",
+   "reason": "No hay traducción TEI descargable en Perseus"
+  },
+  {
+   "workId": "theophrastus-historia-plantarum",
    "reason": "No hay traducción TEI descargable en Perseus"
   }
  ],

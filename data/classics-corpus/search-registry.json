@@ -2,7 +2,7 @@
  "schema": "vitruvia-classics-search-registry-v1",
  "updated": "2026-12-23",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1564,
+ "count": 1568,
  "works": 1015,
  "entries": [
   {
@@ -18501,6 +18501,19 @@
    "workId": "tacitus-germania",
    "author": "Tácito",
    "title": "Germania",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-en-a9dc3eff8d47e736.json",
+   "reader": "classics-text-reader.html?work=tacitus-germania&lang=en&edition=a9dc3eff8d47e736",
+   "sourceDescription": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi002.perseus-eng2",
+   "sha256": "a9dc3eff8d47e7360f5ec253353f1152733725ebe8078a8a16ad0f7299765405",
+   "passages": 83
+  },
+  {
+   "workId": "tacitus-germania",
+   "author": "Tácito",
+   "title": "Germania",
    "language": "la",
    "format": "json-passages",
    "path": "data/classics-corpus/tacitus-germania-la.json",
@@ -18519,6 +18532,19 @@
    "sourceUrn": "urn:cts:latinLit:phi1351.phi002.perseus-lat2",
    "sha256": "ab310dddb318f4891b00edb13756a2206e0bf71b17bc3e71e133c182954058b9",
    "passages": 187
+  },
+  {
+   "workId": "tacitus-historiae",
+   "author": "Tácito",
+   "title": "Historiae",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-en-718bcdafb9336299.json",
+   "reader": "classics-text-reader.html?work=tacitus-historiae&lang=en&edition=718bcdafb9336299",
+   "sourceDescription": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi004.perseus-eng2",
+   "sha256": "718bcdafb93362992079a53f3754f1463dff433afb6f61fb0eedd693ecfa38f6",
+   "passages": 398
   },
   {
    "workId": "tacitus-historiae",
@@ -18652,6 +18678,32 @@
    "sourceDescription": "Edición TEI con licencia, URN, SHA256 y cobertura técnica comprobados; sin colación independiente",
    "sha256": "66c50429684fcbc310917a14c056d58a3d1f0a070ac8aea64304e2a1e82ee673",
    "passages": 919
+  },
+  {
+   "workId": "thucydides-war",
+   "author": "Tucídides",
+   "title": "Ἱστορία τοῦ Πελοποννησιακοῦ πολέμου",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-9b7ac2367a41a698.json",
+   "reader": "classics-text-reader.html?work=thucydides-war&lang=en&edition=9b7ac2367a41a698",
+   "sourceDescription": "Traducción humana acreditada: Thomas Hobbes; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4",
+   "sha256": "9b7ac2367a41a69824a3bb8e99bf45540bb91a868f204ad627abceecea814d89",
+   "passages": 3629
+  },
+  {
+   "workId": "thucydides-war",
+   "author": "Tucídides",
+   "title": "Ἱστορία τοῦ Πελοποννησιακοῦ πολέμου",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-e10932309a645095.json",
+   "reader": "classics-text-reader.html?work=thucydides-war&lang=en&edition=e10932309a645095",
+   "sourceDescription": "Traducción humana acreditada: Richard Crawley; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng6",
+   "sha256": "e10932309a645095c49be8297bf5ed13c69485b39ffdafd83b1158ee418915af",
+   "passages": 3593
   },
   {
    "workId": "thucydides-war",

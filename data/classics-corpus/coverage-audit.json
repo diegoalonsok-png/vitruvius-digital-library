@@ -13,7 +13,7 @@
       "fuente-externa-identificada": 50
     },
     "locallyReadableClaims": 852,
-    "indexedTextVersions": 1403,
+    "indexedTextVersions": 1407,
     "indexedDistinctWorks": 887,
     "manuscriptWitnesses": 107
   },
@@ -753,10 +753,12 @@
       "dating": "98 d. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "la"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/tacitus-germania-la.json",
+        "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-en-a9dc3eff8d47e736.json",
         "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-la-ab310dddb318f489.json"
       ],
       "localPDF": null,
@@ -1678,10 +1680,12 @@
       "dating": "siglo II d. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "la"
       ],
       "indexedTextFiles": [
         "data/classics-corpus/tacitus-historiae-la.json",
+        "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-en-718bcdafb9336299.json",
         "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-la-202699de8ce4fcde.json"
       ],
       "localPDF": null,
@@ -2558,9 +2562,12 @@
       "dating": "siglo V a. C.",
       "catalogueStatus": "lectura-local-parcial",
       "indexedTextLanguages": [
+        "en",
         "grc"
       ],
       "indexedTextFiles": [
+        "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-9b7ac2367a41a698.json",
+        "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-e10932309a645095.json",
         "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-grc-6090ade6c2c92022.json"
       ],
       "localPDF": null,

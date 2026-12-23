@@ -4632,7 +4632,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "la": "data/classics-corpus/tacitus-germania-la.json"
+    "la": "data/classics-corpus/tacitus-germania-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-en-a9dc3eff8d47e736.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -4693,6 +4694,14 @@
       "urn:cts:latinLit:phi1351.phi002.perseus-lat2"
      ],
      "sha256": "ab310dddb318f4891b00edb13756a2206e0bf71b17bc3e71e133c182954058b9"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-en-a9dc3eff8d47e736.json",
+     "label": "Traducción humana: Alfred John Church, William Jackson Brodribb",
+     "reader": "classics-text-reader.html?work=tacitus-germania&lang=en&edition=a9dc3eff8d47e736",
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi002.perseus-eng2",
+     "sha256": "a9dc3eff8d47e7360f5ec253353f1152733725ebe8078a8a16ad0f7299765405"
     }
    ],
    "indexedEdition": {
@@ -4728,7 +4737,23 @@
     "characters": 39459,
     "bytes": 71143,
     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-la-ab310dddb318f489.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Alfred John Church",
+      "William Jackson Brodribb"
+     ],
+     "publicationYear": 1877,
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi002.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-en-a9dc3eff8d47e736.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-germania-en-ad8e47fa298e418c.json"
+    }
+   ]
   },
   {
    "id": "frontinus",
@@ -10928,7 +10953,8 @@
     "Histories"
    ],
    "corpusFiles": {
-    "la": "data/classics-corpus/tacitus-historiae-la.json"
+    "la": "data/classics-corpus/tacitus-historiae-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-en-718bcdafb9336299.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -11002,6 +11028,14 @@
       "urn:cts:latinLit:phi1351.phi004.perseus-lat2"
      ],
      "sha256": "202699de8ce4fcde8330ff9bc08e71511c14b7061662fbfecee875149b37a98b"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-en-718bcdafb9336299.json",
+     "label": "Traducción humana: Alfred John Church, William Jackson Brodribb",
+     "reader": "classics-text-reader.html?work=tacitus-historiae&lang=en&edition=718bcdafb9336299",
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi004.perseus-eng2",
+     "sha256": "718bcdafb93362992079a53f3754f1463dff433afb6f61fb0eedd693ecfa38f6"
     }
    ],
    "indexedEdition": {
@@ -11038,7 +11072,23 @@
     "characters": 387109,
     "bytes": 454408,
     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-la-202699de8ce4fcde.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Alfred John Church",
+      "William Jackson Brodribb"
+     ],
+     "publicationYear": 1864,
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi004.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-en-718bcdafb9336299.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-historiae-en-2ef9eb0db9ba701c.json"
+    }
+   ]
   },
   {
    "id": "suetonius-caesares",
@@ -18479,7 +18529,8 @@
     "earliestWitness": "elegido por la fecha de inicio más temprana entre los testimonios catalogados"
    },
    "corpusFiles": {
-    "grc": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-grc-6090ade6c2c92022.json"
+    "grc": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-grc-6090ade6c2c92022.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-9b7ac2367a41a698.json"
    },
    "localVersions": [
     {
@@ -18487,6 +18538,22 @@
      "path": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-grc-6090ade6c2c92022.json",
      "label": "Original grc · edición TEI en R2",
      "reader": "classics-text-reader.html?work=thucydides-war&lang=grc"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-9b7ac2367a41a698.json",
+     "label": "Traducción humana: Thomas Hobbes",
+     "reader": "classics-text-reader.html?work=thucydides-war&lang=en&edition=9b7ac2367a41a698",
+     "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4",
+     "sha256": "9b7ac2367a41a69824a3bb8e99bf45540bb91a868f204ad627abceecea814d89"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-e10932309a645095.json",
+     "label": "Traducción humana: Richard Crawley",
+     "reader": "classics-text-reader.html?work=thucydides-war&lang=en&edition=e10932309a645095",
+     "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng6",
+     "sha256": "e10932309a645095c49be8297bf5ed13c69485b39ffdafd83b1158ee418915af"
     }
    ],
    "indexedEdition": {
@@ -18523,7 +18590,35 @@
     "characters": 963400,
     "bytes": 2476486,
     "url": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-grc-6090ade6c2c92022.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Thomas Hobbes"
+     ],
+     "publicationYear": 1843,
+     "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-9b7ac2367a41a698.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/thucydides-war-en-be893cd3497d882f.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Richard Crawley"
+     ],
+     "publicationYear": 1914,
+     "sourceUrn": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng6",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-e10932309a645095.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/thucydides-war-en-1fa1ef750f070bba.json"
+    }
+   ]
   },
   {
    "id": "xenophon-anabasis",
