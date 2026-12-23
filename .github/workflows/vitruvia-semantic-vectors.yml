@@ -1,0 +1,84 @@
+name: Vitruvia · índice semántico precalculado
+
+# Capa ADITIVA del modo «IA semántica» de Vitruvia (no sustituye ningún motor).
+# - En cada PR: pruebas de paridad y cableado, cálculo real de los vectores con
+#   el mismo modelo del navegador (fuera del repositorio) y evaluación.
+#   No se sube nada a R2 ni se guardan vectores ni textos como artefacto.
+# - Sólo con workflow_dispatch desde main y publish=true: calcula y sube el
+#   índice a R2 (AGENTS.md §1) bajo un prefijo versionado, sin sobrescribir.
+on:
+  pull_request:
+    paths:
+      - 'scripts/build-vitruvia-semantic-vectors.py'
+      - 'scripts/eval-vitruvia-semantic-vectors.py'
+      - 'scripts/test-vitruvia-semantic-dense.mjs'
+      - 'scripts/fixtures/fake-transformers*.mjs'
+      - 'data/eval/vitruvia-semantic-queries.json'
+      - 'assets/vitruvia-semantic-dense.js'
+      - 'assets/vitruvia-ai.js'
+      - 'data/ai-corpora.json'
+      - '.github/workflows/vitruvia-semantic-vectors.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Subir el índice a R2 (sólo desde main)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vitruvia-semantic-vectors-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas de paridad Python ↔ navegador y de cableado
+        run: |
+          node scripts/test-vitruvia-semantic-dense.mjs
+          node scripts/test-vitruvia-ai.mjs
+      - name: Dependencias (ligeras; sin PyTorch)
+        run: python -m pip install --quiet 'onnxruntime==1.20.1' 'tokenizers==0.21.0' 'numpy>=1.26,<3' 'boto3>=1.36,<2'
+      - name: Modelo público multilingual-e5-small (ONNX q8, el mismo del navegador)
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/e5"; mkdir -p "$dir/onnx"
+          base="https://huggingface.co/Xenova/multilingual-e5-small/resolve/main"
+          curl -fsSL --retry 3 -o "$dir/tokenizer.json" "$base/tokenizer.json"
+          curl -fsSL --retry 3 -o "$dir/onnx/model_quantized.onnx" "$base/onnx/model_quantized.onnx"
+          ls -l "$dir" "$dir/onnx"; sha256sum "$dir/onnx/model_quantized.onnx"
+      - name: Calcular vectores (fuera del repositorio)
+        env:
+          PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          flag=""; if [ "$PUBLISH" = "true" ]; then flag="--publish"; fi
+          python -u scripts/build-vitruvia-semantic-vectors.py --model-dir "$RUNNER_TEMP/e5" --output "$RUNNER_TEMP/vectors" $flag
+          git status --porcelain | tee /tmp/status.txt; test ! -s /tmp/status.txt
+      - name: Evaluación con banco independiente
+        run: |
+          python scripts/eval-vitruvia-semantic-vectors.py --model-dir "$RUNNER_TEMP/e5" --vectors "$RUNNER_TEMP/vectors" --report "$RUNNER_TEMP/eval.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$RUNNER_TEMP/vectors/manifest.json" "$RUNNER_TEMP/manifest.json"
+      - name: Informe (sólo manifiesto y evaluación; sin vectores ni textos)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitruvia-semantic-report
+          path: |
+            ${{ runner.temp }}/eval.json
+            ${{ runner.temp }}/manifest.json
+          retention-days: 14

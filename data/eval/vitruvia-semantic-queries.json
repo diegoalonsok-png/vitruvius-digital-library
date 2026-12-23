@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "description": "Banco independiente para medir la recuperación semántica sobre De architectura (V514, V554, V297). Consultas parafrásticas y en varias lenguas, redactadas sin copiar el vocabulario latino del pasaje. NO es el banco de 50 preguntas ambiguas (AGENTS.md §6), que se conserva intacto y no se usa para calibrar.",
+ "unit": "capítulo (libro.capítulo); un acierto es un fragmento entre los 10 primeros cuyo locus empieza por alguno de los prefijos esperados",
+ "work": "vitruvius",
+ "cases": [
+  {"q": "qué conocimientos debe reunir quien se forma como arquitecto", "lang": "es", "gold": ["1.1."]},
+  {"q": "the six fundamental terms of architecture: order, arrangement, eurythmy, symmetry, propriety and economy", "lang": "en", "gold": ["1.2."]},
+  {"q": "la solidez, la utilidad y la belleza de los edificios", "lang": "es", "gold": ["1.3."]},
+  {"q": "choosing a healthy location before founding a town", "lang": "en", "gold": ["1.4."]},
+  {"q": "orienter les rues pour se protéger des vents", "lang": "fr", "gold": ["1.6."]},
+  {"q": "cómo vivían los primeros hombres antes de construir casas y el hallazgo del fuego", "lang": "es", "gold": ["2.1."]},
+  {"q": "cuándo conviene fabricar los ladrillos y con qué tierra", "lang": "es", "gold": ["2.3."]},
+  {"q": "volcanic dust that makes masonry set hard even under the sea", "lang": "en", "gold": ["2.6.", "5.12."]},
+  {"q": "le proporzioni del corpo umano come modello per il tempio", "lang": "it", "gold": ["3.1."]},
+  {"q": "origen de los órdenes de columnas dórico, jónico y corintio", "lang": "es", "gold": ["4.1."]},
+  {"q": "how to lay out the forum and the basilica", "lang": "en", "gold": ["5.1."]},
+  {"q": "elegir un emplazamiento saludable para el teatro", "lang": "es", "gold": ["5.3."]},
+  {"q": "bronze vessels placed under the seats to improve the acoustics of the theatre", "lang": "en", "gold": ["5.5."]},
+  {"q": "wie man verborgenes Wasser unter der Erde findet", "lang": "de", "gold": ["8.1."]},
+  {"q": "el rey quería saber si el orfebre había robado oro de la corona", "lang": "es", "gold": ["9.praef."]},
+  {"q": "instruments that tell the hour by the shadow of the sun or by flowing water", "lang": "en", "gold": ["9.7.", "9.8."]},
+  {"q": "machines de guerre pour lancer des pierres contre les murailles", "lang": "fr", "gold": ["10.10.", "10.11.", "10.12.", "10.13.", "10.15.", "10.16."]},
+  {"q": "máquinas para subir agua desde un río", "lang": "es", "gold": ["10.4.", "10.5.", "10.6.", "10.7."]}
+ ]
+}
