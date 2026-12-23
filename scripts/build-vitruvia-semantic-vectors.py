@@ -309,11 +309,15 @@ def main() -> int:
 def publish(out: Path, editions: list[dict]) -> None:
     import boto3
     from botocore.exceptions import ClientError
+    # Mismo criterio que los demás guiones de R2 del repositorio: si los secretos
+    # de cuenta y depósito no están definidos, se usan la cuenta y el depósito de
+    # la biblioteca (el que sirve libros.vitruvius-digital-library.org).
+    account = os.environ.get("R2_ACCOUNT_ID") or "4e936bf2c4f185a87075ca506de93e69"
     s3 = boto3.client("s3", region_name="auto",
-                      endpoint_url="https://" + os.environ["R2_ACCOUNT_ID"] + ".r2.cloudflarestorage.com",
+                      endpoint_url="https://" + account + ".r2.cloudflarestorage.com",
                       aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
                       aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
-    bucket = os.environ["R2_BUCKET"]
+    bucket = os.environ.get("R2_BUCKET") or "vitruvius-bibliotheca"
     files = [f for e in editions for f in (e["vectors"], e["rowsFile"])] + ["manifest.json"]
     for name in files:  # el manifiesto va último: sin él, el navegador no usa nada
         key = R2_PREFIX + name
