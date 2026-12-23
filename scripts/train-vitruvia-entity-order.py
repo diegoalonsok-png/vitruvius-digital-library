@@ -31,7 +31,8 @@ def valid(w):
     """Restricciones de sentido común: un nombre idéntico pesa al menos lo que un
     nombre más largo que empieza igual; la importancia nunca resta; los usos
     genéricos y los comercios nunca suman."""
-    return (w.get("exact", 0) >= w.get("prefix", 0) and w.get("sitelinks", 0) >= 0
+    return (w.get("exact", 0) >= w.get("prefix", 0) and w.get("exact", 0) >= w.get("surname", 0)
+            and w.get("sitelinks", 0) >= 0
             and w.get("generic", 0) <= 0 and w.get("commercial", 0) <= 0)
 
 

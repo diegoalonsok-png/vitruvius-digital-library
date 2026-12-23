@@ -25,7 +25,7 @@ const O=window.VitruviaEntityOrder;
 const cands=[["Q3","pizzería en Buenos Aires"],["Q1","futbolista español"],["Q2","nombre de pila masculino"],["Q4","escritor guatemalteco"],["Q5592","pintor, escultor y arquitecto italiano"]]
  .map(([id,description])=>({id,label:id==="Q4"?"Miguel Ángel Asturias":"Miguel Ángel",description}));
 const ranked=await O.rankCandidates("Miguel Ángel",cands);
-assert.deepEqual(Array.from(ranked,x=>x.id),["Q5592","Q1","Q4","Q2","Q3"],ranked.map(x=>x.id+":"+Math.round(x.importance)).join(" "));
+assert.deepEqual(Array.from(ranked,x=>x.id),["Q5592","Q4","Q1","Q2","Q3"],ranked.map(x=>x.id+":"+Math.round(x.importance)).join(" "));
 console.log("PASS: importancia:",ranked.map(x=>x.id+" "+Math.round(x.importance)).join(" · "));
 
 // 2) Orden de resultados con la entidad identificada (filas reales de vitruvia.html, 23 dic 2026).

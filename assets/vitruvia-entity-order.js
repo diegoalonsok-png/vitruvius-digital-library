@@ -22,7 +22,10 @@ const WD="https://www.wikidata.org/w/api.php?";
 // Pesos del orden de candidatos: importance = Σ peso × rasgo. Se reajustan con
 // scripts/train-vitruvia-entity-order.py (parte de entrenamiento y parte reservada)
 // y sólo se cambian aquí después de revisión humana.
-const WEIGHTS={exact:80,prefix:22,sitelinks:14,generic:-60,commercial:-200,person:0,work:0};
+// 23 dic 2026: exact 80 → 30, propuesto por el motor Python con el banco de 36
+// nombres (entrenamiento 20/27 → 27/27; reservada 6/9 → 8/9). Rasgo «surname» nuevo, en 0
+// hasta que el reajuste lo mida.
+const WEIGHTS={exact:30,prefix:22,surname:0,sitelinks:14,generic:-60,commercial:-200,person:0,work:0};
 const SITELINKS_LOG_CAP=8; // ≈ 255 sitelinks
 const fold=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").replace(/\s+/g," ").trim();
 const GENERIC=/desambiguaci|disambiguation|homonymie|wikimedia|nombre de pila|given name|prenom|family name|apellido|nom de famille|cognome|nome proprio|male given name|female given name/;
@@ -63,6 +66,8 @@ function features(query,candidate,info){
  return {
   exact:exact?1:0,
   prefix:!exact&&label.startsWith(q+" ")?1:0,
+  // El nombre buscado es el apellido o la última parte del nombre («Goya» → Francisco de Goya).
+  surname:!exact&&(label.endsWith(" "+q)||names.some(n=>n.endsWith(" "+q)))?1:0,
   sitelinks:Math.min(SITELINKS_LOG_CAP,Math.log2(1+(info?.sitelinks||0))),
   generic:GENERIC.test(d)?1:0,
   commercial:COMMERCIAL.test(d)&&!COMMERCIAL.test(q)?1:0,
