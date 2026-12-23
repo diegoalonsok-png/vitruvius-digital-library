@@ -21,7 +21,11 @@
  *   - No se envía la consulta a ningún servidor: todo ocurre en el navegador.
  */
 (()=>{"use strict";
-const BASE="https://libros.vitruvius-digital-library.org/semantic/e5-small-q8/v1/";
+const PUBLIC_BASE="https://libros.vitruvius-digital-library.org/semantic/e5-small-q8/v1/";
+// Sólo para mediciones locales (pruebas de velocidad en CI): otra carpeta con el
+// mismo índice puede declararse antes de cargar el módulo. En el sitio, R2.
+const override=typeof window!=="undefined"?window.VitruviaDenseBase:"";
+const BASE=typeof override==="string"&&/^https?:\/\/[^\s]+\/$/.test(override)?override:PUBLIC_BASE;
 const MODEL="Xenova/multilingual-e5-small",DIM=384,TIMEOUT=8000;
 let manifestPromise=null,manifestValue=null;
 const shards=new Map(),shardPromises=new Map();
