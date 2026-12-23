@@ -73,7 +73,7 @@ const before=engine({aiSource:readFileSync(BASELINE,"utf8"),dense:false});
 let afterSource=read("assets/vitruvia-ai.js");
 if(process.env.EVAL_FUSION){const f=JSON.parse(process.env.EVAL_FUSION);
  const patched=afterSource.replace(/const FUSION=Object\.freeze\(\{[^}]*\}\);/,"const FUSION=Object.freeze({k:"+(+f.k)+",semanticWeight:"+(+f.semanticWeight)+",semanticSlots:"+(+(f.semanticSlots||0))+"});");
- if(patched===afterSource)throw Error("EVAL_FUSION: no se encontró FUSION en vitruvia-ai.js");afterSource=patched}
+ if(!/const FUSION=Object\.freeze\(\{[^}]*\}\);/.test(afterSource))throw Error("EVAL_FUSION: no se encontró FUSION en vitruvia-ai.js");afterSource=patched}
 const after=engine({aiSource:afterSource,dense:true,trace:!!process.env.EVAL_TRACE});
 let lastTrace=null;
 if(after.__window)after.__window.VitruviaFusionTrace=t=>{lastTrace=t};
