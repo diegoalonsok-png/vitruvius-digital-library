@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+/** Rapidez de Vitruvia antes y después, en Chromium, con los 50 casos del banco.
+ *  BEFORE=http://127.0.0.1:8101 AFTER=http://127.0.0.1:8102 VECTORS=http://127.0.0.1:8103/ \
+ *    node scripts/benchmark-vitruvia-banco-50-local.mjs --out reports/banco-50-rapidez.json
+ *  ANTES y DESPUÉS se sirven en la MISMA máquina (CI) y se alternan consulta por consulta.
+ *  Mide: modo «Todo» con las 50 consultas (primer resultado y búsqueda completa, del propio
+ *  buscador: #result-state) y modo «IA semántica · E5» con las 25 búsquedas semánticas.
+ *  Sólo lee: no cambia el sitio publicado. No es el tiempo en el equipo de un lector.
+ */
+import {chromium} from "playwright";
+import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+const arg=k=>{const i=process.argv.indexOf(k);return i>0?process.argv[i+1]:null};
+const bank=JSON.parse(readFileSync(new URL("../data/eval/vitruvia-banco-50.json",import.meta.url),"utf8"));
+const SIDES={before:process.env.BEFORE,after:process.env.AFTER};
+const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+async function open(side){
+ const context=await browser.newContext({viewport:{width:1366,height:820},locale:"es-AR"});
+ if(side==="after"&&process.env.VECTORS)await context.addInitScript(v=>{window.VitruviaDenseBase=v},process.env.VECTORS);
+ const page=await context.newPage();
+ await page.goto(SIDES[side]+"/vitruvia.html",{waitUntil:"domcontentloaded",timeout:60000});
+ await page.locator("#query").waitFor({state:"visible",timeout:30000});
+ await page.waitForTimeout(1500);
+ return page;
+}
+async function textSearch(page,q){
+ await page.evaluate(()=>{const d=document.querySelector("#result-state")?.dataset;if(d){delete d.firstResultMs;delete d.completeMs}});
+ await page.locator("#query").fill(q);const t=Date.now();await page.locator("#query").press("Enter");
+ try{await page.waitForFunction(()=>Boolean(document.querySelector("#result-state")?.dataset.completeMs),null,{timeout:20000,polling:80})}catch{}
+ const d=await page.locator("#result-state").evaluate(el=>({first:el.dataset.firstResultMs,complete:el.dataset.completeMs}));
+ return {firstMs:d.first?+d.first:null,completeMs:d.complete?+d.complete:null,wallMs:Date.now()-t};
+}
+async function aiSearch(page,q){
+ await page.evaluate(()=>{const s=document.getElementById("ai-status");if(s){s.dataset.phase="";s.textContent=""}});
+ await page.locator("#query").fill(q);const t=Date.now();await page.locator("#query").press("Enter");
+ let phase="timeout";
+ try{await page.waitForFunction(()=>{const s=document.getElementById("ai-status");return s&&/^(?:success|fallback)$/.test(s.dataset.phase||"")&&/IA semántica activa|BM25|no se pudo/i.test(s.textContent||"")},null,{timeout:120000,polling:100});
+  phase=await page.evaluate(()=>document.getElementById("ai-status").dataset.phase)}catch{}
+ const status=await page.evaluate(()=>document.getElementById("ai-status")?.textContent||"");
+ return {ms:Date.now()-t,phase,precomputed:/precalculado/.test(status)};
+}
+async function aiMode(page){
+ await page.locator('[data-mode="ai"]').first().click();
+ await page.locator("#ai-method").selectOption("neural");
+}
+const report={generated:new Date().toISOString(),text:[],ai:[]};
+const pages={before:await open("before"),after:await open("after")};
+const queries=[...bank.semantic.map(c=>c.q),...bank.names.map(c=>c.q)];
+for(const q of queries){
+ const row={q};
+ for(const side of ["before","after"])row[side]=await textSearch(pages[side],q);
+ report.text.push(row);console.error("todo",JSON.stringify(row));
+}
+for(const side of ["before","after"])await aiMode(pages[side]);
+// Calentamiento: descarga del modelo E5 (una vez por lado; no se cuenta).
+for(const side of ["before","after"])await aiSearch(pages[side],"arquitectura y proporción");
+for(const c of bank.semantic){
+ const row={q:c.q};
+ for(const side of ["before","after"])row[side]=await aiSearch(pages[side],c.q);
+ report.ai.push(row);console.error("ia",JSON.stringify(row));
+}
+await browser.close();
+const vals=(rows,side,k)=>rows.map(r=>r[side][k]).filter(Number.isFinite);
+const med=xs=>{const s=[...xs].sort((a,b)=>a-b);return s.length?s[Math.floor((s.length-1)/2)]:null};
+const p90=xs=>{const s=[...xs].sort((a,b)=>a-b);return s.length?s[Math.min(s.length-1,Math.ceil(.9*s.length)-1)]:null};
+const avg=xs=>xs.length?Math.round(xs.reduce((a,b)=>a+b,0)/xs.length):null;
+const stat=(rows,side,k)=>({median:med(vals(rows,side,k)),mean:avg(vals(rows,side,k)),p90:p90(vals(rows,side,k)),n:vals(rows,side,k).length});
+report.summary={
+ textFirst:{before:stat(report.text,"before","firstMs"),after:stat(report.text,"after","firstMs")},
+ textComplete:{before:stat(report.text,"before","completeMs"),after:stat(report.text,"after","completeMs")},
+ ai:{before:stat(report.ai,"before","ms"),after:stat(report.ai,"after","ms"),afterUsedIndex:report.ai.filter(r=>r.after.precomputed).length}
+};
+const S=report.summary,f=x=>x==null?"—":x+" ms";
+const L=["### Vitruvia · rapidez antes y después (Chromium, misma máquina)","",
+ "| Medida | Antes | Después |","| --- | --- | --- |",
+ `| Modo Todo, 50 consultas: primer resultado (mediana / p90) | ${f(S.textFirst.before.median)} / ${f(S.textFirst.before.p90)} | ${f(S.textFirst.after.median)} / ${f(S.textFirst.after.p90)} |`,
+ `| Modo Todo, 50 consultas: búsqueda completa (mediana / p90) | ${f(S.textComplete.before.median)} / ${f(S.textComplete.before.p90)} | ${f(S.textComplete.after.median)} / ${f(S.textComplete.after.p90)} |`,
+ `| IA semántica E5, 25 búsquedas (mediana / p90) | ${f(S.ai.before.median)} / ${f(S.ai.before.p90)} | ${f(S.ai.after.median)} / ${f(S.ai.after.p90)} |`,
+ "",`Búsquedas E5 que usaron el índice precalculado después: ${S.ai.afterUsedIndex}/25.`];
+console.log(L.join("\n"));
+const out=arg("--out");if(out){mkdirSync(out.replace(/\/[^/]+$/,""),{recursive:true});writeFileSync(out,JSON.stringify(report,null,1))}

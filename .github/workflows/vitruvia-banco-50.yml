@@ -1,0 +1,90 @@
+name: Vitruvia · banco de 50 casos y rapidez
+
+# Condición de publicación pedida por el responsable (23 dic 2026): 50 de 50 casos
+# y que la búsqueda no sea más lenta que hoy. Sólo lee: no sube nada a R2, no
+# publica el sitio y no guarda vectores ni textos como artefacto.
+on:
+  pull_request:
+    paths:
+      - 'data/eval/vitruvia-banco-50.json'
+      - 'scripts/eval-vitruvia-banco-50.mjs'
+      - 'scripts/benchmark-vitruvia-banco-50-local.mjs'
+      - 'scripts/fixtures/**'
+      - 'assets/vitruvia-ai.js'
+      - 'assets/vitruvia-semantic-dense.js'
+      - 'assets/vitruvia-entity-order.js'
+      - 'assets/vitruvia-entity-resolver.js'
+      - 'assets/vitruvia-article.js'
+      - 'assets/vitruvia-search.js'
+      - 'assets/vitruvia-understand.js'
+      - 'vitruvia.html'
+      - '.github/workflows/vitruvia-banco-50.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vitruvia-banco-50-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  banco:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas unitarias de las dos mejoras
+        run: |
+          node scripts/test-vitruvia-semantic-dense.mjs
+          node scripts/test-vitruvia-entity-order.mjs
+          node scripts/test-vitruvia-ai.mjs
+      - name: Modelo público multilingual-e5-small (ONNX q8) y vectores fuera del repositorio
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet 'onnxruntime==1.20.1' 'tokenizers==0.21.0' 'numpy>=1.26,<3'
+          dir="$RUNNER_TEMP/e5"; mkdir -p "$dir/onnx"
+          base="https://huggingface.co/Xenova/multilingual-e5-small/resolve/main"
+          curl -fsSL --retry 3 -o "$dir/tokenizer.json" "$base/tokenizer.json"
+          curl -fsSL --retry 3 -o "$dir/onnx/model_quantized.onnx" "$base/onnx/model_quantized.onnx"
+          python -u scripts/build-vitruvia-semantic-vectors.py --model-dir "$dir" --output "$RUNNER_TEMP/vectors"
+      - name: Herramientas de medición (sin guardar en el repositorio)
+        run: |
+          npm install --no-save @huggingface/transformers@3.8.1 playwright@1.56.1
+          npx playwright install --with-deps chromium
+          git show origin/main:assets/vitruvia-ai.js > "$RUNNER_TEMP/ai-main.js"
+          git worktree add "$RUNNER_TEMP/main" origin/main
+      - name: Banco de 50 casos con el motor real
+        run: |
+          node scripts/eval-vitruvia-banco-50.mjs --vectors "$RUNNER_TEMP/vectors" --baseline-ai "$RUNNER_TEMP/ai-main.js" --out "$RUNNER_TEMP/banco-50.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rapidez antes y después en Chromium
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/main" && python3 -m http.server 8101 --bind 127.0.0.1 >/tmp/before.log 2>&1 &)
+          python3 -m http.server 8102 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          (cd "$RUNNER_TEMP/vectors" && python3 -c "import http.server as h
+          class C(h.SimpleHTTPRequestHandler):
+              def end_headers(self):
+                  self.send_header('Access-Control-Allow-Origin','*'); super().end_headers()
+          h.ThreadingHTTPServer(('127.0.0.1',8103),C).serve_forever()" >/tmp/vectors.log 2>&1 &)
+          sleep 2
+          BEFORE=http://127.0.0.1:8101 AFTER=http://127.0.0.1:8102 VECTORS=http://127.0.0.1:8103/ \
+            node scripts/benchmark-vitruvia-banco-50-local.mjs --out "$RUNNER_TEMP/rapidez.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Informe (sin vectores ni textos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitruvia-banco-50
+          path: |
+            ${{ runner.temp }}/banco-50.json
+            ${{ runner.temp }}/rapidez.json
+          if-no-files-found: warn
+          retention-days: 30
