@@ -1,0 +1,17 @@
+{
+ "schema": "vitruvia-control-semantico/1",
+ "description": "Control limpio para la fusión semántica (23 dic 2026): 10 búsquedas nuevas, en seis lenguas, cuyos capítulos esperados se comprobaron en el texto latino y la traducción de data/structured/recensio-es.json. No forman parte del banco de 50 ni se usan para elegir ningún parámetro: solo se informan.",
+ "pass": "igual que el banco de 50: algún resultado entre los 10 primeros es un pasaje de Vitruvio cuyo locus empieza por el prefijo esperado",
+ "semantic": [
+  {"q": "de qué tierra conviene hacer los ladrillos y cuánto tiempo deben secarse", "lang": "es", "gold": ["2.3."]},
+  {"q": "how lime should be burnt and slaked before it goes into the mortar", "lang": "en", "gold": ["2.5."]},
+  {"q": "la polvere vulcanica di Baia che fa presa anche sott'acqua", "lang": "it", "gold": ["2.6."]},
+  {"q": "la jeune fille de Corinthe et l'invention du chapiteau corinthien", "lang": "fr", "gold": ["4.1."]},
+  {"q": "wie das Klima die Körper und Stimmen der Völker prägt", "lang": "de", "gold": ["6.1."]},
+  {"q": "fontes de água quente e as suas propriedades para a saúde", "lang": "pt", "gold": ["8.3."]},
+  {"q": "Archimedes and the golden crown he tested in the bath", "lang": "en", "gold": ["9.praef."]},
+  {"q": "máquinas para izar grandes pesos en los templos y las obras públicas", "lang": "es", "gold": ["10.2."]},
+  {"q": "la pompa di bronzo di Ctesibio che solleva l'acqua", "lang": "it", "gold": ["10.7."]},
+  {"q": "how the architect of Rhodes defeated the great siege tower", "lang": "en", "gold": ["10.16."]}
+ ]
+}

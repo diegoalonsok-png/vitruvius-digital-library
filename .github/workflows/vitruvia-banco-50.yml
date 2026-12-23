@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'data/eval/vitruvia-banco-50.json'
+      - 'data/eval/vitruvia-control-semantico.json'
       - 'scripts/eval-vitruvia-banco-50.mjs'
       - 'scripts/benchmark-vitruvia-banco-50-local.mjs'
       - 'scripts/fixtures/**'
@@ -65,14 +66,14 @@ jobs:
           git worktree add "$RUNNER_TEMP/main" origin/main
       - name: Banco de 50 casos con el motor real
         run: |
-          EVAL_TRACE="$RUNNER_TEMP/fusion-trace.jsonl" node scripts/eval-vitruvia-banco-50.mjs --vectors "$RUNNER_TEMP/vectors" --baseline-ai "$RUNNER_TEMP/ai-main.js" --out "$RUNNER_TEMP/banco-50.json" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Barrido de la fusión (elegida con las preguntas anteriores; las nuevas son control)
+          EVAL_TRACE="$RUNNER_TEMP/fusion-trace.jsonl" node scripts/eval-vitruvia-banco-50.mjs --control data/eval/vitruvia-control-semantico.json --vectors "$RUNNER_TEMP/vectors" --baseline-ai "$RUNNER_TEMP/ai-main.js" --out "$RUNNER_TEMP/banco-50.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Barrido de la fusión (elegida con el banco; el control aparte no se usa para elegir)
         run: |
           set -euo pipefail
           node scripts/sweep-vitruvia-fusion.mjs "$RUNNER_TEMP/fusion-trace.jsonl" | tee "$RUNNER_TEMP/sweep.txt" | tee -a "$GITHUB_STEP_SUMMARY"
           best=$(sed -n 's/^JSON://p' "$RUNNER_TEMP/sweep.txt")
           echo "Comprobación con el motor real y la fusión elegida: $best" | tee -a "$GITHUB_STEP_SUMMARY"
-          EVAL_FUSION="$best" EVAL_SKIP_NAMES=1 node scripts/eval-vitruvia-banco-50.mjs --vectors "$RUNNER_TEMP/vectors" --baseline-ai "$RUNNER_TEMP/ai-main.js" --out "$RUNNER_TEMP/banco-50-fusion.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          EVAL_FUSION="$best" EVAL_SKIP_NAMES=1 node scripts/eval-vitruvia-banco-50.mjs --control data/eval/vitruvia-control-semantico.json --vectors "$RUNNER_TEMP/vectors" --baseline-ai "$RUNNER_TEMP/ai-main.js" --out "$RUNNER_TEMP/banco-50-fusion.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Rapidez antes y después en Chromium
         run: |
           set -euo pipefail

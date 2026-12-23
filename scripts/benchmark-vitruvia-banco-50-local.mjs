@@ -17,6 +17,10 @@ async function open(side){
  const context=await browser.newContext({viewport:{width:1366,height:820},locale:"es-AR"});
  if(side==="after"&&process.env.VECTORS)await context.addInitScript(v=>{window.VitruviaDenseBase=v},process.env.VECTORS);
  const page=await context.newPage();
+ page.__log=[];
+ page.on("console",m=>{if(/error|warn/i.test(m.type()))page.__log.push(m.type()+": "+m.text().slice(0,200))});
+ page.on("requestfailed",r=>page.__log.push("falló "+r.url().slice(0,120)+" · "+(r.failure()?.errorText||"")));
+ page.on("response",r=>{if(r.status()>=400)page.__log.push("HTTP "+r.status()+" "+r.url().slice(0,120))});
  await page.goto(SIDES[side]+"/vitruvia.html",{waitUntil:"domcontentloaded",timeout:60000});
  await page.locator("#query").waitFor({state:"visible",timeout:30000});
  await page.waitForTimeout(1500);
@@ -55,11 +59,21 @@ for(const q of queries){
 for(const side of ["before","after"])await aiMode(pages[side]);
 // Calentamiento: descarga del modelo E5 (una vez por lado; no se cuenta).
 for(const side of ["before","after"])await aiSearch(pages[side],"arquitectura y proporción");
+// Diagnóstico de la capa precalculada en el navegador (sin efecto en la medición).
+report.dense={};
+for(const side of ["before","after"])report.dense[side]=await pages[side].evaluate(async()=>{
+ const D=window.VitruviaSemanticDense;let ready=null,err="";
+ try{ready=D?await D.ready():null}catch(e){err=String(e&&e.message||e)}
+ return {loaded:!!D,base:D?.base||null,ready,err,stats:D?.stats?.()||null,ai:window.VitruviaAI?.version||null,secure:window.isSecureContext,saveData:navigator.connection?.saveData===true};
+});
+console.error("capa densa",JSON.stringify(report.dense));
 for(const c of bank.semantic){
  const row={q:c.q};
  for(const side of ["before","after"])row[side]=await aiSearch(pages[side],c.q);
  report.ai.push(row);console.error("ia",JSON.stringify(row));
 }
+report.log={before:pages.before.__log.slice(0,40),after:pages.after.__log.slice(0,40)};
+console.error("registro del navegador",JSON.stringify(report.log));
 await browser.close();
 const vals=(rows,side,k)=>rows.map(r=>r[side][k]).filter(Number.isFinite);
 const med=xs=>{const s=[...xs].sort((a,b)=>a-b);return s.length?s[Math.floor((s.length-1)/2)]:null};
@@ -69,7 +83,10 @@ const stat=(rows,side,k)=>({median:med(vals(rows,side,k)),mean:avg(vals(rows,sid
 report.summary={
  textFirst:{before:stat(report.text,"before","firstMs"),after:stat(report.text,"after","firstMs")},
  textComplete:{before:stat(report.text,"before","completeMs"),after:stat(report.text,"after","completeMs")},
- ai:{before:stat(report.ai,"before","ms"),after:stat(report.ai,"after","ms"),afterUsedIndex:report.ai.filter(r=>r.after.precomputed).length}
+ ai:{before:stat(report.ai,"before","ms"),after:stat(report.ai,"after","ms"),afterUsedIndex:report.ai.filter(r=>r.after.precomputed).length},
+ aiPaired:(()=>{const ok=report.ai.filter(r=>r.before.phase==="success"&&r.after.phase==="success");
+  return {n:ok.length,before:stat(ok,"before","ms"),after:stat(ok,"after","ms"),medianDiff:med(ok.map(r=>r.after.ms-r.before.ms)),
+   timeouts:{before:report.ai.filter(r=>r.before.phase==="timeout").length,after:report.ai.filter(r=>r.after.phase==="timeout").length}}})()
 };
 const S=report.summary,f=x=>x==null?"—":x+" ms";
 const L=["### Vitruvia · rapidez antes y después (Chromium, misma máquina)","",
@@ -77,6 +94,8 @@ const L=["### Vitruvia · rapidez antes y después (Chromium, misma máquina)","
  `| Modo Todo, 50 consultas: primer resultado (mediana / p90) | ${f(S.textFirst.before.median)} / ${f(S.textFirst.before.p90)} | ${f(S.textFirst.after.median)} / ${f(S.textFirst.after.p90)} |`,
  `| Modo Todo, 50 consultas: búsqueda completa (mediana / p90) | ${f(S.textComplete.before.median)} / ${f(S.textComplete.before.p90)} | ${f(S.textComplete.after.median)} / ${f(S.textComplete.after.p90)} |`,
  `| IA semántica E5, 25 búsquedas (mediana / p90) | ${f(S.ai.before.median)} / ${f(S.ai.before.p90)} | ${f(S.ai.after.median)} / ${f(S.ai.after.p90)} |`,
- "",`Búsquedas E5 que usaron el índice precalculado después: ${S.ai.afterUsedIndex}/25.`];
+ `| IA semántica E5, solo las que terminaron en ambos lados (${S.aiPaired.n}): mediana | ${f(S.aiPaired.before.median)} | ${f(S.aiPaired.after.median)} |`,
+ "",`Diferencia mediana por búsqueda E5 (después − antes, mismas consultas): ${f(S.aiPaired.medianDiff)}. Sin terminar en 90 s: antes ${S.aiPaired.timeouts.before}, después ${S.aiPaired.timeouts.after}.`,
+ `Búsquedas E5 que usaron el índice precalculado después: ${S.ai.afterUsedIndex}/25.`];
 console.log(L.join("\n"));
 const out=arg("--out");if(out){mkdirSync(out.replace(/\/[^/]+$/,""),{recursive:true});writeFileSync(out,JSON.stringify(report,null,1))}
