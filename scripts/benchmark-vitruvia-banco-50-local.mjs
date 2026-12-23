@@ -34,15 +34,24 @@ async function textSearch(page,q){
  return {firstMs:d.first?+d.first:null,completeMs:d.complete?+d.complete:null,wallMs:Date.now()-t};
 }
 async function aiSearch(page,q){
- await page.evaluate(()=>{const s=document.getElementById("ai-status");if(s){s.dataset.phase="";s.textContent=""}});
+ // El buscador vuelve el motor a BM25 al cambiar de estado; se fija E5 justo antes
+ // de cada búsqueda, sin disparar el evento change (que lanzaría otra búsqueda).
+ await page.evaluate(()=>{const s=document.getElementById("ai-status");if(s){s.dataset.phase="";s.textContent=""}
+  const m=document.getElementById("ai-method");if(m)m.value="neural";window.__aiSearchDone=null;
+  const A=window.VitruviaAI;if(A&&!A.__wrapped){const f=A.search;A.search=async function(...a){const t=performance.now();const v=await f.apply(this,a);
+   window.__aiSearchDone={method:a[1]?.method||"",mode:v?.mode||"",ms:Math.round(performance.now()-t),dense:v?.dense||null};return v};A.__wrapped=true}});
  await page.locator("#query").fill(q);const t=Date.now();await page.locator("#query").press("Enter");
  let phase="timeout";
  try{await page.waitForFunction(()=>{const s=document.getElementById("ai-status");return s&&/^(?:success|fallback)$/.test(s.dataset.phase||"")&&/IA semántica activa|BM25|no se pudo/i.test(s.textContent||"")},null,{timeout:+(process.env.AI_TIMEOUT_MS||90000),polling:100});
   phase=await page.evaluate(()=>document.getElementById("ai-status").dataset.phase)}catch{}
+ try{await page.waitForFunction(()=>window.__aiSearchDone&&window.__aiSearchDone.method==="neural",null,{timeout:+(process.env.AI_TIMEOUT_MS||90000),polling:100})}catch{}
+ const done=await page.evaluate(()=>window.__aiSearchDone);
  const status=await page.evaluate(()=>document.getElementById("ai-status")?.textContent||"");
  const e5=await page.evaluate(()=>document.querySelector("#result-state")?.dataset.e5||"");
  const dense=await page.evaluate(()=>window.VitruviaSemanticDense?.stats?.()||null);
- return {ms:Date.now()-t,phase,precomputed:/precalculado/.test(status),status:status.slice(0,220),e5,denseEditions:dense?.editions??null};
+ // ms: tiempo del propio VitruviaAI.search con E5 (lo que cambia esta mejora).
+ const ok=done&&done.method==="neural"&&done.mode==="neural";
+ return {ms:ok?done.ms:Date.now()-t,phase:ok?"success":phase==="success"?"other-engine":phase,wallMs:Date.now()-t,precomputed:!!done?.dense,engine:done?.method||"",mode:done?.mode||"",status:status.slice(0,160),e5,denseEditions:dense?.editions??null};
 }
 async function aiMode(page){
  await page.locator('[data-mode="ai"]').first().click();
