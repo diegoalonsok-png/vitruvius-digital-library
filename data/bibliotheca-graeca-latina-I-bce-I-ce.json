@@ -4460,6 +4460,14 @@
      "reader": "classics-text-reader.html?work=tacitus-agricola&lang=en&edition=a0fad061906761f1",
      "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng3",
      "sha256": "a0fad061906761f18a49301463a613b7d64ce1f4a22568b03cae604cb994550b"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-10dcf5a4a06cf53e.json",
+     "label": "Traducción humana: Alfred John Church, William Jackson Brodribb",
+     "reader": "classics-text-reader.html?work=tacitus-agricola&lang=en&edition=10dcf5a4a06cf53e",
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng4",
+     "sha256": "10dcf5a4a06cf53ed8f9473d22fb1ac12c9b6af44f26edf9875be9b193ac9e37"
     }
    ],
    "bibliography": {
@@ -4565,6 +4573,20 @@
      ],
      "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json",
      "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-agricola-en-7a8dd6ec73846254.json"
+    },
+    {
+     "language": "en",
+     "translators": [
+      "Alfred John Church",
+      "William Jackson Brodribb"
+     ],
+     "publicationYear": 1877,
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng4",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-10dcf5a4a06cf53e.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-agricola-en-0ef53f4c3270e868.json"
     }
    ]
   },
@@ -10707,7 +10729,8 @@
     "Annales"
    ],
    "corpusFiles": {
-    "la": "data/classics-corpus/tacitus-annales-la.json"
+    "la": "data/classics-corpus/tacitus-annales-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/tacitus-annales-en-24faf246d8318826.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -10795,6 +10818,14 @@
       "urn:cts:latinLit:phi1351.phi005.perseus-lat2"
      ],
      "sha256": "a312f40619b81288a07f80caaf6ceeb94fdd6e7b18a4958a6a4e4ec227448c02"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-annales-en-24faf246d8318826.json",
+     "label": "Traducción humana: Alfred John Church, William Jackson Brodribb",
+     "reader": "classics-text-reader.html?work=tacitus-annales&lang=en&edition=24faf246d8318826",
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi005.perseus-eng2",
+     "sha256": "24faf246d8318826fcc321bf32f7cf2f708e30bd46f8c1f7e9ee7ca282eb2edd"
     }
    ],
    "indexedEdition": {
@@ -10831,7 +10862,23 @@
     "characters": 660772,
     "bytes": 782642,
     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-annales-la-a312f40619b81288.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Alfred John Church",
+      "William Jackson Brodribb"
+     ],
+     "publicationYear": 1869,
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi005.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-annales-en-24faf246d8318826.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-annales-en-ad5045fc13145852.json"
+    }
+   ]
   },
   {
    "id": "tacitus-historiae",
@@ -32449,7 +32496,8 @@
    "publicStatus": "lectura-local-parcial",
    "localReader": null,
    "corpusFiles": {
-    "la": "data/classics-corpus/tacitus-dialogus-la.json"
+    "la": "data/classics-corpus/tacitus-dialogus-la.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/tacitus-dialogus-en-ae2f123b172d83a5.json"
    },
    "indexationAudit": {
     "previousPublicStatus": "repertoriado-busqueda-externa",
@@ -32510,6 +32558,14 @@
       "urn:cts:latinLit:phi1351.phi003.perseus-lat2"
      ],
      "sha256": "dc26cf708c2918327845e46846540c9f69a10794324b053263f0fcaf2c3b51fd"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-dialogus-en-ae2f123b172d83a5.json",
+     "label": "Traducción humana: Alfred John Church, William Jackson Brodribb",
+     "reader": "classics-text-reader.html?work=tacitus-dialogus&lang=en&edition=ae2f123b172d83a5",
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi003.perseus-eng2",
+     "sha256": "ae2f123b172d83a586bf00edc5e6f1cb9da591b7553c74be19b14a2fb2b543d3"
     }
    ],
    "indexedEdition": {
@@ -32545,7 +32601,23 @@
     "characters": 64921,
     "bytes": 103199,
     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-dialogus-la-dc26cf708c291832.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Alfred John Church",
+      "William Jackson Brodribb"
+     ],
+     "publicationYear": 1877,
+     "sourceUrn": "urn:cts:latinLit:phi1351.phi003.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-dialogus-en-ae2f123b172d83a5.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/tacitus-dialogus-en-1b8ad80b3f3f3135.json"
+    }
+   ]
   },
   {
    "id": "apuleius-apologia",
@@ -50329,7 +50401,8 @@
    "relatedWorkIds": [],
    "catalogueProvenance": "Título y autor de los catálogos CTS del sitio; edición contrastada con su cabecera TEI. No se retrotraduce el título.",
    "corpusFiles": {
-    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-la-21cceb55c869a940.json"
+    "la": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-la-21cceb55c869a940.json",
+    "en": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-en-e22a47d0a73b7150.json"
    },
    "localVersions": [
     {
@@ -50341,6 +50414,14 @@
       "urn:cts:latinLit:phi0474.phi059.perseus-lat2"
      ],
      "sha256": "21cceb55c869a940f459ad47f048583ca77197fb4d80f4b33ae7ba1ef0864a09"
+    },
+    {
+     "language": "en",
+     "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-en-e22a47d0a73b7150.json",
+     "label": "Traducción humana: Evelyn Shuckburgh, Evelyn S. Shuckburgh",
+     "reader": "classics-text-reader.html?work=cts-phi0474-phi059&lang=en&edition=e22a47d0a73b7150",
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi059.perseus-eng2",
+     "sha256": "e22a47d0a73b7150ab11c7b553d155d43bfdb4d749e7198370fdb188e22e70a4"
     }
    ],
    "publicStatus": "lectura-local-parcial",
@@ -50377,7 +50458,23 @@
     "characters": 64608,
     "bytes": 89341,
     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-la-21cceb55c869a940.json"
-   }
+   },
+   "humanTranslations": [
+    {
+     "language": "en",
+     "translators": [
+      "Evelyn Shuckburgh",
+      "Evelyn S. Shuckburgh"
+     ],
+     "publicationYear": 1908,
+     "sourceUrn": "urn:cts:latinLit:phi0474.phi059.perseus-eng2",
+     "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+     ],
+     "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-en-e22a47d0a73b7150.json",
+     "indexUrl": "https://libros.vitruvius-digital-library.org/corpus/indice/traducciones/cts-phi0474-phi059-en-eff5c9542f0df6e8.json"
+    }
+   ]
   },
   {
    "id": "cts-phi0474-phi057",

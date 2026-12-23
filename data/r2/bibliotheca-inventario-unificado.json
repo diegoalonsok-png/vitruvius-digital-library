@@ -1,6 +1,6 @@
 {
   "schema": "vdl-federated-bibliotheca-inventory-v1",
-  "generated": "2026-12-22T20:04:17.392647+00:00",
+  "generated": "2026-12-23T02:59:22.859794+00:00",
   "method": "Master works and additional R2 works counted separately; edition relations can be many-to-many. Remote text URLs are declared, not live-verified. Unresolved editions are never merged automatically.",
   "counts": {
     "cataloguedWorks": 916,
@@ -2800,6 +2800,10 @@
       "declaredRemoteIndexedText": [
         {
           "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-10dcf5a4a06cf53e.json"
+        },
+        {
+          "language": "en",
           "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json"
         },
         {
@@ -3555,6 +3559,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-annales-en-24faf246d8318826.json"
+        },
         {
           "language": "la",
           "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-annales-la-a312f40619b81288.json"
@@ -6352,6 +6360,10 @@
         }
       ],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-dialogus-en-ae2f123b172d83a5.json"
+        },
         {
           "language": "la",
           "url": "https://libros.vitruvius-digital-library.org/corpus/tacitus-dialogus-la-dc26cf708c291832.json"
@@ -9858,6 +9870,10 @@
       "catalogue": "github",
       "locallyIndexedText": [],
       "declaredRemoteIndexedText": [
+        {
+          "language": "en",
+          "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-en-e22a47d0a73b7150.json"
+        },
         {
           "language": "la",
           "url": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-la-21cceb55c869a940.json"

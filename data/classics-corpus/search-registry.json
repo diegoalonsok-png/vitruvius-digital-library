@@ -1,8 +1,8 @@
 {
  "schema": "vitruvia-classics-search-registry-v1",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "description": "Registro verificable de transcripciones HTML y textos JSON existentes que admiten búsqueda literal de contenido. No incluye automáticamente PDF escaneados, facsímiles ni fichas sin texto. Los índices auxiliares por locus y el aparato crítico se declaran por separado; no se suman a versiones textuales originales ni implican colación autóptica.",
- "count": 1560,
+ "count": 1564,
  "works": 1015,
  "entries": [
   {
@@ -2924,6 +2924,19 @@
    "sourceUrn": "urn:cts:latinLit:phi0474.phi058.perseus-lat2",
    "sha256": "1629b2b729cde2a4e56c0e92cee8b98d5292d5b667a5137da11b3e20148489a9",
    "passages": 234
+  },
+  {
+   "workId": "cts-phi0474-phi059",
+   "author": "Cicerón",
+   "title": "Letters to Brutus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/cts-phi0474-phi059-en-e22a47d0a73b7150.json",
+   "reader": "classics-text-reader.html?work=cts-phi0474-phi059&lang=en&edition=e22a47d0a73b7150",
+   "sourceDescription": "Traducción humana acreditada: Evelyn Shuckburgh, Evelyn S. Shuckburgh; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi0474.phi059.perseus-eng2",
+   "sha256": "e22a47d0a73b7150ab11c7b553d155d43bfdb4d749e7198370fdb188e22e70a4",
+   "passages": 104
   },
   {
    "workId": "cts-phi0474-phi059",
@@ -18369,6 +18382,19 @@
    "title": "Agricola",
    "language": "en",
    "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-10dcf5a4a06cf53e.json",
+   "reader": "classics-text-reader.html?work=tacitus-agricola&lang=en&edition=10dcf5a4a06cf53e",
+   "sourceDescription": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi001.perseus-eng4",
+   "sha256": "10dcf5a4a06cf53ed8f9473d22fb1ac12c9b6af44f26edf9875be9b193ac9e37",
+   "passages": 99
+  },
+  {
+   "workId": "tacitus-agricola",
+   "author": "Tácito",
+   "title": "Agricola",
+   "language": "en",
+   "format": "json-passages",
    "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-agricola-en-a0fad061906761f1.json",
    "reader": "classics-text-reader.html?work=tacitus-agricola&lang=en&edition=a0fad061906761f1",
    "sourceDescription": "Traducción humana acreditada: Arthur Murphy; TEI Perseus, licencia y SHA256 verificados",
@@ -18403,6 +18429,19 @@
    "workId": "tacitus-annales",
    "author": "Tácito",
    "title": "Annales",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-annales-en-24faf246d8318826.json",
+   "reader": "classics-text-reader.html?work=tacitus-annales&lang=en&edition=24faf246d8318826",
+   "sourceDescription": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi005.perseus-eng2",
+   "sha256": "24faf246d8318826fcc321bf32f7cf2f708e30bd46f8c1f7e9ee7ca282eb2edd",
+   "passages": 969
+  },
+  {
+   "workId": "tacitus-annales",
+   "author": "Tácito",
+   "title": "Annales",
    "language": "la",
    "format": "json-passages",
    "path": "data/classics-corpus/tacitus-annales-la.json",
@@ -18421,6 +18460,19 @@
    "sourceUrn": "urn:cts:latinLit:phi1351.phi005.perseus-lat2",
    "sha256": "a312f40619b81288a07f80caaf6ceeb94fdd6e7b18a4958a6a4e4ec227448c02",
    "passages": 752
+  },
+  {
+   "workId": "tacitus-dialogus",
+   "author": "Tácito (atribución tradicional)",
+   "title": "Dialogus de oratoribus",
+   "language": "en",
+   "format": "json-passages",
+   "path": "https://libros.vitruvius-digital-library.org/corpus/tacitus-dialogus-en-ae2f123b172d83a5.json",
+   "reader": "classics-text-reader.html?work=tacitus-dialogus&lang=en&edition=ae2f123b172d83a5",
+   "sourceDescription": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+   "sourceUrn": "urn:cts:latinLit:phi1351.phi003.perseus-eng2",
+   "sha256": "ae2f123b172d83a586bf00edc5e6f1cb9da591b7553c74be19b14a2fb2b543d3",
+   "passages": 58
   },
   {
    "workId": "tacitus-dialogus",
