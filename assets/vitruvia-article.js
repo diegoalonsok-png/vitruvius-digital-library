@@ -229,6 +229,10 @@ function relevance(row,q){
  if(!matches)return 0;
  return matches===b.length?105:Math.round(matches/b.length*60);
 }
+function disambiguationPage(row){
+ const text=String(row?.title||"")+" "+String(row?.excerpt||"").slice(0,400);
+ return /\b(?:may (?:also )?refer to|puede referirse a|puede hacer referencia a|peut (?:désigner|faire référence)|può riferirsi|kann sich beziehen)\b|desambiguaci[oó]n|disambiguation|homonymie|\(given name\)|\(nombre\)/i.test(text);
+}
 function choose(rows,query){
  const resolved=rows.find(x=>x.type==="wikipedia"&&x.entityCanonical);
  if(resolved)return {type:"topic",title:resolved.entityCanonical,excerpt:resolved.excerpt};
@@ -248,7 +252,8 @@ function choose(rows,query){
  });
  if(exactWork)return exactWork;
  const lang=document.documentElement.lang||"es";
- const wiki=rows.filter(x=>x.type==="wikipedia").sort((a,b)=>
+ // Una página de homónimos («Miguel Ángel may refer to…») no es una síntesis del tema.
+ const wiki=rows.filter(x=>x.type==="wikipedia"&&!disambiguationPage(x)).sort((a,b)=>
   relevance(b,query)-relevance(a,query)||Number(b.wikiLang===lang)-Number(a.wikiLang===lang))[0];
  if(wiki&&relevance(wiki,query)>=100)return {type:"topic",title:query,excerpt:wiki.excerpt};
  const local=rows.filter(x=>["book","section","manuscript"].includes(x.type)).sort((a,b)=>relevance(b,query)-relevance(a,query))[0];

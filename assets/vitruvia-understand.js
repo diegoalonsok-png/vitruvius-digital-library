@@ -271,6 +271,9 @@ async function resolve(text,lang){
  // Otras acepciones del mismo nombre (homónimos), para ofrecerlas aparte sin mezclarlas.
  let senses=[];try{const p2=new URLSearchParams({action:"wbsearchentities",search:parsed.subject,language:lang,uselang:lang,type:"item",limit:"8",format:"json",origin:"*"});
   const w=await j("https://www.wikidata.org/w/api.php?"+p2,3500);senses=(w?.search||[]).filter(x=>(window.VitruviaEntityResolver?.academicCandidate?.(text,x)??true)&&x.id!==f?.qid&&x.description&&!/desambiguaci|disambiguation|homonymie|Wikimedia|categor/i.test(x.description)&&fold(x.label).includes(fold(parsed.subject).split(" ")[0])).slice(0,4).map(x=>({id:x.id,label:x.label,description:x.description}))}catch{}
+ // Las otras acepciones, de mayor a menor importancia (sitelinks de Wikidata), sin quitar ninguna.
+ try{if(senses.length>1&&window.VitruviaEntityOrder){const ranked=await Promise.race([window.VitruviaEntityOrder.rankCandidates(parsed.subject,senses),new Promise(r=>setTimeout(()=>r(null),1500))]);
+  if(ranked?.length===senses.length)senses=ranked.map(({id,label,description})=>({id,label,description}))}}catch{}
  let answer=null;
  if(f&&parsed.prop){
   const map={P1346:f.winner,P84:f.architect,P50:f.author,P36:f.capital,P17:f.country?[f.country]:[],P19:f.birthPlace?[f.birthPlace]:[],P569:f.birth?[{label:f.birth.iso}]:[],P570:f.death?[{label:f.death.iso}]:[]};
