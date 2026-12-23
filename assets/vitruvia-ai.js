@@ -618,10 +618,10 @@ function sourceExcerpt(doc,query,max=420){
  const from=Math.max(0,Math.min(source.length-max,where-100));
  return (from?"…":"")+source.slice(from,from+max)+(from+max<source.length?"…":"");
 }
-function renderRow(doc,query,score,semantic=false){
+function renderRow(doc,query,score,semantic=false,denseOnly=false){
  const exact=passagePhrase(doc,query);
  const literal=exact&&(literalPhrase(doc.original,query)||literalPhrase(doc.translation,query));
- const kind=semantic?(exact?"E5 + coincidencia normalizada · cotejo pendiente":"Reordenación E5 + BM25 · comprobar pertinencia"):(exact?"BM25 · coincidencia de frase normalizada":"BM25 · términos relacionados o coincidencia parcial");
+ const kind=denseOnly&&!exact?"E5 · afinidad de sentido sin coincidencia de palabras · comprobar pertinencia":semantic?(exact?"E5 + coincidencia normalizada · cotejo pendiente":"Reordenación E5 + BM25 · comprobar pertinencia"):(exact?"BM25 · coincidencia de frase normalizada":"BM25 · términos relacionados o coincidencia parcial");
  return {type:"passage",title:doc.workTitle+" · "+doc.locus,
   author:doc.author+" · "+doc.edition+" · "+doc.language,
   excerpt:sourceExcerpt(doc,query),language:doc.language,original:doc.original,originalLanguage:doc.originalLanguage,latin:doc.originalLanguage==="la"?doc.original:"",greek:doc.originalLanguage==="grc"?doc.original:"",translation:doc.translation,
@@ -663,6 +663,104 @@ async function vectors(pipe,texts){
  }
  return out;
 }
+// ---- Capa semántica precalculada (aditiva) ---------------------------------
+// Documentos de una edición con la MISMA forma que prepareCorpus(): sólo para
+// pasajes que el índice precalculado propone y que el corpus cargado no contiene.
+function editionDocuments(source,data,wanted){
+ const docs=[];
+ for(const passage of data.passages||[]){
+  if(!passage||typeof passage.locus!=="string"||!passage.locus.trim())continue;
+  const original=asString(passage.latin||passage.original||passage.greek||passage.text||"");
+  const translation=asString(passage.translation||"");
+  const chunks=sliceIntoChunks(original+" "+translation);
+  for(let chunk=0;chunk<chunks.length;chunk++){
+   const id=source.url+":"+passage.locus+":"+chunk;
+   if(wanted&&!wanted.has(id))continue;
+   const excerptText=chunks[chunk],tokens=terms(excerptText);
+   if(tokens.length<4)continue;
+   const tf=new Map();for(const term of tokens)tf.set(term,(tf.get(term)||0)+1);
+   docs.push({
+    id,workId:source.workId||"work",locus:passage.locus,
+    workTitle:source.workTitle||data.title||"Texto antiguo",
+    author:source.author||data.author||"Autor documentado",
+    edition:source.edition||data.version||"",language:source.language||data.language||"",
+    source:source.source||"Bibliotheca",sourceUrn:source.sourceUrn||data.sourceUrn||"",sha256:source.sha256||"",sourcePath:source.url,url:urlFor(source,passage.locus,passage),
+    original,originalLanguage:passage.latin?"la":passage.greek?"grc":source.language||data.language||"",translation,excerptText,chunk,tf,length:tokens.length,lexical:0
+   });
+  }
+ }
+ return docs;
+}
+const DENSE_K=24;
+// Fusión de rangos recíprocos (RRF): k de suavizado y peso de la lista semántica.
+// En el modo «IA semántica» el visitante pidió sentido además de palabras.
+// 23 dic 2026, ver scripts/sweep-vitruvia-fusion.mjs: primero peso 2, elegido con
+// las 18 preguntas anteriores del banco (18/18; las 7 nuevas, 5/7); luego peso 3,
+// elegido con las 25 del banco (25/25) y comprobado con un control aparte de 10
+// búsquedas nunca usado para elegir (10/10; con el peso 1, 6/10). Al repetir, un
+// caso límite (baños públicos) caía al puesto 11-18 según la corrida; el barrido
+// con desempate por margen (rango recíproco medio 0,902 frente a 0,883) eligió
+// k 10 y peso 2,5. Un solo valor global: nunca se ajusta por pregunta.
+// semanticSlots: en los 10 primeros se reservan lugares para los pasajes más
+// afines por sentido (rango semántico 1..n) que la fusión haya dejado afuera;
+// nunca se quita evidencia léxica de la lista, sólo se desplaza un puesto.
+const FUSION=Object.freeze({k:10,semanticWeight:2.5,semanticSlots:0});
+const FUSION_TOP=10;
+function reserveSemantic(sorted,semRanks,slots,top=FUSION_TOP){
+ if(!(slots>0)||sorted.length<=top)return sorted;
+ const head=new Set(sorted.slice(0,top).map(x=>x.doc.id));
+ const promote=sorted.filter(x=>!head.has(x.doc.id)&&(semRanks.get(x.doc.id)||Infinity)<=slots)
+  .sort((a,b)=>semRanks.get(a.doc.id)-semRanks.get(b.doc.id));
+ if(!promote.length)return sorted;
+ const ids=new Set(promote.map(x=>x.doc.id)),rest=sorted.filter(x=>!ids.has(x.doc.id));
+ const at=top-promote.length;
+ return [...rest.slice(0,at),...promote,...rest.slice(at)];
+}
+// Devuelve null cuando el índice no está disponible: el llamador sigue con el
+// cálculo en vivo. Nunca sustituye la evidencia léxica: suma candidatos y
+// reutiliza vectores cuya huella coincide con el texto actual de la edición.
+async function denseLayer(q,model,data,selection,candidates,ranked){
+ const D=window.VitruviaSemanticDense;
+ if(!D||prefersReducedData())return null;
+ if(!(await D.ready()))return null;
+ const paths=selection.explicit?selection.sources.map(s=>s.url):null;
+ if(!(await D.prepare(paths)))return null;
+ const [queryVec]=await vectors(model,["query: "+q]);
+ const byId=new Map(ranked.map(e=>[e.doc.id,e]));
+ const pool=candidates.slice(),inPool=new Set(pool.map(e=>e.doc.id)),denseOnly=new Set(),external=new Map();
+ for(const hit of D.search(queryVec,{paths,k:DENSE_K})){
+  if(inPool.has(hit.id))continue;
+  const entry=byId.get(hit.id);
+  if(entry){pool.push(entry);inPool.add(hit.id);if(entry.score<=0)denseOnly.add(hit.id);continue}
+  if(!external.has(hit.path))external.set(hit.path,new Set());
+  external.get(hit.path).add(hit.id);
+ }
+ if(external.size){
+  const registry=await registryPromise;
+  const sourceByPath=new Map((registry?.sources||[]).map(s=>[s.url,s]));
+  const settled=await Promise.allSettled([...external].map(async([path,ids])=>{
+   const source=sourceByPath.get(path);if(!source)return [];
+   const json=await requestJSON(/^https:\/\//.test(path)?path:"./"+path);
+   if(!sourceIdentityOK(source,json))return [];
+   return editionDocuments(source,json,ids);
+  }));
+  for(const r of settled)if(r.status==="fulfilled")for(const doc of r.value){
+   if(inPool.has(doc.id))continue;
+   pool.push({doc,score:0});inPool.add(doc.id);denseOnly.add(doc.id);
+  }
+ }
+ const sims=new Array(pool.length),missing=[];
+ pool.forEach((entry,i)=>{const s=D.similarity(queryVec,entry.doc);if(s===null)missing.push(i);else sims[i]=s});
+ if(missing.length){
+  const vecs=await vectors(model,missing.map(i=>"passage: "+pool[i].doc.workTitle+". "+pool[i].doc.excerptText.slice(0,1100)));
+  missing.forEach((idx,j)=>{sims[idx]=dot(queryVec,vecs[j])});
+ }
+ // Los candidatos añadidos pasan a la fusión RRF junto a los de BM25.
+ const added=pool.length-candidates.length;
+ for(let i=candidates.length;i<pool.length;i++)candidates.push(pool[i]);
+ const semantic=pool.map((entry,i)=>({...entry,similarity:sims[i]})).sort((a,b)=>b.similarity-a.similarity);
+ return {semantic,precomputed:pool.length-missing.length,live:missing.length,added,denseOnly};
+}
 async function search(query,{method="neural",targetedOnly=false,learning=true}={}){
  const q=asString(query);if(!q)return {rows:[],mode:"empty"};
  const {data,selection}=await corpus(q,{targetedOnly});
@@ -685,20 +783,36 @@ async function search(query,{method="neural",targetedOnly=false,learning=true}={
  try{
   const model=await getModel();
   notify("Modelo cargado. Comparando significado; los textos clásicos conservan búsquedas literales comprobables…");
+  // Capa precalculada (assets/vitruvia-semantic-dense.js): con el índice de R2
+  // sólo se calcula la consulta y se suman pasajes afines por sentido. Sin él,
+  // o si falla, se sigue exactamente el cálculo en vivo de siempre.
+  const dense=await denseLayer(q,model,data,selection,candidates,ranked).catch(()=>null);
+  let semantic;
+  if(dense)semantic=dense.semantic;
+  else{
   const inputs=["query: "+q,...candidates.map(entry=>"passage: "+entry.doc.workTitle+". "+entry.doc.excerptText.slice(0,1100))];
   const embeddings=await vectors(model,inputs),queryVec=embeddings.shift();
-  const semantic=candidates.map((entry,i)=>({...entry,similarity:dot(queryVec,embeddings[i])}))
+  semantic=candidates.map((entry,i)=>({...entry,similarity:dot(queryVec,embeddings[i])}))
    .sort((a,b)=>b.similarity-a.similarity);
+  }
   const lexRanks=new Map(ranked.map((entry,i)=>[entry.doc.id,i+1]));
   const semRanks=new Map(semantic.map((entry,i)=>[entry.doc.id,i+1]));
-  const combined=candidates.map(entry=>{
+  const simById=new Map(semantic.map(e=>[e.doc.id,e.similarity]));
+  const trace=typeof window.VitruviaFusionTrace==="function"?[]:null;
+  const fusedAll=candidates.map(entry=>{
    const l=lexRanks.get(entry.doc.id)||ranked.length+1,s=semRanks.get(entry.doc.id)||candidates.length+1;
+   const locusHit=!!(selection.locus&&entry.doc.workId==="vitruvius"&&entry.doc.locus.toLowerCase()===selection.locus);
    // Reciprocal Rank Fusion + phrase evidence. Semantic similarity is not textual proof.
-   const fused=1/(60+l)+1/(60+s)+(entry.score>=75?.011:0)+(selection.locus&&entry.doc.workId==="vitruvius"&&entry.doc.locus.toLowerCase()===selection.locus?1:0);
+   const fused=1/(FUSION.k+l)+FUSION.semanticWeight/(FUSION.k+s)+(entry.score>=75?.011:0)+(locusHit?1:0);
+   if(trace)trace.push({id:entry.doc.id,workId:entry.doc.workId,locus:entry.doc.locus,l,s,lexical:entry.score,similarity:simById.get(entry.doc.id)??null,locusHit,denseOnly:!!dense?.denseOnly.has(entry.doc.id)});
    return {...entry,score:adjust({...entry,score:fused*16000})};
-  }).sort((a,b)=>b.score-a.score).slice(0,35);
-  notify("IA semántica activa · "+data.documents.length+" fragmentos disponibles; "+candidates.length+" cotejados con embeddings."+(coverageNotice?" "+coverageNotice:""),data.unavailable.length?"fallback":"success");
-  return {rows:combined.map(x=>renderRow(x.doc,q,x.score,true)),mode:"neural",method:"e5",stats:{chunks:data.documents.length,candidates:candidates.length,...coverage,works:data.works,declaredSources:data.declaredSources,loadedSources:data.works.length,unavailable:data.unavailable},warning:coverageNotice||undefined};
+  }).sort((a,b)=>b.score-a.score);
+  const combined=reserveSemantic(fusedAll,semRanks,FUSION.semanticSlots).slice(0,35);
+  // Sólo para la evaluación (opt-in): rasgos de la fusión, sin efecto en el orden.
+  if(trace)try{window.VitruviaFusionTrace({q,lexicalTotal:ranked.length,candidates:candidates.length,rows:trace})}catch{}
+  const denseNotice=dense?" Índice semántico precalculado: "+dense.precomputed+" vectores leídos, "+dense.live+" calculados en vivo"+(dense.added?", "+dense.added+" pasajes añadidos por afinidad de sentido":"")+".":"";
+  notify("IA semántica activa · "+data.documents.length+" fragmentos disponibles; "+candidates.length+" cotejados con embeddings."+denseNotice+(coverageNotice?" "+coverageNotice:""),data.unavailable.length?"fallback":"success");
+  return {rows:combined.map(x=>renderRow(x.doc,q,x.score,true,!!dense?.denseOnly.has(x.doc.id))),mode:"neural",method:"e5",dense:dense?{precomputed:dense.precomputed,live:dense.live,added:dense.added}:null,stats:{chunks:data.documents.length,candidates:candidates.length,...coverage,works:data.works,declaredSources:data.declaredSources,loadedSources:data.works.length,unavailable:data.unavailable},warning:coverageNotice||undefined};
  }catch(e){
   notify("No se pudo cargar el modelo ("+String(e.message||"error").slice(0,90)+"). Se muestran coincidencias BM25, sin afirmar IA semántica.","fallback");
   return {rows:fallback,mode:"bm25-fallback",stats:{chunks:data.documents.length,candidates:candidates.length,...coverage,works:data.works},warning:String(e.message||e)};
@@ -731,5 +845,5 @@ async function rank(query,docs,{limit=30,candidates=40}={}){
   notify("IA semántica activa en el visor.","success");return {mode:"neural",rows};
  }catch(e){return {mode:"bm25-fallback",rows:pool.slice(0,limit),warning:String(e.message||e)}}
 }
-window.VitruviaAI={search,rank,model:MODEL,version:"1.10.0-query-aware-evidence",sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
+window.VitruviaAI={search,rank,model:MODEL,version:"1.11.0-precomputed-dense-layer",fusion:FUSION,reserveSemantic,editionDocuments,denseLayer,sourceSelection,academicTerms,narrowBroad,feedback,feedbackState,clearMemory,learnedScore,sourceIdentityOK,selectPassages,normalizedPhrase,passagePhrase,literalPhrase};
 })();
