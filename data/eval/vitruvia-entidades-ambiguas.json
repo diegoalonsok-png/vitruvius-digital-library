@@ -1,0 +1,223 @@
+{
+ "schema": 1,
+ "description": "Banco de nombres ambiguos con la entidad que un buscador de humanidades debe poner primero (Wikidata). Sirve para medir y reajustar el orden por importancia de assets/vitruvia-entity-order.js. Uno de cada cuatro casos queda reservado (holdout) y no se usa para ajustar pesos. No es el banco de 50 preguntas ambiguas de AGENTS.md §6.",
+ "criterion": "La entidad esperada es la acepción histórica, artística o intelectual más notable del nombre; un comercio, un nombre de pila o un homónimo menor no deben ir primero.",
+ "cases": [
+  {
+   "q": "Miguel Ángel",
+   "lang": "es",
+   "gold": "Q5592",
+   "split": "train"
+  },
+  {
+   "q": "Michelangelo",
+   "lang": "en",
+   "gold": "Q5592",
+   "split": "train"
+  },
+  {
+   "q": "Alejandro Magno",
+   "lang": "es",
+   "gold": "Q8409",
+   "split": "train"
+  },
+  {
+   "q": "Platón",
+   "lang": "es",
+   "gold": "Q859",
+   "split": "holdout"
+  },
+  {
+   "q": "Homero",
+   "lang": "es",
+   "gold": "Q6691",
+   "split": "train"
+  },
+  {
+   "q": "Vitruvio",
+   "lang": "es",
+   "gold": "Q47163",
+   "split": "train"
+  },
+  {
+   "q": "Cicerón",
+   "lang": "es",
+   "gold": "Q1541",
+   "split": "train"
+  },
+  {
+   "q": "Julio César",
+   "lang": "es",
+   "gold": "Q1048",
+   "split": "holdout"
+  },
+  {
+   "q": "Augusto",
+   "lang": "es",
+   "gold": "Q1405",
+   "split": "train"
+  },
+  {
+   "q": "Galileo",
+   "lang": "es",
+   "gold": "Q307",
+   "split": "train"
+  },
+  {
+   "q": "Newton",
+   "lang": "es",
+   "gold": "Q935",
+   "split": "train"
+  },
+  {
+   "q": "Dante",
+   "lang": "es",
+   "gold": "Q1067",
+   "split": "holdout"
+  },
+  {
+   "q": "Cervantes",
+   "lang": "es",
+   "gold": "Q5682",
+   "split": "train"
+  },
+  {
+   "q": "Mozart",
+   "lang": "es",
+   "gold": "Q254",
+   "split": "train"
+  },
+  {
+   "q": "Picasso",
+   "lang": "es",
+   "gold": "Q5593",
+   "split": "train"
+  },
+  {
+   "q": "Goya",
+   "lang": "es",
+   "gold": "Q5432",
+   "split": "holdout"
+  },
+  {
+   "q": "Velázquez",
+   "lang": "es",
+   "gold": "Q297",
+   "split": "train"
+  },
+  {
+   "q": "Arquímedes",
+   "lang": "es",
+   "gold": "Q8739",
+   "split": "train"
+  },
+  {
+   "q": "Euclides",
+   "lang": "es",
+   "gold": "Q8747",
+   "split": "train"
+  },
+  {
+   "q": "Pitágoras",
+   "lang": "es",
+   "gold": "Q10261",
+   "split": "holdout"
+  },
+  {
+   "q": "Sócrates",
+   "lang": "es",
+   "gold": "Q913",
+   "split": "train"
+  },
+  {
+   "q": "Napoleón",
+   "lang": "es",
+   "gold": "Q517",
+   "split": "train"
+  },
+  {
+   "q": "Cleopatra",
+   "lang": "es",
+   "gold": "Q635",
+   "split": "train"
+  },
+  {
+   "q": "Nefertiti",
+   "lang": "es",
+   "gold": "Q40930",
+   "split": "holdout"
+  },
+  {
+   "q": "Tutankamón",
+   "lang": "es",
+   "gold": "Q12154",
+   "split": "train"
+  },
+  {
+   "q": "Ramsés II",
+   "lang": "es",
+   "gold": "Q1523",
+   "split": "train"
+  },
+  {
+   "q": "Akenatón",
+   "lang": "es",
+   "gold": "Q81794",
+   "split": "train"
+  },
+  {
+   "q": "Le Corbusier",
+   "lang": "es",
+   "gold": "Q4724",
+   "split": "holdout"
+  },
+  {
+   "q": "Gaudí",
+   "lang": "es",
+   "gold": "Q25328",
+   "split": "train"
+  },
+  {
+   "q": "Borges",
+   "lang": "es",
+   "gold": "Q909",
+   "split": "train"
+  },
+  {
+   "q": "Shakespeare",
+   "lang": "es",
+   "gold": "Q692",
+   "split": "train"
+  },
+  {
+   "q": "Beethoven",
+   "lang": "es",
+   "gold": "Q255",
+   "split": "holdout"
+  },
+  {
+   "q": "Bach",
+   "lang": "es",
+   "gold": "Q1339",
+   "split": "train"
+  },
+  {
+   "q": "Aristóteles",
+   "lang": "es",
+   "gold": "Q868",
+   "split": "train"
+  },
+  {
+   "q": "Dalí",
+   "lang": "es",
+   "gold": "Q5577",
+   "split": "train"
+  },
+  {
+   "q": "Leonardo da Vinci",
+   "lang": "es",
+   "gold": "Q762",
+   "split": "holdout"
+  }
+ ]
+}

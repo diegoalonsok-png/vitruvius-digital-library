@@ -1516,6 +1516,9 @@ function display(rows,query,phase){
    for(let i=deduped.length-1;i>=0;i--){const r=deduped[i];if(!["wikipedia","wikidata"].includes(r.type))continue;
     const t=norm(r.title||""),ex=norm(r.excerpt||"");if(t===lab||t.startsWith(lab+" ")||t.includes(lab)&&ex.includes(norm(ce.description||"").split(" ")[0]||"\u0000"))continue;
     if(!t.includes(lab)||/desambiguaci|disambiguation/.test(t+" "+ex))deduped.splice(i,1)}}}catch{}
+ // Orden por entidad (assets/vitruvia-entity-order.js): lo que nombra a la entidad
+ // identificada va primero y los homónimos al final, sin quitar ningún resultado.
+ try{const ordered=window.VitruviaEntityOrder?.order(deduped,query);if(ordered&&ordered.length===deduped.length)deduped.splice(0,deduped.length,...ordered)}catch{}
  const liveList=$("result-list"),desired=[];const list={append:(...children)=>desired.push(...children)};
  const cards=S.cardCache||(S.cardCache=new Map());
  const cardFor=d=>{const key=S.lang+JSON.stringify(d);if(cards.has(key))return cards.get(key);const card=renderCard(d);markTerms(card,query);cards.set(key,card);if(cards.size>200)cards.delete(cards.keys().next().value);return card};
