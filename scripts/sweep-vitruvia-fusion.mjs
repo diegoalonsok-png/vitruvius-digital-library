@@ -41,12 +41,12 @@ const n=(xs,c)=>xs.filter(t=>hit(t,c)).length;
 const score=c=>({c,bank:n(bank,c),old:n(old,c),nw:n(nw,c),ctl:n(control,c),mrr:mrr(bank,c),
  dist:Math.abs(Math.log(c.semanticWeight))+Math.abs(Math.log(60/c.k))+c.semanticSlots*.5});
 const res=grid.map(score).sort((a,b)=>b.bank-a.bank||(b.mrr-a.mrr>.005?1:a.mrr-b.mrr>.005?-1:0)||a.dist-b.dist);
-const cur=score({k:60,semanticWeight:3,semanticSlots:0}),best=res[0];
+const cur=score({k:10,semanticWeight:2.5,semanticSlots:0}),best=res[0];
 console.log("### Barrido de la fusión RRF (modo IA semántica, top "+TOP+")\n");
 console.log("Elegida con las "+bank.length+" búsquedas semánticas del banco; el control aparte ("+control.length+" búsquedas nuevas, verificadas en el texto latino) no se usa para elegir.\n");
 console.log("| k | peso semántico | lugares reservados | banco (anteriores · nuevas) | rango recíproco medio | control |\n| --- | --- | --- | --- | --- | --- |");
 for(const r of res.slice(0,12))console.log(`| ${r.c.k} | ${r.c.semanticWeight} | ${r.c.semanticSlots} | ${r.bank}/${bank.length} (${r.old} · ${r.nw}) | ${r.mrr.toFixed(3)} | ${r.ctl}/${control.length} |`);
-console.log(`\nVigente (k 60, peso 3, sin reserva): banco ${cur.bank}/${bank.length} · control ${cur.ctl}/${control.length}.`);
+console.log(`\nVigente (k 10, peso 2,5, sin reserva): banco ${cur.bank}/${bank.length} · control ${cur.ctl}/${control.length}.`);
 console.log(`Elegida: k ${best.c.k}, peso ${best.c.semanticWeight}, ${best.c.semanticSlots} lugares → banco ${best.bank}/${bank.length} · control ${best.ctl}/${control.length}.`);
 console.log("\n| Búsqueda | Rango vigente | Rango elegido |\n| --- | --- | --- |");
 for(const t of traces)console.log(`| ${t.q}${t.control?" (control)":""} | ${rankOf(t,cur.c)??"—"} | ${rankOf(t,best.c)??"—"} |`);

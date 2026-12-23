@@ -697,12 +697,14 @@ const DENSE_K=24;
 // 23 dic 2026, ver scripts/sweep-vitruvia-fusion.mjs: primero peso 2, elegido con
 // las 18 preguntas anteriores del banco (18/18; las 7 nuevas, 5/7); luego peso 3,
 // elegido con las 25 del banco (25/25) y comprobado con un control aparte de 10
-// búsquedas nunca usado para elegir (10/10; con el peso 1, 6/10). Un solo valor
-// global: nunca se ajusta por pregunta.
+// búsquedas nunca usado para elegir (10/10; con el peso 1, 6/10). Al repetir, un
+// caso límite (baños públicos) caía al puesto 11-18 según la corrida; el barrido
+// con desempate por margen (rango recíproco medio 0,902 frente a 0,883) eligió
+// k 10 y peso 2,5. Un solo valor global: nunca se ajusta por pregunta.
 // semanticSlots: en los 10 primeros se reservan lugares para los pasajes más
 // afines por sentido (rango semántico 1..n) que la fusión haya dejado afuera;
 // nunca se quita evidencia léxica de la lista, sólo se desplaza un puesto.
-const FUSION=Object.freeze({k:60,semanticWeight:3,semanticSlots:0});
+const FUSION=Object.freeze({k:10,semanticWeight:2.5,semanticSlots:0});
 const FUSION_TOP=10;
 function reserveSemantic(sorted,semRanks,slots,top=FUSION_TOP){
  if(!(slots>0)||sorted.length<=top)return sorted;
