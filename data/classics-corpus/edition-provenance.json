@@ -3,10 +3,10 @@
   "method": "Registry plus inspected local JSON edition metadata; R2 URLs are declarations only, not live checks. No invented attribution or automatic translation claims.",
   "counts": {
     "cataloguedWorks": 1053,
-    "editions": 1562,
+    "editions": 1569,
     "localFilesInspected": 427,
-    "remoteEditionsDeclared": 1122,
-    "worksWithoutHostedEnFrEs": 709
+    "remoteEditionsDeclared": 1129,
+    "worksWithoutHostedEnFrEs": 705
   },
   "works": [
     {
@@ -1579,8 +1579,28 @@
           "passages": null
         }
       ],
-      "translations": [],
-      "missingTranslation": true,
+      "translations": [
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Germania",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/tacitus-germania-en-a9dc3eff8d47e736.json",
+          "sourceDescription": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
+        }
+      ],
+      "missingTranslation": false,
       "facsimiles": []
     },
     {
@@ -3008,8 +3028,28 @@
           "passages": null
         }
       ],
-      "translations": [],
-      "missingTranslation": true,
+      "translations": [
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Historiae",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/tacitus-historiae-en-718bcdafb9336299.json",
+          "sourceDescription": "Traducción humana acreditada: Alfred John Church, William Jackson Brodribb; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
+        }
+      ],
+      "missingTranslation": false,
       "facsimiles": []
     },
     {
@@ -5067,8 +5107,47 @@
           "passages": null
         }
       ],
-      "translations": [],
-      "missingTranslation": true,
+      "translations": [
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἱστορία τοῦ Πελοποννησιακοῦ πολέμου",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Thomas Hobbes; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-9b7ac2367a41a698.json",
+          "sourceDescription": "Traducción humana acreditada: Thomas Hobbes; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἱστορία τοῦ Πελοποννησιακοῦ πολέμου",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Richard Crawley; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/thucydides-war-en-e10932309a645095.json",
+          "sourceDescription": "Traducción humana acreditada: Richard Crawley; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
+        }
+      ],
+      "missingTranslation": false,
       "facsimiles": []
     },
     {
@@ -5135,6 +5214,25 @@
           "sourcePath": "data/classics-corpus/xenophon-anabasis-en.json",
           "sourceDescription": "Inglés: traducción histórica de Carleton L. Brownson (1921–1922), Perseus TEI; 1469 referencias libro.capítulo.sección coincidentes con el original griego.",
           "passages": 1469
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἀνάβασις",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Carleton L. Brownson; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/xenophon-anabasis-en-2ac0180e902ea864.json",
+          "sourceDescription": "Traducción humana acreditada: Carleton L. Brownson; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
@@ -8624,6 +8722,25 @@
           "sourcePath": "data/classics-corpus/xenophon-memorabilia-en.json",
           "sourceDescription": "Traducción humana de Edgar Cardew Marchant; texto Perseus TEI con 608 secciones indexadas y locus propio; sin afirmar alineación automática con griego",
           "passages": 608
+        },
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἀπομνημονεύματα",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/xenophon-memorabilia-en-37817c4a321d7ce3.json",
+          "sourceDescription": "Traducción humana acreditada: Edgar Carew Marchant; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
         }
       ],
       "missingTranslation": false,
@@ -8674,8 +8791,28 @@
           "passages": null
         }
       ],
-      "translations": [],
-      "missingTranslation": true,
+      "translations": [
+        {
+          "language": "en",
+          "kind": "translation",
+          "status": "r2-registered-not-live-checked",
+          "title": "Ἑλληνικά",
+          "translator": null,
+          "editor": null,
+          "edition": null,
+          "year": null,
+          "source": null,
+          "sources": null,
+          "attribution": "Traducción humana acreditada: Carleton L. Brownson; TEI Perseus, licencia y SHA256 verificados",
+          "license": null,
+          "editorialStatus": null,
+          "alignmentStatus": null,
+          "sourcePath": "https://libros.vitruvius-digital-library.org/corpus/xenophon-hellenica-en-c6e44408f9b74b65.json",
+          "sourceDescription": "Traducción humana acreditada: Carleton L. Brownson; TEI Perseus, licencia y SHA256 verificados",
+          "passages": null
+        }
+      ],
+      "missingTranslation": false,
       "facsimiles": []
     },
     {
