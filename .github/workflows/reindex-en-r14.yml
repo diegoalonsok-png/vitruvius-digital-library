@@ -1,0 +1,34 @@
+name: Reindex V297 revision 14
+on:
+  push:
+    branches: [editorial/reindex-en-r14-20261207]
+    paths: ['.github/workflows/reindex-en-r14.yml', 'scripts/reindex-en-r14.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: editorial-reindex-en-r14
+  cancel-in-progress: false
+jobs:
+  reindex:
+    if: github.ref == 'refs/heads/editorial/reindex-en-r14-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install pymupdf lxml pdfplumber
+      - run: python scripts/reindex-en-r14.py
+      - run: |
+          git diff --stat
+          git diff --exit-code -- documents/ images/ data/structured/recensio-es.json data/structured/recensio-fr.json data/text/recensio-es.json data/text/recensio-fr.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Rebuild verified V297 revision 14 indexes"
+          git push origin HEAD:editorial/reindex-en-r14-20261207

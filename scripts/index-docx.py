@@ -82,12 +82,12 @@ def main():
     for p in entries['recensio-es']['passages']: reference[(p['book'],p['chapter'])].append(p)
     for i,p in enumerate(ps):
         text=p['text']
-        bm=re.fullmatch(r'M\. VITRVVIVS POLLIO · DE ARCHITECTVRA · LIBER ([IVX]+)',text)
-        if bm: book=ROMANS[bm[1]];chapter='praef'
+        bm=re.fullmatch(r'(?:M\. VITRVVIVS POLLIO · DE ARCHITECTVRA · )?LIBER ([IVX]+)',text)
+        if bm: book=ROMANS[bm[1]];chapter='praef';continue
         if book==10 and text=='M. VITRVVIVS POLLIO':break
         if not book:continue
-        cm=re.fullmatch(r'Chapter (\d+)',text)
-        if cm and p['style']=='Título 2':chapter=int(cm[1]);continue
+        cm=re.fullmatch(r'Chapter (\d+|[IVX]+)',text)
+        if cm and p['style'] in ('Título 2',''):chapter=int(cm[1]) if cm[1].isdigit() else ROMANS[cm[1]];continue
         clean=unnumber(text)
         folded=fold(clean)
         if len(folded)<60:continue
