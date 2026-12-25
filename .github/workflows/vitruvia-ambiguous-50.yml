@@ -1,0 +1,32 @@
+name: Vitruvia IA vs Google AI Mode - 50 blind ambiguous questions
+on:
+  pull_request:
+    paths:
+      - 'scripts/vitruvia-ambiguous-50.mjs'
+      - '.github/workflows/vitruvia-ambiguous-50.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vitruvia-ambiguous-50
+  cancel-in-progress: true
+jobs:
+  blind-compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - run: test -x /usr/bin/google-chrome
+      - run: node scripts/vitruvia-ambiguous-50.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vitruvia-ambiguous-50
+          path: |
+            vitruvia-ambiguous-50-results.json
+            vitruvia-ambiguous-50-summary.json
+          if-no-files-found: warn

@@ -1,0 +1,32 @@
+name: Vitruvia - 12 blind multi-requirement questions
+on:
+  pull_request:
+    paths:
+      - 'scripts/vitruvia-complex-12.mjs'
+      - '.github/workflows/vitruvia-complex-12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vitruvia-complex-12
+  cancel-in-progress: true
+jobs:
+  blind-compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - run: test -x /usr/bin/google-chrome
+      - run: node scripts/vitruvia-complex-12.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vitruvia-complex-12
+          path: |
+            vitruvia-complex-12-results.json
+            vitruvia-complex-12-summary.json
+          if-no-files-found: warn
